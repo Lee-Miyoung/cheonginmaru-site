@@ -836,10 +836,11 @@
     .brand-title .count{background:#28513c;color:#fff;font-weight:750}
     .pattern-card{border-color:#ced8cc;box-shadow:0 2px 5px #203b3009}
     .pattern-card::before{display:block;width:3px;opacity:.9}
-    .pattern-name{font-size:17px;font-weight:820;color:#1d3025}
+    .pattern-name{font-size:17px;font-weight:820;color:#202720}
     .pattern-spec{color:#4b5e50;font-weight:650}
-    .price-num{color:#204f38;font-weight:860;font-size:23px}
-    .price-range{color:#204f38;font-weight:850;font-size:16px}
+    .price-num{color:#a04416;font-weight:860;font-size:23px}
+    .price-range{color:#a04416;font-weight:850;font-size:16px}
+    .variant-head .vprice{color:#a04416;font-weight:850}
     .price-unit{color:#56675a;font-weight:650}
     .model-chip{font-weight:650;color:#263e30}
     .model-chip.chip-disc{color:#877a72}
@@ -945,7 +946,7 @@
         </div>
         <div class="badge-row">
           <div class="partner-tag">★ PARTNER ACCESS ONLY</div>
-          <div class="live-tag"><span class="live-dot"></span>실시간 데이터</div>
+          <div class="live-tag"><span class="live-dot"></span>자동 갱신</div>
         </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
       </div>
@@ -967,8 +968,8 @@
   <div class="top-help-link" onclick="retryLoad()">
     <span class="th-icon">🔄</span>
     <span class="th-text">
-      <span class="th-main">최신 단가 새로고침</span>
-      <span class="th-sub">바탕화면 아이콘으로 여셨다면 꼭 눌러주세요</span>
+      <span class="th-main">최신 단가 자동 업데이트</span>
+      <span class="th-sub">접속·화면 복귀 시 및 2분마다 자동 갱신 · 누르면 즉시 갱신</span>
     </span>
   </div>
 
@@ -1037,7 +1038,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b32';
+const BUILD_VERSION = 'b33';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

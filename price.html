@@ -1411,7 +1411,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b44';
+const BUILD_VERSION = 'b45';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2212,27 +2212,52 @@ async function deleteInstallContact(){
 }
 function buildInstallMessage(){
   const pyeong=installValue('installArea'),sqm=installValue('installAreaSqm');
+  const rawDate=installValue('installDate');
+  // Add the weekday without changing the selected date or any request data.
+  let dateText=rawDate || '미정 (일정 협의)';
+  if(rawDate){
+    try{
+      const day=new Intl.DateTimeFormat('ko-KR',{weekday:'short',timeZone:'Asia/Seoul'})
+        .format(new Date(rawDate+'T12:00:00+09:00'));
+      dateText += ' ('+day+')';
+    }catch(e){}
+  }
   const lines = [
-    '[청인마루 시공 의뢰]', '거래처: ' + (installValue('installClient') || '미정'),
-    '현장주소: ' + (installValue('installAddress') || '미정'),
-    '브랜드: ' + (installPickerValue('Brand') || '미정'),
-    '패턴/제품명: ' + (installPickerValue('Pattern') || '미정'),
-    '마루 모델/색상: ' + (installPickerValue('Model') || '미정'),
-    '규격: ' + (installPickerValue('Spec') || '미정'),
-    '시공 면적: ' + (pyeong ? pyeong+'평'+(sqm?' ('+sqm+'㎡ · 견적용 3.2㎡/평 기준)':'') : '미정'),
-    '희망 시공일: ' + (installValue('installDate') || '미정 (일정 협의)'),
-    '걸레받이: ' + installValue('installSkirting'),
-    '철거: ' + installValue('installDemolition')
+    '🔔 신규 시공 의뢰 | 청인마루',
+    '━━━━━━━━━━━━',
+    '거래처: ' + (installValue('installClient') || '미정'),
+    '',
+    '📅 희망 시공일: ' + dateText,
+    '📍 현장주소: ' + (installValue('installAddress') || '미정'),
+    '📐 시공 면적: ' + (pyeong ? pyeong+'평'+(sqm?' ('+sqm+'㎡)':'') : '미정')
   ];
+  if(pyeong&&sqm) lines.push('※ 마루 견적 기준: 3.2㎡/평');
+  lines.push(
+    '',
+    '🪵 마루 제품 정보',
+    '────────────',
+    '• 브랜드: ' + (installPickerValue('Brand') || '미정'),
+    '• 패턴/제품명: ' + (installPickerValue('Pattern') || '미정'),
+    '• 마루 모델/색상: ' + (installPickerValue('Model') || '미정'),
+    '• 규격: ' + (installPickerValue('Spec') || '미정'),
+    '',
+    '🛠️ 현장 조건',
+    '────────────',
+    '• 걸레받이: ' + installValue('installSkirting'),
+    '• 철거: ' + installValue('installDemolition')
+  );
   if(installValue('installDemolition')==='철거 요청'){
     const oldFloor=installValue('installOldFloor');
-    lines.push('철거할 기존 바닥: '+(oldFloor===INSTALL_DIRECT?installValue('installOldFloorCustom')||'미정':oldFloor));
+    lines.push('• 철거할 기존 바닥: '+(oldFloor===INSTALL_DIRECT?installValue('installOldFloorCustom')||'미정':oldFloor));
   }
-  lines.push('양중/엘리베이터: '+installValue('installLift'));
-  if(installValue('installContactName')) lines.push('현장 담당자: '+installValue('installContactName'));
-  if(installValue('installContact')) lines.push('현장 연락처: '+installValue('installContact'));
-  if(installValue('installMemo')) lines.push('추가 요청사항: '+installValue('installMemo'));
-  lines.push('시공 가능 일정 확인 부탁드립니다.');
+  lines.push('• 양중/엘리베이터: '+installValue('installLift'));
+  if(installValue('installContactName')||installValue('installContact')){
+    lines.push('','☎️ 현장 담당자','────────────');
+    if(installValue('installContactName')) lines.push('• 현장 담당자: '+installValue('installContactName'));
+    if(installValue('installContact')) lines.push('• 현장 연락처: '+installValue('installContact'));
+  }
+  if(installValue('installMemo')) lines.push('','📝 추가 요청사항','────────────',installValue('installMemo'));
+  lines.push('','━━━━━━━━━━━━','✅ 시공 가능 일정 확인 부탁드립니다.');
   return lines.join('\n');
 }
 function updateInstallPreview(){

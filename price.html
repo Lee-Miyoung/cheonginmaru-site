@@ -662,7 +662,7 @@
           <div class="partner-tag">★ PARTNER ACCESS ONLY</div>
           <div class="live-tag"><span class="live-dot"></span>실시간 데이터</div>
         </div>
-        <div class="header-sub">조회일 <b id="baseDate">-</b> 기준 최신 단가</div>
+        <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
       </div>
       <div class="header-trust">
         <span class="trust-line"><span class="ck">✓</span> 정품 자재 · 정식 파트너사 유통</span>
@@ -752,24 +752,25 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b28';
+const BUILD_VERSION = 'b29';
+let versionCheckPromise = null;
 function autoUpdateCheck(){
-  try {
-    const bustUrl = location.pathname + (location.search ? location.search + '&' : '?') + '_fresh=' + Date.now();
-    fetch(bustUrl, { cache: 'no-store' })
-      .then(r => r.text())
+  if (versionCheckPromise) return versionCheckPromise;
+  const url = new URL(location.href);
+  url.searchParams.set('_fresh', Date.now());
+  versionCheckPromise = fetchWithTimeout(url.href, 7000)
+      .then(r => { if (!r.ok) throw new Error('version check failed'); return r.text(); })
       .then(html => {
         const m = html.match(/const\s+BUILD_VERSION\s*=\s*'([^']+)'/);
         if (!m) return;
         const latest = m[1];
-        const guardKey = 'pv_last_reload_target';
-        if (latest !== BUILD_VERSION && sessionStorage.getItem(guardKey) !== latest) {
-          sessionStorage.setItem(guardKey, latest);
-          location.reload();
+        if (latest !== BUILD_VERSION) {
+          location.replace(url.href);
         }
       })
-      .catch(()=>{});
-  } catch(e){}
+      .catch(()=>{})
+      .finally(() => { versionCheckPromise = null; });
+  return versionCheckPromise;
 }
 autoUpdateCheck();
 
@@ -802,18 +803,12 @@ function openInExternalBrowser(){
   }
 })();
 
-/* 조회일 자동 표시 */
-(function(){
-  const d = new Date();
-  const el = document.getElementById('baseDate');
-  if (el) el.innerText = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-})();
-
 /* ============================================================
-   단가 데이터 + 공지사항 (동시접속 대비 SWR 초고속 캐시)
+   단가 데이터 + 공지사항 (항상 서버 최신값 조회)
    ============================================================ */
 const FEED_URL = 'https://script.google.com/macros/s/AKfycbzyafI_d2PZiE_AYS4Y5f9uBQjK5ULCxX21hk2Z5BMDcbktNT9NnF8mUb_HhA8hJqy9Fw/exec';
-const CACHE_KEY = 'cm_price_cache_v6';
+// 오래된 단가를 최신값으로 표시하지 않도록 기존 로컬 캐시 제거
+try { localStorage.removeItem('cm_price_cache_v6'); } catch(e){}
 // 보안 수정: 페이지 접속 시 URL의 ?t=토큰 값을 읽어서, 데이터 요청할 때마다 같이 실어 보낸다.
 // (Apps Script 쪽에서 이 토큰을 검사해야 실제로 의미가 있음 — Apps Script 코드도 같이 수정 필요)
 const PAGE_TOKEN = new URLSearchParams(window.location.search).get('t') || '';
@@ -824,19 +819,21 @@ let CATALOGS = {};
 let PROCESSED_PATTERNS = [];
 let dataFetchPromise = null;
 
-// 로컬 캐시 즉각 메모리 로드 (0.01초 렌더링 준비)
-try {
-  const cached = localStorage.getItem(CACHE_KEY);
-  if (cached) {
-    const { data } = JSON.parse(cached);
-    if (data && data.prices) {
-      RAW_DATA = data.prices;
-      NOTICES = data.notices || { info: [], urgentList: [] };
-      CATALOGS = data.catalogs || {};
-      PROCESSED_PATTERNS = groupData(RAW_DATA);
-    }
-  }
-} catch(e){}
+let lastPriceCheck = 0;
+let accessGranted = false;
+const PRICE_REFRESH_MS = 120000;
+
+function setPriceStatus(text){
+  document.getElementById('priceStatus').textContent = text;
+}
+function updateCheckedTime(){
+  lastPriceCheck = Date.now();
+  document.getElementById('baseDate').textContent = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).format(new Date());
+  setPriceStatus('최신 단가 확인 완료');
+}
 
 // 요청 하나당 7초 시간제한 (모바일에서 응답이 영영 없이 "먹통"되는 걸 방지)
 function fetchWithTimeout(url, timeoutMs){
@@ -859,16 +856,28 @@ function fetchWithRetry(url, attemptsLeft){
     });
 }
 
-// 백그라운드에서 최신 데이터 가져오기
-dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN))
-  .then(json => {
-    RAW_DATA = json.prices || [];
-    NOTICES = json.notices || { info: [], urgentList: [] };
-    CATALOGS = json.catalogs || {};
-    PROCESSED_PATTERNS = groupData(RAW_DATA);
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: json, ts: Date.now() })); } catch(e){}
-    return json;
-  });
+// 모든 조회에서 브라우저 및 Apps Script 자체 캐시를 건너뛴다.
+function requestLatestPrices(){
+  if (dataFetchPromise) return dataFetchPromise;
+  setPriceStatus('최신 단가 확인 중');
+  dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
+    .then(json => {
+      if (!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
+      const patterns = groupData(json.prices);
+      RAW_DATA = json.prices;
+      NOTICES = json.notices || { info: [], urgentList: [] };
+      CATALOGS = json.catalogs || {};
+      PROCESSED_PATTERNS = patterns;
+      updateCheckedTime();
+      return json;
+    })
+    .catch(err => {
+      setPriceStatus(lastPriceCheck ? '최신 확인 실패 · 이전 단가 (참고용)' : '최신 단가 확인 실패');
+      throw err;
+    })
+    .finally(() => { dataFetchPromise = null; });
+  return dataFetchPromise;
+}
 
 /* ============================================================
    접근 게이트 (동시 접속 지연 없는 비동기 권한 승인)
@@ -883,6 +892,7 @@ function denyAccess(msg){
 let PRINT_ENABLED = true; // 거래처토큰 시트의 "인쇄허용" 값으로 결정됨 (기본값: 허용)
 
 function grantAccess(clientName){
+  accessGranted = true;
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('mainWrap').classList.add('ready');
   document.getElementById('clientName').innerText = clientName || '거래처';
@@ -1157,61 +1167,25 @@ function onSearchInput(){
 })();
 
 function retryLoad(){
-  const root = document.getElementById('listRoot');
-  root.innerHTML = '<div class="empty">다시 불러오는 중입니다...</div>';
-  // 사용자가 직접 누르는 새로고침은 &nocache=1을 붙여서, Apps Script 서버 쪽
-  // 3분짜리 캐시(CacheService)까지 완전히 건너뛰고 시트에서 바로 최신값을 읽어온다.
-  // (그냥 URL에 _ts 값만 바꿔서는 브라우저 캐시만 건너뛸 뿐, Apps Script 자체
-  // 캐시는 그대로 남아있어서 "새로고침해도 옛날 값이 나온다"는 문제의 원인이었음)
-  dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
-    .then(json => {
-      RAW_DATA = json.prices || [];
-      NOTICES = json.notices || { info: [], urgentList: [] };
-      CATALOGS = json.catalogs || {};
-      PROCESSED_PATTERNS = groupData(RAW_DATA);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: json, ts: Date.now() })); } catch(e){}
-      return json;
-    });
+  if (!accessGranted) return;
   loadData();
 }
 
-// 화면이 다시 보일 때(백그라운드→포그라운드, 홈 화면 아이콘 복귀 등) 목록을 지우지 않고
-// 조용히 최신 데이터로만 갈아끼우는 버전. 사용자가 누르는 새로고침(retryLoad)과 달리
-// "다시 불러오는 중입니다" 화면으로 깜빡이지 않는다.
 function silentRefresh(){
-  // 홈 화면 아이콘 복귀 등 "다시 화면이 보일 때" 자동으로 도는 새로고침도
-  // 서버 캐시(최대 3분)를 건너뛰고 진짜 최신값을 받아오도록 nocache=1을 함께 보낸다.
-  dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
-    .then(json => {
-      RAW_DATA = json.prices || [];
-      NOTICES = json.notices || { info: [], urgentList: [] };
-      CATALOGS = json.catalogs || {};
-      PROCESSED_PATTERNS = groupData(RAW_DATA);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data: json, ts: Date.now() })); } catch(e){}
-      renderBrandFilter(PROCESSED_PATTERNS);
-      renderList();
-      renderNotices();
-      return json;
-    })
-    .catch(()=>{});
+  if (!accessGranted || document.visibilityState !== 'visible') return;
+  loadData();
 }
 
 async function loadData(){
   const root = document.getElementById('listRoot');
-  if (PROCESSED_PATTERNS.length) {
-    renderBrandFilter(PROCESSED_PATTERNS);
-    renderList();
-    renderNotices();
-  } else {
-    root.innerHTML = '<div class="empty">단가 정보를 불러오는 중입니다...</div>';
-  }
+  if (!lastPriceCheck) root.innerHTML = '<div class="empty">최신 단가 정보를 불러오는 중입니다...</div>';
   try {
-    await dataFetchPromise;
+    await requestLatestPrices();
     renderBrandFilter(PROCESSED_PATTERNS);
     renderList();
     renderNotices();
   } catch (e) {
-    if (!PROCESSED_PATTERNS.length) root.innerHTML = '<div class="empty">단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
+    if (!lastPriceCheck) root.innerHTML = '<div class="empty">최신 단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
     console.error(e);
   }
 }
@@ -1330,7 +1304,7 @@ function renderPatternCard(p, id, qFolded, qLen){
 
   const isOpen = qFolded ? matchOnlyInModels : !!openState[id];
   const isMulti = p.variants.length > 1;
-  const totalModels = p.variants.reduce((s, v) => s + Math.max(v.models.length, 1), 0);
+  const totalModels = p.variants.reduce((s, v) => s + v.models.filter(m => m.discStatus !== 'discontinued').length, 0);
   const isJangpan = String(p.brand).includes('장판');
   const unitLabel = isJangpan ? '/ 평 (부가세 별도)' : '/ BOX (부가세 별도)';
 
@@ -1699,9 +1673,14 @@ function renderPrintColumns(mode){
 /* 인쇄 직전, 가격 데이터가 아직 다 안 불러와졌으면(새로고침 직후 등)
    빈 인쇄물이 나가는 걸 막고 안내 문구를 띄운다 */
 async function ensurePrintDataReady(){
-  if (PROCESSED_PATTERNS.length) return true;
-  try { await dataFetchPromise; } catch(e){}
-  return PROCESSED_PATTERNS.length > 0;
+  if (!accessGranted) return false;
+  try {
+    await requestLatestPrices();
+    renderBrandFilter(PROCESSED_PATTERNS);
+    renderList();
+    renderNotices();
+    return PROCESSED_PATTERNS.length > 0;
+  } catch(e){ return false; }
 }
 
 /* 사파리 등 일부 브라우저는 폰트/레이아웃이 안정되기 직전에 높이를 재면
@@ -1720,7 +1699,7 @@ async function printSimple(){
   try { await document.fonts.ready; } catch(e){}
   await waitTwoFrames();
   if (btn) btn.disabled = false;
-  if (!ready){ alert('가격 데이터를 아직 불러오는 중입니다. 몇 초 후 다시 눌러주세요.'); return; }
+  if (!ready){ alert('최신 가격을 확인하지 못했습니다. 인터넷 연결 확인 후 다시 눌러주세요.'); return; }
   renderPrintColumns('simple');
   setTimeout(() => window.print(), 200);
 }
@@ -1732,7 +1711,7 @@ async function printDetailed(){
   try { await document.fonts.ready; } catch(e){}
   await waitTwoFrames();
   if (btn) btn.disabled = false;
-  if (!ready){ alert('가격 데이터를 아직 불러오는 중입니다. 몇 초 후 다시 눌러주세요.'); return; }
+  if (!ready){ alert('최신 가격을 확인하지 못했습니다. 인터넷 연결 확인 후 다시 눌러주세요.'); return; }
   renderPrintColumns('detailed');
   setTimeout(() => window.print(), 200);
 }
@@ -1750,18 +1729,31 @@ window.addEventListener('scroll', () => {
    된다. 화면이 다시 보일 때마다 데이터와 페이지 버전을 다시 확인해서
    이 문제를 해결한다.
    ============================================================ */
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
-    autoUpdateCheck();
-    silentRefresh();
-  }
+function refreshOnReturn(){
+  if (document.visibilityState !== 'visible') return;
+  autoUpdateCheck();
+  silentRefresh();
+}
+document.addEventListener('visibilitychange', refreshOnReturn);
+window.addEventListener('pageshow', (e) => { if (e.persisted) refreshOnReturn(); });
+window.addEventListener('focus', refreshOnReturn);
+window.addEventListener('online', refreshOnReturn);
+window.addEventListener('offline', () => {
+  if (accessGranted) setPriceStatus(lastPriceCheck ? '오프라인 · 이전 단가 (참고용)' : '오프라인 · 최신 단가 확인 불가');
 });
-window.addEventListener('pageshow', (e) => {
-  if (e.persisted) {
-    // 뒤로가기/캐시(bfcache)에서 복원된 화면은 통째로 새로 불러온다
-    location.reload();
-  }
-});
+setInterval(refreshOnReturn, PRICE_REFRESH_MS);
+
+// 예전 홈 화면 설치에 남은 가격표 전용 서비스워커만 갱신한다.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    for (const registration of registrations) {
+      const worker = registration.active || registration.waiting || registration.installing;
+      if (worker && new URL(worker.scriptURL).pathname === '/sw-price.js') {
+        registration.update().catch(()=>{});
+      }
+    }
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>

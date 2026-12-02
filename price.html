@@ -985,6 +985,10 @@
       display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.20em;
       color:#e7ca93;font-weight:750;margin:0 0 17px
     }
+    .partner-welcome-label{flex-wrap:wrap;gap:6px 9px}
+    .partner-welcome-label .live-tag{margin-left:auto;gap:5px;padding:3px 7px;font-size:10px;letter-spacing:0;line-height:1.1;background:transparent;border-color:#a5c5a540;white-space:nowrap}
+    .partner-welcome-label .live-dot{width:6px;height:6px;box-shadow:0 0 0 2px #7ac58e25}
+    .partner-welcome-label .live-refresh{font-size:11px}
     .partner-welcome-label::before{content:'';width:23px;height:1px;background:#d3b17b;flex-shrink:0}
     .client-hero{margin:0;display:block;line-height:1.25}
     .client-hero .name{
@@ -1305,17 +1309,13 @@
     </div>
     <div class="header-flex">
       <div class="header-left">
-        <div class="partner-welcome-label">PRIVATE PARTNER EDITION</div>
+        <div class="partner-welcome-label"><span>PRIVATE PARTNER EDITION</span><button type="button" class="live-tag" onclick="retryLoad()" title="2분마다 자동 갱신 · 눌러서 즉시 확인" aria-label="최신 단가 즉시 갱신"><span class="live-dot"></span>자동 갱신 <span class="live-refresh" aria-hidden="true">↻</span></button></div>
         <div class="client-hero">
           <span class="name" id="clientName">-</span>
           <span class="suffix">님,</span>
           <span class="welcome-greeting">오늘도 반갑습니다.</span>
         </div>
         <p class="welcome-copy">믿고 함께해 주셔서 감사합니다.<br>오늘도 좋은 공간을 함께 만들어가겠습니다.</p>
-        <div class="badge-row">
-          <div class="partner-tag">★ PARTNER ACCESS ONLY</div>
-          <button type="button" class="live-tag" onclick="retryLoad()" title="2분마다 자동 갱신 · 눌러서 즉시 확인" aria-label="최신 단가 즉시 갱신"><span class="live-dot"></span>자동 갱신 <span class="live-refresh" aria-hidden="true">↻</span></button>
-        </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
         <div class="hero-action-row">
           <div class="hero-contact-line"><a href="tel:01082991074" aria-label="담당자 전화 연결 010-8299-1074">☎ 담당자 전화 연결 <b>010-8299-1074</b></a></div>
@@ -1539,7 +1539,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b58';
+const BUILD_VERSION = 'b59';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

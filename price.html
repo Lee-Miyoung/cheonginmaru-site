@@ -1060,10 +1060,11 @@
     .hero-action-row .hero-search-button{margin:0}
     .hero-install-button{
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
-      padding:9px 13px;border:1px solid #e8d4a5;border-radius:7px;background:#ffffff0c;
-      color:#f8e7bf;font:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;
+      position:relative;padding:9px 13px;border:1px solid #e5b497;border-radius:7px;background:#a73f25;
+      color:#fff;font:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;
     }
-    .hero-install-button:hover{background:#ffffff20}
+    .hero-install-button:hover{background:#bf4e30}
+    .install-new-badge{display:inline-flex;align-items:center;background:#fff1d8;color:#9b341d;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.1}
     .hero-install-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     .partner-contact-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 0}
     .partner-contact-bar a{
@@ -1108,6 +1109,18 @@
     .install-field textarea{resize:vertical;min-height:68px}
     .install-field select{font-size:13px;background:#f0f5ed;min-height:38px}
     .install-field small{font-size:11px;color:#657362}
+    .install-section{grid-column:1/-1;margin-top:5px;padding:8px 0 5px;border-bottom:1px solid #dce5d9;color:#214b34;font-size:14px;font-weight:850;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .install-section small{font-size:11px;color:#667362;font-weight:550}
+    .install-field [hidden],.install-field[hidden]{display:none!important}
+    .install-unit-input{position:relative}
+    .install-unit-input input{padding-right:38px}
+    .install-unit-input span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:13px;color:#5a6b5b;font-weight:700;pointer-events:none}
+    .install-area-note{background:#f5eddc;border:1px solid #e7d9bd;border-radius:7px;padding:9px 11px;font-size:12px;line-height:1.5;color:#735329;display:block}
+    .install-date-row{display:flex;gap:7px;align-items:stretch}
+    .install-date-row input{flex:1;min-width:0}
+    .install-calendar-btn,.install-contact-actions button{border:1px solid #c5d5c3;background:#edf4ea;color:#28543a;border-radius:7px;padding:8px 10px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
+    .install-contact-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .install-contact-actions .install-contact-delete{background:#fff;border-color:#e4d9c9;color:#826041}
     .install-preview-box{margin:15px 0 8px;border:1px solid #ddd8ca;border-radius:9px;background:#f8f4ea;padding:11px}
     .install-preview-box summary{cursor:pointer;font-weight:800;font-size:13px;color:#775327}
     .install-preview{margin-top:9px;min-height:132px;line-height:1.65;font-size:13px;resize:vertical}
@@ -1124,6 +1137,7 @@
     @media(max-width:759px){
       .hero-action-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
       .hero-action-row .hero-search-button,.hero-install-button{width:100%;justify-content:center;gap:5px;padding:11px 6px;font-size:13px;white-space:nowrap}
+      .hero-install-button .install-new-badge{position:absolute;top:-9px;right:5px;border:1px solid #d78a64;box-shadow:0 1px 3px #0002}
       .partner-contact-bar{gap:7px}
       .partner-contact-bar a{flex-direction:column;gap:2px;padding:9px 6px;font-size:11px}
       .partner-contact-bar a b{font-size:13px}
@@ -1186,7 +1200,7 @@
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
         <div class="hero-action-row">
           <button type="button" class="hero-search-button" onclick="goToPriceSearch()">가격표 바로 검색 <span class="search-button-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="hero-install-button" onclick="openInstallRequest()">시공 의뢰하기 <span aria-hidden="true">→</span></button>
+          <button type="button" class="hero-install-button" onclick="openInstallRequest()"><span class="install-new-badge">NEW</span> 시공 의뢰하기 <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <div class="partner-photo" aria-label="청인마루 마루 인테리어 화보">
@@ -1274,6 +1288,7 @@
   </div>
   <form id="installForm" class="install-form" onsubmit="sendInstallRequest(event)">
     <div class="install-grid">
+      <div class="install-section">01 · 현장 정보</div>
       <div class="install-field full">
         <label for="installClient">거래처명</label><input id="installClient" type="text" readonly>
       </div>
@@ -1281,44 +1296,88 @@
         <label for="installAddress">현장 주소 <span aria-hidden="true">*</span></label>
         <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" required autocomplete="off">
       </div>
+      <div class="install-section">02 · 마루 선택 <small>단가표에서 선택하거나 직접 입력</small></div>
       <div class="install-field mobile-full">
-        <label for="installProduct">브랜드 / 제품(패턴) <span aria-hidden="true">*</span></label>
-        <input id="installProduct" type="text" list="installProductList" maxlength="180" placeholder="제품명 선택 또는 직접 입력" required autocomplete="off">
-        <datalist id="installProductList"></datalist>
+        <label for="installBrand">브랜드 <span aria-hidden="true">*</span></label>
+        <select id="installBrand" required><option value="">브랜드 선택</option></select>
+        <input id="installBrandCustom" type="text" maxlength="100" placeholder="브랜드 직접 입력" aria-label="브랜드 직접 입력" hidden disabled autocomplete="off">
+      </div>
+      <div class="install-field mobile-full">
+        <label for="installPattern">패턴 / 제품명 <span aria-hidden="true">*</span></label>
+        <select id="installPattern" required><option value="">패턴 선택</option></select>
+        <input id="installPatternCustom" type="text" maxlength="180" placeholder="패턴 직접 입력" aria-label="패턴 직접 입력" hidden disabled autocomplete="off">
       </div>
       <div class="install-field mobile-full">
         <label for="installSpec">규격 <span aria-hidden="true">*</span></label>
-        <input id="installSpec" type="text" list="installSpecList" maxlength="120" placeholder="예: 161×1205×7.5T 또는 미정" required autocomplete="off">
-        <datalist id="installSpecList"></datalist>
+        <select id="installSpec" required><option value="">규격 선택</option></select>
+        <input id="installSpecCustom" type="text" maxlength="120" placeholder="예: 161×1205×7.5T 또는 미정" aria-label="규격 직접 입력" hidden disabled autocomplete="off">
       </div>
-      <div class="install-field full">
-        <label for="installModel">마루 모델 / 색상 <span aria-hidden="true">*</span></label>
-        <select id="installModelChoice" aria-label="마루 모델 색상 목록" hidden></select>
-        <input id="installModel" type="text" maxlength="180" placeholder="모델명 직접 입력 (미정 가능)" required autocomplete="off">
+      <div class="install-field mobile-full">
+        <label for="installModel">모델 / 색상 <span aria-hidden="true">*</span></label>
+        <select id="installModel" required><option value="">모델 선택</option></select>
+        <input id="installModelCustom" type="text" maxlength="180" placeholder="모델명 직접 입력 또는 미정" aria-label="모델 직접 입력" hidden disabled autocomplete="off">
       </div>
+      <div class="install-section">03 · 면적 및 일정</div>
       <div class="install-field">
         <label for="installArea">시공 면적 (평) <span aria-hidden="true">*</span></label>
-        <input id="installArea" type="number" min="0.1" max="100000" step="any" inputmode="decimal" placeholder="예: 32" required>
+        <div class="install-unit-input"><input id="installArea" type="number" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="예: 32" required><span>평</span></div>
       </div>
       <div class="install-field">
+        <label for="installAreaSqm">헤베 (㎡) <span class="optional">자동 변환</span></label>
+        <div class="install-unit-input"><input id="installAreaSqm" type="number" min="0.01" max="320000" step="any" inputmode="decimal" placeholder="예: 102.4"><span>㎡</span></div>
+      </div>
+      <div class="install-field full install-area-note">마루 시공 견적 기준 <b>3.2㎡ = 1평</b> · 어느 칸에 입력해도 자동 계산됩니다. (법정 면적 환산과 다름)</div>
+      <div class="install-field full">
         <label for="installDate">희망 시공일 <span class="optional">(선택)</span></label>
-        <input id="installDate" type="date">
-        <small>미정이면 비워두세요.</small>
+        <div class="install-date-row"><input id="installDate" lang="ko" type="date"><button type="button" class="install-calendar-btn" onclick="openInstallCalendar()">📅 달력 선택</button></div>
+        <small>미정이면 비워두세요. 담당자 확인 후 일정이 확정됩니다.</small>
+      </div>
+      <div class="install-section">04 · 현장 조건 <small>선택 사항</small></div>
+      <div class="install-field mobile-full">
+        <label for="installSkirting">걸레받이</label>
+        <select id="installSkirting">
+          <option value="협의 필요">협의 필요</option><option value="거래처에서 현장 제공">거래처에서 현장 제공</option><option value="청인마루 공급 요청">청인마루 공급 요청</option><option value="불필요">불필요</option>
+        </select>
+      </div>
+      <div class="install-field mobile-full">
+        <label for="installDemolition">기존 바닥 철거</label>
+        <select id="installDemolition"><option value="협의 필요">협의 필요</option><option value="철거 요청">철거 요청</option><option value="철거 없음">철거 없음</option><option value="거래처 철거 완료">거래처 철거 완료</option></select>
+      </div>
+      <div class="install-field full" id="installOldFloorField" hidden>
+        <label for="installOldFloor">철거할 기존 바닥 종류</label>
+        <select id="installOldFloor" disabled><option value="미정">미정 / 확인 필요</option><option>강마루</option><option>강화마루</option><option>온돌마루</option><option>원목마루</option><option>장판</option><option>데코타일</option><option>타일</option><option value="__direct__">기타 / 직접 입력</option></select>
+        <input id="installOldFloorCustom" type="text" maxlength="120" aria-label="기존 바닥 종류 직접 입력" placeholder="기존 바닥 종류 입력" hidden disabled>
       </div>
       <div class="install-field full">
-        <label for="installContact">현장 담당자 연락처 <span class="optional">(선택)</span></label>
-        <input id="installContact" type="tel" maxlength="40" inputmode="tel" placeholder="필요한 경우에만 입력">
+        <label for="installLift">양중 / 엘리베이터</label>
+        <select id="installLift"><option value="협의 필요">협의 필요</option><option value="엘리베이터 사용 가능">엘리베이터 사용 가능</option><option value="엘리베이터 없음">엘리베이터 없음 / 양중 협의</option><option value="사다리차 등 별도 양중 필요">사다리차 등 별도 양중 필요</option></select>
       </div>
       <div class="install-field full">
         <label for="installMemo">추가 요청사항 <span class="optional">(선택)</span></label>
-        <textarea id="installMemo" rows="2" maxlength="1000" placeholder="철거 여부, 양중, 엘리베이터, 현장 상황 등"></textarea>
+        <textarea id="installMemo" rows="2" maxlength="1000" placeholder="보양, 현장 주차, 철거 특이사항, 시공 요청 등"></textarea>
+      </div>
+      <div class="install-section">05 · 현장 담당자 <small>저장하면 다음 의뢰에 자동 입력</small></div>
+      <div class="install-field">
+        <label for="installContactName">담당자명 <span class="optional">(선택)</span></label>
+        <input id="installContactName" type="text" maxlength="80" placeholder="담당자 이름" autocomplete="off">
+      </div>
+      <div class="install-field">
+        <label for="installContact">담당자 연락처 <span class="optional">(선택)</span></label>
+        <input id="installContact" type="tel" maxlength="40" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+      </div>
+      <div class="install-field full">
+        <div class="install-contact-actions">
+          <button type="button" onclick="saveInstallContact()">이 기기에 담당자 저장</button>
+          <button type="button" class="install-contact-delete" onclick="deleteInstallContact()">저장정보 삭제</button>
+        </div>
+        <small id="installContactStatus" role="status" aria-live="polite">저장한 담당자명·연락처는 이 거래처 링크와 현재 브라우저에서만 사용됩니다.</small>
       </div>
     </div>
     <details class="install-preview-box" id="installPreviewBox">
       <summary>카카오톡으로 보낼 의뢰 내용 미리보기</summary>
       <textarea id="installPreview" class="install-preview" rows="7" readonly aria-label="시공 의뢰 문구"></textarea>
     </details>
-    <p class="install-privacy">입력한 내용은 이 페이지에 별도로 저장하지 않습니다. 카카오톡을 열고 내용을 붙여넣어 전송해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
+    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 현장 주소와 의뢰 내용은 별도로 저장하지 않습니다. 카카오톡에서 붙여넣어 전송해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
     <div class="install-footer">
       <div class="install-actions">
         <button type="submit" class="install-kakao" id="installSend">내용 복사 후 카카오톡 열기</button>
@@ -1352,7 +1411,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b42';
+const BUILD_VERSION = 'b43';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1954,13 +2013,18 @@ function renderNotices(){
   }
 }
 
-/* Installation requests are created locally; a partner chooses when to send the message. */
+/* Catalog-based installation requests, with per-field direct-entry fallback. */
 const INSTALL_CHAT_URL = 'https://pf.kakao.com/_xkcwEn/chat';
+const INSTALL_DIRECT = '__direct__';
+const INSTALL_NO_SPEC = '규격 확인 필요';
+const INSTALL_NO_MODEL = '모델 확인 필요';
+const INSTALL_AREA_FACTOR = 3.2;
+const INSTALL_PICKERS = ['Brand','Pattern','Spec','Model'];
 let installVariantChoices = [];
-let lastInstallProduct = '', lastInstallSpec = '';
+let installContactLoaded = false;
+let installContactBusy = false;
 const installField = id => document.getElementById(id);
 const installValue = id => installField(id).value.trim();
-function productLabel(p){ return [p.brand, p.name].filter(Boolean).join(' · '); }
 function availableVariants(p){
   return (p.variants || []).filter(v => v.nameDiscStatus !== 'discontinued'
     && (!v.models.length || v.models.some(m => m.discStatus !== 'discontinued')));
@@ -1968,75 +2032,98 @@ function availableVariants(p){
 function selectablePatterns(){
   return PROCESSED_PATTERNS.filter(p => availableVariants(p).length);
 }
-function setInstallOptions(id, values){
-  const list = installField(id);
-  list.replaceChildren();
-  [...new Set(values.filter(Boolean))].forEach(value => {
-    const option = document.createElement('option');
-    option.value = value;
-    list.append(option);
-  });
+function installPickerValue(name){
+  const selected = installValue('install' + name);
+  return selected === INSTALL_DIRECT ? installValue('install' + name + 'Custom') : selected;
 }
-function findInstallProduct(){
-  return selectablePatterns().find(p => productLabel(p) === installValue('installProduct'));
+function installPickerKnown(name){
+  const value = installValue('install' + name);
+  return value && value !== INSTALL_DIRECT;
 }
-function fillInstallModelChoices(variants){
-  const select = installField('installModelChoice');
-  select.replaceChildren();
-  const names = [...new Set(variants.flatMap(v => v.models
-    .filter(m => m.discStatus !== 'discontinued').map(m=>m.name)).filter(Boolean))];
-  const placeholder = new Option('목록에서 색상 선택 (또는 아래 직접 입력)', '');
-  select.append(placeholder);
-  names.forEach(name => select.append(new Option(name,name)));
-  select.hidden = !names.length;
-  const current = installValue('installModel');
-  if (names.includes(current)) select.value = current;
-  else if (!current && names.length === 1) {
-    installField('installModel').value = names[0];
-    select.value = names[0];
+function syncCustomPicker(name){
+  const direct = installValue('install' + name) === INSTALL_DIRECT;
+  const custom = installField('install' + name + 'Custom');
+  custom.hidden = !direct;
+  custom.disabled = !direct;
+  custom.required = direct;
+  if (!direct) custom.setCustomValidity('');
+}
+function uniqueInstallValues(values){
+  return [...new Set(values.map(v => String(v ?? '').trim()).filter(Boolean))];
+}
+function populateInstallPicker(name, values, preferred='', autoSingle=false, forceDirect=false){
+  const select = installField('install' + name);
+  const custom = installField('install' + name + 'Custom');
+  const options = uniqueInstallValues(values);
+  const labels = {Brand:'브랜드',Pattern:'패턴',Spec:'규격',Model:'모델'};
+  select.replaceChildren(new Option(labels[name] + ' 선택', ''));
+  options.forEach(value => select.append(new Option(value,value)));
+  select.append(new Option('직접 입력 / 미정',INSTALL_DIRECT));
+  if (preferred && options.includes(preferred)) {
+    select.value = preferred; custom.value = '';
+  } else if (preferred) {
+    select.value = INSTALL_DIRECT; custom.value = preferred;
+  } else if (autoSingle && options.length === 1) {
+    select.value = options[0]; custom.value = '';
+  } else if (forceDirect && !options.length) {
+    select.value = INSTALL_DIRECT; custom.value = '';
+  } else {
+    select.value = ''; custom.value = '';
   }
+  select.setCustomValidity('');
+  custom.setCustomValidity('');
+  syncCustomPicker(name);
 }
-function syncInstallProduct(clearDependent){
-  const product = installValue('installProduct');
-  clearDependent = clearDependent && product !== lastInstallProduct;
-  lastInstallProduct = product;
-  const p = findInstallProduct();
+function findInstallPattern(){
+  if (!installPickerKnown('Brand') || !installPickerKnown('Pattern')) return null;
+  return selectablePatterns().find(p => p.brand === installPickerValue('Brand') && p.name === installPickerValue('Pattern')) || null;
+}
+function rebuildInstallPattern(preferred='', spec='', model=''){
+  const brand = installPickerValue('Brand');
+  const known = installPickerKnown('Brand');
+  const patterns = known ? selectablePatterns().filter(p=>p.brand===brand).map(p=>p.name) : [];
+  populateInstallPicker('Pattern',patterns,preferred,true,installValue('installBrand')===INSTALL_DIRECT);
+  rebuildInstallSpec(spec,model);
+}
+function rebuildInstallSpec(preferred='', model=''){
+  const p = findInstallPattern();
   const variants = p ? availableVariants(p) : [];
-  const specs = [...new Set(variants.map(v => String(v.spec || '').trim()).filter(Boolean))];
-  if (clearDependent){
-    installField('installSpec').value = specs.length === 1 ? specs[0] : '';
-    installField('installModel').value = '';
+  const specs = variants.map(v=>String(v.spec || '').trim() || INSTALL_NO_SPEC);
+  populateInstallPicker('Spec',specs,preferred,true,installValue('installPattern')===INSTALL_DIRECT);
+  rebuildInstallModel(model);
+}
+function rebuildInstallModel(preferred=''){
+  const p = findInstallPattern();
+  let variants = p ? availableVariants(p) : [];
+  const spec = installPickerValue('Spec');
+  if (installPickerKnown('Spec')){
+    variants=variants.filter(v=>(String(v.spec || '').trim() || INSTALL_NO_SPEC)===spec);
   }
-  setInstallOptions('installSpecList', specs);
-  syncInstallSpec(false);
-}
-function syncInstallSpec(clearModel){
-  const p = findInstallProduct();
-  const variants = p ? availableVariants(p) : [];
-  const spec = installValue('installSpec');
-  clearModel = clearModel && spec !== lastInstallSpec;
-  lastInstallSpec = spec;
-  const matching = spec ? variants.filter(v => String(v.spec || '').trim() === spec) : variants;
-  if (clearModel) installField('installModel').value = '';
-  fillInstallModelChoices(matching);
+  const names=variants.flatMap(v=>v.models.length
+    ? v.models.filter(m=>m.discStatus!=='discontinued').map(m=>m.name)
+    : [INSTALL_NO_MODEL]);
+  populateInstallPicker('Model',names,preferred,true,
+    installValue('installSpec')===INSTALL_DIRECT || installValue('installPattern')===INSTALL_DIRECT);
   updateInstallPreview();
+}
+function refreshInstallPickers(p,v){
+  const previous=INSTALL_PICKERS.map(installPickerValue);
+  const preferred=p&&v ? [p.brand,p.name,String(v.spec||'').trim()||INSTALL_NO_SPEC,''] : previous;
+  populateInstallPicker('Brand',selectablePatterns().map(p=>p.brand),preferred[0],false);
+  rebuildInstallPattern(preferred[1],preferred[2],preferred[3]);
 }
 function openInstallRequest(p, v){
   if (!accessGranted) return;
   const dialog = installField('installDialog');
   installField('installClient').value = document.getElementById('clientName').textContent.trim();
-  setInstallOptions('installProductList', selectablePatterns().map(productLabel));
-  if (p && v){
-    installField('installProduct').value = productLabel(p);
-    installField('installSpec').value = String(v.spec || '');
-    installField('installModel').value = '';
-  }
-  syncInstallProduct(false);
+  refreshInstallPickers(p,v);
   installField('installStatus').textContent = '';
   if (!dialog.open) {
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open','');
   }
+  loadInstallContact();
+  syncInstallDemolition();
   updateInstallPreview();
 }
 function closeInstallRequest(){
@@ -2049,18 +2136,102 @@ function registerInstallVariant(p, v){
   const key = installVariantChoices.push({p,v}) - 1;
   return '<button type="button" class="request-variant-btn" data-install-variant="' + key + '">이 제품으로 시공 의뢰 →</button>';
 }
+function convertedArea(value,factor){
+  const n=Number(value);
+  if (!value || !Number.isFinite(n) || n<=0) return '';
+  return String(Number((n*factor).toFixed(2)));
+}
+function syncInstallArea(from){
+  if (from==='sqm') installField('installArea').value=convertedArea(installValue('installAreaSqm'),1/INSTALL_AREA_FACTOR);
+  else installField('installAreaSqm').value=convertedArea(installValue('installArea'),INSTALL_AREA_FACTOR);
+  updateInstallPreview();
+}
+function openInstallCalendar(){
+  const field=installField('installDate');
+  try { if(typeof field.showPicker==='function'){field.showPicker();return;} }catch(e){}
+  field.focus();
+  field.click();
+}
+function syncInstallDemolition(){
+  const active=installValue('installDemolition')==='철거 요청';
+  const select=installField('installOldFloor');
+  const custom=installField('installOldFloorCustom');
+  installField('installOldFloorField').hidden=!active;
+  select.disabled=!active;
+  const direct=active&&select.value===INSTALL_DIRECT;
+  custom.hidden=!direct;
+  custom.disabled=!direct;
+  custom.required=direct;
+  if(!direct) custom.setCustomValidity('');
+  updateInstallPreview();
+}
+async function installContactStorageKey(){
+  if (!PAGE_TOKEN || !window.crypto?.subtle) throw new Error('저장 불가');
+  const digest=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(PAGE_TOKEN));
+  const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  return 'cm_install_contact_v1_'+hash;
+}
+function contactStatus(message){ installField('installContactStatus').textContent=message; }
+async function loadInstallContact(){
+  if(installContactLoaded || installContactBusy) return;
+  installContactLoaded=true;
+  installContactBusy=true;
+  try {
+    const saved=JSON.parse(localStorage.getItem(await installContactStorageKey())||'null');
+    if(saved&&typeof saved==='object'){
+      if(!installValue('installContactName')) installField('installContactName').value=String(saved.name||'').slice(0,80);
+      if(!installValue('installContact')) installField('installContact').value=String(saved.phone||'').slice(0,40);
+      contactStatus('이 기기에 저장한 담당자 정보를 불러왔습니다.');
+      updateInstallPreview();
+    }
+  }catch(e){}
+  finally{installContactBusy=false;}
+}
+async function saveInstallContact(){
+  if(installContactBusy)return;
+  const name=installValue('installContactName'),phone=installValue('installContact');
+  if(!name&&!phone){contactStatus('담당자명 또는 연락처를 입력해 주세요.');return;}
+  installContactBusy=true;
+  try{
+    localStorage.setItem(await installContactStorageKey(),JSON.stringify({name,phone}));
+    contactStatus('저장 완료! 다음 의뢰 시 자동으로 불러옵니다.');
+  }catch(e){contactStatus('이 브라우저에서는 담당자 정보를 저장할 수 없습니다.');}
+  finally{installContactBusy=false;}
+}
+async function deleteInstallContact(){
+  if(installContactBusy)return;
+  installContactBusy=true;
+  try{
+    localStorage.removeItem(await installContactStorageKey());
+    installField('installContactName').value='';
+    installField('installContact').value='';
+    contactStatus('저장된 담당자 정보가 삭제되었습니다.');
+    updateInstallPreview();
+  }catch(e){contactStatus('저장 정보 삭제 여부를 확인할 수 없습니다.');}
+  finally{installContactBusy=false;}
+}
 function buildInstallMessage(){
+  const pyeong=installValue('installArea'),sqm=installValue('installAreaSqm');
   const lines = [
     '[청인마루 시공 의뢰]', '거래처: ' + (installValue('installClient') || '-'),
     '현장주소: ' + (installValue('installAddress') || '-'),
-    '브랜드/패턴: ' + (installValue('installProduct') || '-'),
-    '마루 모델/색상: ' + (installValue('installModel') || '-'),
-    '규격: ' + (installValue('installSpec') || '-'),
-    '시공 면적: ' + (installValue('installArea') ? installValue('installArea') + '평' : '-'),
-    '희망 시공일: ' + (installValue('installDate') || '일정 협의')
+    '브랜드: ' + (installPickerValue('Brand') || '-'),
+    '패턴/제품명: ' + (installPickerValue('Pattern') || '-'),
+    '마루 모델/색상: ' + (installPickerValue('Model') || '-'),
+    '규격: ' + (installPickerValue('Spec') || '-'),
+    '시공 면적: ' + (pyeong ? pyeong+'평'+(sqm?' ('+sqm+'㎡ · 견적용 3.2㎡/평 기준)':'') : '-'),
+    '희망 시공일: ' + (installValue('installDate') || '일정 협의'),
+    '걸레받이: ' + installValue('installSkirting'),
+    '철거: ' + installValue('installDemolition')
   ];
-  if (installValue('installContact')) lines.push('현장 연락처: ' + installValue('installContact'));
-  if (installValue('installMemo')) lines.push('추가 요청사항: ' + installValue('installMemo'));
+  if(installValue('installDemolition')==='철거 요청'){
+    const oldFloor=installValue('installOldFloor');
+    lines.push('철거할 기존 바닥: '+(oldFloor===INSTALL_DIRECT?installValue('installOldFloorCustom')||'미정':oldFloor));
+  }
+  lines.push('양중/엘리베이터: '+installValue('installLift'));
+  if(installValue('installContactName')) lines.push('현장 담당자: '+installValue('installContactName'));
+  if(installValue('installContact')) lines.push('현장 연락처: '+installValue('installContact'));
+  if(installValue('installMemo')) lines.push('추가 요청사항: '+installValue('installMemo'));
   lines.push('시공 가능 일정 확인 부탁드립니다.');
   return lines.join('\n');
 }
@@ -2068,11 +2239,11 @@ function updateInstallPreview(){
   installField('installPreview').value = buildInstallMessage();
 }
 function validateInstallForm(){
-  const form = installField('installForm');
-  // HTML required validation does not reject whitespace-only values.
-  for (const id of ['installAddress','installProduct','installSpec','installModel']){
-    const el = installField(id);
-    el.setCustomValidity(el.value.trim() ? '' : '필수 정보를 입력해 주세요.');
+  const form=installField('installForm');
+  const fields=['installAddress',...INSTALL_PICKERS.map(n=>'install'+n+'Custom'),'installOldFloorCustom'];
+  for(const id of fields){
+    const el=installField(id);
+    el.setCustomValidity(!el.disabled&&el.required&&!el.value.trim()?'필수 정보를 입력해 주세요.':'');
   }
   return form.reportValidity();
 }
@@ -2119,14 +2290,17 @@ installField('listRoot').addEventListener('click', e => {
 });
 installField('installForm').addEventListener('input', e => {
   if (typeof e.target.setCustomValidity === 'function') e.target.setCustomValidity('');
-  updateInstallPreview();
+  if(e.target.id==='installArea') syncInstallArea('pyeong');
+  else if(e.target.id==='installAreaSqm') syncInstallArea('sqm');
+  else updateInstallPreview();
 });
-installField('installProduct').addEventListener('change', () => syncInstallProduct(true));
-installField('installSpec').addEventListener('change', () => syncInstallSpec(true));
-installField('installModelChoice').addEventListener('change', e => {
-  if (e.target.value) installField('installModel').value = e.target.value;
-  updateInstallPreview();
-});
+installField('installBrand').addEventListener('change',()=>{syncCustomPicker('Brand');rebuildInstallPattern();});
+installField('installPattern').addEventListener('change',()=>{syncCustomPicker('Pattern');rebuildInstallSpec();});
+installField('installSpec').addEventListener('change',()=>{syncCustomPicker('Spec');rebuildInstallModel();});
+installField('installModel').addEventListener('change',()=>{syncCustomPicker('Model');updateInstallPreview();});
+installField('installDemolition').addEventListener('change',syncInstallDemolition);
+installField('installOldFloor').addEventListener('change',syncInstallDemolition);
+
 
 function renderList(){
   const rawQ = document.getElementById('searchInput').value.trim();

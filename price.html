@@ -1283,7 +1283,7 @@
 <div id="printColumns"></div>
 <dialog id="installDialog" aria-labelledby="installTitle">
   <div class="install-head">
-    <div><h2 id="installTitle">시공 의뢰하기</h2><p>필요한 정보를 간편하게 입력하고 청인마루에 전달하세요.</p></div>
+    <div><h2 id="installTitle">시공 의뢰하기</h2><p>아직 정해지지 않은 항목은 비워두세요. 미정으로 전달됩니다.</p></div>
     <button type="button" class="install-close" onclick="closeInstallRequest()" aria-label="시공 의뢰창 닫기">×</button>
   </div>
   <form id="installForm" class="install-form" onsubmit="sendInstallRequest(event)">
@@ -1293,34 +1293,34 @@
         <label for="installClient">거래처명</label><input id="installClient" type="text" readonly>
       </div>
       <div class="install-field full">
-        <label for="installAddress">현장 주소 <span aria-hidden="true">*</span></label>
-        <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" required autocomplete="off">
+        <label for="installAddress">현장 주소</label>
+        <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" autocomplete="off">
       </div>
       <div class="install-section">02 · 마루 선택 <small>단가표에서 선택하거나 직접 입력</small></div>
       <div class="install-field mobile-full">
-        <label for="installBrand">브랜드 <span aria-hidden="true">*</span></label>
-        <select id="installBrand" required><option value="">브랜드 선택</option></select>
+        <label for="installBrand">브랜드</label>
+        <select id="installBrand"><option value="">브랜드 선택</option></select>
         <input id="installBrandCustom" type="text" maxlength="100" placeholder="브랜드 직접 입력" aria-label="브랜드 직접 입력" hidden disabled autocomplete="off">
       </div>
       <div class="install-field mobile-full">
-        <label for="installPattern">패턴 / 제품명 <span aria-hidden="true">*</span></label>
-        <select id="installPattern" required><option value="">패턴 선택</option></select>
+        <label for="installPattern">패턴 / 제품명</label>
+        <select id="installPattern"><option value="">패턴 선택</option></select>
         <input id="installPatternCustom" type="text" maxlength="180" placeholder="패턴 직접 입력" aria-label="패턴 직접 입력" hidden disabled autocomplete="off">
       </div>
       <div class="install-field mobile-full">
-        <label for="installSpec">규격 <span aria-hidden="true">*</span></label>
-        <select id="installSpec" required><option value="">규격 선택</option></select>
+        <label for="installSpec">규격</label>
+        <select id="installSpec"><option value="">규격 선택</option></select>
         <input id="installSpecCustom" type="text" maxlength="120" placeholder="예: 161×1205×7.5T 또는 미정" aria-label="규격 직접 입력" hidden disabled autocomplete="off">
       </div>
       <div class="install-field mobile-full">
-        <label for="installModel">모델 / 색상 <span aria-hidden="true">*</span></label>
-        <select id="installModel" required><option value="">모델 선택</option></select>
+        <label for="installModel">모델 / 색상</label>
+        <select id="installModel"><option value="">모델 선택</option></select>
         <input id="installModelCustom" type="text" maxlength="180" placeholder="모델명 직접 입력 또는 미정" aria-label="모델 직접 입력" hidden disabled autocomplete="off">
       </div>
       <div class="install-section">03 · 면적 및 일정</div>
       <div class="install-field">
-        <label for="installArea">시공 면적 (평) <span aria-hidden="true">*</span></label>
-        <div class="install-unit-input"><input id="installArea" type="number" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="예: 32" required><span>평</span></div>
+        <label for="installArea">시공 면적 (평)</label>
+        <div class="install-unit-input"><input id="installArea" type="number" min="0.01" max="100000" step="any" inputmode="decimal" placeholder="예: 32"><span>평</span></div>
       </div>
       <div class="install-field">
         <label for="installAreaSqm">헤베 (㎡) <span class="optional">자동 변환</span></label>
@@ -1411,7 +1411,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b43';
+const BUILD_VERSION = 'b44';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2045,8 +2045,8 @@ function syncCustomPicker(name){
   const custom = installField('install' + name + 'Custom');
   custom.hidden = !direct;
   custom.disabled = !direct;
-  custom.required = direct;
-  if (!direct) custom.setCustomValidity('');
+  custom.required = false;
+  custom.setCustomValidity('');
 }
 function uniqueInstallValues(values){
   return [...new Set(values.map(v => String(v ?? '').trim()).filter(Boolean))];
@@ -2056,7 +2056,7 @@ function populateInstallPicker(name, values, preferred='', autoSingle=false, for
   const custom = installField('install' + name + 'Custom');
   const options = uniqueInstallValues(values);
   const labels = {Brand:'브랜드',Pattern:'패턴',Spec:'규격',Model:'모델'};
-  select.replaceChildren(new Option(labels[name] + ' 선택', ''));
+  select.replaceChildren(new Option(labels[name] + ' 선택 (미정 가능)', ''));
   options.forEach(value => select.append(new Option(value,value)));
   select.append(new Option('직접 입력 / 미정',INSTALL_DIRECT));
   if (preferred && options.includes(preferred)) {
@@ -2161,8 +2161,8 @@ function syncInstallDemolition(){
   const direct=active&&select.value===INSTALL_DIRECT;
   custom.hidden=!direct;
   custom.disabled=!direct;
-  custom.required=direct;
-  if(!direct) custom.setCustomValidity('');
+  custom.required=false;
+  custom.setCustomValidity('');
   updateInstallPreview();
 }
 async function installContactStorageKey(){
@@ -2213,14 +2213,14 @@ async function deleteInstallContact(){
 function buildInstallMessage(){
   const pyeong=installValue('installArea'),sqm=installValue('installAreaSqm');
   const lines = [
-    '[청인마루 시공 의뢰]', '거래처: ' + (installValue('installClient') || '-'),
-    '현장주소: ' + (installValue('installAddress') || '-'),
-    '브랜드: ' + (installPickerValue('Brand') || '-'),
-    '패턴/제품명: ' + (installPickerValue('Pattern') || '-'),
-    '마루 모델/색상: ' + (installPickerValue('Model') || '-'),
-    '규격: ' + (installPickerValue('Spec') || '-'),
-    '시공 면적: ' + (pyeong ? pyeong+'평'+(sqm?' ('+sqm+'㎡ · 견적용 3.2㎡/평 기준)':'') : '-'),
-    '희망 시공일: ' + (installValue('installDate') || '일정 협의'),
+    '[청인마루 시공 의뢰]', '거래처: ' + (installValue('installClient') || '미정'),
+    '현장주소: ' + (installValue('installAddress') || '미정'),
+    '브랜드: ' + (installPickerValue('Brand') || '미정'),
+    '패턴/제품명: ' + (installPickerValue('Pattern') || '미정'),
+    '마루 모델/색상: ' + (installPickerValue('Model') || '미정'),
+    '규격: ' + (installPickerValue('Spec') || '미정'),
+    '시공 면적: ' + (pyeong ? pyeong+'평'+(sqm?' ('+sqm+'㎡ · 견적용 3.2㎡/평 기준)':'') : '미정'),
+    '희망 시공일: ' + (installValue('installDate') || '미정 (일정 협의)'),
     '걸레받이: ' + installValue('installSkirting'),
     '철거: ' + installValue('installDemolition')
   ];
@@ -2239,13 +2239,8 @@ function updateInstallPreview(){
   installField('installPreview').value = buildInstallMessage();
 }
 function validateInstallForm(){
-  const form=installField('installForm');
-  const fields=['installAddress',...INSTALL_PICKERS.map(n=>'install'+n+'Custom'),'installOldFloorCustom'];
-  for(const id of fields){
-    const el=installField(id);
-    el.setCustomValidity(!el.disabled&&el.required&&!el.value.trim()?'필수 정보를 입력해 주세요.':'');
-  }
-  return form.reportValidity();
+  // Unknown fields can be left empty; only validate a value that was actually entered.
+  return installField('installForm').reportValidity();
 }
 async function copyInstallMessage(){
   if (!validateInstallForm()) return false;

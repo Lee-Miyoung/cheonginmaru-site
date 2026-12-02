@@ -794,6 +794,78 @@
       .chev{width:21px;height:21px}
       .price-num{font-size:17px}
     }
+    /* Stronger visual hierarchy with the same forest-green / ivory palette. */
+    header{
+      background:radial-gradient(ellipse at 95% 0%,#42634d 0%,transparent 56%),linear-gradient(135deg,#294b3a 0%,#17352a 68%);
+      border:1px solid #45644e;border-bottom:3px solid #d5ba84;
+      box-shadow:0 12px 28px #203b3024;
+    }
+    .brand-title-main{font-size:15px;font-weight:850;color:#fff;letter-spacing:.11em}
+    .brand-title-main span{color:#f3d59c}
+    .brand-eyebrow{font-size:16px;font-weight:800}
+    .client-hero .name{font-size:clamp(30px,4vw,42px);font-weight:850;color:#f5d9a2;letter-spacing:-.045em}
+    .client-hero .suffix{font-weight:700;color:#fff}
+    .partner-tag{background:#dbbd7626;border-color:#d5ba8466;color:#ffdfa3;font-weight:800}
+    .live-tag{background:#7dcb9622;border-color:#83c99a65;color:#c5f1d0;font-weight:750}
+    .live-dot{box-shadow:0 0 0 3px #88c99b30}
+    .header-sub{color:#e1ebdf;font-weight:650}
+    #priceStatus{color:#f6dca5;font-weight:700}
+    .header-trust{background:#ffffff0a;border:1px solid #ffffff30;border-radius:12px;padding:13px 17px;gap:9px}
+    .trust-line{color:#f2f5ef;font-weight:650}
+    .trust-line .ck{color:#f2d49a;background:#e5c47f24;border-color:#e5c47f50}
+    .stat-bar{background:#ffffff26;border-color:#ffffff35;margin-top:22px}
+    .stat-bar .stat{background:#193a2de0;display:block;text-align:center;padding:12px 10px}
+    .stat-bar .stat b{font-size:33px;font-weight:850;color:#fff;line-height:1.15}
+    .stat-bar .stat span{display:block;color:#cfe1d0;font-size:12px;font-weight:700;margin-top:4px}
+    .header-notice{padding:9px 12px;background:#c7a56a16;border:1px solid #c7a56a40;border-radius:8px;color:#eff2e9;font-size:12px;font-weight:600;text-align:center}
+    .header-notice b{color:#f4d69a;font-weight:850}
+    .top-help-link{background:linear-gradient(110deg,#285440,#1d3d30);border:1px solid #234634;color:#fff;box-shadow:0 5px 12px #203b3020;padding:13px 16px}
+    .top-help-link:hover{background:#38634b;border-color:#38634b}
+    .top-help-link .th-icon{background:#ffffff19;color:#f2d9a6;width:36px;height:36px}
+    .top-help-link .th-main{font-size:16px;font-weight:850;color:#fff}
+    .top-help-link .th-sub{color:#e2eadf;font-weight:600;font-size:12px}
+    .top-help-link::after{color:#f4d9a4}
+    .footnote{border-top:3px solid #bc9f65}
+    .footnote .fn-title{font-weight:850;font-size:16px}
+    .fn-highlight{background:#f5ebd6;color:#725122;border:1px solid #e6d2aa;font-weight:700}
+    .search-bar input{border-color:#9cae9e;font-weight:600}
+    .filter-chip{font-weight:750;border-color:#c9d2c7}
+    .filter-chip.active{background:#234d39;box-shadow:0 3px 8px #203b3026}
+    .brand-title{background:#e8eee5;border:1px solid #d3ded1;border-left:5px solid var(--bc,var(--accent));border-radius:9px;padding:12px 14px;color:#1d3427;font-weight:850;font-size:21px}
+    .brand-title .dot{display:none}
+    .brand-title .count{background:#28513c;color:#fff;font-weight:750}
+    .pattern-card{border-color:#ced8cc;box-shadow:0 2px 5px #203b3009}
+    .pattern-card::before{display:block;width:3px;opacity:.9}
+    .pattern-name{font-size:17px;font-weight:820;color:#1d3025}
+    .pattern-spec{color:#4b5e50;font-weight:650}
+    .price-num{color:#204f38;font-weight:860;font-size:23px}
+    .price-range{color:#204f38;font-weight:850;font-size:16px}
+    .price-unit{color:#56675a;font-weight:650}
+    .model-chip{font-weight:650;color:#263e30}
+    .model-chip.chip-disc{color:#877a72}
+    .model-chip.chip-planned{color:#925615}
+    @media(max-width:759px){
+      .brand-title-main{font-size:12px}
+      .brand-eyebrow{font-size:12px}
+      .header-trust{padding:9px 10px;border:1px solid #ffffff30}
+      .trust-line{font-size:10px}
+      .stat-bar{margin-top:14px}
+      .stat-bar .stat{padding:10px 5px}
+      .stat-bar .stat b{font-size:27px}
+      .stat-bar .stat span{font-size:10px}
+      .header-notice{font-size:10.5px;text-align:left;padding:8px 9px}
+      .top-help-link .th-main{font-size:15px}
+      .top-help-link .th-sub{font-size:11px}
+      .brand-title{font-size:19px;padding:9px 10px}
+      .pattern-name{font-size:15.5px}
+      .price-num{font-size:20px}
+      .price-range{font-size:13px}
+    }
+    @media(max-width:360px){
+      .brand-title-main{font-size:11px}
+      .brand-eyebrow{font-size:11px}
+      .price-num{font-size:18px}
+    }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
       .model-panel,.brand-accordion,.urgent-panel{transition:none}
@@ -926,7 +998,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b30';
+const BUILD_VERSION = 'b31';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

@@ -918,7 +918,12 @@
       background:#b74b2c;color:#fff;font-size:10px;font-weight:900;
       letter-spacing:.04em;border-radius:5px;padding:4px 8px;margin-top:2px;
     }
-    .urgent-panel-inner .up-item > span:last-child{min-width:0;overflow-wrap:anywhere}
+    .urgent-panel-inner .up-desktop{min-width:0;overflow-wrap:anywhere}
+    .urgent-panel-inner .up-mobile{display:none}
+    .notice-full-content{font-size:14px;line-height:1.8;overflow-wrap:anywhere;color:#25332b;white-space:pre-wrap}
+    .notice-full-content .notice-key{font-weight:850;color:#184c35}
+    .notice-full-content .notice-key--alert{font-weight:900;color:#a03b22;background:#fff0db}
+    .notice-full-content .notice-link{display:inline-block;color:#fff;background:#285b98;padding:4px 9px;border-radius:5px;font-size:12px;font-weight:850;text-decoration:none}
     .urgent-panel-inner b,.urgent-panel-inner strong{font-weight:900;color:#173d2a}
     .urgent-panel-inner .notice-key{font-weight:850;color:#184c35}
     .urgent-panel-inner .notice-key--alert{font-weight:900;color:#a03b22;background:#fff0db;border-radius:3px;padding:0 2px}
@@ -931,13 +936,24 @@
       .footnote .fn-title{font-size:18px}
       .urgent-bell{font-size:13px;padding:8px 10px}
       .urgent-panel-inner{padding:8px}
-      .urgent-panel-inner .up-item{font-size:13px;padding:10px 9px;gap:7px;line-height:1.7}
-      .urgent-panel-inner .up-item > span:last-child{flex:1;min-width:0}
-      .urgent-panel-inner .notice-link{
-        display:block;width:max-content;min-width:72px;max-width:100%;
-        margin:6px 0 0 auto;padding:4px 8px;text-align:center;white-space:normal;
+      .urgent-panel-inner .up-item{font-size:12px;padding:7px 7px;gap:6px;line-height:1.45;align-items:center;margin-bottom:5px}
+      .urgent-panel-inner .up-desktop{display:none}
+      .urgent-panel-inner .up-mobile{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+      .urgent-panel-inner .up-copy{
+        display:flex;align-items:center;justify-content:flex-start;flex:1;min-width:0;height:35px;
+        border:0;padding:0;background:none;text-align:left;color:#25332b;font:inherit;font-weight:550;cursor:pointer
       }
-      .urgent-panel-inner .up-item .up-icon{font-size:9px;padding:3px 6px}
+      .urgent-panel-inner .up-copy-text{
+        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+        overflow:hidden;max-height:35px;line-height:17.5px;overflow-wrap:anywhere;word-break:normal
+      }
+      .urgent-panel-inner .up-copy:focus-visible{outline:1px solid #78927b;outline-offset:2px}
+      .urgent-panel-inner .up-mobile .notice-detail-action{
+        display:flex;align-items:center;justify-content:center;flex:0 0 57px;width:57px;height:25px;
+        margin:0;padding:0;border:1px solid #285b98;border-radius:5px;background:#285b98;color:#fff;
+        text-align:center;text-decoration:none;white-space:nowrap;font:inherit;font-size:11px;font-weight:850;cursor:pointer
+      }
+      .urgent-panel-inner .up-item .up-icon{font-size:9px;padding:3px 5px;margin:0}
       #infoList{font-size:13px;line-height:1.9}
     }
     /* Private partner edition: an unboxed greeting and curated project-photo composition. */
@@ -1524,7 +1540,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b54';
+const BUILD_VERSION = 'b55';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2101,6 +2117,35 @@ function toggleUrgentPanel(){
   document.getElementById('urgentPanel').classList.toggle('open', urgentPanelOpen);
 }
 
+// Mobile shows a fixed two-line summary. Full notice text and every link remain available.
+function renderNoticeRow(text,index){
+  const formatted=renderNoticeText(text);
+  const template=document.createElement('template');
+  template.innerHTML=formatted;
+  const links=[...template.content.querySelectorAll('a.notice-link')];
+  let action='';
+  if(links.length===1){
+    const link=links[0].cloneNode(true);
+    link.className='notice-link notice-detail-action';
+    link.setAttribute('aria-label',link.textContent.trim()||'상세보기');
+    link.textContent='상세보기';
+    action=link.outerHTML;
+  }else if(links.length>1){
+    action='<button type="button" class="notice-detail-action" onclick="openNoticeFull('+index+')">상세보기</button>';
+  }
+  template.content.querySelectorAll('a').forEach(link=>link.remove());
+  const summary=template.content.textContent.trim()?template.innerHTML:'자세한 내용을 확인해 주세요.';
+  return '<div class="up-item"><span class="up-icon">NEW</span>'
+    +'<span class="up-desktop">'+formatted+'</span>'
+    +'<span class="up-mobile"><button type="button" class="up-copy" onclick="openNoticeFull('+index+')" aria-label="공지 전체 내용 보기"><span class="up-copy-text">'+summary+'</span></button>'+action+'</span></div>';
+}
+function openNoticeFull(index){
+  const list=(NOTICES&&NOTICES.urgentList)||[];
+  if(index<0||index>=list.length)return;
+  document.getElementById('catalogTitle').textContent='새로운 소식';
+  document.getElementById('catalogBody').innerHTML='<div class="notice-full-content">'+renderNoticeText(list[index])+'</div>';
+  document.getElementById('catalogModal').classList.add('open');
+}
 function renderNotices(){
   const bell = document.getElementById('urgentBell');
   const badge = document.getElementById('ubBadge');
@@ -2110,7 +2155,7 @@ function renderNotices(){
   if (list.length > 0) {
     bell.style.display = 'inline-flex';
     badge.innerText = list.length;
-    panelInner.innerHTML = list.map(t => `<div class="up-item"><span class="up-icon">NEW</span><span>${renderNoticeText(t)}</span></div>`).join('');
+    panelInner.innerHTML = list.map((t,index)=>renderNoticeRow(t,index)).join('');
     if (!urgentPanelAutoOpened) {
       urgentPanelAutoOpened = true;
       document.getElementById('urgentPanel').classList.toggle('open', urgentPanelOpen);

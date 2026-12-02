@@ -1179,15 +1179,12 @@
     .install-required{color:#ab4326;font-weight:850}
     .install-combo{min-width:0}
     .install-combo-row{position:relative;display:flex;align-items:stretch;min-width:0}
-    .install-combo-row input{padding-right:48px;background:#fff}
+    .install-combo-row input{padding-right:73px;background:#fff}
     .install-combo-toggle{
-      position:absolute;right:1px;top:1px;bottom:1px;width:43px;border:none;border-left:1px solid #d1dfcf;
-      border-radius:0 7px 7px 0;background:#edf3e9;color:#2a573d;cursor:pointer;font:inherit;font-size:17px;font-weight:800
+      position:absolute;right:1px;top:1px;bottom:1px;width:65px;border:none;border-left:1px solid #d1dfcf;
+      border-radius:0 7px 7px 0;background:#edf3e9;color:#2a573d;cursor:pointer;font:inherit;font-size:12px;font-weight:850
     }
     .install-combo-toggle[aria-expanded="true"]{background:#dce9d9;transform:none;color:#203d30}
-    .install-combo-toggle[aria-expanded="true"]::after{content:'▴'}
-    .install-combo-toggle[aria-expanded="true"]{font-size:0}
-    .install-combo-toggle[aria-expanded="true"]::after{font-size:17px}
     .install-combo-panel{margin-top:5px;background:#fff;border:1px solid #cad8c7;border-radius:8px;max-height:172px;overflow-y:auto;box-shadow:0 3px 10px #203d300e}
     .install-combo-option{display:block;width:100%;padding:10px 11px;background:#fff;border:0;border-bottom:1px solid #edf1e9;color:#253c2c;text-align:left;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
     .install-combo-option:last-child{border-bottom:0}
@@ -1260,8 +1257,8 @@
   </div>
   <div class="gate-mascot-wrap" aria-hidden="true">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="images/mascot/partner-loading-still.webp">
-      <img class="gate-mascot" src="images/mascot/partner-loading.gif" width="340" height="232" alt="" decoding="async" onerror="this.style.display='none'">
+      <source media="(prefers-reduced-motion: reduce)" srcset="images/mascot/partner-loading-still-v2.webp">
+      <img class="gate-mascot" src="images/mascot/partner-loading-v2.gif" width="340" height="232" alt="" decoding="async" onerror="this.style.display='none'">
     </picture>
   </div>
   <div class="gate-error-mark" aria-hidden="true">!</div>
@@ -1393,7 +1390,7 @@
         <div class="install-combo" data-install-combo="Brand">
           <div class="install-combo-row">
             <input id="installBrand" type="text" maxlength="100" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installBrandOptions" aria-haspopup="listbox">
-            <button type="button" id="installBrandToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Brand')" aria-label="브랜드 목록 펼치기" aria-expanded="false" aria-controls="installBrandOptions">▾</button>
+            <button type="button" id="installBrandToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Brand')" aria-label="브랜드 목록 펼치기" aria-expanded="false" aria-controls="installBrandOptions">목록 ▾</button>
           </div>
           <div id="installBrandOptions" class="install-combo-panel" role="listbox" aria-label="브랜드 선택 목록" hidden></div>
         </div>
@@ -1403,7 +1400,7 @@
         <div class="install-combo" data-install-combo="Pattern">
           <div class="install-combo-row">
             <input id="installPattern" type="text" maxlength="180" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installPatternOptions" aria-haspopup="listbox">
-            <button type="button" id="installPatternToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Pattern')" aria-label="패턴 / 제품명 목록 펼치기" aria-expanded="false" aria-controls="installPatternOptions">▾</button>
+            <button type="button" id="installPatternToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Pattern')" aria-label="패턴 / 제품명 목록 펼치기" aria-expanded="false" aria-controls="installPatternOptions">목록 ▾</button>
           </div>
           <div id="installPatternOptions" class="install-combo-panel" role="listbox" aria-label="패턴 / 제품명 선택 목록" hidden></div>
         </div>
@@ -1413,7 +1410,7 @@
         <div class="install-combo" data-install-combo="Spec">
           <div class="install-combo-row">
             <input id="installSpec" type="text" maxlength="120" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installSpecOptions" aria-haspopup="listbox">
-            <button type="button" id="installSpecToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Spec')" aria-label="규격 목록 펼치기" aria-expanded="false" aria-controls="installSpecOptions">▾</button>
+            <button type="button" id="installSpecToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Spec')" aria-label="규격 목록 펼치기" aria-expanded="false" aria-controls="installSpecOptions">목록 ▾</button>
           </div>
           <div id="installSpecOptions" class="install-combo-panel" role="listbox" aria-label="규격 선택 목록" hidden></div>
         </div>
@@ -1423,7 +1420,7 @@
         <div class="install-combo" data-install-combo="Model">
           <div class="install-combo-row">
             <input id="installModel" type="text" maxlength="180" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installModelOptions" aria-haspopup="listbox">
-            <button type="button" id="installModelToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Model')" aria-label="모델 / 색상 목록 펼치기" aria-expanded="false" aria-controls="installModelOptions">▾</button>
+            <button type="button" id="installModelToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Model')" aria-label="모델 / 색상 목록 펼치기" aria-expanded="false" aria-controls="installModelOptions">목록 ▾</button>
           </div>
           <div id="installModelOptions" class="install-combo-panel" role="listbox" aria-label="모델 / 색상 선택 목록" hidden></div>
         </div>
@@ -1522,7 +1519,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b50';
+const BUILD_VERSION = 'b51';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1639,6 +1636,7 @@ function requestLatestPrices(){
       CATALOGS = json.catalogs || {};
       PROCESSED_PATTERNS = patterns;
       updateCheckedTime();
+      try{refreshOpenInstallCatalog();}catch(e){console.warn('의뢰 목록 갱신 실패',e);}
       return json;
     })
     .catch(err => {
@@ -2040,6 +2038,7 @@ async function loadData(){
     renderList();
     renderNotices();
   } catch (e) {
+    try{refreshOpenInstallCatalog();}catch(e){}
     if (!lastPriceCheck) root.innerHTML = '<div class="empty">최신 단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
     console.error(e);
   }
@@ -2146,6 +2145,7 @@ function selectablePatterns(){
   return PROCESSED_PATTERNS.filter(p => availableVariants(p).length);
 }
 const installPickerOptions = {};
+const installPickerFilters = {};
 const installPickerPrevious = {};
 const installPickerLabels = {Brand:'브랜드',Pattern:'패턴 / 제품명',Spec:'규격',Model:'모델 / 색상'};
 function installPickerValue(name){
@@ -2161,6 +2161,7 @@ function closeInstallCombo(name){
   panel.hidden=true;
   input.setAttribute('aria-expanded','false');
   toggle.setAttribute('aria-expanded','false');
+  toggle.textContent='목록 ▾';
 }
 function closeAllInstallCombos(except){
   INSTALL_PICKERS.forEach(name=>{if(name!==except)closeInstallCombo(name);});
@@ -2170,9 +2171,11 @@ function openInstallCombo(name,filterText=''){
   const panel=installField('install'+name+'Options');
   const input=installField('install'+name);
   const toggle=installField('install'+name+'Toggle');
+  installPickerFilters[name]=filterText;
+  installPickerOptions[name]=uniqueInstallValues(getInstallCatalogOptions(name));
   const query=foldForSearch(stripWithMap(filterText).stripped);
   const sizeQuery=name==='Spec'?makeSizeQuery(filterText):'';
-  const options=(installPickerOptions[name]||[]).filter(value=>
+  const options=installPickerOptions[name].filter(value=>
     !query||foldForSearch(stripWithMap(value).stripped).includes(query)||(sizeQuery&&matchesSize(value,sizeQuery)));
   panel.replaceChildren();
   ['미정',...options].forEach(value=>{
@@ -2194,12 +2197,15 @@ function openInstallCombo(name,filterText=''){
   if(!options.length){
     const help=document.createElement('div');
     help.className='install-combo-hint';
-    help.textContent=query?'목록에 없는 내용도 현재 입력칸에 그대로 입력할 수 있습니다.':'목록에서 고르기 어려우면 현재 입력칸에 직접 입력하거나 미정을 선택하세요.';
+    help.textContent=!PROCESSED_PATTERNS.length&&(typeof lastPriceCheck==='undefined'||!lastPriceCheck)&&typeof dataFetchPromise!=='undefined'&&dataFetchPromise
+      ?'최신 단가 목록을 불러오는 중이에요. 잠시 후 자동으로 표시됩니다.'
+      :query?'목록에 없는 내용도 현재 입력칸에 그대로 입력할 수 있습니다.':'목록에서 고르기 어려우면 현재 입력칸에 직접 입력하거나 미정을 선택하세요.';
     panel.append(help);
   }
   panel.hidden=false;
   input.setAttribute('aria-expanded','true');
   toggle.setAttribute('aria-expanded','true');
+  toggle.textContent='닫기 ▴';
 }
 function toggleInstallCombo(name){
   const panel=installField('install'+name+'Options');
@@ -2217,6 +2223,29 @@ function populateInstallPicker(name,values,preferred='',autoSingle=false){
 }
 function findInstallPattern(){
   return selectablePatterns().find(p=>String(p.brand||'').trim()===installPickerValue('Brand')&&String(p.name||'').trim()===installPickerValue('Pattern'))||null;
+}
+// Read the latest price feed instead of a snapshot taken before initial loading finished.
+function getInstallCatalogOptions(name){
+  if(name==='Brand')return selectablePatterns().map(p=>p.brand);
+  if(name==='Pattern')return selectablePatterns().filter(p=>String(p.brand||'').trim()===installPickerValue('Brand')).map(p=>p.name);
+  const p=findInstallPattern();
+  const variants=p?availableVariants(p):[];
+  if(name==='Spec')return variants.map(v=>String(v.spec||'').trim()||INSTALL_NO_SPEC);
+  const spec=installPickerValue('Spec');
+  const matching=variants.filter(v=>(String(v.spec||'').trim()||INSTALL_NO_SPEC)===spec);
+  return (matching.length?matching:variants).flatMap(v=>v.models.length
+    ?v.models.filter(m=>m.discStatus!=='discontinued').map(m=>m.name)
+    :[INSTALL_NO_MODEL]);
+}
+function refreshOpenInstallCatalog(){
+  const dialog=installField('installDialog');
+  if(!dialog?.open)return;
+  const openName=INSTALL_PICKERS.find(name=>!installField('install'+name+'Options').hidden);
+  const oldOptions=openName?JSON.stringify(installPickerOptions[openName]||[]):'';
+  INSTALL_PICKERS.forEach(name=>{installPickerOptions[name]=uniqueInstallValues(getInstallCatalogOptions(name));});
+  if(openName&&(oldOptions!==JSON.stringify(installPickerOptions[openName])||installField('install'+openName+'Options').textContent.includes('불러오는 중'))){
+    openInstallCombo(openName,installPickerFilters[openName]||'');
+  }
 }
 function rebuildInstallPattern(preferred='',spec='',model=''){
   const brand=installPickerValue('Brand');

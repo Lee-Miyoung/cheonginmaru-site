@@ -1128,8 +1128,12 @@
       33%,100%{left:130%;opacity:0}
     }
     @media(prefers-reduced-motion:reduce){.logo-row .logo-badge::after{animation:none;display:none}}
-    #statBrand{font-size:23px;letter-spacing:-.045em}
-    @media(max-width:759px){#statBrand{font-size:20px}}
+    #statBrand{letter-spacing:-.05em;word-break:keep-all;overflow-wrap:normal}
+    @media(max-width:759px){
+      .stat-bar .stat{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+      .stat-bar .stat:first-child{flex:1.35}
+      #statBrand{line-height:1.15}
+    }
     .hero-action-row{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:6px 8px;width:max-content;max-width:100%;margin-top:12px}
     .hero-action-row .hero-search-button{margin:0}
     .hero-install-button{
@@ -1328,7 +1332,7 @@
       </div>
     </div>
     <div class="stat-bar">
-      <div class="stat"><b id="statBrand">다양한</b><span>브랜드</span></div>
+      <div class="stat"><b id="statBrand">국내유수<wbr>브랜드</b></div>
       <div class="stat"><b id="statPattern">-</b><span>패턴</span></div>
       <div class="stat"><b id="statModel">-</b><span>모델(색상)</span></div>
     </div>
@@ -1539,7 +1543,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b59';
+const BUILD_VERSION = 'b60';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2696,7 +2700,6 @@ function renderList(){
     p.variants.forEach(v => modelCount += Math.max(v.models.length, 1));
   });
 
-  document.getElementById('statBrand').innerText = '다양한';
   document.getElementById('statPattern').innerText = patterns.length;
   document.getElementById('statModel').innerText = modelCount;
 

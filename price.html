@@ -760,13 +760,13 @@
     .gate-brand{display:flex;flex-direction:column;align-items:center;gap:6px}
     .gate-brand img{width:116px;height:auto;max-height:52px;object-fit:contain;mix-blend-mode:multiply}
     .gate-edition{font-size:10px;letter-spacing:.21em;font-weight:850;color:#7b6540}
-    .gate-mascot-wrap{position:relative;display:grid;place-items:center;width:190px;height:152px;margin-top:4px;flex-shrink:0}
-    .gate-mascot-wrap::before{content:'';position:absolute;width:155px;height:131px;border-radius:50%;background:#e7eddc;opacity:.8}
+    .gate-mascot-wrap{position:relative;display:grid;place-items:center;width:250px;height:171px;margin-top:4px;flex-shrink:0}
+    .gate-mascot-wrap::before{content:'';position:absolute;width:205px;height:143px;border-radius:50%;background:#e7eddc;opacity:.8}
+    .gate-mascot-wrap picture{position:relative;display:block;width:100%;line-height:0}
     .gate-mascot{
-      position:relative;width:190px;max-height:164px;object-fit:contain;display:block;
-      animation:gateMascotFloat 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 4px #36583f18)
+      position:relative;width:100%;height:auto;max-height:171px;object-fit:contain;display:block;
+      filter:drop-shadow(0 3px 3px #36583f16)
     }
-    @keyframes gateMascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
     #gate h2{color:#234b36;font-size:clamp(21px,5vw,27px);letter-spacing:-.05em;font-weight:850;line-height:1.3;max-width:420px;word-break:keep-all}
     #gate p{color:#5c6d5d;font-size:14px;line-height:1.6;font-weight:550;max-width:370px;word-break:keep-all}
     .gate-loading-line{display:flex;align-items:center;gap:9px;background:#fffdf8;border:1px solid #dedbc9;border-radius:100px;padding:7px 12px;margin-top:7px}
@@ -1258,7 +1258,12 @@
     <img src="images/logo.png" alt="청인마루" decoding="async">
     <span class="gate-edition">PARTNER LOUNGE</span>
   </div>
-  <div class="gate-mascot-wrap" aria-hidden="true"><img class="gate-mascot" src="images/mascot/working.png" alt="" decoding="async" onerror="this.style.display='none'"></div>
+  <div class="gate-mascot-wrap" aria-hidden="true">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="images/mascot/partner-loading-still.webp">
+      <img class="gate-mascot" src="images/mascot/partner-loading.gif" width="340" height="232" alt="" decoding="async" onerror="this.style.display='none'">
+    </picture>
+  </div>
   <div class="gate-error-mark" aria-hidden="true">!</div>
   <h2 id="gate-title">마루 친구들이 열일 중이에요!</h2>
   <p id="gate-msg">거래처 전용 라운지를 준비하고 있어요.</p>
@@ -1517,7 +1522,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b49';
+const BUILD_VERSION = 'b50';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

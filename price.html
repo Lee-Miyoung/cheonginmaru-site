@@ -893,8 +893,8 @@
     .urgent-panel-inner b,.urgent-panel-inner strong{font-weight:900;color:#173d2a}
     .urgent-panel-inner .notice-key{font-weight:850;color:#184c35}
     .urgent-panel-inner .notice-key--alert{font-weight:900;color:#a03b22;background:#fff0db;border-radius:3px;padding:0 2px}
-    .urgent-panel-inner .notice-link{display:inline-block;font-size:12px;font-weight:850;line-height:1.6;margin-left:3px;padding:1px 7px;background:#eef3ec;border:1px solid #d0ded0;color:#24533a;border-radius:5px;text-decoration:none;white-space:nowrap}
-    .urgent-panel-inner .notice-link:hover{background:#dce9dc;text-decoration:underline}
+    .urgent-panel-inner .notice-link{display:inline-block;font-size:12px;font-weight:850;line-height:1.6;margin-left:3px;padding:1px 7px;background:#285b98;border:1px solid #285b98;color:#fff;border-radius:5px;text-decoration:none;white-space:nowrap}
+    .urgent-panel-inner .notice-link:hover{background:#194578;border-color:#194578;text-decoration:underline}
     #infoList{font-size:14px;line-height:1.95;color:#34463a;font-weight:550;overflow-wrap:anywhere}
     #infoList b,#infoList strong,#infoList .notice-key{color:#184c35;font-weight:850}
     #infoList .notice-key--alert{color:#a03b22;font-weight:900;background:#fff2df;border-radius:3px;padding:0 2px}
@@ -971,10 +971,10 @@
     .stat-bar .stat{background:#f3f6ee;padding:15px 27px;display:flex;align-items:center;justify-content:flex-start;gap:11px;text-align:left}
     .stat-bar .stat b{color:#234b36;font-size:29px;font-weight:850;letter-spacing:-.05em}
     .stat-bar .stat span{color:#586959;font-size:12px;font-weight:700;margin-top:0}
-    .header-trust{margin:15px 24px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;background:none;border-radius:0;padding:0;gap:9px}
-    .trust-line{color:#526354;font-size:11px;font-weight:650;white-space:normal;line-height:1.45}
-    .trust-line .ck{background:#eaf1e7;border-color:#d5e2d3;color:#42734c}
-    .header-notice{margin:13px 24px 0;background:#f7f3e9;border:1px solid #eadfc9;color:#766344;text-align:left;font-size:11px;padding:9px 11px;font-weight:550}
+    .header-trust{margin:15px 24px 0;width:auto;display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));border:0;background:none;border-radius:0;padding:0;gap:10px}
+    .trust-line{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 9px;border:1px solid #d3e2d3;border-radius:9px;background:#e9f0e5;color:#214c35;font-size:14px;font-weight:820;white-space:normal;line-height:1.45;word-break:keep-all;text-align:center}
+    .trust-line .ck{width:23px;height:23px;font-size:13px;background:#2f6947;border:1px solid #2f6947;color:#fff;flex-shrink:0}
+    .header-notice{margin:13px 24px 0;background:#f7f3e9;border:1px solid #eadfc9;color:#705831;text-align:left;font-size:13px;padding:11px 13px;font-weight:650;line-height:1.65}
     .header-notice b{color:#6e542d;font-weight:800}
     .top-help-link{background:#e8efe5;border:1px solid #c9d8c7;color:#244b36;box-shadow:none}
     .top-help-link .th-main{color:#244b36;font-size:15px}
@@ -1012,8 +1012,9 @@
       .stat-bar .stat b{font-size:25px}
       .stat-bar .stat span{font-size:10px;margin-top:3px}
       .header-trust{grid-template-columns:1fr 1fr;margin:11px 12px 0;gap:7px}
-      .trust-line{font-size:10px}
-      .header-notice{font-size:10px;padding:8px;margin:11px 12px 0}
+      .trust-line{font-size:12.5px;gap:6px;padding:9px 7px;justify-content:flex-start;text-align:left}
+      .trust-line .ck{width:20px;height:20px;font-size:11px}
+      .header-notice{font-size:12px;padding:9px;margin:11px 12px 0}
     }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
@@ -1152,7 +1153,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b35';
+const BUILD_VERSION = 'b36';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

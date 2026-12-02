@@ -502,6 +502,7 @@
 
   /* ═══ 인쇄 전용 콘텐츠 (JS가 직접 3단/2단으로 배치해서 만듦) ═══ */
   #printColumns{ display:none; }
+  @media print{#installDialog{display:none !important}}
 
   @media print{
     @page{ margin:6mm; size:A4 portrait; }
@@ -1039,6 +1040,105 @@
       .search-tip{font-size:12px;padding:8px 10px;gap:3px 6px}
       .search-tip strong{font-size:13px}
     }
+    /* Responsive installation request and direct partner contact actions. */
+    .logo-row .logo-badge{position:relative;overflow:hidden}
+    .logo-row .logo-badge::after{
+      content:'';position:absolute;inset:-15% auto -15% -75%;width:50%;pointer-events:none;
+      background:linear-gradient(105deg,transparent 5%,#f4d899a0 48%,#fff 52%,transparent 72%);
+      transform:skewX(-22deg);mix-blend-mode:screen;animation:logoSweep 5.5s ease-in-out infinite;
+    }
+    @keyframes logoSweep{
+      0%,6%{left:-75%;opacity:0}
+      12%{opacity:.9}
+      32%{left:130%;opacity:.85}
+      33%,100%{left:130%;opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){.logo-row .logo-badge::after{animation:none;display:none}}
+    #statBrand{font-size:23px;letter-spacing:-.045em}
+    @media(max-width:759px){#statBrand{font-size:20px}}
+    .hero-action-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .hero-action-row .hero-search-button{margin:0}
+    .hero-install-button{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:9px 13px;border:1px solid #e8d4a5;border-radius:7px;background:#ffffff0c;
+      color:#f8e7bf;font:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;
+    }
+    .hero-install-button:hover{background:#ffffff20}
+    .hero-install-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .partner-contact-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 0}
+    .partner-contact-bar a{
+      display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#244b36;
+      padding:11px 10px;border:1px solid #d1dbce;background:#fff;border-radius:9px;
+      font-size:13px;font-weight:700;line-height:1.4;text-align:center;
+    }
+    .partner-contact-bar a b{font-size:14px;font-weight:850;color:#254d38;white-space:nowrap}
+    .partner-contact-bar a:hover{background:#e7efe6}
+    .request-variant-btn{
+      margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
+      background:#e5efe4;color:#25543b;border:1px solid #bcd1bd;border-radius:7px;
+      font:inherit;font-weight:800;font-size:12px;cursor:pointer;
+    }
+    .request-variant-btn:hover{background:#d8e8d5}
+    #installDialog{
+      border:1px solid #dbe2d8;border-radius:16px;padding:0;color:#202c24;background:#fffdf9;
+      position:fixed;inset:0;margin:auto;z-index:300;width:min(640px,calc(100% - 24px));max-width:640px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
+      box-shadow:0 22px 70px #11271e44;overflow:auto;
+    }
+    #installDialog::backdrop{background:#11251db0;backdrop-filter:blur(2px)}
+    #installDialog[open]{display:block}
+    .install-head{
+      position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;align-items:center;
+      padding:17px 20px;background:#203d30;color:#fff;border-radius:14px 14px 0 0;
+    }
+    .install-head h2{margin:0;font-size:20px;font-weight:850;color:#fff;letter-spacing:-.04em}
+    .install-head p{margin:4px 0 0;color:#e0e9dc;font-size:12px;font-weight:500}
+    .install-close{width:34px;height:34px;flex-shrink:0;border:1px solid #ffffff50;border-radius:8px;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer}
+    .install-form{padding:17px 20px 0}
+    .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .install-field{min-width:0;display:flex;flex-direction:column;gap:5px}
+    .install-field.full{grid-column:1/-1}
+    .install-field label{font-size:13px;font-weight:800;color:#30513c}
+    .install-field .optional{font-size:11px;color:#798374;font-weight:550}
+    .install-field input,.install-field textarea,.install-field select,.install-preview{
+      width:100%;min-width:0;font:inherit;font-size:15px;padding:10px 11px;min-height:41px;
+      border:1px solid #cbd7c8;border-radius:8px;background:white;color:#202c24;outline:none;
+    }
+    .install-field input:focus,.install-field textarea:focus,.install-field select:focus,.install-preview:focus{border-color:#32734b;box-shadow:0 0 0 3px #32734b18}
+    .install-field input[readonly]{background:#eef2eb;color:#47614b}
+    .install-field textarea{resize:vertical;min-height:68px}
+    .install-field select{font-size:13px;background:#f0f5ed;min-height:38px}
+    .install-field small{font-size:11px;color:#657362}
+    .install-preview-box{margin:15px 0 8px;border:1px solid #ddd8ca;border-radius:9px;background:#f8f4ea;padding:11px}
+    .install-preview-box summary{cursor:pointer;font-weight:800;font-size:13px;color:#775327}
+    .install-preview{margin-top:9px;min-height:132px;line-height:1.65;font-size:13px;resize:vertical}
+    .install-privacy{margin:10px 0;font-size:12px;color:#657362;line-height:1.6}
+    .install-footer{position:sticky;bottom:0;z-index:1;margin:0 -20px;padding:12px 20px;background:#fffdf9;border-top:1px solid #e3e7de}
+    .install-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .install-kakao,.install-copy{min-height:44px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:8px;font:inherit;font-size:14px;font-weight:850;cursor:pointer}
+    .install-kakao{background:#fee500;color:#2b261d;border:1px solid #e6ce00}
+    .install-kakao:disabled,.install-copy:disabled{opacity:.6;cursor:wait}
+    .install-copy{background:white;border:1px solid #cfd8cc;color:#30553b;padding:0 13px}
+    .install-status{font-size:12px;color:#315e40;font-weight:650;line-height:1.6;margin:7px 0 0;min-height:0}
+    .install-followup{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:9px;flex-wrap:wrap}
+    .install-followup a{font-size:12px;color:#285b98;text-decoration:underline;font-weight:700}
+    @media(max-width:759px){
+      .hero-action-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+      .hero-action-row .hero-search-button,.hero-install-button{width:100%;justify-content:center;gap:5px;padding:11px 6px;font-size:13px;white-space:nowrap}
+      .partner-contact-bar{gap:7px}
+      .partner-contact-bar a{flex-direction:column;gap:2px;padding:9px 6px;font-size:11px}
+      .partner-contact-bar a b{font-size:13px}
+      #installDialog{width:calc(100% - 14px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
+      .install-head{padding:14px 13px}
+      .install-head h2{font-size:18px}
+      .install-form{padding:13px 13px 0}
+      .install-grid{gap:10px}
+      .install-field input,.install-field textarea,.install-field select{font-size:16px}
+      .install-field.mobile-full{grid-column:1/-1}
+      .install-field input[type=date]{min-width:0;width:100%}
+      .install-footer{margin:0 -13px;padding:10px 13px}
+      .install-actions{grid-template-columns:1fr auto;gap:6px}
+      .install-kakao,.install-copy{font-size:13px;padding:8px}
+    }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
       .model-panel,.brand-accordion,.urgent-panel{transition:none}
@@ -1084,14 +1184,17 @@
           <div class="live-tag"><span class="live-dot"></span>자동 갱신</div>
         </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
-        <button type="button" class="hero-search-button" onclick="goToPriceSearch()">가격표 바로 검색 <span class="search-button-arrow" aria-hidden="true">→</span></button>
+        <div class="hero-action-row">
+          <button type="button" class="hero-search-button" onclick="goToPriceSearch()">가격표 바로 검색 <span class="search-button-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="hero-install-button" onclick="openInstallRequest()">시공 의뢰하기 <span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <div class="partner-photo" aria-label="청인마루 마루 인테리어 화보">
-        <img class="project-image" src="images/partner-lounge-flooring.webp" alt="원목형 마루와 밝은 타일형 마루로 꾸민 아파트 및 전원주택 분위기의 인테리어 화보" width="1858" height="846">
+        <img class="project-image" src="images/partner-lounge-home.webp" alt="원목형 마루와 밝은 타일형 마루로 꾸민 아파트 및 전원주택 분위기의 인테리어 화보" width="1858" height="846">
       </div>
     </div>
     <div class="stat-bar">
-      <div class="stat"><b id="statBrand">-</b><span>브랜드</span></div>
+      <div class="stat"><b id="statBrand">다양한</b><span>브랜드</span></div>
       <div class="stat"><b id="statPattern">-</b><span>패턴</span></div>
       <div class="stat"><b id="statModel">-</b><span>모델(색상)</span></div>
     </div>
@@ -1104,6 +1207,10 @@
     <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주세요 · 링크별 접속 횟수, 무작위 브라우저 식별값 및 유입 유형을 집계합니다</div>
   </header>
 
+  <div class="partner-contact-bar" aria-label="청인마루 전화 문의">
+    <a href="tel:01082991074">☎ 담당자 전화 연결 <b>010-8299-1074</b></a>
+    <a href="tel:0322106268">☎ 사무실 전화 연결 <b>032-210-6268</b></a>
+  </div>
   <div class="top-help-link" onclick="retryLoad()">
     <span class="th-icon">🔄</span>
     <span class="th-text">
@@ -1160,6 +1267,73 @@
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
 
 <div id="printColumns"></div>
+<dialog id="installDialog" aria-labelledby="installTitle">
+  <div class="install-head">
+    <div><h2 id="installTitle">시공 의뢰하기</h2><p>필요한 정보를 간편하게 입력하고 청인마루에 전달하세요.</p></div>
+    <button type="button" class="install-close" onclick="closeInstallRequest()" aria-label="시공 의뢰창 닫기">×</button>
+  </div>
+  <form id="installForm" class="install-form" onsubmit="sendInstallRequest(event)">
+    <div class="install-grid">
+      <div class="install-field full">
+        <label for="installClient">거래처명</label><input id="installClient" type="text" readonly>
+      </div>
+      <div class="install-field full">
+        <label for="installAddress">현장 주소 <span aria-hidden="true">*</span></label>
+        <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" required autocomplete="off">
+      </div>
+      <div class="install-field mobile-full">
+        <label for="installProduct">브랜드 / 제품(패턴) <span aria-hidden="true">*</span></label>
+        <input id="installProduct" type="text" list="installProductList" maxlength="180" placeholder="제품명 선택 또는 직접 입력" required autocomplete="off">
+        <datalist id="installProductList"></datalist>
+      </div>
+      <div class="install-field mobile-full">
+        <label for="installSpec">규격 <span aria-hidden="true">*</span></label>
+        <input id="installSpec" type="text" list="installSpecList" maxlength="120" placeholder="예: 161×1205×7.5T 또는 미정" required autocomplete="off">
+        <datalist id="installSpecList"></datalist>
+      </div>
+      <div class="install-field full">
+        <label for="installModel">마루 모델 / 색상 <span aria-hidden="true">*</span></label>
+        <select id="installModelChoice" aria-label="마루 모델 색상 목록" hidden></select>
+        <input id="installModel" type="text" maxlength="180" placeholder="모델명 직접 입력 (미정 가능)" required autocomplete="off">
+      </div>
+      <div class="install-field">
+        <label for="installArea">시공 면적 (평) <span aria-hidden="true">*</span></label>
+        <input id="installArea" type="number" min="0.1" max="100000" step="any" inputmode="decimal" placeholder="예: 32" required>
+      </div>
+      <div class="install-field">
+        <label for="installDate">희망 시공일 <span class="optional">(선택)</span></label>
+        <input id="installDate" type="date">
+        <small>미정이면 비워두세요.</small>
+      </div>
+      <div class="install-field full">
+        <label for="installContact">현장 담당자 연락처 <span class="optional">(선택)</span></label>
+        <input id="installContact" type="tel" maxlength="40" inputmode="tel" placeholder="필요한 경우에만 입력">
+      </div>
+      <div class="install-field full">
+        <label for="installMemo">추가 요청사항 <span class="optional">(선택)</span></label>
+        <textarea id="installMemo" rows="2" maxlength="1000" placeholder="철거 여부, 양중, 엘리베이터, 현장 상황 등"></textarea>
+      </div>
+    </div>
+    <details class="install-preview-box" id="installPreviewBox">
+      <summary>카카오톡으로 보낼 의뢰 내용 미리보기</summary>
+      <textarea id="installPreview" class="install-preview" rows="7" readonly aria-label="시공 의뢰 문구"></textarea>
+    </details>
+    <p class="install-privacy">입력한 내용은 이 페이지에 별도로 저장하지 않습니다. 카카오톡을 열고 내용을 붙여넣어 전송해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
+    <div class="install-footer">
+      <div class="install-actions">
+        <button type="submit" class="install-kakao" id="installSend">내용 복사 후 카카오톡 열기</button>
+        <button type="button" class="install-copy" id="installCopy" onclick="copyInstallRequest()">내용만 복사</button>
+      </div>
+      <p class="install-status" id="installStatus" role="status" aria-live="polite"></p>
+      <div class="install-followup">
+        <a href="tel:01082991074">담당자 010-8299-1074</a>
+        <a href="tel:0322106268">사무실 032-210-6268</a>
+        <a href="https://pf.kakao.com/_xkcwEn/chat" target="_blank" rel="noopener noreferrer">카톡 상담창만 열기 ↗</a>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 
 <div id="catalogModal" class="catalog-modal" onclick="if(event.target===this) closeCatalog()">
   <div class="catalog-box">
@@ -1178,7 +1352,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b41';
+const BUILD_VERSION = 'b42';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1190,7 +1364,7 @@ function autoUpdateCheck(){
         const m = html.match(/const\s+BUILD_VERSION\s*=\s*'([^']+)'/);
         if (!m) return;
         const latest = m[1];
-        if (latest !== BUILD_VERSION) {
+        if (latest !== BUILD_VERSION && !document.getElementById('installDialog')?.open) {
           location.replace(url.href);
         }
       })
@@ -1780,6 +1954,180 @@ function renderNotices(){
   }
 }
 
+/* Installation requests are created locally; a partner chooses when to send the message. */
+const INSTALL_CHAT_URL = 'https://pf.kakao.com/_xkcwEn/chat';
+let installVariantChoices = [];
+let lastInstallProduct = '', lastInstallSpec = '';
+const installField = id => document.getElementById(id);
+const installValue = id => installField(id).value.trim();
+function productLabel(p){ return [p.brand, p.name].filter(Boolean).join(' · '); }
+function availableVariants(p){
+  return (p.variants || []).filter(v => v.nameDiscStatus !== 'discontinued'
+    && (!v.models.length || v.models.some(m => m.discStatus !== 'discontinued')));
+}
+function selectablePatterns(){
+  return PROCESSED_PATTERNS.filter(p => availableVariants(p).length);
+}
+function setInstallOptions(id, values){
+  const list = installField(id);
+  list.replaceChildren();
+  [...new Set(values.filter(Boolean))].forEach(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    list.append(option);
+  });
+}
+function findInstallProduct(){
+  return selectablePatterns().find(p => productLabel(p) === installValue('installProduct'));
+}
+function fillInstallModelChoices(variants){
+  const select = installField('installModelChoice');
+  select.replaceChildren();
+  const names = [...new Set(variants.flatMap(v => v.models
+    .filter(m => m.discStatus !== 'discontinued').map(m=>m.name)).filter(Boolean))];
+  const placeholder = new Option('목록에서 색상 선택 (또는 아래 직접 입력)', '');
+  select.append(placeholder);
+  names.forEach(name => select.append(new Option(name,name)));
+  select.hidden = !names.length;
+  const current = installValue('installModel');
+  if (names.includes(current)) select.value = current;
+  else if (!current && names.length === 1) {
+    installField('installModel').value = names[0];
+    select.value = names[0];
+  }
+}
+function syncInstallProduct(clearDependent){
+  const product = installValue('installProduct');
+  clearDependent = clearDependent && product !== lastInstallProduct;
+  lastInstallProduct = product;
+  const p = findInstallProduct();
+  const variants = p ? availableVariants(p) : [];
+  const specs = [...new Set(variants.map(v => String(v.spec || '').trim()).filter(Boolean))];
+  if (clearDependent){
+    installField('installSpec').value = specs.length === 1 ? specs[0] : '';
+    installField('installModel').value = '';
+  }
+  setInstallOptions('installSpecList', specs);
+  syncInstallSpec(false);
+}
+function syncInstallSpec(clearModel){
+  const p = findInstallProduct();
+  const variants = p ? availableVariants(p) : [];
+  const spec = installValue('installSpec');
+  clearModel = clearModel && spec !== lastInstallSpec;
+  lastInstallSpec = spec;
+  const matching = spec ? variants.filter(v => String(v.spec || '').trim() === spec) : variants;
+  if (clearModel) installField('installModel').value = '';
+  fillInstallModelChoices(matching);
+  updateInstallPreview();
+}
+function openInstallRequest(p, v){
+  if (!accessGranted) return;
+  const dialog = installField('installDialog');
+  installField('installClient').value = document.getElementById('clientName').textContent.trim();
+  setInstallOptions('installProductList', selectablePatterns().map(productLabel));
+  if (p && v){
+    installField('installProduct').value = productLabel(p);
+    installField('installSpec').value = String(v.spec || '');
+    installField('installModel').value = '';
+  }
+  syncInstallProduct(false);
+  installField('installStatus').textContent = '';
+  if (!dialog.open) {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open','');
+  }
+  updateInstallPreview();
+}
+function closeInstallRequest(){
+  const dialog = installField('installDialog');
+  if (typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+}
+function registerInstallVariant(p, v){
+  if (v.nameDiscStatus === 'discontinued' || (v.models.length && v.models.every(m => m.discStatus === 'discontinued'))) return '';
+  const key = installVariantChoices.push({p,v}) - 1;
+  return '<button type="button" class="request-variant-btn" data-install-variant="' + key + '">이 제품으로 시공 의뢰 →</button>';
+}
+function buildInstallMessage(){
+  const lines = [
+    '[청인마루 시공 의뢰]', '거래처: ' + (installValue('installClient') || '-'),
+    '현장주소: ' + (installValue('installAddress') || '-'),
+    '브랜드/패턴: ' + (installValue('installProduct') || '-'),
+    '마루 모델/색상: ' + (installValue('installModel') || '-'),
+    '규격: ' + (installValue('installSpec') || '-'),
+    '시공 면적: ' + (installValue('installArea') ? installValue('installArea') + '평' : '-'),
+    '희망 시공일: ' + (installValue('installDate') || '일정 협의')
+  ];
+  if (installValue('installContact')) lines.push('현장 연락처: ' + installValue('installContact'));
+  if (installValue('installMemo')) lines.push('추가 요청사항: ' + installValue('installMemo'));
+  lines.push('시공 가능 일정 확인 부탁드립니다.');
+  return lines.join('\n');
+}
+function updateInstallPreview(){
+  installField('installPreview').value = buildInstallMessage();
+}
+function validateInstallForm(){
+  const form = installField('installForm');
+  // HTML required validation does not reject whitespace-only values.
+  for (const id of ['installAddress','installProduct','installSpec','installModel']){
+    const el = installField(id);
+    el.setCustomValidity(el.value.trim() ? '' : '필수 정보를 입력해 주세요.');
+  }
+  return form.reportValidity();
+}
+async function copyInstallMessage(){
+  if (!validateInstallForm()) return false;
+  updateInstallPreview();
+  const preview = installField('installPreview');
+  const message = preview.value;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(message);
+      return true;
+    }
+  } catch(e){}
+  // Browser compatibility and an always-visible manual copy fallback.
+  installField('installPreviewBox').open = true;
+  preview.focus();
+  preview.select();
+  try { preview.setSelectionRange(0, preview.value.length); } catch(e){}
+  try { if (document.execCommand('copy')) return true; } catch(e){}
+  installField('installStatus').textContent = '자동 복사가 제한되었습니다. 선택된 내용을 직접 복사한 뒤 카톡 상담창을 열어주세요.';
+  return false;
+}
+async function copyInstallRequest(){
+  if (await copyInstallMessage()) installField('installStatus').textContent = '의뢰 내용이 복사되었습니다. 카카오톡 채팅창에 붙여넣어 주세요.';
+}
+async function sendInstallRequest(event){
+  event.preventDefault();
+  const button = installField('installSend');
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    if (await copyInstallMessage()) {
+      installField('installStatus').textContent = '내용 복사 완료! 카카오톡 채팅창에 붙여넣고 전송해 주세요.';
+      window.location.assign(INSTALL_CHAT_URL);
+    }
+  } finally { button.disabled = false; }
+}
+installField('listRoot').addEventListener('click', e => {
+  const button = e.target.closest('[data-install-variant]');
+  if (!button) return;
+  const choice = installVariantChoices[Number(button.dataset.installVariant)];
+  if (choice) openInstallRequest(choice.p, choice.v);
+});
+installField('installForm').addEventListener('input', e => {
+  if (typeof e.target.setCustomValidity === 'function') e.target.setCustomValidity('');
+  updateInstallPreview();
+});
+installField('installProduct').addEventListener('change', () => syncInstallProduct(true));
+installField('installSpec').addEventListener('change', () => syncInstallSpec(true));
+installField('installModelChoice').addEventListener('change', e => {
+  if (e.target.value) installField('installModel').value = e.target.value;
+  updateInstallPreview();
+});
+
 function renderList(){
   const rawQ = document.getElementById('searchInput').value.trim();
   const qObj = rawQ ? stripWithMap(rawQ) : null;
@@ -1796,7 +2144,7 @@ function renderList(){
     p.variants.forEach(v => modelCount += Math.max(v.models.length, 1));
   });
 
-  document.getElementById('statBrand').innerText = brandSet.size;
+  document.getElementById('statBrand').innerText = '다양한';
   document.getElementById('statPattern').innerText = patterns.length;
   document.getElementById('statModel').innerText = modelCount;
 
@@ -1809,6 +2157,7 @@ function renderList(){
   });
 
   const root = document.getElementById('listRoot');
+  installVariantChoices = [];
   const brands = sortBrandKeys(Object.keys(byBrand));
   if (brands.length === 0) {
     root.innerHTML = '<div class="empty">검색 결과가 없습니다.</div>';
@@ -1880,6 +2229,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
         <div class="model-inner">
           ${p.variants.map(v => {
             const factorTxt = fmtFactor(v.factor);
+            const requestButton = registerInstallVariant(p, v);
             const chipsHTML = `
               <div class="chips">
                 ${v.models.length ? v.models.map(m => {
@@ -1888,7 +2238,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
                   return `<span class="model-chip${m.discStatus === 'discontinued' ? ' chip-disc' : m.discStatus === 'planned' ? ' chip-planned' : ''}">${mHTML}</span>`;
                 }).join('') : '<span class="model-chip">모델 정보 없음</span>'}
               </div>`;
-            if (!isMulti) return `<div class="variant-block">${chipsHTML}</div>`;
+            if (!isMulti) return `<div class="variant-block">${chipsHTML}${requestButton}</div>`;
             return `
             <div class="variant-block">
               <div class="variant-head">
@@ -1896,6 +2246,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
                 <span class="vprice">${(v.firm_price||0).toLocaleString()}원</span>
               </div>
               ${chipsHTML}
+              ${requestButton}
             </div>`;
           }).join('')}
         </div>

@@ -1029,16 +1029,35 @@
     @media(max-width:759px){
       .hero-search-button{align-self:stretch;justify-content:space-between;padding:12px 14px;margin-top:13px;font-size:14px}
     }
-    .search-tip{
-      display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;
-      color:#74421d;background:#faedd9;border:1px solid #e8cea8;border-radius:8px;
-      padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.5;font-weight:650;
+    .site-link{
+      display:flex;align-items:center;justify-content:flex-start;gap:11px;margin:13px 0 9px;
+      padding:10px 13px;background:#fff;border:1px solid #d0dacd;border-radius:10px;
+      color:#234b36;box-shadow:0 2px 8px #203b3008;transition:background .15s,border-color .15s
     }
-    .search-tip strong{color:#984411;font-size:14px;font-weight:850}
-    .search-tip .search-example{color:#663c20;font-weight:750}
+    .site-link:hover{background:#eaf1e7;border-color:#b7cbb5}
+    .site-link .sl-home-icon{
+      display:grid;place-items:center;width:40px;height:40px;border-radius:8px;
+      background:#28543d;color:#fff;flex-shrink:0
+    }
+    .sl-home-icon svg{width:22px;height:22px}
+    .site-link .sl-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;color:#244c36;line-height:1.25}
+    .site-link .sl-text small{font-size:11px;color:#607461;font-weight:650}
+    .site-link .sl-text b{font-size:15px;font-weight:850;color:#244c36}
+    .site-link .sl-arrow{width:31px;height:31px;background:#e5efe3;color:#28543d;border-radius:7px;font-size:18px}
+    .search-tip{
+      display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+      color:#74421d;background:none;border:0;border-radius:0;padding:0 2px 1px;
+      margin:0 0 7px;font-size:12px;line-height:1.5;font-weight:650
+    }
+    .search-tip strong{color:#984411;background:#f7e9d1;border:1px solid #e8d0a5;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:850}
+    .search-tip .search-example{color:#705338;font-weight:650}
     @media(max-width:759px){
-      .search-tip{font-size:12px;padding:8px 10px;gap:3px 6px}
-      .search-tip strong{font-size:13px}
+      .site-link{margin:10px 0 7px;padding:9px 11px;gap:9px}
+      .site-link .sl-home-icon{width:36px;height:36px}
+      .site-link .sl-text b{font-size:14px}
+      .site-link .sl-text small{font-size:10.5px}
+      .search-tip{font-size:11.5px;gap:4px 6px}
+      .search-tip strong{font-size:11.5px}
     }
     /* Responsive installation request and direct partner contact actions. */
     .logo-row .logo-badge{position:relative;overflow:hidden}
@@ -1063,8 +1082,26 @@
       position:relative;padding:9px 13px;border:1px solid #e5b497;border-radius:7px;background:#a73f25;
       color:#fff;font:inherit;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;
     }
+    .hero-install-button{
+      background:#a63f24;border-color:#f1c98f;box-shadow:0 0 0 1px #efa85a36,0 3px 9px #132b204d;
+      font-weight:850
+    }
+    .hero-install-button::before{
+      content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(115deg,transparent 36%,#ffdba93d 45%,#fff2ce9c 50%,#ffdba932 55%,transparent 64%);
+      background-size:260% 100%;background-position:115% 0;
+      animation:installButtonShine 4.2s ease-in-out infinite
+    }
+    @keyframes installButtonShine{
+      0%,6%{background-position:115% 0;opacity:0}
+      10%{opacity:1}
+      35%{background-position:-50% 0;opacity:1}
+      36%,100%{background-position:-50% 0;opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){.hero-install-button::before{animation:none;display:none}}
     .hero-install-button:hover{background:#bf4e30}
-    .install-new-badge{display:inline-flex;align-items:center;background:#fff1d8;color:#9b341d;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+    .install-new-badge{position:relative;z-index:1;display:inline-flex;align-items:center;background:#fff1d8;color:#9b341d;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+    .hero-install-button>span{position:relative;z-index:1}
     .hero-install-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     .partner-contact-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 0}
     .partner-contact-bar a{
@@ -1219,7 +1256,7 @@
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
         <div class="hero-action-row">
           <button type="button" class="hero-search-button" onclick="goToPriceSearch()">가격표 바로 검색 <span class="search-button-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="hero-install-button" onclick="openInstallRequest()"><span class="install-new-badge">NEW</span> 시공 의뢰하기 <span aria-hidden="true">→</span></button>
+          <button type="button" class="hero-install-button" onclick="openInstallRequest()"><span class="install-new-badge">NEW</span> <span class="install-cta-label">시공 의뢰하기</span> <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <div class="partner-photo" aria-label="청인마루 마루 인테리어 화보">
@@ -1272,16 +1309,16 @@
     </div>
     <div id="infoList"></div>
     <div id="printNote" class="print-note" style="display:none">💡 인쇄는 모바일보다 컴퓨터에서 저장 후 출력하시는 게 더 안정적으로 나옵니다. 모바일에서는 레이아웃이 다르게 나올 수 있어요.</div>
-    <div class="fn-highlight">🔔 단가 변경 시 이 페이지가 자동으로 최신화됩니다 — 이 링크를 즐겨찾기 해두세요.</div>
   </div>
 
-  <a href="https://cheonginmaru.com" target="_blank" rel="noopener" class="site-link">
-    <span class="sl-text">시공사례 · 카탈로그는 청인마루 홈페이지에서 확인하세요</span>
-    <span class="sl-arrow">→</span>
+  <a href="https://cheonginmaru.com" target="_blank" rel="noopener noreferrer" class="site-link" aria-label="청인마루 홈페이지에서 시공사례와 카탈로그 확인">
+    <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6.5h5V20"/></svg></span>
+    <span class="sl-text"><small>시공사례 · 카탈로그</small><b>홈페이지에서 확인하세요</b></span>
+    <span class="sl-arrow" aria-hidden="true">↗</span>
   </a>
 
   <div class="search-bar" id="priceSearch">
-    <div class="search-tip"><strong>🔎 규격도 검색됩니다!</strong><span>가로·세로·두께, 기호나 띄어쓰기 상관없이</span><span class="search-example">예: 161 1205 · 161×1205 · 675*675 · 7.5T</span></div>
+    <div class="search-tip"><strong>규격도 검색 가능</strong><span class="search-example">예: 161 1205 · 161×1205 · 675*675 · 7.5T</span></div>
     <div class="search-wrap">
       <input id="searchInput" type="search" aria-label="브랜드, 패턴, 모델명, 규격 검색" enterkeyhint="search" autocomplete="off" placeholder="브랜드, 패턴, 모델명, 규격 검색" oninput="onSearchInput()">
     </div>
@@ -1450,7 +1487,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b46';
+const BUILD_VERSION = 'b47';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

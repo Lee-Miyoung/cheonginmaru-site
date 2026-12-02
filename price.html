@@ -1128,12 +1128,10 @@
       33%,100%{left:130%;opacity:0}
     }
     @media(prefers-reduced-motion:reduce){.logo-row .logo-badge::after{animation:none;display:none}}
-    #statBrand{letter-spacing:-.05em;word-break:keep-all;overflow-wrap:normal}
-    @media(max-width:759px){
-      .stat-bar .stat{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
-      .stat-bar .stat:first-child{flex:1.35}
-      #statBrand{line-height:1.15}
-    }
+    .header-left .header-sub{font-family:Arial,"Malgun Gothic",system-ui,sans-serif;font-size:10px;font-weight:400;color:#bacabd;line-height:1.65;letter-spacing:.01em}
+    .header-left .header-sub b{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:inherit;font-weight:500;color:#d2dfd1}
+    .header-left #priceStatus{font-size:inherit;font-weight:400;color:#c2d4c3}
+    @media(max-width:759px){.header-left .header-sub{font-size:10px}}
     .hero-action-row{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:6px 8px;width:max-content;max-width:100%;margin-top:12px}
     .hero-action-row .hero-search-button{margin:0}
     .hero-install-button{
@@ -1330,11 +1328,6 @@
       <div class="partner-photo" aria-label="청인마루 마루 인테리어 화보">
         <img class="project-image" src="images/partner-lounge-home.webp" alt="원목형 마루와 밝은 타일형 마루로 꾸민 아파트 및 전원주택 분위기의 인테리어 화보" width="1858" height="846">
       </div>
-    </div>
-    <div class="stat-bar">
-      <div class="stat"><b id="statBrand">국내유수<wbr>브랜드</b></div>
-      <div class="stat"><b id="statPattern">-</b><span>패턴</span></div>
-      <div class="stat"><b id="statModel">-</b><span>모델(색상)</span></div>
     </div>
       <div class="header-trust">
         <span class="trust-line"><span class="ck">✓</span> 정품 자재 · 정식 파트너사 유통</span>
@@ -1543,7 +1536,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b60';
+const BUILD_VERSION = 'b61';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2692,17 +2685,6 @@ function renderList(){
   const sizeQuery = makeSizeQuery(rawQ);
 
   const patterns = PROCESSED_PATTERNS;
-  const brandSet = new Set();
-  let modelCount = 0;
-
-  patterns.forEach(p => {
-    brandSet.add(p.brand);
-    p.variants.forEach(v => modelCount += Math.max(v.models.length, 1));
-  });
-
-  document.getElementById('statPattern').innerText = patterns.length;
-  document.getElementById('statModel').innerText = modelCount;
-
   const byBrand = {};
   patterns.forEach(p => {
     if (selectedBrand && p.brand !== selectedBrand) return;

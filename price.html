@@ -930,8 +930,8 @@
     .urgent-panel-inner .notice-link{display:inline-block;font-size:12px;font-weight:850;line-height:1.6;margin-left:3px;padding:1px 7px;background:#285b98;border:1px solid #285b98;color:#fff;border-radius:5px;text-decoration:none;white-space:nowrap}
     .urgent-panel-inner .notice-link:hover{background:#194578;border-color:#194578;text-decoration:underline}
     #infoList{font-size:14px;line-height:1.7;color:#34463a;font-weight:550;overflow-wrap:anywhere;text-align:left}
-    #infoList .info-notice-list{list-style:disc outside;margin:0;padding:0 0 0 1.15em;text-align:left}
-    #infoList .info-notice-list li{margin:0 0 6px;padding-left:2px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+    #infoList .info-notice-list{list-style:disc outside;margin:0;padding:0 0 0 1.15em;text-align:justify}
+    #infoList .info-notice-list li{margin:0 0 6px;padding-left:2px;text-align:justify;text-justify:inter-word;text-align-last:left;word-break:keep-all;overflow-wrap:break-word}
     #infoList .info-notice-list li:last-child{margin-bottom:0}
     #infoList .info-notice-list li::marker{color:#47795b;font-size:.8em}
     #infoList b,#infoList strong,#infoList .notice-key{color:#184c35;font-weight:850}
@@ -1094,8 +1094,9 @@
       padding:10px 13px;background:#fff;border:1px solid #d0dacd;border-radius:10px;
       color:#234b36;box-shadow:0 2px 8px #203b3008;transition:background .15s,border-color .15s
     }
-    .site-link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:13px 0 9px}
+    .site-link-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0 9px}
     .site-link-row .site-link{margin:0;min-width:0}
+    .site-link-row .youtube-icon{background:#c62828}
     .site-link:hover{background:#eaf1e7;border-color:#b7cbb5}
     .site-link .sl-home-icon{
       display:grid;place-items:center;width:40px;height:40px;border-radius:8px;
@@ -1116,11 +1117,12 @@
     @media(max-width:759px){
       .site-link{margin:10px 0 7px;padding:9px 11px;gap:9px}
       .site-link-row{margin:10px 0 7px;gap:6px}
-      .site-link-row .site-link{padding:9px 7px;gap:6px}
+      .site-link-row .site-link{padding:9px 4px;gap:5px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
       .site-link-row .sl-home-icon{width:29px;height:29px}
       .site-link-row .sl-home-icon svg{width:18px;height:18px}
       .site-link-row .sl-arrow{display:none}
-      .site-link-row .sl-text b{font-size:13px;word-break:keep-all}
+      .site-link-row .sl-text{align-items:center;gap:2px;text-align:center}
+      .site-link-row .sl-text b{font-size:12.5px;word-break:keep-all}
       .site-link-row .sl-text small{font-size:10px;word-break:keep-all}
       .site-link .sl-home-icon{width:36px;height:36px}
       .site-link .sl-text b{font-size:14px}
@@ -1374,13 +1376,18 @@
   <nav class="site-link-row" aria-label="청인마루 홈페이지 바로가기">
     <a href="/" referrerpolicy="no-referrer" onclick="rememberPartnerReturn()" class="site-link" aria-label="청인마루 홈페이지 바로가기">
       <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6.5h5V20"/></svg></span>
-      <span class="sl-text"><small>회사소개 · 카탈로그</small><b>홈페이지 바로가기</b></span>
+      <span class="sl-text"><small>회사소개 · 카탈로그</small><b>홈페이지</b></span>
       <span class="sl-arrow" aria-hidden="true">→</span>
     </a>
     <a href="/#portfolio" referrerpolicy="no-referrer" onclick="rememberPartnerReturn()" class="site-link" aria-label="청인마루 시공사례 바로가기">
       <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span>
-      <span class="sl-text"><small>실제 시공 사진</small><b>시공사례 바로가기</b></span>
+      <span class="sl-text"><small>실제 시공 사진</small><b>시공사례</b></span>
       <span class="sl-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="https://www.youtube.com/@wonmigood" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="site-link" aria-label="유튜브 마루아빠 채널 바로가기">
+      <span class="sl-home-icon youtube-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#c62828"/></svg></span>
+      <span class="sl-text"><small>유튜브 채널</small><b>마루아빠</b></span>
+      <span class="sl-arrow" aria-hidden="true">↗</span>
     </a>
   </nav>
 
@@ -1555,7 +1562,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b64';
+const BUILD_VERSION = 'b65';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

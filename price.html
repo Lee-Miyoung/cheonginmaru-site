@@ -1109,6 +1109,25 @@
     .install-field textarea{resize:vertical;min-height:68px}
     .install-field select{font-size:13px;background:#f0f5ed;min-height:38px}
     .install-field small{font-size:11px;color:#657362}
+    .install-required{color:#ab4326;font-weight:850}
+    .install-combo{min-width:0}
+    .install-combo-row{position:relative;display:flex;align-items:stretch;min-width:0}
+    .install-combo-row input{padding-right:48px;background:#fff}
+    .install-combo-toggle{
+      position:absolute;right:1px;top:1px;bottom:1px;width:43px;border:none;border-left:1px solid #d1dfcf;
+      border-radius:0 7px 7px 0;background:#edf3e9;color:#2a573d;cursor:pointer;font:inherit;font-size:17px;font-weight:800
+    }
+    .install-combo-toggle[aria-expanded="true"]{background:#dce9d9;transform:none;color:#203d30}
+    .install-combo-toggle[aria-expanded="true"]::after{content:'▴'}
+    .install-combo-toggle[aria-expanded="true"]{font-size:0}
+    .install-combo-toggle[aria-expanded="true"]::after{font-size:17px}
+    .install-combo-panel{margin-top:5px;background:#fff;border:1px solid #cad8c7;border-radius:8px;max-height:172px;overflow-y:auto;box-shadow:0 3px 10px #203d300e}
+    .install-combo-option{display:block;width:100%;padding:10px 11px;background:#fff;border:0;border-bottom:1px solid #edf1e9;color:#253c2c;text-align:left;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+    .install-combo-option:last-child{border-bottom:0}
+    .install-combo-option:hover,.install-combo-option:focus-visible,.install-combo-option[aria-selected="true"]{background:#e8f1e5;color:#204e35;outline:none}
+    .install-undecided-option{font-weight:850;color:#965225;background:#fff7e7}
+    .install-combo-hint{padding:9px 11px;font-size:11px;color:#63715f;line-height:1.5}
+    @media(max-width:759px){.install-combo-option{font-size:14px;padding:11px}.install-combo-panel{max-height:180px}}
     .install-section{grid-column:1/-1;margin-top:5px;padding:8px 0 5px;border-bottom:1px solid #dce5d9;color:#214b34;font-size:14px;font-weight:850;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
     .install-section small{font-size:11px;color:#667362;font-weight:550}
     .install-field [hidden],.install-field[hidden]{display:none!important}
@@ -1283,7 +1302,7 @@
 <div id="printColumns"></div>
 <dialog id="installDialog" aria-labelledby="installTitle">
   <div class="install-head">
-    <div><h2 id="installTitle">시공 의뢰하기</h2><p>아직 정해지지 않은 항목은 비워두세요. 미정으로 전달됩니다.</p></div>
+    <div><h2 id="installTitle">시공 의뢰하기</h2><p>마루 정보 4개 필수 · 미정 선택 가능</p></div>
     <button type="button" class="install-close" onclick="closeInstallRequest()" aria-label="시공 의뢰창 닫기">×</button>
   </div>
   <form id="installForm" class="install-form" onsubmit="sendInstallRequest(event)">
@@ -1296,26 +1315,46 @@
         <label for="installAddress">현장 주소</label>
         <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" autocomplete="off">
       </div>
-      <div class="install-section">02 · 마루 선택 <small>단가표에서 선택하거나 직접 입력</small></div>
+      <div class="install-section">02 · 마루 선택 <small>필수 4개 · 미정 선택 가능</small></div>
       <div class="install-field mobile-full">
-        <label for="installBrand">브랜드</label>
-        <select id="installBrand"><option value="">브랜드 선택</option></select>
-        <input id="installBrandCustom" type="text" maxlength="100" placeholder="브랜드 직접 입력" aria-label="브랜드 직접 입력" hidden disabled autocomplete="off">
+        <label for="installBrand">브랜드 <span class="install-required" aria-hidden="true">*</span></label>
+        <div class="install-combo" data-install-combo="Brand">
+          <div class="install-combo-row">
+            <input id="installBrand" type="text" maxlength="100" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installBrandOptions" aria-haspopup="listbox">
+            <button type="button" id="installBrandToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Brand')" aria-label="브랜드 목록 펼치기" aria-expanded="false" aria-controls="installBrandOptions">▾</button>
+          </div>
+          <div id="installBrandOptions" class="install-combo-panel" role="listbox" aria-label="브랜드 선택 목록" hidden></div>
+        </div>
       </div>
       <div class="install-field mobile-full">
-        <label for="installPattern">패턴 / 제품명</label>
-        <select id="installPattern"><option value="">패턴 선택</option></select>
-        <input id="installPatternCustom" type="text" maxlength="180" placeholder="패턴 직접 입력" aria-label="패턴 직접 입력" hidden disabled autocomplete="off">
+        <label for="installPattern">패턴 / 제품명 <span class="install-required" aria-hidden="true">*</span></label>
+        <div class="install-combo" data-install-combo="Pattern">
+          <div class="install-combo-row">
+            <input id="installPattern" type="text" maxlength="180" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installPatternOptions" aria-haspopup="listbox">
+            <button type="button" id="installPatternToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Pattern')" aria-label="패턴 / 제품명 목록 펼치기" aria-expanded="false" aria-controls="installPatternOptions">▾</button>
+          </div>
+          <div id="installPatternOptions" class="install-combo-panel" role="listbox" aria-label="패턴 / 제품명 선택 목록" hidden></div>
+        </div>
       </div>
       <div class="install-field mobile-full">
-        <label for="installSpec">규격</label>
-        <select id="installSpec"><option value="">규격 선택</option></select>
-        <input id="installSpecCustom" type="text" maxlength="120" placeholder="예: 161×1205×7.5T 또는 미정" aria-label="규격 직접 입력" hidden disabled autocomplete="off">
+        <label for="installSpec">규격 <span class="install-required" aria-hidden="true">*</span></label>
+        <div class="install-combo" data-install-combo="Spec">
+          <div class="install-combo-row">
+            <input id="installSpec" type="text" maxlength="120" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installSpecOptions" aria-haspopup="listbox">
+            <button type="button" id="installSpecToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Spec')" aria-label="규격 목록 펼치기" aria-expanded="false" aria-controls="installSpecOptions">▾</button>
+          </div>
+          <div id="installSpecOptions" class="install-combo-panel" role="listbox" aria-label="규격 선택 목록" hidden></div>
+        </div>
       </div>
       <div class="install-field mobile-full">
-        <label for="installModel">모델 / 색상</label>
-        <select id="installModel"><option value="">모델 선택</option></select>
-        <input id="installModelCustom" type="text" maxlength="180" placeholder="모델명 직접 입력 또는 미정" aria-label="모델 직접 입력" hidden disabled autocomplete="off">
+        <label for="installModel">모델 / 색상 <span class="install-required" aria-hidden="true">*</span></label>
+        <div class="install-combo" data-install-combo="Model">
+          <div class="install-combo-row">
+            <input id="installModel" type="text" maxlength="180" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installModelOptions" aria-haspopup="listbox">
+            <button type="button" id="installModelToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Model')" aria-label="모델 / 색상 목록 펼치기" aria-expanded="false" aria-controls="installModelOptions">▾</button>
+          </div>
+          <div id="installModelOptions" class="install-combo-panel" role="listbox" aria-label="모델 / 색상 선택 목록" hidden></div>
+        </div>
       </div>
       <div class="install-section">03 · 면적 및 일정</div>
       <div class="install-field">
@@ -1411,7 +1450,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b45';
+const BUILD_VERSION = 'b46';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2032,83 +2071,117 @@ function availableVariants(p){
 function selectablePatterns(){
   return PROCESSED_PATTERNS.filter(p => availableVariants(p).length);
 }
+const installPickerOptions = {};
+const installPickerPrevious = {};
+const installPickerLabels = {Brand:'브랜드',Pattern:'패턴 / 제품명',Spec:'규격',Model:'모델 / 색상'};
 function installPickerValue(name){
-  const selected = installValue('install' + name);
-  return selected === INSTALL_DIRECT ? installValue('install' + name + 'Custom') : selected;
-}
-function installPickerKnown(name){
-  const value = installValue('install' + name);
-  return value && value !== INSTALL_DIRECT;
-}
-function syncCustomPicker(name){
-  const direct = installValue('install' + name) === INSTALL_DIRECT;
-  const custom = installField('install' + name + 'Custom');
-  custom.hidden = !direct;
-  custom.disabled = !direct;
-  custom.required = false;
-  custom.setCustomValidity('');
+  return installValue('install' + name);
 }
 function uniqueInstallValues(values){
-  return [...new Set(values.map(v => String(v ?? '').trim()).filter(Boolean))];
+  return [...new Set(values.map(v => String(v ?? '').trim()).filter(v=>v&&v!=='미정'))];
 }
-function populateInstallPicker(name, values, preferred='', autoSingle=false, forceDirect=false){
-  const select = installField('install' + name);
-  const custom = installField('install' + name + 'Custom');
-  const options = uniqueInstallValues(values);
-  const labels = {Brand:'브랜드',Pattern:'패턴',Spec:'규격',Model:'모델'};
-  select.replaceChildren(new Option(labels[name] + ' 선택 (미정 가능)', ''));
-  options.forEach(value => select.append(new Option(value,value)));
-  select.append(new Option('직접 입력 / 미정',INSTALL_DIRECT));
-  if (preferred && options.includes(preferred)) {
-    select.value = preferred; custom.value = '';
-  } else if (preferred) {
-    select.value = INSTALL_DIRECT; custom.value = preferred;
-  } else if (autoSingle && options.length === 1) {
-    select.value = options[0]; custom.value = '';
-  } else if (forceDirect && !options.length) {
-    select.value = INSTALL_DIRECT; custom.value = '';
-  } else {
-    select.value = ''; custom.value = '';
+function closeInstallCombo(name){
+  const panel=installField('install'+name+'Options');
+  const input=installField('install'+name);
+  const toggle=installField('install'+name+'Toggle');
+  panel.hidden=true;
+  input.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-expanded','false');
+}
+function closeAllInstallCombos(except){
+  INSTALL_PICKERS.forEach(name=>{if(name!==except)closeInstallCombo(name);});
+}
+function openInstallCombo(name,filterText=''){
+  closeAllInstallCombos(name);
+  const panel=installField('install'+name+'Options');
+  const input=installField('install'+name);
+  const toggle=installField('install'+name+'Toggle');
+  const query=foldForSearch(stripWithMap(filterText).stripped);
+  const sizeQuery=name==='Spec'?makeSizeQuery(filterText):'';
+  const options=(installPickerOptions[name]||[]).filter(value=>
+    !query||foldForSearch(stripWithMap(value).stripped).includes(query)||(sizeQuery&&matchesSize(value,sizeQuery)));
+  panel.replaceChildren();
+  ['미정',...options].forEach(value=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='install-combo-option'+(value==='미정'?' install-undecided-option':'');
+    button.setAttribute('role','option');
+    button.setAttribute('aria-selected',String(installPickerValue(name)===value));
+    button.textContent=value;
+    button.addEventListener('click',()=>{
+      input.value=value;
+      input.setCustomValidity('');
+      syncInstallPickerChange(name);
+      closeInstallCombo(name);
+      toggle.focus({preventScroll:true});
+    });
+    panel.append(button);
+  });
+  if(!options.length){
+    const help=document.createElement('div');
+    help.className='install-combo-hint';
+    help.textContent=query?'목록에 없는 내용도 현재 입력칸에 그대로 입력할 수 있습니다.':'목록에서 고르기 어려우면 현재 입력칸에 직접 입력하거나 미정을 선택하세요.';
+    panel.append(help);
   }
-  select.setCustomValidity('');
-  custom.setCustomValidity('');
-  syncCustomPicker(name);
+  panel.hidden=false;
+  input.setAttribute('aria-expanded','true');
+  toggle.setAttribute('aria-expanded','true');
+}
+function toggleInstallCombo(name){
+  const panel=installField('install'+name+'Options');
+  if(panel.hidden)openInstallCombo(name);
+  else closeInstallCombo(name);
+}
+function populateInstallPicker(name,values,preferred='',autoSingle=false){
+  const input=installField('install'+name);
+  const options=uniqueInstallValues(values);
+  installPickerOptions[name]=options;
+  input.value=preferred||(autoSingle&&options.length===1?options[0]:'');
+  input.setCustomValidity('');
+  installPickerPrevious[name]=installPickerValue(name);
+  closeInstallCombo(name);
 }
 function findInstallPattern(){
-  if (!installPickerKnown('Brand') || !installPickerKnown('Pattern')) return null;
-  return selectablePatterns().find(p => p.brand === installPickerValue('Brand') && p.name === installPickerValue('Pattern')) || null;
+  return selectablePatterns().find(p=>String(p.brand||'').trim()===installPickerValue('Brand')&&String(p.name||'').trim()===installPickerValue('Pattern'))||null;
 }
-function rebuildInstallPattern(preferred='', spec='', model=''){
-  const brand = installPickerValue('Brand');
-  const known = installPickerKnown('Brand');
-  const patterns = known ? selectablePatterns().filter(p=>p.brand===brand).map(p=>p.name) : [];
-  populateInstallPicker('Pattern',patterns,preferred,true,installValue('installBrand')===INSTALL_DIRECT);
+function rebuildInstallPattern(preferred='',spec='',model=''){
+  const brand=installPickerValue('Brand');
+  const patterns=selectablePatterns().filter(p=>String(p.brand||'').trim()===brand).map(p=>p.name);
+  populateInstallPicker('Pattern',patterns,preferred,true);
   rebuildInstallSpec(spec,model);
 }
-function rebuildInstallSpec(preferred='', model=''){
-  const p = findInstallPattern();
-  const variants = p ? availableVariants(p) : [];
-  const specs = variants.map(v=>String(v.spec || '').trim() || INSTALL_NO_SPEC);
-  populateInstallPicker('Spec',specs,preferred,true,installValue('installPattern')===INSTALL_DIRECT);
+function rebuildInstallSpec(preferred='',model=''){
+  const p=findInstallPattern();
+  const specs=p?availableVariants(p).map(v=>String(v.spec||'').trim()||INSTALL_NO_SPEC):[];
+  populateInstallPicker('Spec',specs,preferred,true);
   rebuildInstallModel(model);
 }
 function rebuildInstallModel(preferred=''){
-  const p = findInstallPattern();
-  let variants = p ? availableVariants(p) : [];
-  const spec = installPickerValue('Spec');
-  if (installPickerKnown('Spec')){
-    variants=variants.filter(v=>(String(v.spec || '').trim() || INSTALL_NO_SPEC)===spec);
-  }
+  const p=findInstallPattern();
+  let variants=p?availableVariants(p):[];
+  const spec=installPickerValue('Spec');
+  // A manually entered/undecided spec may still use known models within the pattern.
+  const matching=variants.filter(v=>(String(v.spec||'').trim()||INSTALL_NO_SPEC)===spec);
+  if(matching.length)variants=matching;
   const names=variants.flatMap(v=>v.models.length
     ? v.models.filter(m=>m.discStatus!=='discontinued').map(m=>m.name)
     : [INSTALL_NO_MODEL]);
-  populateInstallPicker('Model',names,preferred,true,
-    installValue('installSpec')===INSTALL_DIRECT || installValue('installPattern')===INSTALL_DIRECT);
+  populateInstallPicker('Model',names,preferred,true);
+  updateInstallPreview();
+}
+function syncInstallPickerChange(name){
+  const value=installPickerValue(name);
+  if(installPickerPrevious[name]!==value){
+    installPickerPrevious[name]=value;
+    if(name==='Brand')rebuildInstallPattern();
+    else if(name==='Pattern')rebuildInstallSpec();
+    else if(name==='Spec')rebuildInstallModel();
+  }
   updateInstallPreview();
 }
 function refreshInstallPickers(p,v){
   const previous=INSTALL_PICKERS.map(installPickerValue);
-  const preferred=p&&v ? [p.brand,p.name,String(v.spec||'').trim()||INSTALL_NO_SPEC,''] : previous;
+  const preferred=p&&v?[p.brand,p.name,String(v.spec||'').trim()||INSTALL_NO_SPEC,'']:previous;
   populateInstallPicker('Brand',selectablePatterns().map(p=>p.brand),preferred[0],false);
   rebuildInstallPattern(preferred[1],preferred[2],preferred[3]);
 }
@@ -2127,6 +2200,7 @@ function openInstallRequest(p, v){
   updateInstallPreview();
 }
 function closeInstallRequest(){
+  closeAllInstallCombos();
   const dialog = installField('installDialog');
   if (typeof dialog.close === 'function') dialog.close();
   else dialog.removeAttribute('open');
@@ -2264,7 +2338,11 @@ function updateInstallPreview(){
   installField('installPreview').value = buildInstallMessage();
 }
 function validateInstallForm(){
-  // Unknown fields can be left empty; only validate a value that was actually entered.
+  // Only the four catalogue fields are required; the explicit value "미정" is valid.
+  INSTALL_PICKERS.forEach(name=>{
+    const input=installField('install'+name);
+    input.setCustomValidity(input.value.trim()?'':installPickerLabels[name]+'을(를) 선택하거나 직접 입력해 주세요. 미정도 선택할 수 있습니다.');
+  });
   return installField('installForm').reportValidity();
 }
 async function copyInstallMessage(){
@@ -2310,14 +2388,46 @@ installField('listRoot').addEventListener('click', e => {
 });
 installField('installForm').addEventListener('input', e => {
   if (typeof e.target.setCustomValidity === 'function') e.target.setCustomValidity('');
-  if(e.target.id==='installArea') syncInstallArea('pyeong');
-  else if(e.target.id==='installAreaSqm') syncInstallArea('sqm');
+  const picker=INSTALL_PICKERS.find(name=>e.target.id==='install'+name);
+  if(picker){
+    syncInstallPickerChange(picker);
+    openInstallCombo(picker,installPickerValue(picker));
+  }else if(e.target.id==='installArea')syncInstallArea('pyeong');
+  else if(e.target.id==='installAreaSqm')syncInstallArea('sqm');
   else updateInstallPreview();
 });
-installField('installBrand').addEventListener('change',()=>{syncCustomPicker('Brand');rebuildInstallPattern();});
-installField('installPattern').addEventListener('change',()=>{syncCustomPicker('Pattern');rebuildInstallSpec();});
-installField('installSpec').addEventListener('change',()=>{syncCustomPicker('Spec');rebuildInstallModel();});
-installField('installModel').addEventListener('change',()=>{syncCustomPicker('Model');updateInstallPreview();});
+INSTALL_PICKERS.forEach(name=>{
+  const input=installField('install'+name);
+  const panel=installField('install'+name+'Options');
+  const toggle=installField('install'+name+'Toggle');
+  input.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if(panel.hidden)openInstallCombo(name);
+      const buttons=panel.querySelectorAll('button');
+      (e.key==='ArrowDown'?buttons[0]:buttons[buttons.length-1])?.focus();
+    }else if(e.key==='Escape'&&!panel.hidden){
+      e.preventDefault();e.stopPropagation();closeInstallCombo(name);
+    }else if(e.key==='Enter'&&!panel.hidden){
+      e.preventDefault();closeInstallCombo(name);
+    }
+  });
+  toggle.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();closeInstallCombo(name);}});
+  panel.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      e.preventDefault();e.stopPropagation();closeInstallCombo(name);toggle.focus();
+    }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      const buttons=[...panel.querySelectorAll('button')];
+      const index=buttons.indexOf(document.activeElement);
+      buttons[Math.max(0,Math.min(buttons.length-1,index+(e.key==='ArrowDown'?1:-1)))]?.focus();
+    }
+  });
+});
+installField('installDialog').addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.install-combo'))closeAllInstallCombos();
+});
+installField('installDialog').addEventListener('close',()=>closeAllInstallCombos());
 installField('installDemolition').addEventListener('change',syncInstallDemolition);
 installField('installOldFloor').addEventListener('change',syncInstallDemolition);
 

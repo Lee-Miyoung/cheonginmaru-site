@@ -1126,7 +1126,7 @@
     @media(prefers-reduced-motion:reduce){.logo-row .logo-badge::after{animation:none;display:none}}
     #statBrand{font-size:23px;letter-spacing:-.045em}
     @media(max-width:759px){#statBrand{font-size:20px}}
-    .hero-action-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .hero-action-row{display:grid;grid-template-columns:auto auto;align-items:stretch;gap:6px 8px;width:max-content;max-width:100%;margin-top:12px}
     .hero-action-row .hero-search-button{margin:0}
     .hero-install-button{
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -1154,14 +1154,11 @@
     .install-new-badge{position:relative;z-index:1;display:inline-flex;align-items:center;background:#fff1d8;color:#9b341d;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.1}
     .hero-install-button>span{position:relative;z-index:1}
     .hero-install-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-    .partner-contact-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin:10px 0 0}
-    .partner-contact-bar a{
-      display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:#244b36;
-      padding:8px 12px;border:1px solid #d1dbce;background:#fff;border-radius:100px;
-      font-size:12px;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap;
-    }
-    .partner-contact-bar a b{font-size:13px;font-weight:850;color:#254d38;white-space:nowrap}
-    .partner-contact-bar a:hover{background:#e7efe6}
+    .hero-contact-line{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:5px}
+    .hero-contact-line a{display:inline-flex;align-items:center;gap:6px;color:#fff1ce;font-size:12px;font-weight:650;line-height:1.5;text-decoration:none;padding:5px 0;white-space:nowrap}
+    .hero-contact-line a b{font-weight:850;font-size:13px}
+    .hero-contact-line a:hover{text-decoration:underline}
+    .hero-contact-line a:focus-visible{outline:2px solid #fff;outline-offset:3px}
     .request-variant-btn{
       margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
       background:#e5efe4;color:#25543b;border:1px solid #bcd1bd;border-radius:7px;
@@ -1242,12 +1239,11 @@
     .install-followup{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:9px;flex-wrap:wrap}
     .install-followup a{font-size:12px;color:#285b98;text-decoration:underline;font-weight:700}
     @media(max-width:759px){
-      .hero-action-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+      .hero-action-row{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;width:100%;margin-top:13px}
       .hero-action-row .hero-search-button,.hero-install-button{width:100%;justify-content:center;gap:5px;padding:11px 6px;font-size:13px;white-space:nowrap}
       .hero-install-button .install-new-badge{position:absolute;top:-9px;right:5px;border:1px solid #d78a64;box-shadow:0 1px 3px #0002}
-      .partner-contact-bar{gap:5px}
-      .partner-contact-bar a{flex-direction:row;gap:4px;padding:8px 7px;font-size:11px}
-      .partner-contact-bar a b{font-size:11.5px}
+      .hero-contact-line a{font-size:11.5px}
+      .hero-contact-line a b{font-size:12px}
       #installDialog{width:calc(100% - 14px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
       .install-head{padding:14px 13px}
       .install-head h2{font-size:18px}
@@ -1322,6 +1318,7 @@
         </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
         <div class="hero-action-row">
+          <div class="hero-contact-line"><a href="tel:01082991074" aria-label="담당자 전화 연결 010-8299-1074">☎ 담당자 전화 연결 <b>010-8299-1074</b></a></div>
           <button type="button" class="hero-search-button" onclick="goToPriceSearch()">가격표 바로 검색 <span class="search-button-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="hero-install-button" onclick="openInstallRequest()"><span class="install-new-badge">NEW</span> <span class="install-cta-label">시공 의뢰하기</span> <span aria-hidden="true">→</span></button>
         </div>
@@ -1343,9 +1340,6 @@
     <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주세요 · 링크별 접속 횟수, 무작위 브라우저 식별값 및 유입 유형을 집계합니다</div>
   </header>
 
-  <div class="partner-contact-bar" aria-label="청인마루 전화 문의">
-    <a href="tel:01082991074">☎ 담당자 <b>010-8299-1074</b></a>
-  </div>
   <div class="footnote">
     <div class="fn-title-row">
       <div class="fn-title">📋 거래 안내</div>
@@ -1396,7 +1390,7 @@
 <div id="printColumns"></div>
 <dialog id="installDialog" aria-labelledby="installTitle">
   <div class="install-head">
-    <div><h2 id="installTitle">시공 의뢰하기</h2><p>마루 정보 4개 필수 · 미정 선택 가능</p></div>
+    <div><h2 id="installTitle">시공 의뢰하기</h2><p>제품 정보 4개 필수 · 미정 선택 가능</p></div>
     <button type="button" class="install-close" onclick="closeInstallRequest()" aria-label="시공 의뢰창 닫기">×</button>
   </div>
   <form id="installForm" class="install-form" onsubmit="sendInstallRequest(event)">
@@ -1409,7 +1403,7 @@
         <label for="installAddress">현장 주소</label>
         <input id="installAddress" type="text" maxlength="300" placeholder="예: 인천 ○○구 ○○아파트 101동" autocomplete="off">
       </div>
-      <div class="install-section">02 · 마루 선택 <small>필수 4개 · 미정 선택 가능</small></div>
+      <div class="install-section">02 · 제품 선택 <small>필수 4개 · 미정 선택 가능</small></div>
       <div class="install-field mobile-full">
         <label for="installBrand">브랜드 <span class="install-required" aria-hidden="true">*</span></label>
         <div class="install-combo" data-install-combo="Brand">
@@ -1441,13 +1435,13 @@
         </div>
       </div>
       <div class="install-field mobile-full">
-        <label for="installModel">모델 / 색상 <span class="install-required" aria-hidden="true">*</span></label>
+        <label for="installModel">제품 모델 / 색상 <span class="install-required" aria-hidden="true">*</span></label>
         <div class="install-combo" data-install-combo="Model">
           <div class="install-combo-row">
             <input id="installModel" type="text" maxlength="180" placeholder="선택 또는 직접 입력 / 미정" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="installModelOptions" aria-haspopup="listbox">
-            <button type="button" id="installModelToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Model')" aria-label="모델 / 색상 목록 펼치기" aria-expanded="false" aria-controls="installModelOptions">목록 ▾</button>
+            <button type="button" id="installModelToggle" class="install-combo-toggle" onclick="toggleInstallCombo('Model')" aria-label="제품 모델 / 색상 목록 펼치기" aria-expanded="false" aria-controls="installModelOptions">목록 ▾</button>
           </div>
-          <div id="installModelOptions" class="install-combo-panel" role="listbox" aria-label="모델 / 색상 선택 목록" hidden></div>
+          <div id="installModelOptions" class="install-combo-panel" role="listbox" aria-label="제품 모델 / 색상 선택 목록" hidden></div>
         </div>
       </div>
       <div class="install-section">03 · 면적 및 일정</div>
@@ -1545,7 +1539,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b57';
+const BUILD_VERSION = 'b58';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2203,7 +2197,7 @@ function selectablePatterns(){
 const installPickerOptions = {};
 const installPickerFilters = {};
 const installPickerPrevious = {};
-const installPickerLabels = {Brand:'브랜드',Pattern:'패턴 / 제품명',Spec:'규격',Model:'모델 / 색상'};
+const installPickerLabels = {Brand:'브랜드',Pattern:'패턴 / 제품명',Spec:'규격',Model:'제품 모델 / 색상'};
 function installPickerValue(name){
   return installValue('install' + name);
 }
@@ -2393,7 +2387,7 @@ async function restoreInstallDraft(){
   finally{installDraftRestoring=false;}
 }
 function clearInstallDraft(){
-  if(!confirm('작성한 현장 및 마루 정보를 비우고 새 의뢰를 작성할까요?'))return;
+  if(!confirm('작성한 현장 및 제품 정보를 비우고 새 의뢰를 작성할까요?'))return;
   const name=installField('installContactName').value,phone=installField('installContact').value;
   installDraftRestoring=true;
   installField('installForm').reset();
@@ -2530,11 +2524,11 @@ function buildInstallMessage(){
   if(pyeong&&sqm) lines.push('※ 마루 견적 기준: 3.2㎡/평');
   lines.push(
     '',
-    '🪵 마루 제품 정보',
+    '📦 제품 정보',
     '────────────',
     '• 브랜드: ' + (installPickerValue('Brand') || '미정'),
     '• 패턴/제품명: ' + (installPickerValue('Pattern') || '미정'),
-    '• 마루 모델/색상: ' + (installPickerValue('Model') || '미정'),
+    '• 제품 모델/색상: ' + (installPickerValue('Model') || '미정'),
     '• 규격: ' + (installPickerValue('Spec') || '미정'),
     '',
     '🛠️ 현장 조건',

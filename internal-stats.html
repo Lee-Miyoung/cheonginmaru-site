@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>거래처 접속 현황</title>
+<title>청인마루 · 거래처 접속 현황</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
   :root{
     --navy:#0b1424; --navy-2:#152238;
@@ -48,9 +49,9 @@
   #status.err{ color:var(--warn); font-weight:700; }
 
   .tablewrap{ overflow-x:auto; padding:0 0 40px; }
-  table{ width:100%; border-collapse:collapse; font-size:13px; min-width:760px; }
+  table{ width:100%; border-collapse:collapse; font-size:13px; min-width:1060px; }
   thead th{
-    position:sticky; top:53px; background:#fff; text-align:left;
+    position:static; background:#fff; text-align:left;
     padding:10px 14px; font-size:11.5px; color:var(--muted); font-weight:800;
     border-bottom:2px solid var(--navy); cursor:pointer; user-select:none;
     white-space:nowrap;
@@ -92,6 +93,14 @@
   #gate button{ width:100%; padding:11px; font-size:14px; font-weight:700; background:var(--navy); color:#fff; border:none; border-radius:8px; cursor:pointer; }
   #gate .err{ color:#c0392b; font-size:12px; margin-top:8px; display:none; }
   #gate .hint2{ font-size:11px; color:var(--muted); margin-top:14px; }
+
+  .tablewrap{background:#fff}
+  .analytics-note{padding:12px 20px;color:#5d6c60;background:#edf3e9;font-size:12px;line-height:1.6;border-bottom:1px solid #dbe5d7}
+  .analytics-note b{color:#264c36}
+  .browser-count{font-weight:850;color:#244c35;font-variant-numeric:tabular-nums}
+  .browser-multi{display:inline-block;margin-left:5px;color:#865124;background:#f8ecd8;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:750;white-space:nowrap}
+  .source-chip{display:inline-block;background:#edf1eb;color:#385642;border-radius:5px;padding:3px 7px;font-weight:700;font-size:11px;margin:0 3px 3px 0;white-space:nowrap}
+  .source-unavailable{font-size:11px;color:#847e72}
 </style>
 </head>
 <body>
@@ -113,7 +122,7 @@
 <div id="mainWrap" style="display:none;">
 <header>
   <h1>청인마루 거래처 접속 현황</h1>
-  <p>거래처명 · 접속 횟수 · 마지막 접속일 — Firebase priceAccessTokens 기준</p>
+  <p>거래처별 링크 이용 현황 · 누적 접속 · 익명 브라우저 수 · 최근 유입 유형</p>
 </header>
 
 <div class="toolbar">
@@ -123,11 +132,13 @@
     <option value="never">한 번도 접속 안 함</option>
     <option value="inactive">비활성(active=false)</option>
     <option value="printoff">인쇄 비허용</option>
+    <option value="multi">브라우저 2개 이상</option>
   </select>
   <span class="stat" id="statLine"></span>
   <button id="refreshBtn">새로고침</button>
 </div>
 
+<div class="analytics-note"><b>집계 기준:</b> 접속 횟수는 기존 누적 기록, 브라우저 수는 신규 익명 집계 시작 이후 확인된 브라우저 수입니다. 한 사람이 여러 기기·브라우저를 쓸 수 있고, 브라우저 기록 삭제 시 중복될 수 있습니다. 유입 유형은 제공된 참조 정보만 분류하며, 실제 공유자·수신자·공유 대상은 확인할 수 없습니다. 미집계는 0명이 아니라 신규 기록 없음 또는 저장 권한 제한을 뜻합니다.</div>
 <div id="status">불러오는 중입니다...</div>
 <div class="tablewrap" id="tableWrap" style="display:none">
   <table>
@@ -137,7 +148,9 @@
         <th data-key="token">토큰</th>
         <th data-key="active">상태</th>
         <th data-key="printEnabled">인쇄</th>
-        <th data-key="accessCount">접속횟수</th>
+        <th data-key="accessCount">누적 접속</th>
+        <th data-key="browserCount">확인 브라우저</th>
+        <th data-key="lastChannel">최근 유입 유형</th>
         <th data-key="lastAccessedAt">마지막 접속</th>
         <th data-key="expiresAt">만료일</th>
         <th></th>
@@ -210,6 +223,29 @@ function fmtDate(ms){
   return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+const CHANNEL_LABELS = Object.freeze({
+  unknown:'직접/확인 불가', internal:'청인마루', kakao:'카카오', naver:'네이버',
+  daum:'다음', google:'구글', social:'SNS', other:'기타 참조'
+});
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function summarizeBrowsers(visits){
+  const entries = Object.entries(visits && typeof visits === 'object' ? visits : {})
+    .filter(([id,v]) => /^[a-f0-9]{32}$/.test(id) && v && typeof v.lastSeenAt === 'number' && Number.isFinite(v.lastSeenAt) && v.lastSeenAt > 0)
+    .map(([,v]) => ({ lastSeenAt: v.lastSeenAt, channel: Object.prototype.hasOwnProperty.call(CHANNEL_LABELS,v.channel) ? v.channel : 'unknown' }));
+  const sourceCounts = {};
+  entries.forEach(v => { sourceCounts[v.channel] = (sourceCounts[v.channel] || 0) + 1; });
+  entries.sort((a,b) => b.lastSeenAt-a.lastSeenAt);
+  return { browserCount: entries.length, sourceCounts, lastChannel: entries[0] ? CHANNEL_LABELS[entries[0].channel] : '' };
+}
+function renderChannels(row){
+  if (!row.browserCount) return '<span class="source-unavailable">미집계</span>';
+  const chips = Object.entries(row.sourceCounts || {}).sort((a,b)=>b[1]-a[1]).map(([channel,count]) =>
+    '<span class="source-chip">' + CHANNEL_LABELS[channel] + ' ' + count + '</span>').join('');
+  return '<div style="font-weight:750;margin-bottom:4px">' + escapeHTML(row.lastChannel) + '</div>' + chips;
+}
+
 function render(){
   const q = document.getElementById('searchBox').value.trim().toLowerCase();
   const filter = document.getElementById('filterSelect').value;
@@ -219,12 +255,13 @@ function render(){
     if (filter === 'never' && r.accessCount) return false;
     if (filter === 'inactive' && r.active !== false) return false;
     if (filter === 'printoff' && r.printEnabled !== false) return false;
+    if (filter === 'multi' && r.browserCount < 2) return false;
     return true;
   });
 
   rows.sort((a,b) => {
     let av = a[sortKey], bv = b[sortKey];
-    if (sortKey === 'clientName' || sortKey === 'token'){
+    if (sortKey === 'clientName' || sortKey === 'token' || sortKey === 'lastChannel'){
       av = (av||'').toLowerCase(); bv = (bv||'').toLowerCase();
       return av < bv ? -1*sortDir : av > bv ? 1*sortDir : 0;
     }
@@ -235,20 +272,22 @@ function render(){
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = rows.map(r => `
     <tr class="${r.active === false ? 'row-inactive' : ''}">
-      <td class="client-name">${r.clientName || '(이름없음)'}</td>
-      <td class="token-id">${r.token}</td>
+      <td class="client-name">${escapeHTML(r.clientName || '(이름없음)')}</td>
+      <td class="token-id">${escapeHTML(r.token)}</td>
       <td>${r.active === false ? '<span class="badge badge-off">비활성</span>' : '<span class="badge badge-on">활성</span>'}</td>
       <td>${r.printEnabled === false ? '<span class="badge badge-off">차단</span>' : '<span class="badge badge-on">허용</span>'}</td>
       <td>${r.accessCount ? `<span class="count-num">${r.accessCount}</span>` : '<span class="count-zero">0</span>'}</td>
+      <td>${r.browserCount ? '<span class="browser-count">' + r.browserCount + '개</span>' + (r.browserCount >= 2 ? '<span class="browser-multi">복수 브라우저</span>' : '') : '<span class="source-unavailable">미집계</span>'}</td>
+      <td>${renderChannels(r)}</td>
       <td class="last-access ${r.lastAccessedAt ? '' : 'never'}">${fmtDate(r.lastAccessedAt) || '접속 기록 없음'}</td>
       <td>${r.expiresAt ? fmtDate(r.expiresAt) : '-'}</td>
-      <td><button class="reset-btn" data-token="${r.token}">초기화</button><button class="delete-btn" data-token="${r.token}">삭제</button></td>
+      <td><button class="reset-btn" data-token="${escapeHTML(r.token)}">초기화</button><button class="delete-btn" data-token="${escapeHTML(r.token)}">삭제</button></td>
     </tr>
-  `).join('') || '<tr><td colspan="8" style="text-align:center; color:#8a8578; padding:30px;">조건에 맞는 거래처가 없습니다.</td></tr>';
+  `).join('') || '<tr><td colspan="10" style="text-align:center; color:#8a8578; padding:30px;">조건에 맞는 거래처가 없습니다.</td></tr>';
 
   const totalAccessed = ROWS.filter(r => r.accessCount).length;
   document.getElementById('statLine').textContent =
-    `전체 ${ROWS.length}곳 · 접속함 ${totalAccessed}곳 · 표시 ${rows.length}곳`;
+    `전체 ${ROWS.length}곳 · 접속함 ${totalAccessed}곳 · 복수 브라우저 ${ROWS.filter(r=>r.browserCount>=2).length}곳 · 표시 ${rows.length}곳`;
 
   document.querySelectorAll('thead th').forEach(th => {
     th.classList.toggle('sorted', th.dataset.key === sortKey);
@@ -257,7 +296,7 @@ function render(){
 }
 
 function resetAccessCount(token, clientName){
-  if (!confirm(`"${clientName || token}"의 접속 횟수를 0으로 초기화할까요?\n마지막 접속일도 함께 지워집니다.`)) return;
+  if (!confirm(`"${clientName || token}"의 접속 횟수를 0으로 초기화할까요?\n마지막 접속일도 함께 지워집니다. 익명 브라우저 집계는 유지됩니다.`)) return;
   fbDatabase.ref('priceAccessTokens/' + token).update({
     accessCount: 0,
     lastAccessedAt: null
@@ -309,7 +348,7 @@ function loadData(){
   fbDatabase.ref('priceAccessTokens').once('value')
     .then(snap => {
       const data = snap.val() || {};
-      ROWS = Object.keys(data).map(token => ({ token, ...data[token] }));
+      ROWS = Object.keys(data).map(token => ({ ...data[token], token, ...summarizeBrowsers(data[token].browserVisits) }));
       document.getElementById('status').style.display = 'none';
       document.getElementById('tableWrap').style.display = 'block';
       render();
@@ -332,7 +371,7 @@ document.querySelectorAll('thead th').forEach(th => {
   th.addEventListener('click', () => {
     const key = th.dataset.key;
     if (sortKey === key) sortDir *= -1;
-    else { sortKey = key; sortDir = (key === 'clientName' || key === 'token') ? 1 : -1; }
+    else { sortKey = key; sortDir = (key === 'clientName' || key === 'token' || key === 'lastChannel') ? 1 : -1; }
     render();
   });
 });

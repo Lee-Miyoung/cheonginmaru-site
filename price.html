@@ -906,6 +906,77 @@
       .urgent-panel-inner .up-item .up-icon{font-size:9px;padding:3px 6px}
       #infoList{font-size:13px;line-height:1.9}
     }
+    /* Partner lounge: editorial welcome, real flooring photography and concise service cards. */
+    header{
+      padding:25px 28px 19px;background:#fffdf9;color:#223b30;
+      border:1px solid #deded4;border-bottom:1px solid #deded4;border-radius:19px;
+      box-shadow:0 8px 28px #203b300b;isolation:auto;
+    }
+    header::after{display:none}
+    .header-flex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:stretch}
+    .header-left{min-width:0;display:flex;flex-direction:column;justify-content:center}
+    .logo-row{gap:12px;margin-bottom:14px}
+    .logo-badge{padding:0;border-radius:0;background:transparent}
+    .logo-img{height:36px;max-width:132px}
+    .brand-divider{background:#d5dbd1;height:30px}
+    .brand-title-main{font-size:11px;letter-spacing:.16em;color:#43604c;font-weight:780}
+    .brand-title-main span{color:#8c6b43}
+    .brand-eyebrow{font-size:13px;color:#263e31;font-weight:700}
+    .partner-welcome-label{font-size:10px;letter-spacing:.19em;color:#876443;font-weight:800;margin-top:10px}
+    .client-hero{margin-top:6px;gap:5px;align-items:baseline}
+    .client-hero .name{color:#234b36;font-size:clamp(30px,4vw,45px);font-weight:820;letter-spacing:-.065em;line-height:1.16}
+    .client-hero .suffix{color:#284a37;font-size:clamp(19px,2.5vw,27px);letter-spacing:-.04em;font-weight:650}
+    .welcome-copy{margin:9px 0 1px;color:#687367;font-size:14px;line-height:1.65;font-weight:500;word-break:keep-all}
+    .badge-row{margin-top:16px}
+    .partner-tag{background:#f2ebdf;border-color:#e7d9c2;color:#725330;font-weight:750}
+    .live-tag{background:#e9f1e8;border-color:#d3e5d3;color:#2c6842;font-weight:750}
+    .live-dot{background:#398756;box-shadow:0 0 0 3px #39875619}
+    .header-sub{color:#697568;font-size:12px;font-weight:550;margin-top:9px}
+    .header-sub b{color:#314a38;font-weight:750}
+    #priceStatus{color:#36583f;font-weight:700}
+    .partner-photo{
+      min-height:230px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;
+      background:linear-gradient(180deg,transparent 38%,#152b21b8),url('images/hero-2.jpg') center 61%/cover;
+      color:#fff;padding:18px 19px;
+    }
+    .partner-photo-caption{font-size:12px;letter-spacing:.10em;font-weight:800;line-height:1.5;text-shadow:0 1px 4px #152b21}
+    .partner-photo-caption small{display:block;font-size:11px;letter-spacing:0;font-weight:550;color:#fffbf4;margin-top:4px}
+    .stat-bar{margin-top:20px;border:1px solid #e0e5dc;border-radius:11px;gap:1px;background:#e0e5dc}
+    .stat-bar .stat{background:#f4f7ef;padding:12px 16px;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left}
+    .stat-bar .stat b{color:#234b36;font-size:29px;font-weight:820}
+    .stat-bar .stat span{color:#596759;font-size:12px;font-weight:650;margin-top:0}
+    .header-trust{margin-top:15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;background:none;border-radius:0;padding:0;gap:8px}
+    .trust-line{color:#58665b;font-size:11px;font-weight:650;white-space:normal;line-height:1.45}
+    .trust-line .ck{background:#eaf1e7;border-color:#d5e2d3;color:#42734c}
+    .header-notice{margin-top:13px;background:#f7f3e9;border:1px solid #eadfc9;color:#766344;text-align:left;font-size:11px;padding:9px 11px;font-weight:550}
+    .header-notice b{color:#6e542d;font-weight:800}
+    .top-help-link{background:#e8efe5;border:1px solid #c9d8c7;color:#244b36;box-shadow:none}
+    .top-help-link .th-main{color:#244b36;font-size:15px}
+    .top-help-link .th-sub{color:#536c56}
+    .top-help-link .th-icon{background:#d1e0d0;color:#2f6040}
+    .top-help-link::after{color:#2f6040}
+    .top-help-link:hover{background:#dbe8d8;border-color:#b9cdb9}
+    @media(max-width:759px){
+      header{padding:18px 15px 14px;border-radius:15px}
+      .header-flex{grid-template-columns:1fr;gap:15px}
+      .logo-row{margin-bottom:8px}
+      .logo-img{height:28px;max-width:106px}
+      .brand-title-main{font-size:10px}
+      .brand-eyebrow{font-size:12px}
+      .partner-welcome-label{margin-top:7px}
+      .client-hero .name{font-size:32px}
+      .client-hero .suffix{font-size:21px}
+      .welcome-copy{font-size:12.5px}
+      .partner-photo{min-height:135px;padding:12px 13px;background-position:center 60%}
+      .partner-photo-caption{font-size:11px}
+      .stat-bar{margin-top:13px}
+      .stat-bar .stat{display:block;text-align:center;padding:9px 5px}
+      .stat-bar .stat b{font-size:25px}
+      .stat-bar .stat span{font-size:10px;margin-top:3px}
+      .header-trust{grid-template-columns:1fr 1fr;margin-top:11px;gap:7px}
+      .trust-line{font-size:10px}
+      .header-notice{font-size:10px;padding:8px}
+    }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
       .model-panel,.brand-accordion,.urgent-panel{transition:none}
@@ -937,24 +1008,23 @@
           <span class="brand-divider"></span>
           <div class="brand-text">
             <div class="brand-title-main">CHEONGIN<span> MARU</span></div>
-            <div class="brand-eyebrow">거래처 전용 단가표 · PARTNER SYSTEM</div>
+            <div class="brand-eyebrow">거래처 전용 단가표 · PARTNER LOUNGE</div>
           </div>
         </div>
+        <div class="partner-welcome-label">WELCOME, PARTNER</div>
         <div class="client-hero">
           <span class="name" id="clientName">-</span>
-          <span class="suffix">님</span>
+          <span class="suffix">님, 반갑습니다.</span>
         </div>
+        <p class="welcome-copy">좋은 공간을 만드는 당신의 든든한 파트너, 청인마루입니다.</p>
         <div class="badge-row">
           <div class="partner-tag">★ PARTNER ACCESS ONLY</div>
           <div class="live-tag"><span class="live-dot"></span>자동 갱신</div>
         </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
       </div>
-      <div class="header-trust">
-        <span class="trust-line"><span class="ck">✓</span> 정품 자재 · 정식 파트너사 유통</span>
-        <span class="trust-line"><span class="ck">✓</span> 세금계산서 100% 발행</span>
-        <span class="trust-line"><span class="ck">✓</span> 실시간 최신 단가 반영</span>
-        <span class="trust-line"><span class="ck">✓</span> 실측 후 정확한 시공</span>
+      <div class="partner-photo" role="img" aria-label="청인마루 마루 시공 공간">
+        <div class="partner-photo-caption">MADE FOR BETTER SPACES<small>공간의 위로가 되다 · 청인마루</small></div>
       </div>
     </div>
     <div class="stat-bar">
@@ -962,7 +1032,13 @@
       <div class="stat"><b id="statPattern">-</b><span>패턴</span></div>
       <div class="stat"><b id="statModel">-</b><span>모델(색상)</span></div>
     </div>
-    <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주시기 바랍니다 · 접속 이력이 기록됩니다</div>
+      <div class="header-trust">
+        <span class="trust-line"><span class="ck">✓</span> 정품 자재 · 정식 파트너사 유통</span>
+        <span class="trust-line"><span class="ck">✓</span> 세금계산서 100% 발행</span>
+        <span class="trust-line"><span class="ck">✓</span> 실시간 최신 단가 반영</span>
+        <span class="trust-line"><span class="ck">✓</span> 실측 후 정확한 시공</span>
+      </div>
+    <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주세요 · 링크별 접속 횟수, 무작위 브라우저 식별값 및 유입 유형을 집계합니다</div>
   </header>
 
   <div class="top-help-link" onclick="retryLoad()">
@@ -1038,7 +1114,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b33';
+const BUILD_VERSION = 'b34';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1195,6 +1271,43 @@ function applyPrintPermission(){
   if (note) note.style.display = PRINT_ENABLED ? '' : 'none';
 }
 
+/* Anonymous and token-scoped browser estimates. No IP, identity, full URL or device fingerprint. */
+function visitChannel(referrer){
+  if (!referrer) return 'unknown';
+  try {
+    const host = new URL(referrer).hostname.toLowerCase();
+    const is = domain => host === domain || host.endsWith('.' + domain);
+    if (is('cheonginmaru.com')) return 'internal';
+    if (is('kakao.com') || is('kakaocorp.com') || is('kko.to')) return 'kakao';
+    if (is('naver.com') || is('naver.me')) return 'naver';
+    if (is('daum.net')) return 'daum';
+    if (is('google.com') || is('google.co.kr')) return 'google';
+    if (is('instagram.com') || is('facebook.com') || is('fb.com')) return 'social';
+    return 'other';
+  } catch(e) { return 'unknown'; }
+}
+async function recordAnonymousBrowser(token){
+  try {
+    if (!window.crypto?.subtle || !window.crypto.getRandomValues) return;
+    // The key is a one-way digest of the token; each link gets a distinct random browser ID.
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+    const key = 'cm_partner_browser_v1_' + Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2,'0')).join('');
+    let id = localStorage.getItem(key);
+    if (!id || !/^[a-f0-9]{32}$/.test(id)) {
+      id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+      localStorage.setItem(key, id);
+    }
+    // Keep the latest broad entry channel per anonymous browser, not a browsing-history trail.
+    await fbDatabase.ref('priceAccessTokens/' + token + '/browserVisits/' + id).update({
+      lastSeenAt: firebase.database.ServerValue.TIMESTAMP,
+      channel: visitChannel(document.referrer)
+    });
+  } catch(e) {
+    // Optional analytics must never interrupt price access or the legacy access counter.
+    console.warn('익명 브라우저 통계 기록 불가', e.code || e.name);
+  }
+}
+
 (async function checkTokenAndStart(){
   const token = new URLSearchParams(window.location.search).get('t');
   if (!token) { denyAccess('링크에 접속 코드가 없습니다. 담당자에게 전달받은 링크 그대로 접속해주세요.'); return; }
@@ -1221,8 +1334,9 @@ function applyPrintPermission(){
     if (!isPreview) {
       fbDatabase.ref('priceAccessTokens/' + token).update({
         lastAccessedAt: Date.now(),
-        accessCount: (data.accessCount || 0) + 1
+        accessCount: firebase.database.ServerValue.increment(1)
       }).catch(()=>{});
+      recordAnonymousBrowser(token);
     }
   } catch (e) {
     console.error(e);

@@ -3702,7 +3702,6 @@ function loadTradeLocal(){
     applyDraftMeta('trade', parsed.meta);
     applyTradeDocData(parsed.docData || {});
     tradeItems = parsed.items || [];
-    ensureMinTradeRows();
     renderTradeItems();
     return true;
   }catch(e){ return false; }
@@ -3716,9 +3715,6 @@ function isTradeRowBlank(it){
   return !String(it.name||'').trim() && !String(it.spec||'').trim() && !String(it.unit||'').trim() &&
          !String(it.note||'').trim() && num(it.price||0)===0 && (it.qty===undefined || it.qty===null || num(it.qty)===1);
 }
-function ensureMinTradeRows(){
-  while(tradeItems.length < 3) tradeItems.push(makeEmptyTradeRow());
-}
 function addTradeRow(prefill){
   var row = Object.assign(makeEmptyTradeRow(), prefill || {});
   var hasPrefill = !!(prefill && Object.keys(prefill).length);
@@ -3729,14 +3725,13 @@ function addTradeRow(prefill){
   }else{
     tradeItems.push(row);
   }
-  ensureMinTradeRows();
   renderTradeItems();
   saveTradeLocal();
 }
 function addTradeDiscountRow(){
   addTradeRow({ name:'특별할인', spec:'', unit:'식', qty:1, price:0, note:'단가를 마이너스로 입력하세요' });
 }
-function removeTradeRow(idx){ tradeItems.splice(idx,1); ensureMinTradeRows(); renderTradeItems(); saveTradeLocal(); }
+function removeTradeRow(idx){ tradeItems.splice(idx,1); renderTradeItems(); saveTradeLocal(); }
 function moveTradeRow(idx, dir){
   var next = idx + dir;
   if(idx < 0 || idx >= tradeItems.length || next < 0 || next >= tradeItems.length) return;
@@ -3749,7 +3744,6 @@ function moveTradeRow(idx, dir){
 
 
 function renderTradeItems(){
-  ensureMinTradeRows();
   var body = document.getElementById('tradeItemsBody');
   body.innerHTML = tradeItems.map(function(it, idx){
     var supply = (it.qty||0)*(it.price||0), vat = Math.round(supply*0.1), amt = supply+vat;
@@ -4093,7 +4087,6 @@ function loadTradeFromFirebase(id){
       if(!val){ setTradeStatus('해당 견적을 찾을 수 없음', 'err'); return; }
       if(val.docData) applyTradeDocData(val.docData);
       tradeItems = val.items || [];
-      ensureMinTradeRows();
       renderTradeItems();
       syncClientPickerLabel('Trade');
       if(val.meta){

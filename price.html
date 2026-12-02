@@ -1230,11 +1230,14 @@
     .install-preview{margin-top:9px;min-height:132px;line-height:1.65;font-size:13px;resize:vertical}
     .install-privacy{margin:10px 0;font-size:12px;color:#657362;line-height:1.6}
     .install-footer{position:sticky;bottom:0;z-index:1;margin:0 -20px;padding:12px 20px;background:#fffdf9;border-top:1px solid #e3e7de}
-    .install-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
-    .install-kakao,.install-copy{min-height:44px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:8px;font:inherit;font-size:14px;font-weight:850;cursor:pointer}
+    .install-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+    .install-kakao,.install-personal{min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border-radius:8px;font:inherit;font-size:14px;font-weight:850;cursor:pointer;padding:7px 6px}
+    .install-actions b{font-size:14px;font-weight:850;line-height:1.25;white-space:nowrap}
+    .install-actions small{font-size:10.5px;font-weight:600;line-height:1.2;white-space:nowrap}
     .install-kakao{background:#fee500;color:#2b261d;border:1px solid #e6ce00}
-    .install-kakao:disabled,.install-copy:disabled{opacity:.6;cursor:wait}
-    .install-copy{background:white;border:1px solid #cfd8cc;color:#30553b;padding:0 13px}
+    .install-personal{background:#2b5d40;color:#fff;border:1px solid #2b5d40}
+    .install-kakao:disabled,.install-personal:disabled,.install-copy:disabled{opacity:.6;cursor:wait}
+    .install-copy{background:white;border:1px solid #cfd8cc;color:#30553b;padding:6px 9px;border-radius:6px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
     .install-status{font-size:12px;color:#315e40;font-weight:650;line-height:1.6;margin:7px 0 0;min-height:0}
     .install-followup{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:9px;flex-wrap:wrap}
     .install-followup a{font-size:12px;color:#285b98;text-decoration:underline;font-weight:700}
@@ -1254,8 +1257,10 @@
       .install-field.mobile-full{grid-column:1/-1}
       .install-field input[type=date]{min-width:0;width:100%}
       .install-footer{margin:0 -13px;padding:10px 13px}
-      .install-actions{grid-template-columns:1fr auto;gap:6px}
-      .install-kakao,.install-copy{font-size:13px;padding:8px}
+      .install-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+      .install-actions b{font-size:12.5px}
+      .install-actions small{font-size:9.5px}
+      .install-kakao,.install-personal{padding:8px 3px}
     }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
@@ -1506,14 +1511,15 @@
       <summary>카카오톡으로 보낼 의뢰 내용 미리보기</summary>
       <textarea id="installPreview" class="install-preview" rows="7" readonly aria-label="시공 의뢰 문구"></textarea>
     </details>
-    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 현장 주소와 의뢰 내용은 별도로 저장하지 않습니다. 카카오톡에서 붙여넣어 전송해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
+    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 현장 주소와 의뢰 내용은 별도로 저장하지 않습니다. 채널 상담은 내용을 붙여넣어 전송하고, 담당자 카톡은 공유 메뉴에서 카카오톡과 담당자를 선택해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
     <div class="install-footer">
       <div class="install-actions">
-        <button type="submit" class="install-kakao" id="installSend">내용 복사 후 카카오톡 열기</button>
-        <button type="button" class="install-copy" id="installCopy" onclick="copyInstallRequest()">내용만 복사</button>
+        <button type="submit" class="install-kakao" id="installSend"><b>카카오채널 상담</b><small>내용 복사 후 채널 열기</small></button>
+        <button type="button" class="install-personal" id="installShare" onclick="shareInstallRequest()"><b>담당자 카톡 공유</b><small>카카오톡에서 담당자 선택</small></button>
       </div>
       <p class="install-status" id="installStatus" role="status" aria-live="polite"></p>
       <div class="install-followup">
+        <button type="button" class="install-copy" id="installCopy" onclick="copyInstallRequest()">내용만 복사</button>
         <a href="tel:01082991074">담당자 010-8299-1074</a>
         <a href="tel:0322106268">사무실 032-210-6268</a>
         <a href="https://pf.kakao.com/_xkcwEn/chat" target="_blank" rel="noopener noreferrer">카톡 상담창만 열기 ↗</a>
@@ -1540,7 +1546,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b55';
+const BUILD_VERSION = 'b56';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2520,6 +2526,34 @@ async function copyInstallMessage(){
 }
 async function copyInstallRequest(){
   if (await copyInstallMessage()) installField('installStatus').textContent = '의뢰 내용이 복사되었습니다. 카카오톡 채팅창에 붙여넣어 주세요.';
+}
+// Mobile OS sharing passes the prepared message to the user's chosen app and recipient.
+// No conversation is selected or sent automatically by this page.
+async function shareInstallRequest(){
+  const button=installField('installShare');
+  if(button.disabled||!validateInstallForm())return;
+  updateInstallPreview();
+  const shareData={text:installField('installPreview').value};
+  button.disabled=true;
+  try{
+    if(typeof navigator.share==='function'){
+      try{
+        if(typeof navigator.canShare!=='function'||navigator.canShare(shareData)){
+          await navigator.share(shareData);
+          installField('installStatus').textContent='카카오톡에서 담당자를 선택하고 전송해 주세요.';
+          return;
+        }
+      }catch(e){
+        if(e?.name==='AbortError'){
+          installField('installStatus').textContent='공유를 취소했습니다. 작성한 내용은 유지됩니다.';
+          return;
+        }
+      }
+    }
+    if(await copyInstallMessage()){
+      installField('installStatus').textContent='이 기기에서는 직접 공유가 지원되지 않아 내용을 복사했습니다. 담당자 카카오톡 대화방에 붙여넣어 주세요.';
+    }
+  }finally{button.disabled=false;}
 }
 async function sendInstallRequest(event){
   event.preventDefault();

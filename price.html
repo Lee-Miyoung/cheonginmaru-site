@@ -1345,7 +1345,6 @@
 
   <div class="partner-contact-bar" aria-label="청인마루 전화 문의">
     <a href="tel:01082991074">☎ 담당자 <b>010-8299-1074</b></a>
-    <a href="tel:0322106268">☎ 사무실 <b>032-210-6268</b></a>
   </div>
   <div class="footnote">
     <div class="fn-title-row">
@@ -1369,10 +1368,10 @@
     <div id="printNote" class="print-note" style="display:none">💡 인쇄는 모바일보다 컴퓨터에서 저장 후 출력하시는 게 더 안정적으로 나옵니다. 모바일에서는 레이아웃이 다르게 나올 수 있어요.</div>
   </div>
 
-  <a href="https://cheonginmaru.com" target="_blank" rel="noopener noreferrer" class="site-link" aria-label="청인마루 홈페이지에서 시공사례와 카탈로그 확인">
+  <a href="/" referrerpolicy="no-referrer" onclick="rememberPartnerReturn()" class="site-link" aria-label="청인마루 홈페이지에서 시공사례와 카탈로그 확인">
     <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6.5h5V20"/></svg></span>
     <span class="sl-text"><small>시공사례 · 카탈로그</small><b>홈페이지에서 확인하세요</b></span>
-    <span class="sl-arrow" aria-hidden="true">↗</span>
+    <span class="sl-arrow" aria-hidden="true">→</span>
   </a>
 
   <div class="search-bar" id="priceSearch">
@@ -1511,7 +1510,7 @@
       <summary>카카오톡으로 보낼 의뢰 내용 미리보기</summary>
       <textarea id="installPreview" class="install-preview" rows="7" readonly aria-label="시공 의뢰 문구"></textarea>
     </details>
-    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 현장 주소와 의뢰 내용은 별도로 저장하지 않습니다. 채널 상담은 내용을 붙여넣어 전송하고, 담당자 카톡은 공유 메뉴에서 카카오톡과 담당자를 선택해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
+    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 작성 중인 의뢰는 카카오톡에서 돌아올 수 있도록 이 기기에 최대 2시간 임시 보관합니다. 채널 상담은 내용을 붙여넣어 전송하고, 담당자 카톡은 공유 메뉴에서 카카오톡과 담당자를 선택해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
     <div class="install-footer">
       <div class="install-actions">
         <button type="submit" class="install-kakao" id="installSend"><b>카카오채널 상담</b><small>내용 복사 후 채널 열기</small></button>
@@ -1519,10 +1518,10 @@
       </div>
       <p class="install-status" id="installStatus" role="status" aria-live="polite"></p>
       <div class="install-followup">
+        <button type="button" class="install-copy" onclick="clearInstallDraft()">새 의뢰 작성</button>
         <button type="button" class="install-copy" id="installCopy" onclick="copyInstallRequest()">내용만 복사</button>
         <a href="tel:01082991074">담당자 010-8299-1074</a>
-        <a href="tel:0322106268">사무실 032-210-6268</a>
-        <a href="https://pf.kakao.com/_xkcwEn/chat" target="_blank" rel="noopener noreferrer">카톡 상담창만 열기 ↗</a>
+        <a href="https://pf.kakao.com/_xkcwEn/chat" target="_blank" rel="noopener noreferrer" onclick="saveInstallDraft(true)">카톡 상담창만 열기 ↗</a>
       </div>
     </div>
   </form>
@@ -1546,7 +1545,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b56';
+const BUILD_VERSION = 'b57';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1694,6 +1693,7 @@ function grantAccess(clientName){
   document.getElementById('mainWrap').classList.add('ready');
   document.getElementById('clientName').innerText = clientName || '거래처';
   loadData();
+  restoreInstallDraft();
 }
 
 function applyPrintPermission(){
@@ -2344,6 +2344,68 @@ function refreshInstallPickers(p,v){
   populateInstallPicker('Brand',selectablePatterns().map(p=>p.brand),preferred[0],false);
   rebuildInstallPattern(preferred[1],preferred[2],preferred[3]);
 }
+// Same-tab navigation to the public homepage; the private return URL stays in this tab.
+function rememberPartnerReturn(){
+  if(!accessGranted)return;
+  try{sessionStorage.setItem('cm_partner_return_v1',JSON.stringify({path:location.pathname+location.search,expires:Date.now()+7200000}));}catch(e){}
+}
+const INSTALL_DRAFT_FIELDS=['Address','Brand','Pattern','Spec','Model','Area','AreaSqm','Date','Skirting','Demolition','OldFloor','OldFloorCustom','Lift','Memo','ContactName','Contact'];
+let installDraftKey='';
+let installDraftRestoring=false;
+let installDraftPending=false;
+function saveInstallDraft(open=installField('installDialog').open){
+  if(!accessGranted||!PAGE_TOKEN||installDraftRestoring)return;
+  const fields=Object.fromEntries(INSTALL_DRAFT_FIELDS.map(name=>[name,installField('install'+name).value]));
+  const draft=JSON.stringify({fields,open,expires:Date.now()+7200000});
+  try{sessionStorage.setItem('cm_install_draft_'+PAGE_TOKEN,draft);}catch(e){}
+  if(installDraftKey){try{localStorage.setItem(installDraftKey,draft);}catch(e){}}
+  else installDraftPending=true;
+}
+async function restoreInstallDraft(){
+  if(!accessGranted||!PAGE_TOKEN)return;
+  try{
+    installDraftKey=(await installContactStorageKey()).replace('cm_install_contact_v1_','cm_install_draft_v1_');
+  }catch(e){}
+  if(installDraftPending){installDraftPending=false;saveInstallDraft();return;}
+  let raw='';
+  try{raw=sessionStorage.getItem('cm_install_draft_'+PAGE_TOKEN)||'';}catch(e){}
+  if(!raw&&installDraftKey){try{raw=localStorage.getItem(installDraftKey)||'';}catch(e){}}
+  if(!raw)return;
+  try{
+    const draft=JSON.parse(raw);
+    if(!draft.fields||draft.expires<Date.now()){
+      try{sessionStorage.removeItem('cm_install_draft_'+PAGE_TOKEN);if(installDraftKey)localStorage.removeItem(installDraftKey);}catch(e){}
+      return;
+    }
+    if(installField('installDialog').open)return;
+    installDraftRestoring=true;
+    for(const name of INSTALL_DRAFT_FIELDS){
+      if(typeof draft.fields[name]==='string')installField('install'+name).value=draft.fields[name];
+    }
+    refreshInstallPickers();
+    syncInstallDemolition();
+    if(draft.open){
+      openInstallRequest();
+      installField('installStatus').textContent='이전에 작성하던 의뢰 내용을 불러왔습니다.';
+    }
+    updateInstallPreview();
+  }catch(e){}
+  finally{installDraftRestoring=false;}
+}
+function clearInstallDraft(){
+  if(!confirm('작성한 현장 및 마루 정보를 비우고 새 의뢰를 작성할까요?'))return;
+  const name=installField('installContactName').value,phone=installField('installContact').value;
+  installDraftRestoring=true;
+  installField('installForm').reset();
+  installField('installClient').value=document.getElementById('clientName').textContent.trim();
+  installField('installContactName').value=name;
+  installField('installContact').value=phone;
+  refreshInstallPickers();
+  syncInstallDemolition();
+  installDraftRestoring=false;
+  saveInstallDraft(true);
+  installField('installStatus').textContent='새 의뢰를 작성할 수 있습니다.';
+}
 function openInstallRequest(p, v){
   if (!accessGranted) return;
   const dialog = installField('installDialog');
@@ -2357,6 +2419,7 @@ function openInstallRequest(p, v){
   loadInstallContact();
   syncInstallDemolition();
   updateInstallPreview();
+  saveInstallDraft(true);
 }
 function closeInstallRequest(){
   closeAllInstallCombos();
@@ -2495,6 +2558,7 @@ function buildInstallMessage(){
 }
 function updateInstallPreview(){
   installField('installPreview').value = buildInstallMessage();
+  if(installField('installDialog').open)saveInstallDraft(true);
 }
 function validateInstallForm(){
   // Only the four catalogue fields are required; the explicit value "미정" is valid.
@@ -2533,6 +2597,7 @@ async function shareInstallRequest(){
   const button=installField('installShare');
   if(button.disabled||!validateInstallForm())return;
   updateInstallPreview();
+  saveInstallDraft(true);
   const shareData={text:installField('installPreview').value};
   button.disabled=true;
   try{
@@ -2563,6 +2628,7 @@ async function sendInstallRequest(event){
   try {
     if (await copyInstallMessage()) {
       installField('installStatus').textContent = '내용 복사 완료! 카카오톡 채팅창에 붙여넣고 전송해 주세요.';
+      saveInstallDraft(true);
       window.location.assign(INSTALL_CHAT_URL);
     }
   } finally { button.disabled = false; }
@@ -2614,7 +2680,8 @@ INSTALL_PICKERS.forEach(name=>{
 installField('installDialog').addEventListener('pointerdown',e=>{
   if(!e.target.closest('.install-combo'))closeAllInstallCombos();
 });
-installField('installDialog').addEventListener('close',()=>closeAllInstallCombos());
+installField('installDialog').addEventListener('close',()=>{closeAllInstallCombos();saveInstallDraft(false);});
+window.addEventListener('pagehide',()=>{if(installField('installDialog').open)saveInstallDraft(true);});
 installField('installDemolition').addEventListener('change',syncInstallDemolition);
 installField('installOldFloor').addEventListener('change',syncInstallDemolition);
 

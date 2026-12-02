@@ -906,67 +906,70 @@
       .urgent-panel-inner .up-item .up-icon{font-size:9px;padding:3px 6px}
       #infoList{font-size:13px;line-height:1.9}
     }
-    /* Partner lounge — an architectural editorial cover, with real project photography. */
+    /* Private partner edition: an unboxed greeting and curated project-photo composition. */
     header{
       padding:0 0 17px;background:#fffdf9;color:#223b30;
-      border:1px solid #deded4;border-radius:19px;
+      border:1px solid #deded4;border-radius:18px;
       box-shadow:0 10px 30px #203b3010;isolation:auto;overflow:hidden;
     }
     header::after{display:none}
+    .logo-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:17px 27px;margin:0;background:#fffdf9;gap:12px
+    }
+    .brand-text{gap:3px}
+    .brand-title-main{font-size:12px;letter-spacing:.18em;color:#31513b;font-weight:800}
+    .brand-title-main span{color:#8c6b43}
+    .brand-eyebrow{font-size:13px;color:#273c30;font-weight:700}
+    .logo-badge{padding:0;border-radius:0;background:transparent;box-shadow:none}
+    .logo-img{height:43px;max-width:152px;mix-blend-mode:multiply}
     .header-flex{
-      position:relative;display:flex;align-items:stretch;min-height:358px;
-      overflow:hidden;isolation:isolate;background:#294435;
+      display:grid;grid-template-columns:minmax(0, .76fr) minmax(0,1.24fr);
+      align-items:stretch;gap:0;background:#203d30;min-height:300px
     }
     .header-left{
-      position:relative;z-index:2;min-width:0;align-self:center;flex:0 1 42%;
-      display:flex;flex-direction:column;justify-content:center;
-      margin:24px 0 24px 25px;padding:23px 27px;
-      background:#fffdf8f7;border:1px solid #fff;border-radius:10px;
-      box-shadow:0 14px 45px #172b2350;
+      min-width:0;display:flex;flex-direction:column;justify-content:center;
+      padding:29px 27px 27px;margin:0;border:0;border-radius:0;box-shadow:none;background:none
     }
-    .logo-row{gap:10px;margin-bottom:15px}
-    .logo-badge{padding:0;border-radius:0;background:transparent}
-    .logo-img{height:35px;max-width:130px}
-    .brand-divider{background:#d5dbd1;height:31px}
-    .brand-title-main{font-size:10px;letter-spacing:.18em;color:#43604c;font-weight:800}
-    .brand-title-main span{color:#8c6b43}
-    .brand-eyebrow{font-size:12px;color:#263e31;font-weight:750}
     .partner-welcome-label{
-      display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.19em;
-      color:#8f6c43;font-weight:800;margin-top:9px
+      display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.20em;
+      color:#e7ca93;font-weight:750;margin:0 0 17px
     }
-    .partner-welcome-label::before{content:'';width:22px;height:1px;background:#b49465;flex-shrink:0}
-    .client-hero{margin-top:7px;gap:4px;display:block}
+    .partner-welcome-label::before{content:'';width:23px;height:1px;background:#d3b17b;flex-shrink:0}
+    .client-hero{margin:0;display:block;line-height:1.25}
     .client-hero .name{
-      color:#234b36;font-size:clamp(30px,4.2vw,45px);font-weight:850;
-      letter-spacing:-.068em;line-height:1.14;overflow-wrap:anywhere
+      color:#f5dcae;font-size:clamp(30px,3.6vw,44px);font-weight:820;
+      letter-spacing:-.055em;line-height:1.18;overflow-wrap:anywhere;background:none;text-shadow:none
     }
-    .client-hero .suffix{color:#234b36;font-size:clamp(19px,2.1vw,26px);letter-spacing:-.045em;font-weight:700}
-    .welcome-copy{margin:10px 0 1px;color:#536254;font-size:14px;line-height:1.65;font-weight:550;word-break:keep-all}
-    .badge-row{margin-top:16px;gap:7px}
-    .partner-tag{background:#f1e8d9;border-color:#e3d5bd;color:#715332;font-weight:750}
-    .live-tag{background:#e4eee3;border-color:#d0e1d0;color:#2d6641;font-weight:750}
-    .live-dot{background:#398756;box-shadow:0 0 0 3px #39875619}
-    .header-sub{color:#687667;font-size:12px;font-weight:550;margin-top:9px;line-height:1.65}
-    .header-sub b{color:#294735;font-weight:750}
-    #priceStatus{color:#36583f;font-weight:700}
+    .client-hero .suffix{color:#f5dcae;font-size:clamp(18px,2vw,25px);letter-spacing:-.04em;font-weight:650}
+    .welcome-greeting{display:block;color:#fff;font-size:clamp(21px,2.7vw,33px);font-weight:750;letter-spacing:-.045em;margin-top:4px;line-height:1.3}
+    .welcome-copy{margin:13px 0 0;color:#dce5d9;font-size:14px;line-height:1.7;font-weight:500;word-break:keep-all}
+    .badge-row{margin-top:20px;gap:7px}
+    .partner-tag{background:#ffffff0c;border-color:#d4b98280;color:#f0d6a1;font-weight:750}
+    .live-tag{background:#ffffff0d;border-color:#a5c5a560;color:#c3e5c7;font-weight:750}
+    .live-dot{background:#7ac58e;box-shadow:0 0 0 3px #7ac58e25}
+    .header-sub{color:#c9d8c9;font-size:12px;font-weight:550;margin-top:10px;line-height:1.65}
+    .header-sub b{color:#fff;font-weight:750}
+    #priceStatus{color:#dce9d8;font-weight:700}
     .partner-photo{
-      position:absolute;inset:0 0 0 37%;z-index:0;min-height:0;border-radius:0;overflow:hidden;
-      display:flex;align-items:flex-end;justify-content:flex-end;
-      background:linear-gradient(90deg,#294435 0%,#29443500 9%),linear-gradient(180deg,#172b2100 65%,#172b2155 100%),url('images/hero-16.jpg') center 65%/cover no-repeat;
-      color:#fff;padding:22px 27px;
+      min-height:300px;position:relative;display:grid;
+      grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);
+      grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:0;margin:0;background:#fffdf9;
+      overflow:hidden;border-radius:0
     }
-    .partner-photo::before{
-      content:'CHEONGIN MARU  /  PROJECT GALLERY';position:absolute;top:22px;right:25px;
-      padding:7px 11px;border:1px solid #ffffffa0;background:#233e3270;
-      color:#fff;letter-spacing:.13em;font-size:10px;font-weight:700;backdrop-filter:blur(5px);
-    }
+    .partner-photo::before{display:none}
+    .project-tile{position:relative;min-width:0;min-height:0;overflow:hidden}
+    .project-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+    .project-tile-main{grid-row:1 / 3;grid-column:1}
+    .project-tile-top{grid-row:1;grid-column:2}
+    .project-tile-bottom{grid-row:2;grid-column:2}
+    .project-image-main{object-position:45% 65%}
+    .project-image-top{object-position:50% 70%}
+    .project-image-bottom{object-position:50% 69%}
     .partner-photo-caption{
-      font-size:20px;letter-spacing:-.04em;font-weight:750;line-height:1.4;text-align:right;
-      text-shadow:0 2px 8px #172b21b0;background:#203a2caa;border:1px solid #ffffff48;
-      padding:11px 15px;border-radius:7px;backdrop-filter:blur(6px)
+      position:absolute;left:12px;bottom:12px;padding:6px 9px;color:white;background:#183327ae;
+      font-size:10px;line-height:1.5;font-weight:700;letter-spacing:.06em;box-shadow:none;border:0;border-radius:3px
     }
-    .partner-photo-caption small{display:block;font-size:10px;letter-spacing:.10em;font-weight:650;color:#fff9ec;margin-top:4px}
     .stat-bar{margin:0;border:0;border-bottom:1px solid #e2e6dd;border-radius:0;gap:1px;background:#e1e6dc}
     .stat-bar .stat{background:#f3f6ee;padding:15px 27px;display:flex;align-items:center;justify-content:flex-start;gap:11px;text-align:left}
     .stat-bar .stat b{color:#234b36;font-size:29px;font-weight:850;letter-spacing:-.05em}
@@ -983,30 +986,26 @@
     .top-help-link::after{color:#2f6040}
     .top-help-link:hover{background:#dbe8d8;border-color:#b9cdb9}
     @media(max-width:959px) and (min-width:760px){
-      .header-left{flex-basis:50%;padding:21px 20px;margin-left:18px}
-      .partner-photo{inset:0 0 0 43%;padding:18px}
-      .partner-photo-caption{font-size:16px}
+      .header-flex{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+      .header-left{padding:24px 20px}
+      .partner-photo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
     }
     @media(max-width:759px){
       header{padding:0 0 13px;border-radius:15px}
-      .header-flex{display:flex;flex-direction:column;min-height:0;background:#f9f6ef;padding:0 12px 13px}
-      .partner-photo{
-        order:-1;position:relative;inset:auto;min-height:190px;margin:0 -12px;
-        background:linear-gradient(180deg,transparent 60%,#172b2155),url('images/hero-16.jpg') center 64%/cover no-repeat;
-        padding:12px 14px;justify-content:flex-end;align-items:flex-start
-      }
-      .partner-photo::before{top:12px;right:12px;padding:5px 7px;font-size:8px}
-      .partner-photo-caption{display:none}
-      .header-left{align-self:stretch;flex:auto;margin:-35px 0 0;padding:16px 15px;background:#fffdf9;border-radius:9px;box-shadow:0 4px 17px #203b301a}
-      .logo-row{margin-bottom:9px;gap:8px}
-      .logo-img{height:28px;max-width:106px}
-      .brand-title-main{font-size:10px}
+      .logo-row{padding:13px 15px}
+      .logo-img{height:32px;max-width:112px}
+      .brand-title-main{font-size:9px}
       .brand-eyebrow{font-size:11px}
-      .partner-welcome-label{margin-top:6px}
-      .client-hero .name{font-size:33px}
-      .client-hero .suffix{font-size:20px}
-      .welcome-copy{font-size:12.5px;margin-top:7px}
-      .badge-row{margin-top:12px}
+      .header-flex{display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
+      .partner-photo{order:-1;min-height:0;height:clamp(160px,49vw,240px);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3px}
+      .partner-photo-caption{font-size:9px;padding:4px 7px;bottom:8px;left:8px}
+      .header-left{padding:21px 18px 18px}
+      .partner-welcome-label{margin-bottom:10px;font-size:10px}
+      .client-hero .name{font-size:34px}
+      .client-hero .suffix{font-size:22px}
+      .welcome-greeting{font-size:26px;margin-top:2px}
+      .welcome-copy{font-size:13px;margin-top:8px}
+      .badge-row{margin-top:14px}
       .header-sub{font-size:11px}
       .stat-bar .stat{display:block;text-align:center;padding:10px 4px}
       .stat-bar .stat b{font-size:25px}
@@ -1015,6 +1014,17 @@
       .trust-line{font-size:12.5px;gap:6px;padding:9px 7px;justify-content:flex-start;text-align:left}
       .trust-line .ck{width:20px;height:20px;font-size:11px}
       .header-notice{font-size:12px;padding:9px;margin:11px 12px 0}
+    }
+    .search-tip{
+      display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;
+      color:#74421d;background:#faedd9;border:1px solid #e8cea8;border-radius:8px;
+      padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.5;font-weight:650;
+    }
+    .search-tip strong{color:#984411;font-size:14px;font-weight:850}
+    .search-tip .search-example{color:#663c20;font-weight:750}
+    @media(max-width:759px){
+      .search-tip{font-size:12px;padding:8px 10px;gap:3px 6px}
+      .search-tip strong{font-size:13px}
     }
     @media(prefers-reduced-motion:reduce){
       .wrap.ready{animation:none}
@@ -1038,32 +1048,35 @@
 
 <div class="wrap" id="mainWrap">
   <header>
+    <div class="logo-row">
+      <div class="brand-text">
+        <div class="brand-title-main">CHEONGIN<span> MARU</span></div>
+        <div class="brand-eyebrow">거래처 전용 단가표 · PARTNER LOUNGE</div>
+      </div>
+      <span class="logo-badge">
+        <img src="images/logo.png" alt="청인마루" class="logo-img" onerror="this.parentElement.style.display='none'">
+      </span>
+    </div>
     <div class="header-flex">
       <div class="header-left">
-        <div class="logo-row">
-          <span class="logo-badge">
-            <img src="images/logo.png" alt="청인마루" class="logo-img" onerror="this.parentElement.style.display='none'">
-          </span>
-          <span class="brand-divider"></span>
-          <div class="brand-text">
-            <div class="brand-title-main">CHEONGIN<span> MARU</span></div>
-            <div class="brand-eyebrow">거래처 전용 단가표 · PARTNER LOUNGE</div>
-          </div>
-        </div>
-        <div class="partner-welcome-label">WELCOME, PARTNER</div>
+        <div class="partner-welcome-label">PRIVATE PARTNER EDITION</div>
         <div class="client-hero">
           <span class="name" id="clientName">-</span>
-          <span class="suffix">님, 반갑습니다.</span>
+          <span class="suffix">님,</span>
+          <span class="welcome-greeting">오늘도 반갑습니다.</span>
         </div>
-        <p class="welcome-copy">좋은 공간을 만드는 당신의 든든한 파트너, 청인마루입니다.</p>
+        <p class="welcome-copy">믿고 함께해 주셔서 감사합니다.<br>오늘도 좋은 공간을 함께 만들어가겠습니다.</p>
         <div class="badge-row">
           <div class="partner-tag">★ PARTNER ACCESS ONLY</div>
           <div class="live-tag"><span class="live-dot"></span>자동 갱신</div>
         </div>
         <div class="header-sub">최종 확인 <b id="baseDate">-</b> · <span id="priceStatus" role="status" aria-live="polite">최신 단가 확인 중</span></div>
       </div>
-      <div class="partner-photo" role="img" aria-label="청인마루 마루 시공 공간">
-        <div class="partner-photo-caption">좋은 공간, 좋은 인연.<small>CHEONGIN MARU · 실제 시공 공간</small></div>
+      <div class="partner-photo" aria-label="청인마루 실제 시공 공간 화보">
+        <div class="project-tile project-tile-main"><img class="project-image project-image-main" src="images/hero-16.jpg" alt="따뜻한 자연광이 들어오는 주방과 다이닝 공간"></div>
+        <div class="project-tile project-tile-top"><img class="project-image project-image-top" src="images/hero-9.jpg" alt="나뭇결이 아름다운 원목 분위기의 시공 공간"></div>
+        <div class="project-tile project-tile-bottom"><img class="project-image project-image-bottom" src="images/hero-13.jpg" alt="밝은 마루와 자연광이 어우러진 거실"></div>
+        <div class="partner-photo-caption">CHEONGIN MARU · 실제 시공 공간</div>
       </div>
     </div>
     <div class="stat-bar">
@@ -1117,8 +1130,9 @@
   </a>
 
   <div class="search-bar">
+    <div class="search-tip"><strong>🔎 규격도 검색됩니다!</strong><span>가로·세로·두께, 기호나 띄어쓰기 상관없이</span><span class="search-example">예: 161 1205 · 161×1205 · 675*675 · 7.5T</span></div>
     <div class="search-wrap">
-      <input id="searchInput" type="text" placeholder="브랜드, 패턴, 모델명으로 검색 (띄어쓰기 무관)" oninput="onSearchInput()">
+      <input id="searchInput" type="text" placeholder="브랜드, 패턴, 모델명, 규격 검색" oninput="onSearchInput()">
     </div>
   </div>
 
@@ -1153,7 +1167,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b36';
+const BUILD_VERSION = 'b37';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1455,6 +1469,42 @@ function highlightWithIndex(indexObj, qFolded, qLen){
   return indexObj.raw.slice(0, s) + '<mark class="hl">' + indexObj.raw.slice(s, e + 1) + '</mark>' + indexObj.raw.slice(e + 1);
 }
 
+// Dimensions can be typed as 161 1205, 161x1205, 161×1205, 161*1205 or 7.5T.
+function normalizeSize(value){
+  return String(value || '').normalize('NFKC').toLowerCase()
+    .replace(/\(\s*\d+\s*(?:pcs|ea|장|매)\s*\)/gi, '')
+    .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, '')
+    .replace(/mm|㎜/gi, '')
+    .replace(/(\d)\s+(?=\d)/g, '$1x')
+    .replace(/[×✕✖*＊]/g, 'x')
+    .replace(/\s+/g, '');
+}
+function makeSizeQuery(raw){
+  const q = normalizeSize(raw);
+  return /^\d+(?:\.\d+)?t?(?:x\d+(?:\.\d+)?t?)*$/.test(q) ? q : '';
+}
+function matchesSize(spec, q){
+  if (!q) return false;
+  const value = normalizeSize(spec);
+  let at = value.indexOf(q);
+  while (at !== -1) {
+    const before = value.charAt(at-1);
+    const after = value.charAt(at+q.length);
+    if (!/[\d.]/.test(before) && !/[\d.]/.test(after)) return true;
+    at = value.indexOf(q, at+1);
+  }
+  return false;
+}
+function matchesPatternQuery(p, qFolded, sizeQuery){
+  return !qFolded || p.brandIndex.folded.includes(qFolded)
+    || p.nameIndex.folded.includes(qFolded)
+    || p.variants.some(v => v.models.some(m => m.searchIndex.folded.includes(qFolded)))
+    || (!!sizeQuery && p.variants.some(v => matchesSize(v.spec, sizeQuery)));
+}
+function highlightSize(spec, query){
+  return matchesSize(spec, query) ? '<mark class="hl">' + spec + '</mark>' : (spec || '');
+}
+
 function getDiscStatus(text, fontFlag){
   const t = String(text || '');
   if (t.includes('단종예정')) return 'planned';
@@ -1715,6 +1765,7 @@ function renderList(){
   const qObj = rawQ ? stripWithMap(rawQ) : null;
   const qFolded = qObj ? foldForSearch(qObj.stripped) : '';
   const qLen = qFolded.length;
+  const sizeQuery = makeSizeQuery(rawQ);
 
   const patterns = PROCESSED_PATTERNS;
   const brandSet = new Set();
@@ -1733,13 +1784,7 @@ function renderList(){
   patterns.forEach(p => {
     if (selectedBrand && p.brand !== selectedBrand) return;
 
-    let hit = !qFolded;
-    if (qFolded) {
-      hit = p.brandIndex.folded.includes(qFolded)
-        || p.nameIndex.folded.includes(qFolded)
-        || p.variants.some(v => v.models.some(m => m.searchIndex.folded.includes(qFolded)));
-    }
-    if (!hit) return;
+    if (!matchesPatternQuery(p, qFolded, sizeQuery)) return;
     (byBrand[p.brand] = byBrand[p.brand] || []).push(p);
   });
 
@@ -1759,20 +1804,21 @@ function renderList(){
       <div class="brand-group" style="--bc:${bc}">
         <div class="brand-title"><span class="dot"></span>${brandTitleHL}${CATALOGS[brand] ? `<button type="button" class="cat-btn" onclick="event.stopPropagation(); openCatalog('${brand.replace(/'/g,"\\'")}')">📷 카탈로그</button>` : ''}<span class="count">${items.length}개 패턴</span></div>
         <div class="cards-wrap">
-          ${items.map((p, i) => renderPatternCard(p, brand + '_' + i, qFolded, qLen)).join('')}
+          ${items.map((p, i) => renderPatternCard(p, brand + '_' + i, qFolded, qLen, sizeQuery)).join('')}
         </div>
       </div>`;
   }).join('');
 }
 
-function renderPatternCard(p, id, qFolded, qLen){
+function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
   const matchOnlyInModels = qFolded 
     && !p.brandIndex.folded.includes(qFolded) 
     && !p.nameIndex.folded.includes(qFolded)
     && p.variants.some(v => v.models.some(m => m.searchIndex.folded.includes(qFolded)));
 
-  const isOpen = qFolded ? matchOnlyInModels : !!openState[id];
   const isMulti = p.variants.length > 1;
+  const matchSize = !!sizeQuery && p.variants.some(v => matchesSize(v.spec, sizeQuery));
+  const isOpen = qFolded ? (matchOnlyInModels || (isMulti && matchSize)) : !!openState[id];
   const totalModels = p.variants.reduce((s, v) => s + v.models.filter(m => m.discStatus !== 'discontinued').length, 0);
   const isJangpan = String(p.brand).includes('장판');
   const unitLabel = isJangpan ? '/ 평 (부가세 별도)' : '/ BOX (부가세 별도)';
@@ -1794,7 +1840,7 @@ function renderPatternCard(p, id, qFolded, qLen){
   const firstSpec = p.variants[0].spec;
   const firstFactor = fmtFactor(p.variants[0].factor);
   const specLine = !isMulti
-    ? `${firstSpec ? `<span>${firstSpec}</span>` : ''}${(!isJangpan && firstFactor) ? `<span class="box-chip">1BOX = ${firstFactor}㎡</span>` : ''}<span>· 색상 ${totalModels}종</span>`
+    ? `${firstSpec ? `<span>${highlightSize(firstSpec, sizeQuery)}</span>` : ''}${(!isJangpan && firstFactor) ? `<span class="box-chip">1BOX = ${firstFactor}㎡</span>` : ''}<span>· 색상 ${totalModels}종</span>`
     : `<span>색상 ${totalModels}종 · 규격은 펼쳐서 확인</span>`;
 
   const highlightedName = qFolded ? highlightWithIndex(p.nameIndex, qFolded, qLen) : p.name;
@@ -1826,7 +1872,7 @@ function renderPatternCard(p, id, qFolded, qLen){
             return `
             <div class="variant-block">
               <div class="variant-head">
-                <span class="spec-txt">${v.spec || ''} ${(!isJangpan && factorTxt) ? `<span class="box-chip">1BOX = ${factorTxt}㎡</span>` : ''}</span>
+                <span class="spec-txt">${highlightSize(v.spec, sizeQuery)} ${(!isJangpan && factorTxt) ? `<span class="box-chip">1BOX = ${factorTxt}㎡</span>` : ''}</span>
                 <span class="vprice">${(v.firm_price||0).toLocaleString()}원</span>
               </div>
               ${chipsHTML}
@@ -1877,16 +1923,12 @@ function getPrintByBrand(){
   const qObj = rawQ ? stripWithMap(rawQ) : null;
   const qFolded = qObj ? foldForSearch(qObj.stripped) : '';
 
+  const sizeQuery = makeSizeQuery(rawQ);
+
   const byBrand = {};
   PROCESSED_PATTERNS.forEach(p => {
     if (selectedBrand && p.brand !== selectedBrand) return;
-    let hit = !qFolded;
-    if (qFolded) {
-      hit = p.brandIndex.folded.includes(qFolded)
-        || p.nameIndex.folded.includes(qFolded)
-        || p.variants.some(v => v.models.some(m => m.searchIndex.folded.includes(qFolded)));
-    }
-    if (!hit) return;
+    if (!matchesPatternQuery(p, qFolded, sizeQuery)) return;
     (byBrand[p.brand] = byBrand[p.brand] || []).push(p);
   });
   return byBrand;

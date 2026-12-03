@@ -745,7 +745,7 @@
     .model-chip.chip-disc{color:#887f78;background:#f2efed;border-color:#ddd5ce}
     .model-chip.chip-planned{color:#925615;background:#fff2dd;border-color:#e9cc9a;font-weight:650}
     .variant-head{color:#425447;font-weight:650}
-    .new-badge{background:#377c51;font-weight:650}
+    .new-badge{background:#c43f2d;color:#fff;font-weight:850}
     .help-link{margin:22px 0 0;color:#6d796f}
     .empty{color:#69736a}
     .retry-btn,.catalog-link-btn{background:var(--accent);color:#fff;border-radius:8px;font-weight:650}
@@ -876,7 +876,13 @@
     .model-chip.has-photo:hover{background:#dbefdc;border-color:#477b58}
     .model-chip.has-photo .photo-arrow{margin-left:4px;color:#285b98;font-weight:850;font-size:11px}
     .product-pattern-links{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .catalog-head .catalog-close{width:auto;height:auto;min-height:32px;padding:7px 10px;border-radius:7px;background:#24543a;color:#fff;font-size:11px;white-space:nowrap}
+    .catalog-head #catalogTitle{min-width:0;overflow-wrap:anywhere}
     .product-link-list{display:flex;flex-direction:column;gap:8px}
+    .product-preview-photo{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;background:#f5f4ef;border-radius:8px}
+    .product-preview-caption{color:#57675e;font-size:11px;text-align:center;line-height:1.5}
+    .product-preview-error{color:#74421d;font-size:12px;padding:10px;text-align:center}
+    .product-link-list .product-external-link{font-size:12px;font-weight:700}
     .product-link-list a{display:block;padding:11px;border:1px solid #d3e2d1;border-radius:8px;background:#f4f8f1;color:#24543a;font-weight:800;text-decoration:none}
     .model-chip.chip-disc{color:#877a72}
     .model-chip.chip-planned{color:#925615}
@@ -1188,10 +1194,10 @@
     .hero-contact-line a:focus-visible{outline:2px solid #fff;outline-offset:3px}
     .request-variant-btn{
       margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
-      background:#e5efe4;color:#25543b;border:1px solid #bcd1bd;border-radius:7px;
-      font:inherit;font-weight:800;font-size:12px;cursor:pointer;
+      background:#a84424;color:#fff;border:1px solid #a84424;border-radius:7px;
+      font:inherit;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 2px 6px #a8442424;
     }
-    .request-variant-btn:hover{background:#d8e8d5}
+    .request-variant-btn:hover{background:#8e351a}
     #installDialog{
       border:1px solid #dbe2d8;border-radius:16px;padding:0;color:#202c24;background:#fffdf9;
       position:fixed;inset:0;margin:auto;z-index:300;width:min(640px,calc(100% - 24px));max-width:640px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
@@ -1559,7 +1565,7 @@
   <div class="catalog-box">
     <div class="catalog-head">
       <span id="catalogTitle">카탈로그</span>
-      <button type="button" class="catalog-close" onclick="closeCatalog()">✕</button>
+      <button type="button" class="catalog-close" onclick="closeCatalog()">← 단가표로 돌아가기</button>
     </div>
     <div class="catalog-body" id="catalogBody"></div>
   </div>
@@ -2861,12 +2867,40 @@ installField('installDemolition').addEventListener('change',syncInstallDemolitio
 installField('installOldFloor').addEventListener('change',syncInstallDemolition);
 
 
+// Official Dongwha product images from each public product page's image metadata.
+// Use images only, not the external page scripts that may ask for location.
+const DONGWHA_PRODUCT_IMAGES = {
+  "2918": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/74b11b85-1ac9-44f2-bd43-540d98d4dffa-1.%EB%B3%B4%ED%83%80%EB%8B%88%20%ED%99%94%EC%9D%B4%ED%8A%B8.jpg",
+  "2919": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/3487ebde-3f21-45b4-826e-b385cb627c77-2.%EB%B3%B4%ED%83%80%EB%8B%88%20%EB%9D%BC%EC%9D%B4%ED%8A%B8.jpg",
+  "2920": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b906a1d7-6b81-4368-800f-2fffa43239fc-3.%EB%B3%B4%ED%83%80%EB%8B%88%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2921": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/9d3bc0db-1f48-48a3-8c86-85b209d246c5-4.%EB%B3%B4%ED%83%80%EB%8B%88%20%EC%97%A0%EB%B2%84.png",
+  "2922": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/aae5111c-7cce-45d3-92ba-631958fbbc64-5.%EB%85%B8%EB%A5%B4%EB%94%95%20%ED%99%94%EC%9D%B4%ED%8A%B8.jpg",
+  "2923": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/fe84b56e-00c0-4666-9ab2-96f52c81484c-6.%EB%AA%A8%EB%82%98%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2924": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/a511ae02-aee9-4910-a5f0-d2d16c73257c-7%EB%AA%A8%EB%82%98%20%EC%97%A0%EB%B2%84.jpg",
+  "2925": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ebe2c943-a4f1-4449-ad95-8099050184b0-8.%EB%A3%A8%EB%AF%B8%EB%82%98%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2926": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/9d75f858-a1c9-4334-84b7-51c8413827ec-9.%EB%A3%A8%EB%AF%B8%EB%82%98%20%EB%B8%8C%EB%9D%BC%EC%9A%B4.jpg",
+  "2100": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/33cd9b84-bb75-4120-a0aa-2e18fa123c5b-img_TERA-VANILLA_JE5001.jpg",
+  "2108": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/735a0a65-cd16-4667-b323-bea42c399564-img_TERA-HONEY_JE5002.jpg",
+  "2105": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/518ce7eb-ce7f-4cd5-afe0-5397406ac1ea-img_TERA-CARAMEL_JE5003.jpg",
+  "2102": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2edeb749-a662-418b-99eb-63f83f5b2807-img_TERA-ALMOND_JE5004.jpg",
+  "2103": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/77362fe2-f8d3-4024-92c0-891ab8440178-img_TERA-OFF-WHITE_JE5008.jpg",
+  "2107": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/498df70c-763c-4989-a69e-94402631634a-img_TERA-PEACH_JE5009.jpg",
+  "2101": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c5a2be63-4389-4b0e-8f62-30128cbf9431-img_TERA-BLACK-BEAN_JE5010.jpg"
+};
 let productLinkChoices=[];
-function safeProductAttr(value){return String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function productPreviewUrl(url){
+  try{
+    const u=new URL(url);
+    if (u.hostname==='www.greendongwha.com'||u.hostname==='greendongwha.com'){
+      const m=u.pathname.match(/^\/product\/detail\/(\d+)\/?$/);
+      if(m&&DONGWHA_PRODUCT_IMAGES[m[1]])return DONGWHA_PRODUCT_IMAGES[m[1]];
+    }
+    if(/\.(?:jpg|jpeg|png|webp|gif|avif)$/i.test(u.pathname))return safeProductUrl(url);
+  }catch(e){}
+  return '';
+}
 function renderProductLinkChip(label, title, links, classes=''){
   if(!links)return '<span class="model-chip'+classes+'">'+label+'</span>';
-  if(links.photo.length===1&&!links.project.length)
-    return '<a class="model-chip has-photo'+classes+'" href="'+safeProductAttr(links.photo[0])+'" target="_self" referrerpolicy="no-referrer">'+label+'<span class="photo-arrow" aria-label="제품 사진 보기">↗</span></a>';
   const index=productLinkChoices.push({title,links})-1;
   return '<button type="button" class="model-chip has-photo'+classes+'" data-product-link="'+index+'">'+label+'<span class="photo-arrow" aria-label="제품 사진 및 시공사례 보기">↗</span></button>';
 }
@@ -2875,11 +2909,39 @@ function openProductLinks(index){
   if(!choice)return;
   document.getElementById('catalogTitle').textContent=choice.title;
   const list=document.createElement('div');list.className='product-link-list';
-  for(const [type,label] of [['photo','제품·색상 보기'],['project','실제 시공사례']]){
+  const previews=new Set();
+  choice.links.photo.forEach(url=>{
+    const imageUrl=productPreviewUrl(url);
+    if(!imageUrl||previews.has(imageUrl))return;
+    previews.add(imageUrl);
+    const img=document.createElement('img');
+    img.className='product-preview-photo';
+    img.alt=choice.title+' 제품 사진';
+    img.referrerPolicy='no-referrer';
+    img.decoding='async';
+    img.addEventListener('error',()=>{
+      const error=document.createElement('p');error.className='product-preview-error';
+      error.textContent='제품 사진을 불러오지 못했습니다. 아래 제조사 링크에서 확인할 수 있습니다.';
+      img.replaceWith(error);
+    },{once:true});
+    img.src=imageUrl;list.append(img);
+  });
+  if(previews.size){
+    const caption=document.createElement('p');caption.className='product-preview-caption';
+    caption.textContent='제조사 공식 제품 이미지 · 화면에 따라 실제 색상과 차이가 있을 수 있습니다.';
+    list.append(caption);
+  }
+  for(const [type,label] of [['photo','제조사 상세정보'],['project','실제 시공사례']]){
     choice.links[type].forEach((url,i)=>{
       const link=document.createElement('a');link.href=url;link.target='_self';link.referrerPolicy='no-referrer';
-      link.textContent=label+(choice.links[type].length>1?' '+(i+1):'')+' ↗';list.append(link);
+      link.className='product-external-link';
+      link.textContent=(type==='photo'&&productPreviewUrl(url)===url?'이미지 원본 보기':label)+(choice.links[type].length>1?' '+(i+1):'')+' ↗';list.append(link);
     });
+  }
+  if(list.querySelector('a')){
+    const hint=document.createElement('p');hint.className='product-preview-caption';
+    hint.textContent='외부 페이지를 열었다면 브라우저 뒤로 가기로 단가표에 복귀할 수 있습니다.';
+    list.append(hint);
   }
   document.getElementById('catalogBody').replaceChildren(list);
   document.getElementById('catalogModal').classList.add('open');

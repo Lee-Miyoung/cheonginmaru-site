@@ -3007,8 +3007,8 @@ function readProductReturn(){
   }catch(e){}
   return null;
 }
-function restoreProductReturn(state){
-  try{sessionStorage.removeItem(productReturnStorageKey());}catch(e){}
+function restoreProductReturn(state,consume=true){
+  if(consume)try{sessionStorage.removeItem(productReturnStorageKey());}catch(e){}
   const card=[...document.querySelectorAll('.pattern-card')].find(el=>el.dataset.productKey===state.cardKey);
   if(!card)return;
   document.getElementById('catalogModal').classList.remove('open');
@@ -3590,7 +3590,7 @@ document.addEventListener('visibilitychange', refreshOnReturn);
 window.addEventListener('pageshow', (e) => {
   if(e.persisted){
     const state=readProductReturn();
-    if(state&&document.querySelector('.pattern-card'))restoreProductReturn(state);
+    if(state&&document.querySelector('.pattern-card'))restoreProductReturn(state,false);
     refreshOnReturn();
   }
 });

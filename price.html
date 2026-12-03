@@ -1579,7 +1579,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b72';
+const BUILD_VERSION = 'b73';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1953,12 +1953,17 @@ function productLinkIndex(rows){
     const model=row.model??row['모델']??'';
     if(!brand||!pattern)return;
     const key=productLinkKey(brand,pattern,model);
-    const links=index.get(key)||{photo:[],project:[]};
+    const links=index.get(key)||{photo:[],project:[],previewKeys:{}};
     for(const type of ['photo','project']){
       const raw=row[type]??row[type==='photo'?'제품사진링크':'시공사례링크'];
       const values=Array.isArray(raw)?raw:String(raw??'').split(/\r?\n/);
       values.map(safeProductUrl).filter(Boolean).forEach(url=>{if(!links[type].includes(url))links[type].push(url);});
     }
+    if(Array.isArray(row.previewKeys))row.previewKeys.forEach(item=>{
+      const url=safeProductUrl(item?.url);
+      const previewKey=String(item?.key||'');
+      if(url&&/^[a-f0-9]{64}$/.test(previewKey)&&(links.photo.includes(url)||links.project.includes(url)))links.previewKeys[url]=previewKey;
+    });
     if(links.photo.length||links.project.length)index.set(key,links);
   });
   return index;
@@ -1980,7 +1985,7 @@ function modelProductLinks(index, row, model){
   const registered=index.get(productLinkKey(row.brand,row.name,model));
   if(registered?.photo.length)return registered;
   const fallback=verifiedJinTeraLink(row.brand,row.name,model);
-  return fallback?{photo:[fallback],project:registered?.project||[]}:registered||null;
+  return fallback?{photo:[fallback],project:registered?.project||[],previewKeys:registered?.previewKeys||{}}:registered||null;
 }
 function groupData(data, productLinks){
   const linkIndex=productLinkIndex(productLinks);
@@ -2933,20 +2938,24 @@ function productPreviewUrl(url){
   return '';
 }
 const productPhotoRequests=new Map();
-function resolveProductPreview(url){
+const resolvedProductPhotos=new Map();
+function resolveProductPreview(url, previewKey){
+  if(resolvedProductPhotos.has(url))return Promise.resolve(resolvedProductPhotos.get(url));
   const id=dongwhaProductId(url);
-  if(!id)return Promise.resolve('');
-  if(DONGWHA_PRODUCT_IMAGES[id])return Promise.resolve(DONGWHA_PRODUCT_IMAGES[id]);
-  if(productPhotoRequests.has(id))return productPhotoRequests.get(id);
-  const request=fetchWithTimeout(FEED_URL+'?t='+encodeURIComponent(PAGE_TOKEN)+'&productPhoto='+encodeURIComponent(id),12000)
+  const key=String(previewKey||'');
+  // The generic server only resolves a key issued for a link in the product sheet.
+  const param=/^[a-f0-9]{64}$/.test(key)?'productPreview='+encodeURIComponent(key):id?'productPhoto='+encodeURIComponent(id):'';
+  if(!param)return Promise.resolve('');
+  if(productPhotoRequests.has(url))return productPhotoRequests.get(url);
+  const request=fetchWithTimeout(FEED_URL+'?t='+encodeURIComponent(PAGE_TOKEN)+'&'+param,12000)
     .then(r=>{if(!r.ok)throw new Error('image query');return r.json()})
     .then(data=>{
       const image=safeProductUrl(data?.image);
-      if(!image||!/^https:\/\/dwe-on-greendongwha\.s3\.ap-northeast-2\.amazonaws\.com\/greendongwha\/resources\/itemMaster\//i.test(image))return '';
-      DONGWHA_PRODUCT_IMAGES[id]=image;
+      if(!image||!image.startsWith('https://'))return '';
+      resolvedProductPhotos.set(url,image);
       return image;
-    }).catch(()=>'').finally(()=>productPhotoRequests.delete(id));
-  productPhotoRequests.set(id,request);
+    }).catch(()=>'').finally(()=>productPhotoRequests.delete(url));
+  productPhotoRequests.set(url,request);
   return request;
 }
 function renderProductLinkChip(label, title, links, classes=''){
@@ -2962,7 +2971,7 @@ function openProductLinks(index){
   const previews=new Set();
   const imageArea=document.createElement('div');imageArea.className='product-photo-area';
   const caption=document.createElement('p');caption.className='product-preview-caption';
-  caption.textContent='제조사 공식 제품 이미지 · 화면에 따라 실제 색상과 차이가 있을 수 있습니다.';
+  caption.textContent='등록된 링크의 대표 이미지 · 제품 및 실제 색상은 상세정보를 확인해 주세요.';
   caption.hidden=true;
   function appendImage(imageUrl,placeholder){
     if(previews.has(imageUrl)){placeholder?.remove();return;}
@@ -2981,20 +2990,20 @@ function openProductLinks(index){
     if(placeholder)placeholder.replaceWith(img);else imageArea.append(img);
     caption.hidden=false;
   }
-  choice.links.photo.forEach(url=>{
-    const imageUrl=productPreviewUrl(url);
+  [...new Set([...choice.links.photo,...choice.links.project])].forEach(url=>{
+    const imageUrl=productPreviewUrl(url)||resolvedProductPhotos.get(url);
     if(imageUrl){appendImage(imageUrl);return;}
-    if(!dongwhaProductId(url))return;
+    if(!choice.links.previewKeys?.[url]&&!dongwhaProductId(url))return;
     const pending=document.createElement('p');
     pending.className='product-preview-loading';
     pending.textContent='제품 사진을 불러오는 중입니다…';
     imageArea.append(pending);
-    resolveProductPreview(url).then(image=>{
+    resolveProductPreview(url,choice.links.previewKeys?.[url]).then(image=>{
       if(!pending.isConnected)return;
       if(image)appendImage(image,pending);
       else{
         pending.className='product-preview-error';
-        pending.textContent='사진을 자동으로 찾지 못했습니다. 아래 제조사 상세정보에서 확인해 주세요.';
+        pending.textContent='대표 이미지를 제공하지 않는 링크입니다. 아래 원본 링크에서 확인할 수 있습니다.';
       }
     });
   });

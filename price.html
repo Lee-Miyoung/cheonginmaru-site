@@ -896,6 +896,10 @@
     .catalog-head #catalogTitle{min-width:0;overflow-wrap:anywhere}
     .product-link-list{display:flex;flex-direction:column;gap:8px}
     .product-preview-photo{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;background:#f5f4ef;border-radius:8px}
+    .product-preview-photo[hidden],.product-preview-caption[hidden]{display:none!important}
+    .product-photo-slot{position:relative;min-width:0;margin-bottom:8px}
+    .product-photo-slot .product-preview-loading{min-height:150px;display:grid;place-items:center;line-height:1.55}
+    .product-photo-slot .product-preview-loading[hidden]{display:none!important}
     .product-preview-caption{color:#57675e;font-size:11px;text-align:center;line-height:1.5}
     .product-preview-error{color:#74421d;font-size:12px;padding:10px;text-align:center}
     .product-preview-loading{padding:22px 8px;color:#425a47;text-align:center;font-size:13px;font-weight:700;background:#f4f8f1;border-radius:8px}
@@ -1604,7 +1608,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b77';
+const BUILD_VERSION = 'b78';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2952,7 +2956,13 @@ const DONGWHA_PRODUCT_IMAGES = {
   "2102": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2edeb749-a662-418b-99eb-63f83f5b2807-img_TERA-ALMOND_JE5004.jpg",
   "2103": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/77362fe2-f8d3-4024-92c0-891ab8440178-img_TERA-OFF-WHITE_JE5008.jpg",
   "2107": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/498df70c-763c-4989-a69e-94402631634a-img_TERA-PEACH_JE5009.jpg",
-  "2101": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c5a2be63-4389-4b0e-8f62-30128cbf9431-img_TERA-BLACK-BEAN_JE5010.jpg"
+  "2101": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c5a2be63-4389-4b0e-8f62-30128cbf9431-img_TERA-BLACK-BEAN_JE5010.jpg",
+  "2628": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/132bb547-0e6b-473f-9a12-c3bb7a3602c0-mian_JINTERAMAX_maxwhite.jpg",
+  "2629": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b9848cf0-c208-4f5d-8d11-14f72623ff99-mian_JINTERAMAX_maxbeige.jpg",
+  "2630": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/98c39420-4f73-4300-a4e1-15ed3fc98de0-mian_JINTERAMAX_maxnatural.jpg",
+  "2631": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/33661a42-367a-4403-858f-83e1dedbf4c2-mian_JINTERAMAX_maxorigin.jpg",
+  "2632": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/729e34c5-4858-4e18-99f3-1392f185b11a-%EC%A7%84%ED%85%8C%EB%9D%BC%EB%A7%A5%EC%8A%A4%20%EC%8B%9C%EA%B3%B5%EC%BB%B7_%EB%A7%A5%EC%8A%A4%20%ED%81%B4%EB%A0%88%EC%9D%B4%20%ED%95%A9%EC%84%B1.jpg",
+  "2633": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/8f95b59a-4865-4252-b1f9-3ffdd86f4660-mian_JINTERAMAX_maxbrown_02.jpg"
 };
 let productLinkChoices=[];
 function dongwhaProductId(url){
@@ -3041,22 +3051,37 @@ function openProductLinks(index, originCardKey=''){
   function appendImage(imageUrl,placeholder){
     if(previews.has(imageUrl)){placeholder?.remove();return;}
     previews.add(imageUrl);
+    const slot=document.createElement('div');slot.className='product-photo-slot';
+    const status=document.createElement('p');status.className='product-preview-loading';
+    status.textContent='제품 사진을 불러오는 중입니다…';
     const img=document.createElement('img');
     img.className='product-preview-photo';
     img.alt=choice.title+' 제품 사진';
     img.referrerPolicy='no-referrer';
-    img.decoding='async';
-    img.addEventListener('error',()=>{
-      const error=document.createElement('p');error.className='product-preview-error';
-      error.textContent='제품 사진을 불러오지 못했습니다. 아래 제조사 링크에서 확인할 수 있습니다.';
-      img.replaceWith(error);
-    },{once:true});
+    img.decoding='async';img.hidden=true;
+    slot.append(status,img);
+    if(placeholder)placeholder.replaceWith(slot);else imageArea.append(slot);
+    let completed=false;
+    const delay=setTimeout(()=>{
+      if(!completed&&slot.isConnected)status.textContent='제조사 사진을 불러오는 데 시간이 걸리고 있습니다. 잠시만 기다려 주세요.';
+    },7000);
+    const loaded=()=>{
+      if(completed)return;completed=true;clearTimeout(delay);
+      status.hidden=true;img.hidden=false;caption.hidden=false;
+    };
+    const failed=()=>{
+      if(completed)return;completed=true;clearTimeout(delay);
+      status.className='product-preview-error';
+      status.textContent='제품 사진을 불러오지 못했습니다. 아래 상세정보에서 확인할 수 있습니다.';
+      img.remove();
+    };
+    img.addEventListener('load',loaded,{once:true});
+    img.addEventListener('error',failed,{once:true});
     img.src=imageUrl;
-    if(placeholder)placeholder.replaceWith(img);else imageArea.append(img);
-    caption.hidden=false;
+    if(img.complete){if(img.naturalWidth)loaded();else if(img.currentSrc)failed();}
   }
   [...new Set([...choice.links.photo,...choice.links.project])].forEach(url=>{
-    const imageUrl=choice.links.previewImages?.[url]||productPreviewUrl(url)||resolvedProductPhotos.get(url);
+    const imageUrl=productPreviewUrl(url)||choice.links.previewImages?.[url]||resolvedProductPhotos.get(url);
     if(imageUrl){appendImage(imageUrl);return;}
     if(!choice.links.previewKeys?.[url]&&!dongwhaProductId(url))return;
     const pending=document.createElement('p');
@@ -3255,7 +3280,7 @@ function warmPatternPhotos(card){
     const choice=productLinkChoices[Number(button.dataset.productLink)];
     if(!choice)return;
     choice.links.photo.forEach(url=>{
-      const image=choice.links.previewImages?.[url]||productPreviewUrl(url)||resolvedProductPhotos.get(url);
+      const image=productPreviewUrl(url)||choice.links.previewImages?.[url]||resolvedProductPhotos.get(url);
       if(image&&!warmedProductImages.has(image)&&!urls.includes(image))urls.push(image);
     });
   });
@@ -3268,7 +3293,7 @@ function warmPatternPhotos(card){
     const img=new Image();img.referrerPolicy='no-referrer';img.decoding='async';
     warmedProductImages.set(url,img);img.onload=img.onerror=()=>setTimeout(loadNext,50);img.src=url;
   };
-  setTimeout(loadNext,100);
+  setTimeout(()=>{loadNext();loadNext();},60);
 }
 
 /* 브랜드 카탈로그 팝업 */

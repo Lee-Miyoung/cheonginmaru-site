@@ -1262,6 +1262,9 @@
     .install-personal{background:#2b5d40;color:#fff;border:1px solid #2b5d40}
     .install-kakao:disabled,.install-personal:disabled,.install-copy:disabled{opacity:.6;cursor:wait}
     .install-copy{background:white;border:1px solid #cfd8cc;color:#30553b;padding:6px 9px;border-radius:6px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+    .install-catalog-status{grid-column:1/-1;margin:0;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.5;white-space:pre-line;background:#fff4de;color:#6e4717}
+    .install-catalog-status[data-error="true"]{background:#fff0ee;color:#a52c24;font-weight:700}
+    .install-field input[aria-invalid="true"]{border-color:#c0392b}
     .install-status{font-size:12px;color:#315e40;font-weight:650;line-height:1.6;margin:7px 0 0;min-height:0}
     .install-followup{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:9px;flex-wrap:wrap}
     .install-followup a{font-size:12px;color:#285b98;text-decoration:underline;font-weight:700}
@@ -1473,6 +1476,7 @@
           <div id="installModelOptions" class="install-combo-panel" role="listbox" aria-label="제품 모델 / 색상 선택 목록" hidden></div>
         </div>
       </div>
+      <p id="installCatalogStatus" class="install-catalog-status" role="status" aria-live="polite" hidden></p>
       <div class="install-section">03 · 면적 및 일정</div>
       <div class="install-field">
         <label for="installArea">시공 면적 (평)</label>
@@ -1480,7 +1484,7 @@
       </div>
       <div class="install-field">
         <label for="installAreaSqm">헤베 (㎡) <span class="optional">자동 변환</span></label>
-        <div class="install-unit-input"><input id="installAreaSqm" type="number" min="0.01" max="320000" step="any" inputmode="decimal" placeholder="예: 102.4"><span>㎡</span></div>
+        <div class="install-unit-input"><input id="installAreaSqm" type="number" min="0.032" max="320000" step="any" inputmode="decimal" placeholder="예: 102.4"><span>㎡</span></div>
       </div>
       <div class="install-field full install-area-note">마루 시공 견적 기준 <b>3.2㎡ = 1평</b> · 어느 칸에 입력해도 자동 계산됩니다. (법정 면적 환산과 다름)</div>
       <div class="install-field full">
@@ -1533,7 +1537,7 @@
       <summary>카카오톡으로 보낼 의뢰 내용 미리보기</summary>
       <textarea id="installPreview" class="install-preview" rows="7" readonly aria-label="시공 의뢰 문구"></textarea>
     </details>
-    <p class="install-privacy">담당자명·연락처는 저장 버튼을 누른 경우에만 이 기기에 보관합니다. 작성 중인 의뢰는 카카오톡에서 돌아올 수 있도록 이 기기에 최대 2시간 임시 보관합니다. 채널 상담은 내용을 붙여넣어 전송하고, 담당자 카톡은 공유 메뉴에서 카카오톡과 담당자를 선택해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
+    <p class="install-privacy">담당자명·연락처의 다음 의뢰 자동 입력은 저장 버튼을 누른 경우에만 적용됩니다. 작성 중인 의뢰(담당자 정보 포함)는 카카오톡에서 돌아올 수 있도록 이 기기에 임시 보관되며 최대 2시간 이내에 다시 불러올 수 있습니다. 채널 상담은 내용을 붙여넣어 전송하고, 담당자 카톡은 공유 메뉴에서 카카오톡과 담당자를 선택해 주세요. 시공 일정은 담당자 확인 후 확정됩니다.</p>
     <div class="install-footer">
       <div class="install-actions">
         <button type="submit" class="install-kakao" id="installSend"><b>카카오채널 상담</b><small>내용 복사 후 채널 열기</small></button>
@@ -1568,7 +1572,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b68';
+const BUILD_VERSION = 'b69';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1636,6 +1640,7 @@ let PROCESSED_PATTERNS = [];
 let dataFetchPromise = null;
 
 let lastPriceCheck = 0;
+let installCatalogRefreshFailed = false;
 let accessGranted = false;
 const PRICE_REFRESH_MS = 120000;
 
@@ -1684,11 +1689,13 @@ function requestLatestPrices(){
       NOTICES = json.notices || { info: [], urgentList: [] };
       CATALOGS = json.catalogs || {};
       PROCESSED_PATTERNS = patterns;
+      installCatalogRefreshFailed=false;
       updateCheckedTime();
       try{refreshOpenInstallCatalog();}catch(e){console.warn('의뢰 목록 갱신 실패',e);}
       return json;
     })
     .catch(err => {
+      installCatalogRefreshFailed=true;
       setPriceStatus(lastPriceCheck ? '최신 확인 실패 · 이전 단가 (참고용)' : '최신 단가 확인 실패');
       throw err;
     })
@@ -1912,7 +1919,7 @@ function highlightSize(spec, query){
 
 function getDiscStatus(text, fontFlag){
   const t = String(text || '');
-  if (t.includes('단종예정')) return 'planned';
+  if (/단종\s*\(?\s*예정/.test(t)) return 'planned';
   if (fontFlag || t.includes('단종')) return 'discontinued';
   return 'none';
 }
@@ -2251,6 +2258,98 @@ function selectablePatterns(){
 const installPickerOptions = {};
 const installPickerFilters = {};
 const installPickerPrevious = {};
+// Remember catalogue-confirmed field combinations, not just their display text.
+// This survives feed refreshes and restoration of the same draft.
+let installCatalogKnown = new Set();
+let installLegacyUnverified = {};
+let installCatalogRowsSource = null;
+let installCatalogRows = [];
+function installCatalogKey(name,value){
+  const text=String(value??'').normalize('NFKC').trim();
+  if(!text||text==='미정')return text;
+  if(name==='Spec')return normalizeSize(text);
+  if(name==='Brand')return text.toLowerCase();
+  return text.replace(/\s*\(?\bnew\b\)?/gi,'')
+    .replace(/\s*[-–—·:|]?\s*[\[(]?\s*단종.*$/,'')
+    .trim().toLowerCase();
+}
+function installCatalogValues(){
+  return INSTALL_PICKERS.map(name=>installCatalogKey(name,installPickerValue(name)));
+}
+function installSelectionKey(name,values=installCatalogValues()){
+  return JSON.stringify(values.slice(0,INSTALL_PICKERS.indexOf(name)+1));
+}
+function getInstallValidationRows(){
+  if(installCatalogRowsSource===RAW_DATA)return installCatalogRows;
+  installCatalogRowsSource=RAW_DATA;
+  installCatalogRows=RAW_DATA.map(row=>{
+    const lineStatus=getDiscStatus(row.name,row.name_discontinued);
+    const modelStatus=getDiscStatus(row.model,row.discontinued);
+    const status=lineStatus==='discontinued'||modelStatus==='discontinued'?'discontinued'
+      :lineStatus==='planned'||modelStatus==='planned'?'planned':'none';
+    const values=[row.brand,row.name,String(row.spec||'').trim()||INSTALL_NO_SPEC,String(row.model||'').trim()||INSTALL_NO_MODEL];
+    return {values:values.map((value,i)=>installCatalogKey(INSTALL_PICKERS[i],value)),status};
+  });
+  return installCatalogRows;
+}
+function rememberInstallCatalog(key){
+  if(installCatalogKnown.has(key))return;
+  installCatalogKnown.add(key);
+  if(installCatalogKnown.size>160)installCatalogKnown.delete(installCatalogKnown.values().next().value);
+}
+function inspectInstallCatalog(){
+  const values=installCatalogValues(), errors={}, direct=[], planned=[];
+  const rows=getInstallValidationRows();
+  const concrete=v=>!!v&&v!=='미정';
+  const matches=(row,limit)=>values.slice(0,limit+1).every((value,i)=>!concrete(value)||row.values[i]===value);
+  for(let i=0;i<INSTALL_PICKERS.length;i++){
+    const name=INSTALL_PICKERS[i],value=values[i],key=installSelectionKey(name,values);
+    if(!concrete(value))continue;
+    const legacy=installLegacyUnverified[name]===key;
+    if(!lastPriceCheck){
+      if(installCatalogKnown.has(key)||legacy)errors[name]='최신 제품 목록을 확인한 뒤 다시 선택해 주세요.';
+      else direct.push(installPickerLabels[name]);
+      continue;
+    }
+    const candidates=rows.filter(row=>matches(row,i));
+    const available=candidates.filter(row=>row.status!=='discontinued');
+    if(available.length){
+      rememberInstallCatalog(key);
+      if(legacy)delete installLegacyUnverified[name];
+      if(available.every(row=>row.status==='planned'))planned.push(installPickerLabels[name]);
+    }else if(candidates.length){
+      errors[name]='단종된 제품입니다. 다른 항목을 선택하거나 미정으로 변경해 주세요.';
+    }else if(installCatalogKnown.has(key)){
+      errors[name]='최신 목록에서 제외된 제품입니다. 다시 선택하거나 미정으로 변경해 주세요.';
+    }else if(name==='Model'&&concrete(values[0])&&concrete(values[1])&&concrete(values[2])
+      &&rows.some(row=>row.values[0]===values[0]&&row.values[1]===values[1]&&row.values[3]===value)){
+      errors[name]='선택한 규격과 모델이 일치하지 않습니다. 규격 또는 모델을 다시 선택해 주세요.';
+    }else if(legacy){
+      errors[name]='이전 의뢰의 제품입니다. 목록에서 다시 선택하거나 직접 다시 입력해 주세요.';
+    }else{
+      direct.push(installPickerLabels[name]);
+    }
+  }
+  const notes=[];
+  if(direct.length)notes.push('직접 입력: '+direct.join(', ')+' · 제품 확인 필요');
+  if(planned.length)notes.push('단종 예정 · 재고 및 시공 가능 여부 확인 필요');
+  if(!lastPriceCheck&&values.some(concrete))notes.push('최신 제품 목록 미확인');
+  else if(installCatalogRefreshFailed&&values.some(concrete))notes.push('최신 목록 확인 실패 · 마지막 확인 기준');
+  return {errors,notes};
+}
+function showInstallCatalogState(state){
+  const messages=Object.entries(state.errors).map(([name,msg])=>installPickerLabels[name]+': '+msg);
+  INSTALL_PICKERS.forEach(name=>{
+    const input=installField('install'+name),error=state.errors[name]||'';
+    input.setCustomValidity(error);
+    input.setAttribute('aria-invalid',error?'true':'false');
+  });
+  const status=installField('installCatalogStatus');
+  status.hidden=!messages.length&&!state.notes.length;
+  status.setAttribute('data-error',messages.length?'true':'false');
+  status.textContent=[...messages,...state.notes].join('\n');
+  return messages;
+}
 const installPickerLabels = {Brand:'브랜드',Pattern:'패턴 / 제품명',Spec:'규격',Model:'제품 모델 / 색상'};
 function installPickerValue(name){
   return installValue('install' + name);
@@ -2336,8 +2435,9 @@ function getInstallCatalogOptions(name){
   const variants=p?availableVariants(p):[];
   if(name==='Spec')return variants.map(v=>String(v.spec||'').trim()||INSTALL_NO_SPEC);
   const spec=installPickerValue('Spec');
-  const matching=variants.filter(v=>(String(v.spec||'').trim()||INSTALL_NO_SPEC)===spec);
-  return (matching.length?matching:variants).flatMap(v=>v.models.length
+  const matching=variants.filter(v=>installCatalogKey('Spec',String(v.spec||'').trim()||INSTALL_NO_SPEC)===installCatalogKey('Spec',spec));
+  const knownSpec=p?.variants.some(v=>installCatalogKey('Spec',String(v.spec||'').trim()||INSTALL_NO_SPEC)===installCatalogKey('Spec',spec));
+  return (knownSpec?matching:variants).flatMap(v=>v.models.length
     ?v.models.filter(m=>m.discStatus!=='discontinued').map(m=>m.name)
     :[INSTALL_NO_MODEL]);
 }
@@ -2350,6 +2450,7 @@ function refreshOpenInstallCatalog(){
   if(openName&&(oldOptions!==JSON.stringify(installPickerOptions[openName])||installField('install'+openName+'Options').textContent.includes('불러오는 중'))){
     openInstallCombo(openName,installPickerFilters[openName]||'');
   }
+  updateInstallPreview();
 }
 function rebuildInstallPattern(preferred='',spec='',model=''){
   const brand=installPickerValue('Brand');
@@ -2368,8 +2469,8 @@ function rebuildInstallModel(preferred=''){
   let variants=p?availableVariants(p):[];
   const spec=installPickerValue('Spec');
   // A manually entered/undecided spec may still use known models within the pattern.
-  const matching=variants.filter(v=>(String(v.spec||'').trim()||INSTALL_NO_SPEC)===spec);
-  if(matching.length)variants=matching;
+  const matching=variants.filter(v=>installCatalogKey('Spec',String(v.spec||'').trim()||INSTALL_NO_SPEC)===installCatalogKey('Spec',spec));
+  if(p?.variants.some(v=>installCatalogKey('Spec',String(v.spec||'').trim()||INSTALL_NO_SPEC)===installCatalogKey('Spec',spec)))variants=matching;
   const names=variants.flatMap(v=>v.models.length
     ? v.models.filter(m=>m.discStatus!=='discontinued').map(m=>m.name)
     : [INSTALL_NO_MODEL]);
@@ -2377,6 +2478,7 @@ function rebuildInstallModel(preferred=''){
   updateInstallPreview();
 }
 function syncInstallPickerChange(name){
+  delete installLegacyUnverified[name];
   const value=installPickerValue(name);
   if(installPickerPrevious[name]!==value){
     installPickerPrevious[name]=value;
@@ -2387,6 +2489,7 @@ function syncInstallPickerChange(name){
   updateInstallPreview();
 }
 function refreshInstallPickers(p,v){
+  if(p&&v){installCatalogKnown.clear();installLegacyUnverified={};}
   const previous=INSTALL_PICKERS.map(installPickerValue);
   const preferred=p&&v?[p.brand,p.name,String(v.spec||'').trim()||INSTALL_NO_SPEC,'']:previous;
   populateInstallPicker('Brand',selectablePatterns().map(p=>p.brand),preferred[0],false);
@@ -2404,7 +2507,7 @@ let installDraftPending=false;
 function saveInstallDraft(open=installField('installDialog').open){
   if(!accessGranted||!PAGE_TOKEN||installDraftRestoring)return;
   const fields=Object.fromEntries(INSTALL_DRAFT_FIELDS.map(name=>[name,installField('install'+name).value]));
-  const draft=JSON.stringify({fields,open,expires:Date.now()+7200000});
+  const draft=JSON.stringify({fields,open,expires:Date.now()+7200000,catalogKnown:[...installCatalogKnown],catalogLegacy:installLegacyUnverified});
   try{sessionStorage.setItem('cm_install_draft_'+PAGE_TOKEN,draft);}catch(e){}
   if(installDraftKey){try{localStorage.setItem(installDraftKey,draft);}catch(e){}}
   else installDraftPending=true;
@@ -2430,6 +2533,16 @@ async function restoreInstallDraft(){
     for(const name of INSTALL_DRAFT_FIELDS){
       if(typeof draft.fields[name]==='string')installField('install'+name).value=draft.fields[name];
     }
+    installCatalogKnown=new Set(Array.isArray(draft.catalogKnown)?draft.catalogKnown.filter(key=>typeof key==='string').slice(-160):[]);
+    installLegacyUnverified={};
+    for(const name of INSTALL_PICKERS){
+      if(!Array.isArray(draft.catalogKnown)){
+        const value=installPickerValue(name);
+        if(value&&value!=='미정')installLegacyUnverified[name]=installSelectionKey(name);
+      }else if(typeof draft.catalogLegacy?.[name]==='string'){
+        installLegacyUnverified[name]=draft.catalogLegacy[name];
+      }
+    }
     refreshInstallPickers();
     syncInstallDemolition();
     if(draft.open){
@@ -2444,6 +2557,8 @@ function clearInstallDraft(){
   if(!confirm('작성한 현장 및 제품 정보를 비우고 새 의뢰를 작성할까요?'))return;
   const name=installField('installContactName').value,phone=installField('installContact').value;
   installDraftRestoring=true;
+  installCatalogKnown.clear();
+  installLegacyUnverified={};
   installField('installForm').reset();
   installField('installClient').value=document.getElementById('clientName').textContent.trim();
   installField('installContactName').value=name;
@@ -2483,11 +2598,15 @@ function registerInstallVariant(p, v){
 function convertedArea(value,factor){
   const n=Number(value);
   if (!value || !Number.isFinite(n) || n<=0) return '';
-  return String(Number((n*factor).toFixed(2)));
+  const result=n*factor;
+  return String(Number(result.toFixed(result<0.04?3:2)));
 }
 function syncInstallArea(from){
-  if (from==='sqm') installField('installArea').value=convertedArea(installValue('installAreaSqm'),1/INSTALL_AREA_FACTOR);
-  else installField('installAreaSqm').value=convertedArea(installValue('installArea'),INSTALL_AREA_FACTOR);
+  const source=installField(from==='sqm'?'installAreaSqm':'installArea');
+  const target=installField(from==='sqm'?'installArea':'installAreaSqm');
+  const n=Number(source.value);
+  target.value=source.value&&n>=Number(source.min)&&n<=Number(source.max)
+    ?convertedArea(source.value,from==='sqm'?1/INSTALL_AREA_FACTOR:INSTALL_AREA_FACTOR):'';
   updateInstallPreview();
 }
 function openInstallCalendar(){
@@ -2505,7 +2624,7 @@ function syncInstallDemolition(){
   const direct=active&&select.value===INSTALL_DIRECT;
   custom.hidden=!direct;
   custom.disabled=!direct;
-  custom.required=false;
+  custom.required=direct;
   custom.setCustomValidity('');
   updateInstallPreview();
 }
@@ -2554,7 +2673,7 @@ async function deleteInstallContact(){
   }catch(e){contactStatus('저장 정보 삭제 여부를 확인할 수 없습니다.');}
   finally{installContactBusy=false;}
 }
-function buildInstallMessage(){
+function buildInstallMessage(catalogState=inspectInstallCatalog()){
   const pyeong=installValue('installArea'),sqm=installValue('installAreaSqm');
   const rawDate=installValue('installDate');
   // Add the weekday without changing the selected date or any request data.
@@ -2584,6 +2703,7 @@ function buildInstallMessage(){
     '• 패턴/제품명: ' + (installPickerValue('Pattern') || '미정'),
     '• 제품 모델/색상: ' + (installPickerValue('Model') || '미정'),
     '• 규격: ' + (installPickerValue('Spec') || '미정'),
+    ...catalogState.notes.map(note=>'※ '+note),
     '',
     '🛠️ 현장 조건',
     '────────────',
@@ -2605,15 +2725,22 @@ function buildInstallMessage(){
   return lines.join('\n');
 }
 function updateInstallPreview(){
-  installField('installPreview').value = buildInstallMessage();
+  const state=inspectInstallCatalog();
+  const messages=showInstallCatalogState(state);
+  installField('installPreview').value=messages.length
+    ?'제품 정보를 먼저 확인해 주세요.\n'+messages.join('\n')
+    :buildInstallMessage(state);
   if(installField('installDialog').open)saveInstallDraft(true);
 }
 function validateInstallForm(){
-  // Only the four catalogue fields are required; the explicit value "미정" is valid.
+  updateInstallPreview();
+  // The explicit value "미정" and genuinely new direct entries remain valid.
   INSTALL_PICKERS.forEach(name=>{
     const input=installField('install'+name);
-    input.setCustomValidity(input.value.trim()?'':installPickerLabels[name]+'을(를) 선택하거나 직접 입력해 주세요. 미정도 선택할 수 있습니다.');
+    if(!input.value.trim())input.setCustomValidity(installPickerLabels[name]+'을(를) 선택하거나 직접 입력해 주세요. 미정도 선택할 수 있습니다.');
   });
+  const custom=installField('installOldFloorCustom');
+  custom.setCustomValidity(custom.required&&!custom.value.trim()?'기존 바닥 종류를 입력하거나 미정을 선택해 주세요.':'');
   return installField('installForm').reportValidity();
 }
 async function copyInstallMessage(){

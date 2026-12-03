@@ -872,9 +872,9 @@
     .variant-head .vprice{color:#a04416;font-weight:850}
     .price-unit{color:#56675a;font-weight:650}
     .model-chip{font-weight:650;color:#263e30}
-    .model-chip.has-photo{border-color:#7ca88c;background:#eef7ed;color:#245e3b;cursor:pointer;text-decoration:none;font:inherit;font-size:12px;font-weight:700}
-    .model-chip.has-photo:hover{background:#dbefdc;border-color:#477b58}
-    .model-chip.has-photo .photo-arrow{margin-left:4px;color:#285b98;font-weight:850;font-size:11px}
+    .model-chip.has-photo{cursor:pointer;text-decoration:none;font-family:inherit;font-size:12px;font-weight:650;line-height:inherit}
+    .model-chip.has-photo:hover{border-color:#97a8bd}
+    .model-chip.has-photo .photo-arrow{margin-left:4px;color:#1764c6;font-weight:900;font-size:12px}
     .product-pattern-links{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
     .catalog-head .catalog-close{width:auto;height:auto;min-height:32px;padding:7px 10px;border-radius:7px;background:#24543a;color:#fff;font-size:11px;white-space:nowrap}
     .catalog-head #catalogTitle{min-width:0;overflow-wrap:anywhere}
@@ -1578,7 +1578,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b69';
+const BUILD_VERSION = 'b70';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1955,6 +1955,25 @@ function productLinkIndex(rows){
   });
   return index;
 }
+function verifiedJinTeraLink(brand, pattern, model){
+  const clean=value=>String(value??'').normalize('NFKC').replace(/\s*\(?\bnew\b\)?/gi,'').replace(/[\s_]/g,'').toLowerCase();
+  if(clean(brand)!=='동화자연마루'||!/^진테라(?:\(16종\))?(?:\/보드)?$/.test(clean(pattern)))return '';
+  const name=clean(model).replace(/je\d+$/,'');
+  const ids={
+    '보타니화이트':2918,'보타닉화이트':2918,'보타니라이트':2919,'보타닉라이트':2919,
+    '보타니내추럴':2920,'보타닉내추럴':2920,'보타니엠버':2921,'보타닉엠버':2921,
+    '노르딕화이트':2922,'모나내추럴':2923,'모나엠버':2924,'루미나내추럴':2925,
+    '루미나브라운':2926,'바닐라':2100,'허니':2108,'캐러멜':2105,'카라멜':2105,
+    '아몬드':2102,'오프화이트':2103,'피치':2107,'블랙빈':2101
+  };
+  return Object.prototype.hasOwnProperty.call(ids,name)?'https://www.greendongwha.com/product/detail/'+ids[name]:'';
+}
+function modelProductLinks(index, row, model){
+  const registered=index.get(productLinkKey(row.brand,row.name,model));
+  if(registered?.photo.length)return registered;
+  const fallback=verifiedJinTeraLink(row.brand,row.name,model);
+  return fallback?{photo:[fallback],project:registered?.project||[]}:registered||null;
+}
 function groupData(data, productLinks){
   const linkIndex=productLinkIndex(productLinks);
   const variantMap = new Map();
@@ -1970,7 +1989,7 @@ function groupData(data, productLinks){
         hasNew: hasNew,
         discStatus: getDiscStatus(rawModel, row.discontinued),
         searchIndex: makeSearchIndex(cleanName),
-        links: linkIndex.get(productLinkKey(row.brand,row.name,rawModel)) || null
+        links: modelProductLinks(linkIndex,row,rawModel)
       };
     }
 

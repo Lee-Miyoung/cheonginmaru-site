@@ -872,6 +872,12 @@
     .variant-head .vprice{color:#a04416;font-weight:850}
     .price-unit{color:#56675a;font-weight:650}
     .model-chip{font-weight:650;color:#263e30}
+    .model-chip.has-photo{border-color:#7ca88c;background:#eef7ed;color:#245e3b;cursor:pointer;text-decoration:none;font:inherit;font-size:12px;font-weight:700}
+    .model-chip.has-photo:hover{background:#dbefdc;border-color:#477b58}
+    .model-chip.has-photo .photo-arrow{margin-left:4px;color:#285b98;font-weight:850;font-size:11px}
+    .product-pattern-links{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .product-link-list{display:flex;flex-direction:column;gap:8px}
+    .product-link-list a{display:block;padding:11px;border:1px solid #d3e2d1;border-radius:8px;background:#f4f8f1;color:#24543a;font-weight:800;text-decoration:none}
     .model-chip.chip-disc{color:#877a72}
     .model-chip.chip-planned{color:#925615}
     @media(max-width:759px){
@@ -1562,7 +1568,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b67';
+const BUILD_VERSION = 'b68';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1673,7 +1679,7 @@ function requestLatestPrices(){
   dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
     .then(json => {
       if (!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
-      const patterns = groupData(json.prices);
+      const patterns = groupData(json.prices, json.productLinks);
       RAW_DATA = json.prices;
       NOTICES = json.notices || { info: [], urgentList: [] };
       CATALOGS = json.catalogs || {};
@@ -1914,7 +1920,30 @@ function getDiscStatus(text, fontFlag){
 /* ============================================================
    데이터 그룹핑 및 1회성 사전 최적화 (인덱싱)
    ============================================================ */
-function groupData(data){
+function productLinkKey(brand, pattern, model=''){
+  const clean = value => String(value ?? '').normalize('NFKC').replace(/\s*\(?\bnew\b\)?/gi,'').replace(/\s+/g,'').toLowerCase();
+  return JSON.stringify([clean(brand),clean(pattern),clean(model)]);
+}
+function safeProductUrl(value){
+  try { const u=new URL(String(value)); return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''; }catch(e){return ''}
+}
+function productLinkIndex(rows){
+  const index=new Map();
+  if(!Array.isArray(rows))return index;
+  rows.forEach(row=>{
+    if(!row||!row.brand||!row.pattern)return;
+    const key=productLinkKey(row.brand,row.pattern,row.model);
+    const links=index.get(key)||{photo:[],project:[]};
+    for(const type of ['photo','project']){
+      const values=Array.isArray(row[type])?row[type]:[row[type]];
+      values.map(safeProductUrl).filter(Boolean).forEach(url=>{if(!links[type].includes(url))links[type].push(url);});
+    }
+    if(links.photo.length||links.project.length)index.set(key,links);
+  });
+  return index;
+}
+function groupData(data, productLinks){
+  const linkIndex=productLinkIndex(productLinks);
   const variantMap = new Map();
   data.forEach(row => {
     const vKey = [row.brand, row.name, row.firm_price, row.spec, row.factor].join('__');
@@ -1927,7 +1956,8 @@ function groupData(data){
         name: cleanName,
         hasNew: hasNew,
         discStatus: getDiscStatus(rawModel, row.discontinued),
-        searchIndex: makeSearchIndex(cleanName)
+        searchIndex: makeSearchIndex(cleanName),
+        links: linkIndex.get(productLinkKey(row.brand,row.name,rawModel)) || null
       };
     }
 
@@ -1967,6 +1997,7 @@ function groupData(data){
         brandIndex: v.brandIndex,
         nameIndex: v.nameIndex,
         discStatus: v.nameDiscStatus,
+        links: linkIndex.get(productLinkKey(v.brand,v.name)) || null,
         variants: [v]
       };
       patternMap.set(pKey, p);
@@ -2703,6 +2734,33 @@ installField('installDemolition').addEventListener('change',syncInstallDemolitio
 installField('installOldFloor').addEventListener('change',syncInstallDemolition);
 
 
+let productLinkChoices=[];
+function safeProductAttr(value){return String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderProductLinkChip(label, title, links, classes=''){
+  if(!links)return '<span class="model-chip'+classes+'">'+label+'</span>';
+  if(links.photo.length===1&&!links.project.length)
+    return '<a class="model-chip has-photo'+classes+'" href="'+safeProductAttr(links.photo[0])+'" target="_self" referrerpolicy="no-referrer">'+label+'<span class="photo-arrow" aria-label="제품 사진 보기">↗</span></a>';
+  const index=productLinkChoices.push({title,links})-1;
+  return '<button type="button" class="model-chip has-photo'+classes+'" data-product-link="'+index+'">'+label+'<span class="photo-arrow" aria-label="제품 사진 및 시공사례 보기">↗</span></button>';
+}
+function openProductLinks(index){
+  const choice=productLinkChoices[index];
+  if(!choice)return;
+  document.getElementById('catalogTitle').textContent=choice.title;
+  const list=document.createElement('div');list.className='product-link-list';
+  for(const [type,label] of [['photo','제품·색상 보기'],['project','실제 시공사례']]){
+    choice.links[type].forEach((url,i)=>{
+      const link=document.createElement('a');link.href=url;link.target='_self';link.referrerPolicy='no-referrer';
+      link.textContent=label+(choice.links[type].length>1?' '+(i+1):'')+' ↗';list.append(link);
+    });
+  }
+  document.getElementById('catalogBody').replaceChildren(list);
+  document.getElementById('catalogModal').classList.add('open');
+}
+document.getElementById('listRoot').addEventListener('click',e=>{
+  const button=e.target.closest('[data-product-link]');
+  if(button)openProductLinks(Number(button.dataset.productLink));
+});
 function renderList(){
   const rawQ = document.getElementById('searchInput').value.trim();
   const qObj = rawQ ? stripWithMap(rawQ) : null;
@@ -2721,6 +2779,7 @@ function renderList(){
 
   const root = document.getElementById('listRoot');
   installVariantChoices = [];
+  productLinkChoices = [];
   const brands = sortBrandKeys(Object.keys(byBrand));
   if (brands.length === 0) {
     root.innerHTML = '<div class="empty">검색 결과가 없습니다.</div>';
@@ -2790,6 +2849,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
       </div>
       <div class="model-panel">
         <div class="model-inner">
+          ${p.links ? '<div class="product-pattern-links">'+renderProductLinkChip('제품·시공 사진',p.name,p.links)+'</div>' : ''}
           ${p.variants.map(v => {
             const factorTxt = fmtFactor(v.factor);
             const requestButton = registerInstallVariant(p, v);
@@ -2798,7 +2858,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
                 ${v.models.length ? v.models.map(m => {
                   const mHL = qFolded ? highlightWithIndex(m.searchIndex, qFolded, qLen) : m.name;
                   const mHTML = m.hasNew ? `${mHL}<span class="new-badge">NEW</span>` : mHL;
-                  return `<span class="model-chip${m.discStatus === 'discontinued' ? ' chip-disc' : m.discStatus === 'planned' ? ' chip-planned' : ''}">${mHTML}</span>`;
+                  return renderProductLinkChip(mHTML,p.name+' · '+m.name,m.discStatus==='discontinued'?null:m.links,m.discStatus === 'discontinued' ? ' chip-disc' : m.discStatus === 'planned' ? ' chip-planned' : '');
                 }).join('') : '<span class="model-chip">모델 정보 없음</span>'}
               </div>`;
             if (!isMulti) return `<div class="variant-block">${chipsHTML}${requestButton}</div>`;

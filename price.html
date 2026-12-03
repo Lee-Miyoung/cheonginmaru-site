@@ -1604,7 +1604,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b76';
+const BUILD_VERSION = 'b77';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -3029,7 +3029,7 @@ function restoreProductReturn(state,consume=true){
 }
 function openProductLinks(index, originCardKey=''){
   document.getElementById('catalogModal').classList.remove('product-detail-mode');
-  const choice=productLinkChoices[index];
+  const choice=typeof index==='object'?index:productLinkChoices[index];
   if(!choice)return;
   document.getElementById('catalogTitle').textContent=choice.title;
   const list=document.createElement('div');list.className='product-link-list';
@@ -3080,7 +3080,7 @@ function openProductLinks(index, originCardKey=''){
       link.addEventListener('click',event=>{
         // Keep detail pages inside a restricted viewer, so location permission is not granted.
         event.preventDefault();
-        openProductDetail(url,index,originCardKey);
+        openProductDetail(url,choice,originCardKey);
       });
       link.textContent=(type==='photo'&&productPreviewUrl(url)===url?'이미지 원본 보기':label)+(choice.links[type].length>1?' '+(i+1):'')+' ↗';list.append(link);
     });
@@ -3093,15 +3093,14 @@ function openProductLinks(index, originCardKey=''){
   document.getElementById('catalogBody').replaceChildren(list);
   document.getElementById('catalogModal').classList.add('open');
 }
-function openProductDetail(url,index,originCardKey){
+function openProductDetail(url,choice,originCardKey){
   const safe=safeProductUrl(url);
   if(!safe)return;
-  const choice=productLinkChoices[index];
   const modal=document.getElementById('catalogModal');
   const body=document.getElementById('catalogBody');
   const toolbar=document.createElement('div');toolbar.className='product-detail-toolbar';
   const back=document.createElement('button');back.type='button';back.textContent='← 사진 미리보기';
-  back.addEventListener('click',()=>openProductLinks(index,originCardKey));
+  back.addEventListener('click',()=>openProductLinks(choice,originCardKey));
   const original=document.createElement('a');original.href=safe;original.target='_self';original.referrerPolicy='no-referrer';
   original.textContent='원본 사이트 열기 ↗';
   original.addEventListener('click',event=>{

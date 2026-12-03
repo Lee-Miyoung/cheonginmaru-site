@@ -1608,7 +1608,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b78';
+const BUILD_VERSION = 'b79';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -2962,7 +2962,61 @@ const DONGWHA_PRODUCT_IMAGES = {
   "2630": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/98c39420-4f73-4300-a4e1-15ed3fc98de0-mian_JINTERAMAX_maxnatural.jpg",
   "2631": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/33661a42-367a-4403-858f-83e1dedbf4c2-mian_JINTERAMAX_maxorigin.jpg",
   "2632": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/729e34c5-4858-4e18-99f3-1392f185b11a-%EC%A7%84%ED%85%8C%EB%9D%BC%EB%A7%A5%EC%8A%A4%20%EC%8B%9C%EA%B3%B5%EC%BB%B7_%EB%A7%A5%EC%8A%A4%20%ED%81%B4%EB%A0%88%EC%9D%B4%20%ED%95%A9%EC%84%B1.jpg",
-  "2633": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/8f95b59a-4865-4252-b1f9-3ffdd86f4660-mian_JINTERAMAX_maxbrown_02.jpg"
+  "2633": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/8f95b59a-4865-4252-b1f9-3ffdd86f4660-mian_JINTERAMAX_maxbrown_02.jpg",
+  "2945": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d3eac000-55f4-46cd-9c08-0dbe89a923b5-1.%EB%A0%88%EB%85%B8%20%ED%94%BC%EC%B9%98.jpg",
+  "2944": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/5f02784a-2a11-443a-bf3f-01296b13d4ae-2.%EB%A0%88%EB%85%B8%20%EC%83%8C%EB%93%9C.jpg",
+  "2943": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d145eb68-98b9-4f2b-be79-9b5b5e99afdd-3.%EB%A0%88%EB%85%B8%20%EB%9D%BC%EC%9D%B4%ED%8A%B8.jpg",
+  "2942": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/6a977586-a1e2-4aff-a94c-af832c01bfee-4.%EB%A0%88%EB%85%B8%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2941": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b667628b-4c42-4400-84d6-1663c93f45c1-5.%EB%A0%88%EB%85%B8%20%EB%B8%8C%EB%9D%BC%EC%9A%B4.jpg",
+  "2940": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c002b8db-77c5-4866-807c-21c246b82e7e-6.%EB%A6%AC%EB%B2%A0%EB%A1%9C%20%EA%B7%B8%EB%A0%88%EC%9D%B4.png",
+  "2939": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/0efb9200-638a-4bd7-b23b-96323f2d348b-7.%EB%A6%AC%EB%B2%A0%EB%A1%9C%20%EC%8A%A4%EB%AA%A8%ED%82%A4.jpg",
+  "2938": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c6dc5ab5-391d-488b-847a-8c6250144746-8.%EC%95%84%EB%A5%B4%EB%B3%B4%20%EB%9D%BC%EC%9D%B4%ED%8A%B8.jpg",
+  "2937": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/5c6c3640-cbc7-40c2-855f-28dbd272cce3-9.%EC%95%84%EB%A5%B4%EB%B3%B4%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2627": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/df3cffd5-5eff-4d77-a61e-b6a7700b3780-10.%EC%95%8C%ED%86%A0%20%EB%82%B4%EC%B6%94%EB%9F%B4.jpg",
+  "2625": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/90d5b11a-12dd-4768-bc5d-2ef4adca2f41-11.%EC%95%8C%ED%86%A0%20%EB%AA%A8%EC%B9%B4.jpg",
+  "2120": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/cba911b8-887b-46fb-97f1-bf1644ea9c5c-12.%EC%8B%A4%ED%82%A4%20%ED%81%AC%EB%A6%AC%EB%AF%B8.jpg",
+  "2117": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/217bd4f8-0992-47ea-a7a7-2a06c63bd761-13.%EC%86%8C%EC%9A%B8%20%EB%B2%A0%EC%9D%B4%EC%A7%80.jpg",
+  "2118": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b5731c98-7ff3-4c55-bf3e-3fa102a2e9be-14.%EC%86%8C%EC%9A%B8%20%EC%8B%9C%EC%97%90%EB%82%98.jpg",
+  "2115": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/1c99dbdb-fb29-46a4-a228-4b1f02d93031-15.%EB%A0%88%ED%8A%B8%EB%A1%9C%20%EA%B7%B8%EB%A0%88%EC%9D%B4.png",
+  "2116": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c734c189-c5ef-4540-a745-6f90361b291d-16.%EB%A0%88%ED%8A%B8%EB%A1%9C%20%EB%B2%A0%EC%9D%B4%EC%A7%80.png",
+  "2150": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/8ab25892-1708-4e30-af51-769b13e45715-img_GREY_KF1004.jpg",
+  "2151": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/728be90d-0be4-484a-9f4b-da9d569cf6fb-img_NATURAL_KF1005.jpg",
+  "2152": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b8452198-3295-4630-badd-13c30bb79097-img_LIGHT-GREY_KF1002.jpg",
+  "2153": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/a26b8456-3b62-4d7e-a177-30101bb26bdf-img_DEEP-BROWN_KF1014.jpg",
+  "2154": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/37dbc67b-7a2b-4b24-b6da-549796db72df-img_VINTAGE-KHAKI_KF1007.jpg",
+  "2157": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/220ff805-e53d-4abb-bc6a-b32f02d9b8a1-img_WHITE-OAK_KF1010.jpg",
+  "2552": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/58d89116-2331-46e5-a233-6e1ef8848dd4-img_COCOA_KF1013.jpg",
+  "2553": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/e16be5c7-c7d8-4f6b-aabb-f136d52f0c37-img_NATURE-GRAY_KF1012.jpg",
+  "2554": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/7152d023-40c1-4aae-a617-5f0c4b951562-img_NATURE-OAK_KF1011.jpg",
+  "2555": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/a004ba53-22da-45f7-a0ac-1ad91b41b3b3-img_NATURE-ASH_KF1009.jpg",
+  "2134": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/4a153700-9a2a-4dd0-b1fc-9f20a9fb9f2a-img_REAL%20TEAK_DU111.jpg",
+  "2135": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/24f55203-3cc6-4aeb-b516-73b433635e41-img_BROWN%20OAK_DU110.jpg",
+  "2136": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/e63a46a2-4cc6-4470-aaa8-99d65b061581-img_WINDY%20OAK_DU103.jpg",
+  "2139": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/f8d329c4-cd95-43ed-94ca-e0cc7bffcf95-img_SOFT%20GRAY_DU105.jpg",
+  "2142": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/9ab6941f-1f42-48a4-b547-76dc2a454d0a-img_FLATWHITE_DU101.jpg",
+  "2143": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/81f7b6a0-b355-41c7-9f32-27d58780aa6b-img_WHITEWASHOAK_DU102.jpg",
+  "2543": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/1794cfc8-9e74-4602-8d32-779af6540176-img_MODERN%20GRAY_DU115.jpg",
+  "2544": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/a2576192-0b30-4d56-b427-129c791210e9-img_ORIGIN%20CREAM_DU116.jpg",
+  "2545": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/7f667d03-c0ab-4f9c-9cf1-f408d6dcf710-img_ORIGIN%20OAK_DU117.jpg",
+  "2911": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2d16d263-06e1-417c-9853-3bafb07884cf-%EA%B0%95%ED%85%8D%EC%8A%A4%EC%B3%90_%EB%8F%8C%EC%B2%B4%EB%B8%8C%EB%9D%BC%EC%9A%B4.jpg",
+  "2909": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/234a225a-ee6d-43a2-bc6e-f2fad1f57c23-%EB%A6%AC%EB%84%A4%EC%95%84%20%EB%82%B4%EC%B6%94%EB%9F%B4.png",
+  "2908": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/f84541fe-23b4-4c10-9822-89c2a07c88d6-%EB%A6%AC%EB%84%A4%EC%95%84%20%EB%9D%BC%EC%9D%B4%ED%8A%B8.png",
+  "2907": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/bcac4bbf-173b-4410-8943-5c37806a6020-%EA%B0%95%ED%85%8D%EC%8A%A4%EC%B3%90_%EB%A9%9C%EB%9E%80%EC%A7%80%ED%99%94%EC%9D%B4%ED%8A%B8%282%29.jpg",
+  "2910": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/35e523cf-14c3-4fd8-90f8-22fa63d8a4c1-%EA%B0%95%ED%85%8D%EC%8A%A4%EC%B3%90_%EB%B8%94%EB%A1%A0%EB%94%94%EC%98%A4%ED%81%AC.jpg",
+  "2538": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/1d4d3133-64b2-4cdf-a222-230f96fa5474-img_MELANGEGRAY_KT706.jpg",
+  "2537": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/f7c84a8c-bf3d-46b6-9ee1-800ad3eaadf7-img_MELANGE%20BEIGE_KT705.jpg",
+  "2539": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/9f2d1862-ac7c-40ee-a1fe-69eec0ab1851-img_FRENCHOAK_KT707.jpg",
+  "2542": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/da4634da-3ccc-4c28-9fc9-ace8028ccfd4-Img_SMOKEBLACK_KT710.jpg",
+  "2540": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/15ee1bc2-c01e-453d-8a41-9e5050f66b59-img_FRENCHSIENNA_KT708.jpg",
+  "2161": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/50b41a5f-d2ee-49b4-b165-9b4ce4926149-img_WHITE-WASH%20OAK_U102.jpg",
+  "2166": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/eca1d6b4-bc61-4590-94dc-54e467a77749-img_REAL-TEAK_U111.jpg",
+  "2167": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/3ed2e7b1-fc4d-43e3-8acd-de6aaf99cb5b-img_BROWN-OAK_U110.jpg",
+  "2168": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c639bd83-305e-4c24-af7c-9375656fcb53-img_SOFT-GRAY_U105.jpg",
+  "2170": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/0bf8bce3-abe1-484c-9114-dd4c1f558a1d-img_WINDY-OAK_U103.jpg",
+  "2171": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/60b44630-3c5b-47b5-9c7c-f2f0cbe14269-img_FLAT-WHITE_U101.jpg",
+  "2547": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/aae1c83e-383c-4139-92f9-6a22220273a1-img_MODERN%20GRAY_KG543.jpg",
+  "2548": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/22103d4b-990b-453c-8b6a-574373ffe067-img_ORIGIN%20CREAM_KG54.jpg",
+  "2549": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/8c86cb5c-e265-48e2-9631-b4b0685c16cd-img_ORIGIN%20OAK_KG545.jpg"
 };
 let productLinkChoices=[];
 function dongwhaProductId(url){

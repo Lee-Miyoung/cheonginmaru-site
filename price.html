@@ -1578,7 +1578,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b70';
+const BUILD_VERSION = 'b71';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1642,6 +1642,7 @@ const PAGE_TOKEN = new URLSearchParams(window.location.search).get('t') || '';
 let RAW_DATA = [];
 let NOTICES = { info: [], urgentList: [] };
 let CATALOGS = {};
+let PRODUCT_LINK_ROWS = [];
 let PROCESSED_PATTERNS = [];
 let dataFetchPromise = null;
 
@@ -1690,7 +1691,8 @@ function requestLatestPrices(){
   dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
     .then(json => {
       if (!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
-      const patterns = groupData(json.prices, json.productLinks);
+      if(Array.isArray(json.productLinks)) PRODUCT_LINK_ROWS=json.productLinks;
+      const patterns = groupData(json.prices, PRODUCT_LINK_ROWS);
       RAW_DATA = json.prices;
       NOTICES = json.notices || { info: [], urgentList: [] };
       CATALOGS = json.catalogs || {};
@@ -1934,7 +1936,7 @@ function getDiscStatus(text, fontFlag){
    데이터 그룹핑 및 1회성 사전 최적화 (인덱싱)
    ============================================================ */
 function productLinkKey(brand, pattern, model=''){
-  const clean = value => String(value ?? '').normalize('NFKC').replace(/\s*\(?\bnew\b\)?/gi,'').replace(/\s+/g,'').toLowerCase();
+  const clean = value => String(value ?? '').normalize('NFKC').replace(/\s*\(?\bnew\b\)?/gi,'').replace(/[\s_]/g,'').toLowerCase();
   return JSON.stringify([clean(brand),clean(pattern),clean(model)]);
 }
 function safeProductUrl(value){
@@ -1944,11 +1946,16 @@ function productLinkIndex(rows){
   const index=new Map();
   if(!Array.isArray(rows))return index;
   rows.forEach(row=>{
-    if(!row||!row.brand||!row.pattern)return;
-    const key=productLinkKey(row.brand,row.pattern,row.model);
+    if(!row)return;
+    const brand=row.brand??row['브랜드'];
+    const pattern=row.pattern??row.name??row['패턴'];
+    const model=row.model??row['모델']??'';
+    if(!brand||!pattern)return;
+    const key=productLinkKey(brand,pattern,model);
     const links=index.get(key)||{photo:[],project:[]};
     for(const type of ['photo','project']){
-      const values=Array.isArray(row[type])?row[type]:[row[type]];
+      const raw=row[type]??row[type==='photo'?'제품사진링크':'시공사례링크'];
+      const values=Array.isArray(raw)?raw:String(raw??'').split(/\r?\n/);
       values.map(safeProductUrl).filter(Boolean).forEach(url=>{if(!links[type].includes(url))links[type].push(url);});
     }
     if(links.photo.length||links.project.length)index.set(key,links);

@@ -100,6 +100,12 @@
   .browser-count{font-weight:850;color:#244c35;font-variant-numeric:tabular-nums}
   .browser-multi{display:inline-block;margin-left:5px;color:#865124;background:#f8ecd8;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:750;white-space:nowrap}
   .source-chip{display:inline-block;background:#edf1eb;color:#385642;border-radius:5px;padding:3px 7px;font-weight:700;font-size:11px;margin:0 3px 3px 0;white-space:nowrap}
+  .risk-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+  .risk-summary button{border:1px solid #d9c4ac;background:#fff8ec;color:#8b4a11;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
+  .risk-summary button.high{background:#a02020;color:white;border-color:#a02020}
+  .risk-detail{font-size:11px;color:#655f55;line-height:1.5;margin-top:4px;white-space:nowrap}
+  .risk-watch{color:#8b4a11;background:#fff0d5}.risk-high{color:#a02020;background:#fbe4e4}
+  tr.risk-row-high{background:#fff3f3}tr.risk-row-watch{background:#fffbf1}
   .source-unavailable{font-size:11px;color:#847e72}
 </style>
 </head>
@@ -133,12 +139,20 @@
     <option value="inactive">비활성(active=false)</option>
     <option value="printoff">인쇄 비허용</option>
     <option value="multi">브라우저 2개 이상</option>
+    <option value="risk">이상 접속 확인 필요</option>
+    <option value="high">우선 확인</option>
   </select>
   <span class="stat" id="statLine"></span>
   <button id="refreshBtn">새로고침</button>
 </div>
 
-<div class="analytics-note"><b>집계 기준:</b> 접속 횟수는 기존 누적 기록, 브라우저 수는 신규 익명 집계 시작 이후 확인된 브라우저 수입니다. 한 사람이 여러 기기·브라우저를 쓸 수 있고, 브라우저 기록 삭제 시 중복될 수 있습니다. 유입 유형은 제공된 참조 정보만 분류하며, 실제 공유자·수신자·공유 대상은 확인할 수 없습니다. 미집계는 0명이 아니라 신규 기록 없음 또는 저장 권한 제한을 뜻합니다.</div>
+<div class="analytics-note"><b>집계 기준:</b> 접속 횟수는 기존 누적 기록, 브라우저 수는 신규 익명 집계 시작 이후 확인된 브라우저 수입니다. 한 사람이 여러 기기·브라우저를 쓸 수 있고, 브라우저 기록 삭제 시 중복될 수 있습니다. 최근 24시간 4개 또는 7일 7개 이상은 확인 필요, 24시간 8개 또는 7일 15개 이상은 우선 확인입니다. 외부 공유 여부를 단정하지 않습니다. 유입 유형은 제공된 참조 정보만 분류하며, 실제 공유자·수신자·공유 대상은 확인할 수 없습니다. 미집계는 0명이 아니라 신규 기록 없음 또는 저장 권한 제한을 뜻합니다.</div>
+<div class="risk-summary">
+  <strong>접속 보안 모니터링</strong>
+  <button type="button" id="riskHigh" class="high">우선 확인 0곳</button>
+  <button type="button" id="riskWatch">확인 필요 0곳</button>
+  <span class="source-unavailable">최근 24시간·7일 브라우저 수 기준 · 자동 차단 없음</span>
+</div>
 <div id="status">불러오는 중입니다...</div>
 <div class="tablewrap" id="tableWrap" style="display:none">
   <table>
@@ -147,6 +161,7 @@
         <th data-key="clientName">거래처명</th>
         <th data-key="token">토큰</th>
         <th data-key="active">상태</th>
+        <th data-key="riskLevel">이상 접속</th>
         <th data-key="printEnabled">인쇄</th>
         <th data-key="accessCount">누적 접속</th>
         <th data-key="browserCount">확인 브라우저</th>
@@ -213,7 +228,7 @@ firebase.auth().onAuthStateChanged(function(user){
 document.getElementById('gatePw').addEventListener('keydown', function(e){ if(e.key==='Enter') checkGate(); });
 
 let ROWS = [];
-let sortKey = 'lastAccessedAt';
+let sortKey = 'riskLevel';
 let sortDir = -1; // 최신 접속 먼저
 
 function fmtDate(ms){
@@ -230,14 +245,28 @@ const CHANNEL_LABELS = Object.freeze({
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function summarizeBrowsers(visits){
+function summarizeBrowsers(visits, now=Date.now()){
   const entries = Object.entries(visits && typeof visits === 'object' ? visits : {})
     .filter(([id,v]) => /^[a-f0-9]{32}$/.test(id) && v && typeof v.lastSeenAt === 'number' && Number.isFinite(v.lastSeenAt) && v.lastSeenAt > 0)
     .map(([,v]) => ({ lastSeenAt: v.lastSeenAt, channel: Object.prototype.hasOwnProperty.call(CHANNEL_LABELS,v.channel) ? v.channel : 'unknown' }));
   const sourceCounts = {};
   entries.forEach(v => { sourceCounts[v.channel] = (sourceCounts[v.channel] || 0) + 1; });
   entries.sort((a,b) => b.lastSeenAt-a.lastSeenAt);
-  return { browserCount: entries.length, sourceCounts, lastChannel: entries[0] ? CHANNEL_LABELS[entries[0].channel] : '' };
+  const recent24=entries.filter(v=>v.lastSeenAt<=now && v.lastSeenAt>=now-86400000).length;
+  const recent7=entries.filter(v=>v.lastSeenAt<=now && v.lastSeenAt>=now-7*86400000).length;
+  return { browserCount: entries.length, recent24, recent7, sourceCounts, lastChannel: entries[0] ? CHANNEL_LABELS[entries[0].channel] : '' };
+}
+// 최근 접속한 서로 다른 익명 브라우저 기준. 실제 인원 또는 공유의 증거는 아님.
+function assessRisk(row){
+  if(row.active===false || (row.expiresAt && row.expiresAt<Date.now()))return 0;
+  if(row.recent24>=8 || row.recent7>=15)return 2;
+  if(row.recent24>=4 || row.recent7>=7)return 1;
+  return 0;
+}
+function renderRisk(row){
+  const label=row.riskLevel===2?'우선 확인':row.riskLevel===1?'확인 필요':row.browserCount?'특이사항 없음':'미집계';
+  const cls=row.riskLevel===2?'risk-high':row.riskLevel===1?'risk-watch':row.browserCount?'badge-on':'';
+  return '<span class="badge '+cls+'">'+label+'</span><div class="risk-detail">24시간 '+row.recent24+'개 · 7일 '+row.recent7+'개</div>';
 }
 function renderChannels(row){
   if (!row.browserCount) return '<span class="source-unavailable">미집계</span>';
@@ -256,6 +285,8 @@ function render(){
     if (filter === 'inactive' && r.active !== false) return false;
     if (filter === 'printoff' && r.printEnabled !== false) return false;
     if (filter === 'multi' && r.browserCount < 2) return false;
+    if (filter === 'risk' && r.riskLevel < 1) return false;
+    if (filter === 'high' && r.riskLevel !== 2) return false;
     return true;
   });
 
@@ -266,15 +297,16 @@ function render(){
       return av < bv ? -1*sortDir : av > bv ? 1*sortDir : 0;
     }
     av = av || 0; bv = bv || 0;
-    return (av - bv) * sortDir;
+    return (av - bv) * sortDir || (b.lastAccessedAt || 0)-(a.lastAccessedAt || 0);
   });
 
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = rows.map(r => `
-    <tr class="${r.active === false ? 'row-inactive' : ''}">
+    <tr class="${r.active === false ? 'row-inactive' : r.riskLevel===2 ? 'risk-row-high' : r.riskLevel===1 ? 'risk-row-watch' : ''}">
       <td class="client-name">${escapeHTML(r.clientName || '(이름없음)')}</td>
       <td class="token-id">${escapeHTML(r.token)}</td>
       <td>${r.active === false ? '<span class="badge badge-off">비활성</span>' : '<span class="badge badge-on">활성</span>'}</td>
+      <td>${renderRisk(r)}</td>
       <td>${r.printEnabled === false ? '<span class="badge badge-off">차단</span>' : '<span class="badge badge-on">허용</span>'}</td>
       <td>${r.accessCount ? `<span class="count-num">${r.accessCount}</span>` : '<span class="count-zero">0</span>'}</td>
       <td>${r.browserCount ? '<span class="browser-count">' + r.browserCount + '개</span>' + (r.browserCount >= 2 ? '<span class="browser-multi">복수 브라우저</span>' : '') : '<span class="source-unavailable">미집계</span>'}</td>
@@ -283,8 +315,10 @@ function render(){
       <td>${r.expiresAt ? fmtDate(r.expiresAt) : '-'}</td>
       <td><button class="reset-btn" data-token="${escapeHTML(r.token)}">초기화</button><button class="delete-btn" data-token="${escapeHTML(r.token)}">삭제</button></td>
     </tr>
-  `).join('') || '<tr><td colspan="10" style="text-align:center; color:#8a8578; padding:30px;">조건에 맞는 거래처가 없습니다.</td></tr>';
+  `).join('') || '<tr><td colspan="11" style="text-align:center; color:#8a8578; padding:30px;">조건에 맞는 거래처가 없습니다.</td></tr>';
 
+  document.getElementById('riskHigh').textContent='우선 확인 '+ROWS.filter(r=>r.riskLevel===2).length+'곳';
+  document.getElementById('riskWatch').textContent='확인 필요 '+ROWS.filter(r=>r.riskLevel>=1).length+'곳';
   const totalAccessed = ROWS.filter(r => r.accessCount).length;
   document.getElementById('statLine').textContent =
     `전체 ${ROWS.length}곳 · 접속함 ${totalAccessed}곳 · 복수 브라우저 ${ROWS.filter(r=>r.browserCount>=2).length}곳 · 표시 ${rows.length}곳`;
@@ -348,7 +382,10 @@ function loadData(){
   fbDatabase.ref('priceAccessTokens').once('value')
     .then(snap => {
       const data = snap.val() || {};
-      ROWS = Object.keys(data).map(token => ({ ...data[token], token, ...summarizeBrowsers(data[token].browserVisits) }));
+      ROWS = Object.keys(data).map(token => {
+        const row={...data[token],token,...summarizeBrowsers(data[token].browserVisits)};
+        return {...row,riskLevel:assessRisk(row)};
+      });
       document.getElementById('status').style.display = 'none';
       document.getElementById('tableWrap').style.display = 'block';
       render();
@@ -364,6 +401,8 @@ function loadData(){
     });
 }
 
+document.getElementById('riskHigh').addEventListener('click',()=>{document.getElementById('filterSelect').value='high';render();});
+document.getElementById('riskWatch').addEventListener('click',()=>{document.getElementById('filterSelect').value='risk';render();});
 document.getElementById('searchBox').addEventListener('input', render);
 document.getElementById('filterSelect').addEventListener('change', render);
 document.getElementById('refreshBtn').addEventListener('click', loadData);

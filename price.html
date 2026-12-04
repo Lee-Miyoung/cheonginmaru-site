@@ -1608,7 +1608,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b81';
+const BUILD_VERSION = 'b82';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -3186,6 +3186,7 @@ function productPreviewUrl(url){
   if(id&&DONGWHA_PRODUCT_IMAGES[id])return DONGWHA_PRODUCT_IMAGES[id];
   try{
     const page=new URL(url);
+    if((page.hostname==='nova-design.co.kr'||page.hostname==='www.nova-design.co.kr')&&/^\/ko\/data\/product\/\d+_\d+$/i.test(page.pathname))return safeProductUrl(url);
     if((page.hostname==='www.hansolhomedeco.co.kr'||page.hostname==='hansolhomedeco.co.kr')&&page.pathname==='/extension/deco/product/index.do'){
       const pid=page.searchParams.get('prdId');
       if(pid&&HANSOL_PRODUCT_IMAGES[pid])return HANSOL_PRODUCT_IMAGES[pid];

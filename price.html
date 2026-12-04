@@ -1615,7 +1615,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b84';
+const BUILD_VERSION = 'b85';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -1682,6 +1682,8 @@ let CATALOGS = {};
 let PRODUCT_LINK_ROWS = [];
 let PROCESSED_PATTERNS = [];
 let dataFetchPromise = null;
+let priceDisplayLoadPromise = null;
+let hasPriceData = false;
 
 let lastPriceCheck = 0;
 let installCatalogRefreshFailed = false;
@@ -1700,19 +1702,19 @@ function updateCheckedTime(){
   setPriceStatus('최신 단가 확인 완료');
 }
 
-// 요청 하나당 7초 시간제한 (모바일에서 응답이 영영 없이 "먹통"되는 걸 방지)
-function fetchWithTimeout(url, timeoutMs){
+// 실제 서버 응답에 충분한 시간 허용
+function fetchWithTimeout(url, timeoutMs, bust = true){
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   // 캐시된 옛날 응답을 절대 쓰지 않도록 매번 새 요청으로 강제
-  const bustUrl = url + (url.includes('?') ? '&' : '?') + '_ts=' + Date.now();
+  const bustUrl = bust ? url + (url.includes('?') ? '&' : '?') + '_ts=' + Date.now() : url;
   return fetch(bustUrl, { signal: controller.signal, cache: 'no-store' }).finally(() => clearTimeout(timer));
 }
 
-// 실패(또는 시간초과)하면 잠깐 쉬었다가 자동으로 재시도 (최대 3회)
+// 실패하면 한 번 재시도 (실제 요청을 너무 일찍 중단하지 않음)
 function fetchWithRetry(url, attemptsLeft){
-  attemptsLeft = attemptsLeft === undefined ? 3 : attemptsLeft;
-  return fetchWithTimeout(url, 7000)
+  attemptsLeft = attemptsLeft === undefined ? 2 : attemptsLeft;
+  return fetchWithTimeout(url, 30000)
     .then(res => { if (!res.ok) throw new Error('네트워크 오류'); return res.json(); })
     .catch(err => {
       if (attemptsLeft <= 1) throw err;
@@ -1721,27 +1723,40 @@ function fetchWithRetry(url, attemptsLeft){
     });
 }
 
-// 모든 조회에서 브라우저 및 Apps Script 자체 캐시를 건너뛴다.
+// 최초 접속 시 서버 캐시를 권한 확인과 병행 조회. 권한 승인 전에는 표시하지 않는다.
+let initialPriceFeed = PAGE_TOKEN
+  ? fetchWithTimeout(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN), 15000, false)
+      .then(res => res.ok ? res.json() : null).catch(() => null)
+  : Promise.resolve(null);
+
+function applyPriceFeed(json, fresh){
+  if(!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
+  if(Array.isArray(json.productLinks)) PRODUCT_LINK_ROWS=json.productLinks;
+  const patterns=groupData(json.prices, PRODUCT_LINK_ROWS);
+  RAW_DATA=json.prices;
+  NOTICES=json.notices || {info: [], urgentList: []};
+  CATALOGS=json.catalogs || {};
+  PROCESSED_PATTERNS=patterns;
+  hasPriceData=true;
+  if(fresh){
+    installCatalogRefreshFailed=false;
+    updateCheckedTime();
+  }else{
+    setPriceStatus('이전 단가 (참고용) · 최신 확인 중');
+  }
+  try{refreshOpenInstallCatalog();}catch(e){console.warn('의뢰 목록 갱신 실패',e);}
+  return json;
+}
+
+// 최신 가격은 서버 캐시를 건너뛰어 별도로 확인한다.
 function requestLatestPrices(){
   if (dataFetchPromise) return dataFetchPromise;
-  setPriceStatus('최신 단가 확인 중');
+  setPriceStatus(hasPriceData && !lastPriceCheck ? '이전 단가 (참고용) · 최신 확인 중' : '최신 단가 확인 중');
   dataFetchPromise = fetchWithRetry(FEED_URL + '?t=' + encodeURIComponent(PAGE_TOKEN) + '&nocache=1')
-    .then(json => {
-      if (!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
-      if(Array.isArray(json.productLinks)) PRODUCT_LINK_ROWS=json.productLinks;
-      const patterns = groupData(json.prices, PRODUCT_LINK_ROWS);
-      RAW_DATA = json.prices;
-      NOTICES = json.notices || { info: [], urgentList: [] };
-      CATALOGS = json.catalogs || {};
-      PROCESSED_PATTERNS = patterns;
-      installCatalogRefreshFailed=false;
-      updateCheckedTime();
-      try{refreshOpenInstallCatalog();}catch(e){console.warn('의뢰 목록 갱신 실패',e);}
-      return json;
-    })
+    .then(json => applyPriceFeed(json, true))
     .catch(err => {
       installCatalogRefreshFailed=true;
-      setPriceStatus(lastPriceCheck ? '최신 확인 실패 · 이전 단가 (참고용)' : '최신 단가 확인 실패');
+      setPriceStatus(hasPriceData ? '최신 확인 실패 · 이전 단가 (참고용)' : '최신 단가 확인 실패');
       throw err;
     })
     .finally(() => { dataFetchPromise = null; });
@@ -2189,25 +2204,42 @@ function silentRefresh(){
   loadData();
 }
 
-async function loadData(){
-  const root = document.getElementById('listRoot');
-  if (!lastPriceCheck) root.innerHTML = '<div class="empty">최신 단가 정보를 불러오는 중입니다...</div>';
-  try {
-    await requestLatestPrices();
-    const productReturn=readProductReturn();
-    if(productReturn){
-      selectedBrand=PROCESSED_PATTERNS.some(p=>p.brand===productReturn.brand)?productReturn.brand:null;
-      document.getElementById('searchInput').value=productReturn.query;
-    }
-    renderBrandFilter(PROCESSED_PATTERNS);
-    renderList();
-    renderNotices();
-    if(productReturn)restoreProductReturn(productReturn);
-  } catch (e) {
-    try{refreshOpenInstallCatalog();}catch(e){}
-    if (!lastPriceCheck) root.innerHTML = '<div class="empty">최신 단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
-    console.error(e);
+function renderCurrentPrices(fresh){
+  const productReturn=readProductReturn();
+  if(productReturn){
+    selectedBrand=PROCESSED_PATTERNS.some(p=>p.brand===productReturn.brand)?productReturn.brand:null;
+    document.getElementById('searchInput').value=productReturn.query;
   }
+  renderBrandFilter(PROCESSED_PATTERNS);
+  renderList();
+  renderNotices();
+  if(productReturn)restoreProductReturn(productReturn,fresh);
+}
+
+function loadData(){
+  if(!accessGranted)return Promise.resolve();
+  if(priceDisplayLoadPromise)return priceDisplayLoadPromise;
+  const root=document.getElementById('listRoot');
+  priceDisplayLoadPromise=(async()=>{
+    if(!hasPriceData)root.innerHTML='<div class="empty">최신 단가 정보를 불러오는 중입니다...</div>';
+    try{
+      if(initialPriceFeed){
+        const pending=initialPriceFeed;
+        initialPriceFeed=null;
+        const cached=await pending;
+        if(cached && !hasPriceData){
+          try{applyPriceFeed(cached,false);renderCurrentPrices(false);}catch(e){console.warn('초기 단가 조회 실패',e);}
+        }
+      }
+      await requestLatestPrices();
+      renderCurrentPrices(true);
+    }catch(e){
+      try{refreshOpenInstallCatalog();}catch(e){}
+      if(!hasPriceData)root.innerHTML='<div class="empty">최신 단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
+      console.error(e);
+    }
+  })().finally(()=>{priceDisplayLoadPromise=null;});
+  return priceDisplayLoadPromise;
 }
 
 /* 공지 문구 서식 처리:
@@ -4017,7 +4049,7 @@ window.addEventListener('pageshow', (e) => {
 window.addEventListener('focus', refreshOnReturn);
 window.addEventListener('online', refreshOnReturn);
 window.addEventListener('offline', () => {
-  if (accessGranted) setPriceStatus(lastPriceCheck ? '오프라인 · 이전 단가 (참고용)' : '오프라인 · 최신 단가 확인 불가');
+  if (accessGranted) setPriceStatus(hasPriceData ? '오프라인 · 이전 단가 (참고용)' : '오프라인 · 최신 단가 확인 불가');
 });
 setInterval(refreshOnReturn, PRICE_REFRESH_MS);
 

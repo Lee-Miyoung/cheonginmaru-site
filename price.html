@@ -1341,6 +1341,13 @@
       .model-panel,.brand-accordion,.urgent-panel{transition:none}
     }
   }
+/* 거래처별 식별 워터마크: 화면 클릭, 스크롤, 검색에는 영향을 주지 않음 */
+  #partnerWatermark{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:400;pointer-events:none;user-select:none;opacity:.115}
+  #partnerWatermark.visible{display:block}
+  @media print{
+    #partnerWatermark.visible{display:block!important;opacity:.18;position:fixed;inset:0;width:100%;height:100%;z-index:400;pointer-events:none}
+    #partnerWatermark.no-print{display:none!important}
+  }
 </style>
 </head>
 <body>
@@ -1411,7 +1418,7 @@
         <span class="trust-line"><span class="ck">✓</span> 세금계산서 100% 발행</span>
         <span class="trust-line"><span class="ck">✓</span> 실측 후 정확한 시공</span>
       </div>
-    <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주세요 · 링크별 접속 횟수, 무작위 브라우저 식별값 및 유입 유형을 집계합니다</div>
+    <div class="header-notice">🔒 본 단가표는 <b>청인마루</b>가 거래처 전용으로 제공하는 자료입니다 · 외부 공유를 삼가주세요 · 거래처 식별 워터마크 적용 · 링크별 접속 횟수, 무작위 브라우저 식별값 및 유입 유형을 집계합니다</div>
   </header>
 
   <div class="footnote">
@@ -1474,6 +1481,17 @@
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
 
 <div id="printColumns"></div>
+<svg id="partnerWatermark" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="partnerWatermarkTile" patternUnits="userSpaceOnUse" width="270" height="156">
+      <g transform="translate(135 78) rotate(-23)" fill="#294838" text-anchor="middle" font-family="sans-serif">
+        <text id="partnerWatermarkName" y="-2" font-size="15" font-weight="700"></text>
+        <text id="partnerWatermarkDate" y="15" font-size="10" font-weight="600"></text>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#partnerWatermarkTile)"/>
+</svg>
 <dialog id="installDialog" aria-labelledby="installTitle">
   <div class="install-head">
     <div><h2 id="installTitle">시공 의뢰하기</h2><p>제품 정보 4개 필수 · 미정 선택 가능</p></div>
@@ -1626,7 +1644,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b88';
+const BUILD_VERSION = 'b89';
 let versionCheckPromise = null;
 let lastVersionCheck = 0;
 function autoUpdateCheck(){
@@ -1791,11 +1809,21 @@ function denyAccess(msg, title='접속 확인이 필요합니다'){
 }
 let PRINT_ENABLED = true; // 거래처토큰 시트의 "인쇄허용" 값으로 결정됨 (기본값: 허용)
 
+function showPartnerWatermark(clientName){
+  const name=String(clientName || '거래처').trim() || '거래처';
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  document.getElementById('partnerWatermarkName').textContent=name+' 전용';
+  document.getElementById('partnerWatermarkDate').textContent='청인마루 · '+date+' · 공유 금지';
+  const watermark=document.getElementById('partnerWatermark');
+  watermark.classList.toggle('no-print', !PRINT_ENABLED);
+  watermark.classList.add('visible');
+}
 function grantAccess(clientName){
   accessGranted = true;
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('mainWrap').classList.add('ready');
   document.getElementById('clientName').innerText = clientName || '거래처';
+  showPartnerWatermark(clientName);
   loadData();
   restoreInstallDraft();
 }

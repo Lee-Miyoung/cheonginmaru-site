@@ -879,6 +879,13 @@
     .brand-title{background:#e8eee5;border:1px solid #d3ded1;border-left:5px solid var(--bc,var(--accent));border-radius:9px;padding:12px 14px;color:#1d3427;font-weight:850;font-size:21px}
     .brand-title .dot{display:none}
     .brand-title .count{background:#28513c;color:#fff;font-weight:750}
+    .brand-title{flex-wrap:wrap;gap:6px 10px}
+    .brand-title-identity{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0;flex:1 1 auto}
+    .brand-title-name{min-width:0;overflow-wrap:anywhere}
+    .brand-photo-hint{display:inline-flex;align-items:center;gap:4px;color:#1759af;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.4}
+    .brand-photo-hint .arrow{font-size:14px;font-weight:900;line-height:1}
+    .brand-title .count{flex-shrink:0;white-space:nowrap}
+    @media(max-width:759px){.brand-photo-hint{font-size:11px}.brand-title-identity{gap:4px 7px}.brand-title .count{font-size:10px}}
     .pattern-card{border-color:#ced8cc;box-shadow:0 2px 5px #203b3009}
     .pattern-card::before{display:block;width:3px;opacity:.9}
     .pattern-name{font-size:17px;font-weight:820;color:#202720}
@@ -1608,7 +1615,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b82';
+const BUILD_VERSION = 'b83';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -3403,10 +3410,13 @@ function renderList(){
     const items = byBrand[brand];
     const bc = colorFor(brand);
     const brandTitleHL = qFolded ? highlightWithIndex(items[0].brandIndex, qFolded, qLen) : brand;
+    const hasPhotoLinks=items.some(p=>p.links||p.variants.some(v=>v.models.some(m=>m.discStatus!=='discontinued'&&m.links)));
+    const photoHint=hasPhotoLinks?'<span class="brand-photo-hint"><span class="arrow" aria-hidden="true">↗</span> 파란 화살표를 누르면 제품 사진 보기</span>':'';
+
 
     return `
       <div class="brand-group" style="--bc:${bc}">
-        <div class="brand-title"><span class="dot"></span>${brandTitleHL}${CATALOGS[brand] ? `<button type="button" class="cat-btn" onclick="event.stopPropagation(); openCatalog('${brand.replace(/'/g,"\\'")}')">📷 카탈로그</button>` : ''}<span class="count">${items.length}개 패턴</span></div>
+        <div class="brand-title"><span class="dot"></span><div class="brand-title-identity"><span class="brand-title-name">${brandTitleHL}</span>${photoHint}</div>${CATALOGS[brand] ? `<button type="button" class="cat-btn" onclick="event.stopPropagation(); openCatalog('${brand.replace(/'/g,"\\'")}')">📷 카탈로그</button>` : ''}<span class="count">${items.length}개 패턴</span></div>
         <div class="cards-wrap">
           ${items.map((p, i) => renderPatternCard(p, brand + '_' + i, qFolded, qLen, sizeQuery)).join('')}
         </div>

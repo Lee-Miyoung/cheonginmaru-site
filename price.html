@@ -1626,10 +1626,13 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b87';
+const BUILD_VERSION = 'b88';
 let versionCheckPromise = null;
+let lastVersionCheck = 0;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
+  if (Date.now()-lastVersionCheck<60000) return Promise.resolve();
+  lastVersionCheck=Date.now();
   const url = new URL(location.href);
   url.searchParams.set('_fresh', Date.now());
   versionCheckPromise = fetchWithTimeout(url.href, 7000)
@@ -1646,7 +1649,7 @@ function autoUpdateCheck(){
       .finally(() => { versionCheckPromise = null; });
   return versionCheckPromise;
 }
-autoUpdateCheck();
+setTimeout(autoUpdateCheck,5000);
 
 /* ============================================================
    Firebase 초기화
@@ -2212,6 +2215,8 @@ function retryLoad(){
 
 function silentRefresh(){
   if (!accessGranted || document.visibilityState !== 'visible') return;
+  // 짧은 포커스 전환으로 최신 조회가 반복되지 않도록 한다. 수동 새로고침은 제외.
+  if (lastPriceCheck && Date.now()-lastPriceCheck<30000 && !installCatalogRefreshFailed) return;
   loadData();
 }
 
@@ -2233,18 +2238,20 @@ function loadData(){
   const root=document.getElementById('listRoot');
   priceDisplayLoadPromise=(async()=>{
     if(!hasPriceData)root.innerHTML='<div class="empty">최신 단가 정보를 불러오는 중입니다...</div>';
-    try{
-      if(initialPriceFeed){
-        const pending=initialPriceFeed;
-        initialPriceFeed=null;
-        const cached=await pending;
-        if(cached && !hasPriceData){
-          try{applyPriceFeed(cached,false);renderCurrentPrices(false);}catch(e){console.warn('초기 단가 조회 실패',e);}
-        }
+    // 최초 캐시와 최신 조회를 병렬 진행한다. 최신 응답이 먼저 오면 이전 응답은 무시한다.
+    const pending=initialPriceFeed;
+    initialPriceFeed=null;
+    const cachedTask=pending ? pending.then(cached=>{
+      if(cached && !hasPriceData && !lastPriceCheck){
+        try{applyPriceFeed(cached,false);renderCurrentPrices(false);}catch(e){console.warn('초기 단가 조회 실패',e);}
       }
+    }) : Promise.resolve();
+    try{
       await requestLatestPrices();
       renderCurrentPrices(true);
     }catch(e){
+      await cachedTask;
+      setPriceStatus(hasPriceData ? '최신 확인 실패 · 이전 단가 (참고용)' : '최신 단가 확인 실패');
       try{refreshOpenInstallCatalog();}catch(e){}
       if(!hasPriceData)root.innerHTML='<div class="empty">최신 단가 정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해주세요.<br><button type="button" class="retry-btn" onclick="retryLoad()">🔄 다시 시도</button></div>';
       console.error(e);

@@ -800,7 +800,7 @@
     .gate-contact{display:none;flex-direction:column;gap:9px;width:min(340px,100%);margin-top:12px;text-align:center}
     #gate.gate-error .gate-contact{display:flex}
     .gate-contact a{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:13px 10px;text-decoration:none;font-size:14px;font-weight:800;background:#234b36;color:#fff}
-    .gate-contact a:last-child{background:#fffdf8;color:#234b36;border:1px solid #c9d4c7}
+    .gate-contact a.gate-kakao{background:#fee500;color:#271c12;border:1px solid #e4cd00}
     .gate-contact strong{font-size:16px;letter-spacing:.01em}
     #gate .gate-contact p{font-size:12px}
     @media(prefers-reduced-motion:reduce){.gate-mascot,.gate-wood-loader i{animation:none}}
@@ -1371,7 +1371,7 @@
   <div class="gate-contact">
     <p>이용 재개 및 링크 확인은 청인마루로 문의해 주세요.</p>
     <a href="tel:0322106268" aria-label="청인마루 사무실 전화 걸기">청인마루 <strong>032-210-6268</strong></a>
-    <a href="tel:01082991074" aria-label="청인마루 담당자 전화 걸기">담당자 <strong>010-8299-1074</strong></a>
+    <a class="gate-kakao" href="https://pf.kakao.com/_xkcwEn/chat" target="_blank" rel="noopener noreferrer" aria-label="청인마루 카카오채널 상담창 열기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.5 3 2 6.4 2 10.6c0 2.7 1.8 5 4.5 6.4l-.9 3.3c-.1.4.3.6.6.4l4-2.8c.6.1 1.2.2 1.8.2 5.5 0 10-3.3 10-7.5S17.5 3 12 3z"/></svg> 청인마루 카카오채널 상담 ↗</a>
   </div>
 </div>
 
@@ -1626,7 +1626,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b86';
+const BUILD_VERSION = 'b87';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;

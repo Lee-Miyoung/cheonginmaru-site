@@ -1608,7 +1608,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b79';
+const BUILD_VERSION = 'b80';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -3050,7 +3050,7 @@ function resolveProductPreview(url, previewKey){
     .then(r=>{if(!r.ok)throw new Error('image query');return r.json()})
     .then(data=>{
       const image=safeProductUrl(data?.image);
-      if(!image||!image.startsWith('https://'))return '';
+      if(!image||!image.startsWith('https://')){if(data&&data.image==='')resolvedProductPhotos.set(url,'');return '';}
       resolvedProductPhotos.set(url,image);
       return image;
     }).catch(()=>'').finally(()=>productPhotoRequests.delete(url));
@@ -3091,20 +3091,28 @@ function restoreProductReturn(state,consume=true){
     window.scrollTo({top:Math.max(0,window.scrollY+card.getBoundingClientRect().top-offset),behavior:'instant'});
   }));
 }
-function openProductLinks(index, originCardKey=''){
+function openProductLinks(index, originCardKey='',showLinkList=false){
   document.getElementById('catalogModal').classList.remove('product-detail-mode');
   const choice=typeof index==='object'?index:productLinkChoices[index];
   if(!choice)return;
   document.getElementById('catalogTitle').textContent=choice.title;
   const list=document.createElement('div');list.className='product-link-list';
   const previews=new Set();
+  const sourceUrls=[...new Set([...choice.links.photo,...choice.links.project])];
+  const primaryUrl=sourceUrls[0];
+  let pendingPreviews=0, loadedPreviews=0;
+  function maybeOpenDetail(){
+    if(showLinkList||pendingPreviews||loadedPreviews||!primaryUrl||!list.isConnected)return;
+    if(!document.getElementById('catalogModal').classList.contains('open'))return;
+    openProductDetail(primaryUrl,choice,originCardKey,true);
+  }
   const imageArea=document.createElement('div');imageArea.className='product-photo-area';
   const caption=document.createElement('p');caption.className='product-preview-caption';
   caption.textContent='등록된 링크의 대표 이미지 · 제품 및 실제 색상은 상세정보를 확인해 주세요.';
   caption.hidden=true;
   function appendImage(imageUrl,placeholder){
     if(previews.has(imageUrl)){placeholder?.remove();return;}
-    previews.add(imageUrl);
+    previews.add(imageUrl);pendingPreviews++;
     const slot=document.createElement('div');slot.className='product-photo-slot';
     const status=document.createElement('p');status.className='product-preview-loading';
     status.textContent='제품 사진을 불러오는 중입니다…';
@@ -3121,34 +3129,37 @@ function openProductLinks(index, originCardKey=''){
     },7000);
     const loaded=()=>{
       if(completed)return;completed=true;clearTimeout(delay);
-      status.hidden=true;img.hidden=false;caption.hidden=false;
+      status.hidden=true;img.hidden=false;caption.hidden=false;loadedPreviews++;pendingPreviews--;maybeOpenDetail();
     };
     const failed=()=>{
       if(completed)return;completed=true;clearTimeout(delay);
       status.className='product-preview-error';
       status.textContent='제품 사진을 불러오지 못했습니다. 아래 상세정보에서 확인할 수 있습니다.';
-      img.remove();
+      img.remove();pendingPreviews--;maybeOpenDetail();
     };
     img.addEventListener('load',loaded,{once:true});
     img.addEventListener('error',failed,{once:true});
     img.src=imageUrl;
     if(img.complete){if(img.naturalWidth)loaded();else if(img.currentSrc)failed();}
   }
-  [...new Set([...choice.links.photo,...choice.links.project])].forEach(url=>{
+  sourceUrls.forEach(url=>{
     const imageUrl=productPreviewUrl(url)||choice.links.previewImages?.[url]||resolvedProductPhotos.get(url);
     if(imageUrl){appendImage(imageUrl);return;}
-    if(!choice.links.previewKeys?.[url]&&!dongwhaProductId(url))return;
+    if(resolvedProductPhotos.has(url)||(!choice.links.previewKeys?.[url]&&!dongwhaProductId(url)))return;
+    pendingPreviews++;
     const pending=document.createElement('p');
     pending.className='product-preview-loading';
     pending.textContent='제품 사진을 불러오는 중입니다…';
     imageArea.append(pending);
     resolveProductPreview(url,choice.links.previewKeys?.[url]).then(image=>{
       if(!pending.isConnected)return;
+      pendingPreviews--;
       if(image)appendImage(image,pending);
       else{
         pending.className='product-preview-error';
         pending.textContent='대표 이미지를 제공하지 않는 링크입니다. 아래 원본 링크에서 확인할 수 있습니다.';
       }
+      maybeOpenDetail();
     });
   });
   if(imageArea.childNodes.length){list.append(imageArea,caption);}
@@ -3171,15 +3182,16 @@ function openProductLinks(index, originCardKey=''){
   }
   document.getElementById('catalogBody').replaceChildren(list);
   document.getElementById('catalogModal').classList.add('open');
+  maybeOpenDetail();
 }
-function openProductDetail(url,choice,originCardKey){
+function openProductDetail(url,choice,originCardKey,autoOpened=false){
   const safe=safeProductUrl(url);
   if(!safe)return;
   const modal=document.getElementById('catalogModal');
   const body=document.getElementById('catalogBody');
   const toolbar=document.createElement('div');toolbar.className='product-detail-toolbar';
-  const back=document.createElement('button');back.type='button';back.textContent='← 사진 미리보기';
-  back.addEventListener('click',()=>openProductLinks(choice,originCardKey));
+  const back=document.createElement('button');back.type='button';back.textContent=autoOpened?'← 링크 목록':'← 사진 미리보기';
+  back.addEventListener('click',()=>openProductLinks(choice,originCardKey,true));
   const original=document.createElement('a');original.href=safe;original.target='_self';original.referrerPolicy='no-referrer';
   original.textContent='원본 사이트 열기 ↗';
   original.addEventListener('click',event=>{

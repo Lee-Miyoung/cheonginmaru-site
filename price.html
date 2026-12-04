@@ -1615,7 +1615,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b83';
+const BUILD_VERSION = 'b84';
 let versionCheckPromise = null;
 function autoUpdateCheck(){
   if (versionCheckPromise) return versionCheckPromise;
@@ -3178,6 +3178,117 @@ const HANSOL_PRODUCT_IMAGES = {
   "PRD00000000000010742": "https://www.hansolhomedeco.co.kr/plugin/board/data/user/thumbview.do?thumbfile=PqisvISMxUdndAxkywsP4rjUqBPhTsM04sf2CSrjmk4TWBLHF6b4O030HGbY1BcB1naa3VWVcIcr41PRh6zExHEaFRTBPMGF9BeoNTc2djCjRoFMp4cFiMSGiWv8fiJi",
   "PRD00000000000010741": "https://www.hansolhomedeco.co.kr/plugin/board/data/user/thumbview.do?thumbfile=PqisvISMxUdndAxkywsP4hUTHYAk0gd9GW96z5cBk0wTWBLHF6b4O030HGbY1BcB1naa3VWVcIcr41PRh6zExPPfU3B91TMqGLFDANL3KNV%2BcY54n0ZG2DUsHDUW3lc2"
 };
+const KUJUNG_PRODUCT_IMAGES = {
+  "40": "https://r2-kujung.kujungmaru.com/product/1727490156729--1.jpg",
+  "164": "https://r2-kujung.kujungmaru.com/product/1717023579280-1703059633458-165.jpg",
+  "298": "https://r2-kujung.kujungmaru.com/product/1764295180241--.jpg",
+  "154": "https://r2-kujung.kujungmaru.com/product/1698394891162-06.%20%C3%AC%C2%95%C2%A0%C3%AC%C2%89%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "128": "https://r2-kujung.kujungmaru.com/product/1700994364435-%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "103": "https://r2-kujung.kujungmaru.com/product/1726466271430--2.jpg",
+  "220": "https://r2-kujung.kujungmaru.com/product/1726704499035--1.jpg",
+  "294": "https://r2-kujung.kujungmaru.com/product/1759196643420--.png",
+  "46": "https://r2-kujung.kujungmaru.com/product/1727517362391-dasd.jpg",
+  "259": "https://r2-kujung.kujungmaru.com/product/1730945125986--.jpg",
+  "261": "https://r2-kujung.kujungmaru.com/product/1730945735190--.jpg",
+  "268": "https://r2-kujung.kujungmaru.com/product/1743409032588--.png",
+  "39": "https://r2-kujung.kujungmaru.com/product/1726705533732--2.jpg",
+  "297": "https://r2-kujung.kujungmaru.com/product/1764295241981--.jpg",
+  "166": "https://r2-kujung.kujungmaru.com/product/1727393156464--.jpg",
+  "292": "https://r2-kujung.kujungmaru.com/product/1754886292023--.jpg",
+  "189": "https://r2-kujung.kujungmaru.com/product/1720656090635-1699344459547-e-e-__e-__-i-_-i-_-e-__i-_-_e-i-_-i-_-i-_.jpg",
+  "161": "https://r2-kujung.kujungmaru.com/product/1703057630296--165.jpg",
+  "150": "https://r2-kujung.kujungmaru.com/product/1698392481633-03.%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "188": "https://r2-kujung.kujungmaru.com/product/1720655712041-1699344125048-e-e-__e-__-i-_-i-_-e-_-_e-i-_-i-_-i-_.jpg",
+  "45": "https://r2-kujung.kujungmaru.com/product/1700995248068-4%20%C3%AB%C2%A7%C2%88%C3%AC%C2%9D%C2%BC%C3%AB%C2%93%C2%9C%C3%AA%C2%B7%C2%B8%C3%AB%C2%A0%C2%88%C3%AC%C2%9D%C2%B4%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "41": "https://r2-kujung.kujungmaru.com/product/1700995533443-%C3%AD%C2%97%C2%88%C3%AB%C2%8B%C2%88%C3%AD%C2%8B%C2%B0%C3%AD%C2%81%C2%AC_94x800%20%C3%AC%C2%9E%C2%AC%C3%AC%C2%9E%C2%91%C3%AC%C2%97%C2%85.jpg",
+  "258": "https://r2-kujung.kujungmaru.com/product/1730944694893--.jpg",
+  "216": "https://r2-kujung.kujungmaru.com/product/1726465616201--1.jpg",
+  "122": "https://r2-kujung.kujungmaru.com/product/1699346368118-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AC%C2%8A%C2%A4%C3%AD%C2%85%C2%8C%C3%AB%C2%94%C2%94%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "121": "https://r2-kujung.kujungmaru.com/product/1698372201941-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AB%C2%B8%C2%94%C3%AB%C2%9E%C2%99%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "127": "https://r2-kujung.kujungmaru.com/product/1700994543170-%C3%AB%C2%B3%C2%B8%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "78": "https://r2-kujung.kujungmaru.com/product/1698900015560-%C3%AD%C2%94%C2%84%C3%AB%C2%A6%C2%AC%C3%AB%C2%AF%C2%B8%C3%AC%C2%97%C2%84%20%C3%AD%C2%85%C2%8D%C3%AC%C2%8A%C2%A4%C3%AC%C2%B3%C2%90%20_%20ROYAL%20_%20%C3%AB%C2%AF%C2%B8%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AB%C2%A1%C2%9C%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "98": "https://r2-kujung.kujungmaru.com/product/1727343630986--.jpg",
+  "218": "https://r2-kujung.kujungmaru.com/product/1726466982608--1.jpg",
+  "267": "https://r2-kujung.kujungmaru.com/product/1743408843367--.png",
+  "97": "https://r2-kujung.kujungmaru.com/product/1727344424154--.jpg",
+  "101": "https://r2-kujung.kujungmaru.com/product/1726294166723--2.jpg",
+  "290": "https://r2-kujung.kujungmaru.com/product/1753682275843-1.jpg",
+  "217": "https://r2-kujung.kujungmaru.com/product/1726466384147--1.jpg",
+  "300": "https://r2-kujung.kujungmaru.com/product/1764294987644--.jpg",
+  "194": "https://r2-kujung.kujungmaru.com/product/1728276516787--.jpg",
+  "100": "https://r2-kujung.kujungmaru.com/product/1726465685871--2.jpg",
+  "113": "https://r2-kujung.kujungmaru.com/product/1698989468788-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AD%C2%8B%C2%B0%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "49": "https://r2-kujung.kujungmaru.com/product/1727586759087--.jpg",
+  "295": "https://r2-kujung.kujungmaru.com/product/1759196714577--.png",
+  "302": "https://r2-kujung.kujungmaru.com/product/1764294801628--.jpg",
+  "172": "https://r2-kujung.kujungmaru.com/product/1727346732750--.jpg",
+  "80": "https://r2-kujung.kujungmaru.com/product/1698995732085-%C3%AD%C2%94%C2%84%C3%AB%C2%A6%C2%AC%C3%AB%C2%AF%C2%B8%C3%AC%C2%97%C2%84%20%C3%AD%C2%85%C2%8D%C3%AC%C2%8A%C2%A4%C3%AC%C2%B3%C2%90%20_%20ROYAL%20_%20%C3%AC%C2%B9%C2%B4%C3%AC%C2%B9%C2%B4%C3%AC%C2%98%C2%A4%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9A%C2%B4_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "264": "https://r2-kujung.kujungmaru.com/product/1743408518428--.png",
+  "38": "https://r2-kujung.kujungmaru.com/product/1726704392235--2.jpg",
+  "44": "https://r2-kujung.kujungmaru.com/product/1698764396717-10%20%C3%AC%C2%95%C2%84%C3%AC%C2%9D%C2%B4%C3%AB%C2%A6%C2%AC%C3%AC%C2%89%C2%AC%C3%AD%C2%99%C2%94%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "171": "https://r2-kujung.kujungmaru.com/product/1727346330147--.jpg",
+  "37": "https://r2-kujung.kujungmaru.com/product/1727772610088--.jpg",
+  "274": "https://r2-kujung.kujungmaru.com/product/1745405457158--.jpg",
+  "117": "https://r2-kujung.kujungmaru.com/product/1698890152628-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AC%C2%95%C2%A0%C3%AB%C2%B9%C2%84%C3%AB%C2%89%C2%B4%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "81": "https://r2-kujung.kujungmaru.com/product/1698911290065-%C3%AD%C2%94%C2%84%C3%AB%C2%A6%C2%AC%C3%AB%C2%AF%C2%B8%C3%AC%C2%97%C2%84%20%C3%AD%C2%85%C2%8D%C3%AC%C2%8A%C2%A4%C3%AC%C2%B3%C2%90%20_%20ROYAL%20_%20%C3%AC%C2%B9%C2%B4%C3%AB%C2%B3%C2%B8%C3%AB%C2%B8%C2%94%C3%AB%C2%9E%C2%99_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "219": "https://r2-kujung.kujungmaru.com/product/1726703039288--1.jpg",
+  "156": "https://r2-kujung.kujungmaru.com/product/1698396226780-08.%20%C3%AD%C2%8B%C2%B0%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "168": "https://r2-kujung.kujungmaru.com/product/1727392097392--.jpg",
+  "123": "https://r2-kujung.kujungmaru.com/product/1700994892639-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88%20%C3%AB%C2%B3%C2%B5%C3%AC%C2%82%C2%AC.jpg",
+  "169": "https://r2-kujung.kujungmaru.com/product/1727345246287--.jpg",
+  "223": "https://r2-kujung.kujungmaru.com/product/1727492196411--.jpg",
+  "95": "https://r2-kujung.kujungmaru.com/product/1727344019790-toxlsghkdlxm.jpg",
+  "266": "https://r2-kujung.kujungmaru.com/product/1743408752407--.png",
+  "296": "https://r2-kujung.kujungmaru.com/product/1764295341735--.jpg",
+  "299": "https://r2-kujung.kujungmaru.com/product/1764295109997--.jpg",
+  "221": "https://r2-kujung.kujungmaru.com/product/1726705632273--1.jpg",
+  "120": "https://r2-kujung.kujungmaru.com/product/1698371837120-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AB%C2%9F%C2%AC%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B1%C3%AC%C2%9B%C2%94%C3%AB%C2%84%C2%9B_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "104": "https://r2-kujung.kujungmaru.com/product/1726466910800--2.jpg",
+  "93": "https://r2-kujung.kujungmaru.com/product/1729209633483--.jpg",
+  "301": "https://r2-kujung.kujungmaru.com/product/1764294866593--.jpg",
+  "108": "https://r2-kujung.kujungmaru.com/product/1760317180637--.jpg",
+  "119": "https://r2-kujung.kujungmaru.com/product/1699347049474-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AB%C2%B9%C2%84%C3%AB%C2%B9%C2%84%C3%AB%C2%93%C2%9C%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "291": "https://r2-kujung.kujungmaru.com/product/1754886207130--.jpg",
+  "111": "https://r2-kujung.kujungmaru.com/product/1698373095147-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "260": "https://r2-kujung.kujungmaru.com/product/1730945545851--.jpg",
+  "96": "https://r2-kujung.kujungmaru.com/product/1728275892886--.jpg",
+  "273": "https://r2-kujung.kujungmaru.com/product/1745405360507--.jpg",
+  "102": "https://r2-kujung.kujungmaru.com/product/1726464266784--2.jpg",
+  "167": "https://r2-kujung.kujungmaru.com/product/1727391739611--.jpg",
+  "116": "https://r2-kujung.kujungmaru.com/product/1698889275953-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AC%C2%96%C2%BC%C3%AB%C2%B0%C2%94%C3%AC%C2%9D%C2%B8%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "170": "https://r2-kujung.kujungmaru.com/product/1727345570558--.jpg",
+  "214": "https://r2-kujung.kujungmaru.com/product/1726294589826--1.jpg",
+  "77": "https://r2-kujung.kujungmaru.com/product/1698895650204-%C3%AD%C2%94%C2%84%C3%AB%C2%A6%C2%AC%C3%AB%C2%AF%C2%B8%C3%AC%C2%97%C2%84%20%C3%AD%C2%85%C2%8D%C3%AC%C2%8A%C2%A4%C3%AC%C2%B3%C2%90%20_%20ROYAL%20_%20%C3%AC%C2%83%C2%8C%C3%AB%C2%93%C2%9C%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC%204%C3%AB%C2%8B%C2%A8%20%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%20%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "124": "https://r2-kujung.kujungmaru.com/product/1700994729890-%C3%AA%C2%B7%C2%B8%C3%AB%C2%9E%C2%9C%C3%AB%C2%93%C2%9C%20%C3%AB%C2%B3%C2%B8%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC%20165_%C3%AB%C2%AF%C2%B8%C3%AB%C2%8B%C2%88%C3%AC%C2%8B%C2%9C%C3%AA%C2%B3%C2%B5_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88%20%C3%AB%C2%B3%C2%B5%C3%AC%C2%82%C2%AC.jpg",
+  "162": "https://r2-kujung.kujungmaru.com/product/1717023435047-1703059171959-165.jpg",
+  "79": "https://r2-kujung.kujungmaru.com/product/1698910549713-%C3%AD%C2%94%C2%84%C3%AB%C2%A6%C2%AC%C3%AB%C2%AF%C2%B8%C3%AC%C2%97%C2%84%20%C3%AD%C2%85%C2%8D%C3%AC%C2%8A%C2%A4%C3%AC%C2%B3%C2%90%20_%20ROYAL%20_%20%C3%AB%C2%B8%C2%94%C3%AB%C2%A1%C2%A0%C3%AB%C2%93%C2%9C%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "110": "https://r2-kujung.kujungmaru.com/product/1698372855645-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AC%C2%95%C2%84%C3%AB%C2%A9%C2%94%C3%AB%C2%A6%C2%AC%C3%AC%C2%B9%C2%B8%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "265": "https://r2-kujung.kujungmaru.com/product/1743408643738--.png",
+  "163": "https://r2-kujung.kujungmaru.com/product/1717023509234-1703059449964-165.jpg",
+  "191": "https://r2-kujung.kujungmaru.com/product/1729209577998--.jpg",
+  "183": "https://r2-kujung.kujungmaru.com/product/1727347320675--.jpg",
+  "186": "https://r2-kujung.kujungmaru.com/product/1727348090065--.jpg",
+  "94": "https://r2-kujung.kujungmaru.com/product/1728276649232--.jpg",
+  "222": "https://r2-kujung.kujungmaru.com/product/1727491053256--.jpg",
+  "184": "https://r2-kujung.kujungmaru.com/product/1727347542223--.jpg",
+  "195": "https://r2-kujung.kujungmaru.com/product/1728275774923--.jpg",
+  "293": "https://r2-kujung.kujungmaru.com/product/1755136814777-shoak.jpg",
+  "263": "https://r2-kujung.kujungmaru.com/product/1743408275700--.png",
+  "151": "https://r2-kujung.kujungmaru.com/product/1698393355581-04.%20%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9A%C2%B4%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "50": "https://r2-kujung.kujungmaru.com/product/1727673907148--.jpg",
+  "272": "https://r2-kujung.kujungmaru.com/product/1745405137062--.jpg",
+  "112": "https://r2-kujung.kujungmaru.com/product/1698373265781-%C3%AD%C2%94%C2%84%C3%AB%C2%A0%C2%88%C3%AC%C2%8A%C2%A4%C3%AD%C2%8B%C2%B0%C3%AC%C2%A7%C2%80%20_%20%C3%AC%C2%95%C2%A0%C3%AC%C2%89%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "148": "https://r2-kujung.kujungmaru.com/product/1698390313610-01.%20%C3%AD%C2%99%C2%94%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "174": "https://r2-kujung.kujungmaru.com/product/1717026818959-1714034082679-.jpg",
+  "193": "https://r2-kujung.kujungmaru.com/product/1727346763771--.jpg",
+  "190": "https://r2-kujung.kujungmaru.com/product/1727349118027--.jpg",
+  "47": "https://r2-kujung.kujungmaru.com/product/1698759915273-6%20%C3%AB%C2%AC%C2%B8%C3%AB%C2%9D%C2%BC%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%C3%AC%C2%9B%C2%8C%C3%AC%C2%8B%C2%9C%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "215": "https://r2-kujung.kujungmaru.com/product/1726464502866--1.jpg"
+};
+const KUJUNG_CASE_IMAGES = {
+  "50": "https://r2-kujung.kujungmaru.com/online-house/1794874691431/1787120117179-1750398158484.webp",
+  "118": "https://r2-kujung.kujungmaru.com/online-house/1794875080405/01_wj_godeok_muslinwhite.webp"
+};
 let productLinkChoices=[];
 function dongwhaProductId(url){
   try{
@@ -3193,6 +3304,12 @@ function productPreviewUrl(url){
   if(id&&DONGWHA_PRODUCT_IMAGES[id])return DONGWHA_PRODUCT_IMAGES[id];
   try{
     const page=new URL(url);
+    if(page.hostname==='kujungmaru.com'||page.hostname==='www.kujungmaru.com'){
+      const pid=page.pathname.replace(/\/$/,'')==='/product/detail'?page.searchParams.get('id'):'';
+      if(pid&&KUJUNG_PRODUCT_IMAGES[pid])return KUJUNG_PRODUCT_IMAGES[pid];
+      const caseId=page.pathname.match(/^\/flooring\/(\d+)\/?$/)?.[1];
+      if(caseId&&KUJUNG_CASE_IMAGES[caseId])return KUJUNG_CASE_IMAGES[caseId];
+    }
     if((page.hostname==='nova-design.co.kr'||page.hostname==='www.nova-design.co.kr')&&/^\/ko\/data\/product\/\d+_\d+$/i.test(page.pathname))return safeProductUrl(url);
     if((page.hostname==='www.hansolhomedeco.co.kr'||page.hostname==='hansolhomedeco.co.kr')&&page.pathname==='/extension/deco/product/index.do'){
       const pid=page.searchParams.get('prdId');

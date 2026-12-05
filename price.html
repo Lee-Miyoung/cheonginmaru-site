@@ -1343,7 +1343,9 @@
   }
 /* 거래처별 식별 워터마크: 화면 클릭, 스크롤, 검색에는 영향을 주지 않음 */
   #partnerWatermark{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:400;pointer-events:none;user-select:none;opacity:.115}
-  #partnerWatermark.visible{display:block}
+  /* 화면에서는 카드 모서리의 작은 식별 표시만 유지한다. */
+  .pattern-row[data-partner-mark]{position:relative}
+  .pattern-row[data-partner-mark]::after{content:attr(data-partner-mark);position:absolute;bottom:3px;right:12px;max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;font-size:9px;font-weight:500;line-height:10px;color:#a4aea5;pointer-events:none;user-select:none}
   @media print{
     #partnerWatermark.visible{display:block!important;opacity:.18;position:fixed;inset:0;width:100%;height:100%;z-index:400;pointer-events:none}
     #partnerWatermark.no-print{display:none!important}
@@ -1644,7 +1646,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b89';
+const BUILD_VERSION = 'b90';
 let versionCheckPromise = null;
 let lastVersionCheck = 0;
 function autoUpdateCheck(){
@@ -1809,9 +1811,11 @@ function denyAccess(msg, title='접속 확인이 필요합니다'){
 }
 let PRINT_ENABLED = true; // 거래처토큰 시트의 "인쇄허용" 값으로 결정됨 (기본값: 허용)
 
+let partnerCardMark='';
 function showPartnerWatermark(clientName){
   const name=String(clientName || '거래처').trim() || '거래처';
   const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  partnerCardMark=(name+' 전용').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('partnerWatermarkName').textContent=name+' 전용';
   document.getElementById('partnerWatermarkDate').textContent='청인마루 · '+date+' · 공유 금지';
   const watermark=document.getElementById('partnerWatermark');
@@ -3657,7 +3661,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
 
   return `
     <div class="pattern-card ${isOpen ? 'open' : ''}" data-id="${id}" data-product-key="${encodeURIComponent(JSON.stringify([p.brand,p.name]))}">
-      <div class="pattern-row" onclick="toggleCard('${id}')">
+      <div class="pattern-row" data-partner-mark="${typeof partnerCardMark==='string' ? partnerCardMark : ''}" onclick="toggleCard('${id}')">
         <div class="pattern-main">
           <div class="pattern-name${p.discStatus === 'discontinued' ? ' name-disc' : p.discStatus === 'planned' ? ' name-planned' : ''}">${nameHTML}</div>
           <div class="pattern-spec">${specLine}</div>

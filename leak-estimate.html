@@ -2672,11 +2672,6 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <tr><td class="lbl">공사기간</td><td contenteditable="true" data-k="est-period" colspan="3">착공일로부터 1~2일 (건조기간 별도)</td></tr>
   </table>
 
-  <div class="pyeong-toggle">
-    <input type="checkbox" id="pyeong10Toggle" onchange="recalcAll()">
-    <label for="pyeong10Toggle">시공 면적 10평 이상 (③ 시공비는 자재비에 포함되어 있어 별도 청구하지 않음)</label>
-  </div>
-
   <table class="items">
     <colgroup>
       <col style="width:9%"><col style="width:32%"><col style="width:15%">
@@ -3320,20 +3315,39 @@ function defaultLeakGroups(){
       { item:'바닥 샌딩 작업', spec:'본드 찌꺼기 제거', unit:'평', qty:10, price:100000, note:'재시공 전 바닥면 정리' },
       { item:'보양 작업', spec:'공사 구간 양생 보호', unit:'식', qty:1, price:150000, note:'' }
     ]},
-    { key:2, name:'② 자재', items:[
+    { key:2, name:'② 자재 및 시공비', items:[
       { item:'강마루', spec:'7.5T×115W×800L 강마루급', unit:'평', qty:10, price:12000, note:'기존재 동급 규격' },
       { item:'걸레받이(신재)', spec:'동일 톤 매칭', unit:'개', qty:15, price:8000, note:'' },
       { item:'마감 프로파일', spec:'문턱/줄눈대', unit:'개', qty:2, price:20000, note:'' },
       { item:'친환경 접착제', spec:'황토풀 계열', unit:'박스', qty:5, price:40000, note:'누수 전용 접착제' }
     ]},
-    { key:3, name:'③ 시공비', items:[
-      { item:'전문 시공 기사 인건비', spec:'2인 × 2일', unit:'품', qty:2, price:280000, note:'10평 미만 기본 시공비 (10평 이상은 자재비에 포함)' }
-    ]},
-    { key:4, name:'④ 폐기물·경비', items:[
+    { key:3, name:'③ 폐기물·경비', items:[
       { item:'폐목재/폐마루 수거·운반처리', spec:'산업폐기물 처리', unit:'식', qty:1, price:250000, note:'' },
       { item:'자재 상하차 및 운반비', spec:'', unit:'식', qty:1, price:100000, note:'' }
-    ]}
+    ]},
+    { key:4, name:'④ 기타', items:[emptyLeakOtherRow()]} 
   ];
+}
+function emptyLeakOtherRow(){
+  return {item:'',spec:'',unit:'',qty:1,price:0,note:''};
+}
+/* 이전 견적의 ③ 시공비/④ 폐기물 구성을 새 구분으로 변환하되 청구액을 유지한다. */
+function normalizeLeakGroups(groups, docData){
+  if(!Array.isArray(groups) || !groups.length) return defaultLeakGroups();
+  if(docData && docData.__leakGroupLayout === '2') return groups;
+  var labor = groups.find(function(g){return g.key===3;});
+  var waste = groups.find(function(g){return g.key===4;});
+  if(!labor || !waste) return groups;
+  var excluded = docData && docData.__pyeong10 === '1';
+  var other = excluded ? [] : (labor.items||[]).filter(function(it){
+    return String(it.item||'').trim() || String(it.spec||'').trim() || String(it.unit||'').trim() ||
+      String(it.note||'').trim() || num(it.price)!==0 || (num(it.qty)!==1 && num(it.qty)!==0);
+  });
+  return groups.map(function(g){
+    if(g.key===3) return {key:3,name:'③ 폐기물·경비',items:waste.items && waste.items.length ? waste.items : [emptyLeakOtherRow()]};
+    if(g.key===4) return {key:4,name:'④ 기타',items:other.length ? other : [emptyLeakOtherRow()]};
+    return g;
+  });
 }
 var leakGroups = defaultLeakGroups();
 
@@ -3341,15 +3355,13 @@ function findLeakGroup(g){ return leakGroups.find(function(x){ return x.key === 
 
 function renderLeakItems(){
   var tbody = document.getElementById('leakItemsBody');
-  var excluded3 = document.getElementById('pyeong10Toggle').checked;
   var html = '';
   leakGroups.forEach(function(grp){
-    var excluded = (grp.key === 3) && excluded3;
     var subtotal = 0;
     grp.items.forEach(function(it, idx){
-      var amt = excluded ? 0 : (num(it.qty) * num(it.price));
+      var amt = num(it.qty) * num(it.price);
       subtotal += amt;
-      html += '<tr class="' + (excluded ? 'excluded-row' : '') + '" data-g="' + grp.key + '" data-idx="' + idx + '">';
+      html += '<tr data-g="' + grp.key + '" data-idx="' + idx + '">';
       if(idx === 0){
         html += '<td class="sec" rowspan="' + grp.items.length + '"><div class="ti-wrap" contenteditable="true" data-field="gname" data-g="' + grp.key + '">' + esc(grp.name) + '</div></td>';
       }
@@ -3370,9 +3382,8 @@ function renderLeakItems(){
 }
 function recalcSubtotal(g){
   var grp = findLeakGroup(g);
-  var excluded = (g === 3) && document.getElementById('pyeong10Toggle').checked;
   var subtotal = 0;
-  grp.items.forEach(function(it){ subtotal += excluded ? 0 : (num(it.qty) * num(it.price)); });
+  grp.items.forEach(function(it){ subtotal += num(it.qty) * num(it.price); });
   var row = document.querySelector('#leakItemsBody tr[data-subtotal-g="' + g + '"] td.num');
   if(row) row.textContent = fmt(subtotal);
   return subtotal;
@@ -3389,8 +3400,7 @@ function recalcLeakTotals(){
 function updateLeakRowCalc(g, idx){
   var grp = findLeakGroup(g);
   var it = grp.items[idx];
-  var excluded = (g === 3) && document.getElementById('pyeong10Toggle').checked;
-  var amt = excluded ? 0 : (num(it.qty) * num(it.price));
+  var amt = num(it.qty) * num(it.price);
   var row = document.querySelector('#leakItemsBody tr[data-g="' + g + '"][data-idx="' + idx + '"]');
   if(row) row.querySelector('.amt').textContent = fmt(amt);
   recalcLeakTotals();
@@ -3580,7 +3590,8 @@ document.querySelectorAll('.leak-photo-drop').forEach(function(area){
 function collectLeakDocData(){
   var data = {};
   document.querySelectorAll('#tabLeak [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
-  data['__pyeong10'] = document.getElementById('pyeong10Toggle').checked ? '1' : '0';
+  data['__pyeong10'] = '0'; // 이전 백업 형식 호환
+  data['__leakGroupLayout'] = '2';
   data['__photos'] = {before:leakPhotos.before.slice(),after:leakPhotos.after.slice()};
   return data;
 }
@@ -3599,7 +3610,6 @@ function applyLeakDocData(data){
   leakPhotos=cleanLeakPhotos(data['__photos']);
   renderLeakPhotos();
   leakPhotoStatus('');
-  document.getElementById('pyeong10Toggle').checked = data['__pyeong10'] === '1';
   syncAreaChipsFromText();
   ensureEstimateNo('leak', false);
   recalcAll();
@@ -3613,7 +3623,7 @@ function loadLeakLocal(){
     var parsed = JSON.parse(raw);
     applyDraftMeta('leak', parsed.meta);
     var docData = parsed.docData || parsed; // 이전 형식과 호환
-    leakGroups = parsed.items || defaultLeakGroups();
+    leakGroups = normalizeLeakGroups(parsed.items, docData);
     applyLeakDocData(docData);
     return true;
   }catch(e){ return false; }
@@ -3740,7 +3750,7 @@ function loadLeakFromFirebase(id){
     .then(function(snap){
       var val = snap.val();
       if(!val){ setLeakStatus('해당 견적을 찾을 수 없음', 'err'); return; }
-      leakGroups = val.items || defaultLeakGroups();
+      leakGroups = normalizeLeakGroups(val.items, val.docData);
       if(val.docData) applyLeakDocData(val.docData);
       if(val.meta){
         document.getElementById('metaClientLeak').value = val.meta.clientChannel || '';
@@ -4538,6 +4548,7 @@ function readEstimateBackup(file){
   if(!trade){
     requireValue(['0','1'].includes(data.docData.__pyeong10));
     doc.__pyeong10 = data.docData.__pyeong10;
+    if(data.docData.__leakGroupLayout === '2') doc.__leakGroupLayout = '2';
     doc.__photos = cleanLeakPhotos(data.docData.__photos);
   }
   var meta = {};

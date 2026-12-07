@@ -2496,6 +2496,38 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   .contract-payment-box .balance-row{grid-template-columns:1fr 150px !important}
 }
 
+/* 누수 소견서 현장 사진 첨부 */
+.leak-photo-controls{ margin:12px 0 18px; padding:13px; border:1px solid var(--line); border-radius:9px; background:#f7f9fc; }
+.leak-photo-controls .photo-hint{ margin:0 0 10px; color:var(--ink-soft); font-size:12px; line-height:1.55; }
+.leak-photo-actions{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.leak-photo-drop{ padding:12px; border:1px dashed #aabbd0; border-radius:8px; background:white; cursor:text; min-width:0; }
+.leak-photo-drop:focus-within,.leak-photo-drop:focus{ outline:2px solid #315b91; outline-offset:2px; }
+.leak-photo-drop strong{ display:block; color:var(--brand); margin-bottom:8px; font-size:13px; }
+.leak-photo-drop button{ border:1px solid #c9d6e7; border-radius:6px; color:var(--brand); background:#fff; padding:7px 10px; font:inherit; font-size:12px; cursor:pointer; }
+.leak-photo-drop small{ display:block; margin-top:6px; color:#687588; font-size:11px; }
+.leak-photo-status{ margin:8px 0 0; font-size:12px; color:var(--brand); overflow-wrap:anywhere; }
+.leak-photo-sheet .photo-page-title{ margin:0 0 8px; color:var(--brand); font-size:24px; font-weight:900; }
+.leak-photo-sheet .photo-page-info{ color:#64748b; margin:0 0 16px; font-size:12px; border-bottom:2px solid var(--brand); padding-bottom:10px; }
+.leak-photo-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.leak-photo-grid.single{ grid-template-columns:minmax(0,1fr); }
+.leak-photo-card{ margin:0; min-width:0; border:1px solid #dbe3ef; border-radius:7px; overflow:hidden; background:#fff; break-inside:avoid; }
+.leak-photo-frame{ height:300px; display:flex; align-items:center; justify-content:center; background:#f5f7fa; padding:6px; overflow:hidden; }
+.leak-photo-grid.single .leak-photo-frame{ height:560px; }
+.leak-photo-frame img{ display:block; width:auto; height:auto; max-width:100%; max-height:100%; flex-shrink:0; }
+.leak-photo-card figcaption{ padding:8px 10px; display:flex; align-items:center; justify-content:space-between; color:var(--brand); font-size:12px; font-weight:700; }
+.leak-photo-remove{ border:none; color:#b43f36; background:#fff; cursor:pointer; font:inherit; }
+.image-export .leak-photo-controls,.image-export .leak-photo-remove{ display:none!important; }
+@media(max-width:600px){
+  .leak-photo-actions{ grid-template-columns:1fr; }
+  .leak-photo-grid{ gap:8px; }
+  .leak-photo-frame{ height:190px; }
+  .leak-photo-grid.single .leak-photo-frame{ height:340px; }
+}
+@media print{
+  .leak-photo-controls,.leak-photo-remove{ display:none!important; }
+  .leak-photo-frame{ height:80mm; }
+  .leak-photo-grid.single .leak-photo-frame{ height:160mm; }
+}
 </style>
 </head>
 <body>
@@ -2799,6 +2831,25 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <li contenteditable="true" data-k="op-attach-2">복구 공사 상세 견적서 1부</li>
   </ul>
 
+  <div class="leak-photo-controls">
+    <p class="photo-hint">시공 전·후 현장 사진 (최대 16장) · 사진을 선택하거나, 아래 칸을 클릭한 뒤 Ctrl+V / ⌘V로 복사한 이미지를 붙여넣으세요. 첨부 사진은 PDF에 별도 사진 페이지로 함께 저장됩니다.</p>
+    <div class="leak-photo-actions">
+      <div class="leak-photo-drop" data-photo-stage="before" tabindex="0" aria-label="시공 전 사진 붙여넣기">
+        <strong>시공 전 <span id="leakPhotoBeforeCount">0장</span></strong>
+        <button type="button" onclick="document.getElementById('leakPhotoBeforeInput').click()">＋ 사진 첨부</button>
+        <input id="leakPhotoBeforeInput" type="file" accept="image/*" multiple hidden>
+        <small>이 칸에 복사한 사진 붙여넣기</small>
+      </div>
+      <div class="leak-photo-drop" data-photo-stage="after" tabindex="0" aria-label="시공 후 사진 붙여넣기">
+        <strong>시공 후 <span id="leakPhotoAfterCount">0장</span></strong>
+        <button type="button" onclick="document.getElementById('leakPhotoAfterInput').click()">＋ 사진 첨부</button>
+        <input id="leakPhotoAfterInput" type="file" accept="image/*" multiple hidden>
+        <small>이 칸에 복사한 사진 붙여넣기</small>
+      </div>
+    </div>
+    <p id="leakPhotoStatus" class="leak-photo-status" role="status" aria-live="polite"></p>
+  </div>
+
   <div class="footdate">작성일자: <input type="date" class="doc-date" data-k="op-date-bottom" value=""></div>
 
   <table class="infogrid sign">
@@ -2808,6 +2859,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   </table>
 </div>
 
+<div id="leakPhotoPages"></div>
 </div><!-- /#tabLeak -->
 
 <!-- ================================================================ -->
@@ -3373,10 +3425,163 @@ function setFieldValue(el, v){
   else { el.textContent = v; }
 }
 
+var leakPhotoLimit = 16;
+var leakPhotoMaxLength = 160000;
+var leakPhotos = {before:[], after:[]};
+var leakPhotoBusy = false;
+var leakPhotoRevision = 0;
+function cleanLeakPhotos(value){
+  var result = {before:[], after:[]};
+  ['before','after'].forEach(function(stage){
+    var items = value && value[stage];
+    if(!items || typeof items !== 'object') return;
+    Object.keys(items).forEach(function(key){
+      var src = items[key];
+      if(result.before.length+result.after.length >= leakPhotoLimit) return;
+      if(typeof src === 'string' && src.length <= leakPhotoMaxLength && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src)) result[stage].push(src);
+    });
+  });
+  return result;
+}
+function leakPhotoStatus(msg){
+  document.getElementById('leakPhotoStatus').textContent = msg || '';
+}
+function renderLeakPhotos(){
+  var pages = document.getElementById('leakPhotoPages');
+  if(!pages) return;
+  pages.replaceChildren();
+  ['before','after'].forEach(function(stage){
+    var label = stage === 'before' ? '시공 전' : '시공 후';
+    var photos = leakPhotos[stage];
+    document.getElementById(stage === 'before'?'leakPhotoBeforeCount':'leakPhotoAfterCount').textContent = photos.length+'장';
+    for(var start=0;start<photos.length;start+=4){
+      var sheet = document.createElement('section');
+      sheet.className='sheet page-break leak-photo-sheet';
+      var heading = document.createElement('h2');
+      heading.className='photo-page-title';
+      heading.textContent='현장 사진 · '+label;
+      var info = document.createElement('p');
+      info.className='photo-page-info';
+      info.textContent='누수복구 소견서 첨부 사진 · '+(start+1)+'–'+Math.min(start+4,photos.length)+' / '+photos.length+'장';
+      var grid = document.createElement('div');
+      grid.className='leak-photo-grid'+(photos.length-start===1?' single':'');
+      photos.slice(start,start+4).forEach(function(src,offset){
+        var index=start+offset;
+        var card=document.createElement('figure');
+        card.className='leak-photo-card';
+        var frame=document.createElement('div');
+        frame.className='leak-photo-frame';
+        var img=document.createElement('img');
+        img.src=src;
+        img.alt=label+' 사진 '+(index+1);
+        frame.appendChild(img);
+        var caption=document.createElement('figcaption');
+        var title=document.createElement('span');
+        title.textContent=img.alt;
+        var button=document.createElement('button');
+        button.type='button';
+        button.className='leak-photo-remove';
+        button.textContent='× 삭제';
+        button.setAttribute('aria-label',img.alt+' 삭제');
+        button.addEventListener('click',function(){
+          if(leakPhotoBusy || savingEstimates.leak) return;
+          leakPhotos[stage].splice(index,1);
+          renderLeakPhotos();
+          persistLeakPhotos();
+        });
+        caption.append(title,button);
+        card.append(frame,caption);
+        grid.appendChild(card);
+      });
+      sheet.append(heading,info,grid);
+      pages.appendChild(sheet);
+    }
+  });
+}
+function persistLeakPhotos(){
+  if(saveLeakLocal() === false) leakPhotoStatus('이 기기 임시 저장 공간이 부족합니다. 견적 저장을 눌러 서버에 저장해 주세요.');
+  else leakPhotoStatus('사진이 반영되었습니다. 견적 저장을 눌러 서버에도 저장해 주세요.');
+}
+async function compressLeakPhoto(file){
+  var url=URL.createObjectURL(file);
+  try{
+    var img=new Image();
+    await new Promise(function(resolve,reject){ img.onload=resolve; img.onerror=function(){reject(new Error('이미지를 읽을 수 없습니다. JPG 또는 PNG로 변환해 주세요.'));}; img.src=url; });
+    var canvas=document.createElement('canvas');
+    var scale=Math.min(1,1440/Math.max(img.naturalWidth,img.naturalHeight));
+    for(var round=0;round<7;round++){
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      var ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(var quality of [.86,.72,.58,.44]){
+        var src=canvas.toDataURL('image/jpeg',quality);
+        if(src.length<=leakPhotoMaxLength && src.startsWith('data:image/jpeg;base64,')) return src;
+      }
+      scale*=.75;
+    }
+    throw new Error('사진 용량을 줄일 수 없습니다.');
+  }finally{ URL.revokeObjectURL(url); }
+}
+async function addLeakPhotos(stage, files){
+  if(leakPhotoBusy || savingEstimates.leak){ leakPhotoStatus('사진 처리 또는 견적 저장이 끝난 뒤 다시 첨부해 주세요.'); return; }
+  var slots=leakPhotoLimit-leakPhotos.before.length-leakPhotos.after.length;
+  files=Array.from(files||[]).filter(function(file){return file && (!file.type || file.type.startsWith('image/'));});
+  if(!files.length){ leakPhotoStatus('이미지 파일을 선택하거나 복사한 사진을 붙여넣어 주세요.'); return; }
+  if(slots<=0){ leakPhotoStatus('사진은 견적당 최대 '+leakPhotoLimit+'장까지 첨부할 수 있습니다.'); return; }
+  var extra=files.length>slots;
+  var failures=0, added=0;
+  var revision=leakPhotoRevision;
+  leakPhotoBusy=true;
+  leakPhotoStatus('사진 처리 중…');
+  try{
+    for(var file of files.slice(0,slots)){
+      try{
+        var src=await compressLeakPhoto(file);
+        if(revision!==leakPhotoRevision) return;
+        leakPhotos[stage].push(src);
+        added++;
+      }catch(error){ failures++; }
+    }
+    if(revision!==leakPhotoRevision) return;
+    renderLeakPhotos();
+    var saved=saveLeakLocal();
+    leakPhotoStatus(added+'장 첨부 완료.'+(failures?' '+failures+'장은 읽지 못했습니다(JPG/PNG 권장).':'')+(extra?' 최대 16장까지만 첨부했습니다.':'')+(saved===false?' 이 기기 임시 저장 공간이 부족합니다.':'')+' 견적 저장을 눌러 서버에 저장해 주세요.');
+  }finally{ leakPhotoBusy=false; }
+}
+function guardLeakPhotoExport(){
+  if(currentTab==='leak' && leakPhotoBusy){ alert('사진 처리 중입니다. 첨부가 완료된 뒤 다시 시도해 주세요.'); return false; }
+  return true;
+}
+async function waitForLeakPhotos(){
+  if(currentTab!=='leak') return;
+  await Promise.all(Array.from(document.querySelectorAll('#leakPhotoPages img')).map(function(img){
+    if(img.complete && img.naturalWidth) return Promise.resolve();
+    if(typeof img.decode==='function') return img.decode();
+    return new Promise(function(resolve,reject){img.addEventListener('load',resolve,{once:true});img.addEventListener('error',reject,{once:true});});
+  }));
+}
+['before','after'].forEach(function(stage){
+  var input=document.getElementById(stage==='before'?'leakPhotoBeforeInput':'leakPhotoAfterInput');
+  input.addEventListener('change',function(){ var files=Array.from(input.files); input.value=''; addLeakPhotos(stage,files); });
+});
+document.querySelectorAll('.leak-photo-drop').forEach(function(area){
+  area.addEventListener('click',function(e){if(!e.target.closest('button,input')) area.focus();});
+  area.addEventListener('paste',function(e){
+    var clipboard=e.clipboardData;
+    if(!clipboard) return;
+    var files=Array.from(clipboard.items||[]).filter(function(item){return item.kind==='file' && item.type.startsWith('image/');}).map(function(item){return item.getAsFile();}).filter(Boolean);
+    if(!files.length) files=Array.from(clipboard.files||[]).filter(function(file){return file.type.startsWith('image/');});
+    if(files.length){e.preventDefault();addLeakPhotos(area.getAttribute('data-photo-stage'),files);}
+  });
+});
+
 function collectLeakDocData(){
   var data = {};
   document.querySelectorAll('#tabLeak [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
   data['__pyeong10'] = document.getElementById('pyeong10Toggle').checked ? '1' : '0';
+  data['__photos'] = {before:leakPhotos.before.slice(),after:leakPhotos.after.slice()};
   return data;
 }
 function applyLeakDocData(data){
@@ -3384,13 +3589,17 @@ function applyLeakDocData(data){
     var k = el.getAttribute('data-k');
     if(Object.prototype.hasOwnProperty.call(data, k)) setFieldValue(el, data[k]);
   });
+  leakPhotoRevision++;
+  leakPhotos=cleanLeakPhotos(data['__photos']);
+  renderLeakPhotos();
+  leakPhotoStatus('');
   document.getElementById('pyeong10Toggle').checked = data['__pyeong10'] === '1';
   syncAreaChipsFromText();
   ensureEstimateNo('leak', false);
   recalcAll();
 }
 function leakLocalKey(){ return 'wd-doc-v4-leak-' + (leakEstimateId || restoredDraftId('leak') || 'draft'); }
-function saveLeakLocal(){ try{ localStorage.setItem(leakLocalKey(), JSON.stringify(estimateDraft('leak'))); }catch(e){} }
+function saveLeakLocal(){ try{ localStorage.setItem(leakLocalKey(), JSON.stringify(estimateDraft('leak'))); return true; }catch(e){ return false; } }
 function loadLeakLocal(){
   try{
     var raw = localStorage.getItem(leakLocalKey());
@@ -3495,6 +3704,7 @@ function finishNewEstimate(type, id){
 }
 var savingEstimates = {leak:false, trade:false};
 function saveLeak(){
+  if(leakPhotoBusy){ alert('사진 첨부가 완료된 뒤 견적을 저장해 주세요.'); return; }
   if(savingEstimates.leak) return;
   savingEstimates.leak = true;
   ensureEstimateNo('leak', false);
@@ -3511,6 +3721,7 @@ function saveLeak(){
     if(wasNew) finishNewEstimate('leak', targetId);
     setLeakStatus('✔ 저장됨 (' + nowStr() + ')', 'ok');
     saveLeakLocal();
+    if(leakPhotos.before.length || leakPhotos.after.length) leakPhotoStatus('첨부 사진까지 견적에 저장되었습니다.');
   }).catch(function(err){
     console.error(err);
     setLeakStatus('⚠ 저장 실패', 'err');
@@ -4176,6 +4387,7 @@ function downloadEstimateBackup(file){
   }
 }
 function backupEstimate(){
+  if(!guardLeakPhotoExport()) return;
   downloadEstimateBackup(makeEstimateBackupFile(currentTab, estimateDraft(currentTab), false));
 }
 
@@ -4320,6 +4532,7 @@ function readEstimateBackup(file){
   if(!trade){
     requireValue(['0','1'].includes(data.docData.__pyeong10));
     doc.__pyeong10 = data.docData.__pyeong10;
+    doc.__photos = cleanLeakPhotos(data.docData.__photos);
   }
   var meta = {};
   (trade ? ['manager','status'] : ['manager','status','clientChannel']).forEach(function(key){
@@ -4405,6 +4618,7 @@ async function importEstimateBackup(input){
 
 /* ===================== 공통: 저장/새견적/초기화 ===================== */
 function manualSave(){
+  if(!guardLeakPhotoExport()) return;
   clearError();
   if(!firebaseReady || !db){
     showError('Firebase 설정이 필요합니다. firebaseConfig 값을 확인하세요. (지금은 이 브라우저에만 임시 저장됩니다.)');
@@ -4420,6 +4634,7 @@ function manualSave(){
 }
 async function saveAsNewEstimate(){
   var type = currentTab, leak = type === 'leak';
+  if(leak && !guardLeakPhotoExport()) return;
   if(savingEstimates[type]) return;
   clearError();
   if(!firebaseReady || !db){
@@ -4441,6 +4656,7 @@ async function saveAsNewEstimate(){
     if(leak){
       saveLeakLocal();
       setLeakStatus('✔ 다른 이름으로 저장됨 ('+nowStr()+')', 'ok');
+      if(leakPhotos.before.length || leakPhotos.after.length) leakPhotoStatus('첨부 사진까지 견적에 저장되었습니다.');
     }else{
       var reg = await autoRegisterTradeClientFromPayload(payload).catch(function(e){ console.warn('거래처 자동등록 실패', e); return {created:false}; });
       saveTradeLocal();
@@ -4641,7 +4857,7 @@ async function captureSheetCanvasForPdf(sheet, sheetIndex){
 }
 
 async function savePdfLikeImage(){
-  if(!validateSealBeforeExport()) return;
+  if(!guardLeakPhotoExport() || !validateSealBeforeExport()) return;
   if(typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF){
     alert('PDF 저장 기능을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해주세요.');
     return;
@@ -4653,6 +4869,7 @@ async function savePdfLikeImage(){
   if(!sheets.length){ alert('저장할 견적서가 없습니다.'); return; }
 
   try{
+    await waitForLeakPhotos();
     var jsPDF = window.jspdf.jsPDF;
     var pdf = new jsPDF({orientation:'portrait', unit:'mm', format:'a4', compress:true});
     var pageW = 210, pageH = 297, margin = 6;
@@ -4746,7 +4963,8 @@ function trimCanvasWhite(canvas, pad){
 }
 
 async function saveAsImage(){
-  if(!validateSealBeforeExport()) return;
+  if(!guardLeakPhotoExport() || !validateSealBeforeExport()) return;
+  try{ await waitForLeakPhotos(); }catch(error){ alert('첨부 사진을 불러오지 못했습니다. 다시 시도해 주세요.'); return; }
   var wrap = document.getElementById(currentTab === 'leak' ? 'tabLeak' : 'tabTrade');
   var sheets = wrap.querySelectorAll('.sheet');
   if(!sheets.length){ alert('캡처할 내용이 없습니다.'); return; }
@@ -4755,7 +4973,7 @@ async function saveAsImage(){
     return;
   }
   var names = currentTab === 'leak'
-    ? ['누수복구_견적서', '누수복구_소견서']
+    ? ['누수복구_견적서', '누수복구_소견서'].concat(Array.from(wrap.querySelectorAll('.leak-photo-sheet')).map(function(sheet,index){return '누수복구_현장사진_'+(index+1);}))
     : ['견적서'];
 
   var overlay = openImageSaveOverlay();

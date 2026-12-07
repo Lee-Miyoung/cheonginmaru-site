@@ -2821,7 +2821,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <div class="h">⚠ 유의사항</div>
     <ul>
       <li class="rich-text" contenteditable="true" data-k="op-warn-1">본 소견서는 복구 공사의 필요 범위를 안내하는 참고 자료이며, <b>보험금 지급 승인 여부를 보장하지 않습니다.</b></li>
-      <li class="rich-text" contenteditable="true" data-k="op-warn-2"><b>시공 전/중/후 현장 사진을 반드시 촬영·보관</b>하며, 사진 미확보 구간에 대해서는 추후 하자 여부 판정이 어려울 수 있습니다.</li>
+      <li class="rich-text" contenteditable="true" data-k="op-warn-2"><b>시공 전/중/후 현장 사진을 반드시 촬영·보관</b>해 주세요.</li>
     </ul>
   </div>
 
@@ -3587,7 +3587,13 @@ function collectLeakDocData(){
 function applyLeakDocData(data){
   document.querySelectorAll('#tabLeak [data-k]').forEach(function(el){
     var k = el.getAttribute('data-k');
-    if(Object.prototype.hasOwnProperty.call(data, k)) setFieldValue(el, data[k]);
+    if(Object.prototype.hasOwnProperty.call(data, k)){
+      var value = data[k];
+      if(k === 'op-warn-2' && typeof value === 'string'){
+        value = value.replace(/하며,\s*사진 미확보 구간에 대해서는 추후 하자 여부 판정이 어려울 수 있습니다\./g, '해 주세요.');
+      }
+      setFieldValue(el, value);
+    }
   });
   leakPhotoRevision++;
   leakPhotos=cleanLeakPhotos(data['__photos']);

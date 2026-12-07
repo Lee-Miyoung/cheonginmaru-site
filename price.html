@@ -905,6 +905,8 @@
     .model-chip.has-photo:hover{border-color:#97a8bd}
     .model-chip.has-photo .photo-arrow{margin-left:4px;color:#1764c6;font-weight:900;font-size:12px}
     .product-pattern-links{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .pattern-guide-link{display:inline-flex;align-items:center;gap:6px;background:#fff0d9;border:1px solid #e1be82;color:#805324;font-weight:800;font-size:12px;padding:7px 10px;border-radius:7px;text-decoration:none;white-space:nowrap}
+    .pattern-guide-link:hover,.pattern-guide-link:focus-visible{background:#f6dfb7;color:#603b17}.pattern-guide-link .guide-arrow{color:#1767bd;font-weight:900}
     .catalog-head .catalog-close{width:auto;height:auto;min-height:32px;padding:7px 10px;border-radius:7px;background:#24543a;color:#fff;font-size:11px;white-space:nowrap}
     .catalog-head #catalogTitle{min-width:0;overflow-wrap:anywhere}
     .product-link-list{display:flex;flex-direction:column;gap:8px}
@@ -1646,7 +1648,7 @@
    더 받아와서 버전이 다르면 자동으로 새로고침한다.
    ★ 배포할 때마다 이 숫자만 하나씩 올려주면 됨 ★
    ============================================================ */
-const BUILD_VERSION = 'b90';
+const BUILD_VERSION = 'b91';
 let versionCheckPromise = null;
 let lastVersionCheck = 0;
 function autoUpdateCheck(){
@@ -2069,6 +2071,25 @@ function productLinkIndex(rows){
   });
   return index;
 }
+// F열 전체모델링크는 제품군 단위로 모으며 개별 모델/시공 사례와 분리한다.
+function patternGuideIndex(rows){
+  const index=new Map();
+  for(const row of Array.isArray(rows)?rows:[]){
+    if(!row)continue;
+    const brand=row.brand??row['브랜드'],pattern=row.pattern??row.name??row['패턴'];
+    if(!brand||!pattern)continue;
+    const raw=row.guide??row['전체모델링크']??row['전체모델소개링크'];
+    const values=Array.isArray(raw)?raw:String(raw??'').split(/\r?\n/);
+    const key=productLinkKey(brand,pattern),links=index.get(key)||[];
+    for(const value of values){const url=safeProductUrl(value);if(url&&!links.includes(url))links.push(url)}
+    if(links.length)index.set(key,links);
+  }
+  return index;
+}
+function renderPatternGuideLinks(links){
+  const attr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return (links||[]).map((url,i)=>`<a class="pattern-guide-link" href="${attr(url)}" target="_blank" rel="noopener noreferrer" onclick="rememberProductReturn(this.closest('.pattern-card')?.dataset.productKey)">전체 모델 소개${i?' '+(i+1):''} <span class="guide-arrow" aria-hidden="true">↗</span></a>`).join('');
+}
 function verifiedJinTeraLink(brand, pattern, model){
   const clean=value=>String(value??'').normalize('NFKC').replace(/\s*\(?\bnew\b\)?/gi,'').replace(/[\s_]/g,'').toLowerCase();
   if(clean(brand)!=='동화자연마루'||!/^진테라(?:\(16종\))?(?:\/보드)?$/.test(clean(pattern)))return '';
@@ -2089,7 +2110,7 @@ function modelProductLinks(index, row, model){
   return fallback?{photo:[fallback],project:registered?.project||[],previewKeys:registered?.previewKeys||{},previewImages:registered?.previewImages||{}}:registered||null;
 }
 function groupData(data, productLinks){
-  const linkIndex=productLinkIndex(productLinks);
+  const linkIndex=productLinkIndex(productLinks),guideIndex=patternGuideIndex(productLinks);
   const variantMap = new Map();
   data.forEach(row => {
     const vKey = [row.brand, row.name, row.firm_price, row.spec, row.factor].join('__');
@@ -2144,6 +2165,7 @@ function groupData(data, productLinks){
         nameIndex: v.nameIndex,
         discStatus: v.nameDiscStatus,
         links: linkIndex.get(productLinkKey(v.brand,v.name)) || null,
+        guideLinks: guideIndex.get(productLinkKey(v.brand,v.name)) || [],
         variants: [v]
       };
       patternMap.set(pKey, p);
@@ -3671,7 +3693,7 @@ function renderPatternCard(p, id, qFolded, qLen, sizeQuery){
       </div>
       <div class="model-panel">
         <div class="model-inner">
-          ${p.links ? '<div class="product-pattern-links">'+renderProductLinkChip('제품·시공 사진',p.name,p.links)+'</div>' : ''}
+          ${(p.links || p.guideLinks?.length) ? '<div class="product-pattern-links">'+renderPatternGuideLinks(p.guideLinks)+(p.links?renderProductLinkChip('제품·시공 사진',p.name,p.links):'')+'</div>' : ''}
           ${p.variants.map(v => {
             const factorTxt = fmtFactor(v.factor);
             const requestButton = registerInstallVariant(p, v);

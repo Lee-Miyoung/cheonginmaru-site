@@ -1765,9 +1765,21 @@ let initialPriceFeed = PAGE_TOKEN
       .then(res => res.ok ? res.json() : null).catch(() => null)
   : Promise.resolve(null);
 
+function materialNorm(v){return String(v??'').normalize('NFKC').toLowerCase().replace(/[\s_·.\-]/g,'').replace(/×/g,'*');}
+function materialIdentity(row){
+ const brand=String(row.brand??'').trim(),name=String(row.name??row.pattern??'').trim(),model=String(row.model??'').trim(),spec=String(row.spec??'').trim();
+ if(!brand||!name)return '';
+ const code=String(row.product_code??row.item_code??row.sku??row['품목코드']??'').trim();
+ if(code)return 'SKU:'+code;
+ const key=JSON.stringify([brand,name,model,spec].map(materialNorm));let h=14695981039346656037n;
+ for(const c of key){h=BigInt.asUintN(64,(h^BigInt(c.codePointAt(0)))*1099511628211n);}
+ return 'CM-'+h.toString(16).padStart(16,'0');
+}
+
 function applyPriceFeed(json, fresh){
   if(!json || !Array.isArray(json.prices)) throw new Error('잘못된 단가 응답');
   if(Array.isArray(json.productLinks)) PRODUCT_LINK_ROWS=json.productLinks;
+  json.prices=json.prices.map(row=>({...row,materialCode:materialIdentity(row)}));
   const patterns=groupData(json.prices, PRODUCT_LINK_ROWS);
   RAW_DATA=json.prices;
   NOTICES=json.notices || {info: [], urgentList: []};

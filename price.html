@@ -2910,6 +2910,8 @@ function buildInstallMessage(catalogState=inspectInstallCatalog()){
     '• 걸레받이: ' + installValue('installSkirting'),
     '• 철거: ' + installValue('installDemolition')
   );
+  const selectedMaterialCodes=[...new Set(RAW_DATA.filter(row=>[row.brand,row.name,row.model,row.spec].map(materialNorm).every((v,i)=>v&&v===materialNorm(installPickerValue(['Brand','Pattern','Model','Spec'][i])))).map(row=>row.materialCode).filter(Boolean))];
+  if(selectedMaterialCodes.length===1)lines.push('• 품목코드: '+selectedMaterialCodes[0]);
   if(installValue('installDemolition')==='철거 요청'){
     const oldFloor=installValue('installOldFloor');
     lines.push('• 철거할 기존 바닥: '+(oldFloor===INSTALL_DIRECT?installValue('installOldFloorCustom')||'미정':oldFloor));

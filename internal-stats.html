@@ -1,6 +1,44 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+/* Employee sign-in stays in Firebase's own browser persistence. No password or token is copied. */
+(function(){
+  'use strict';
+  const TTL=7*24*60*60*1000,root=document.documentElement;
+  root.setAttribute('data-cm-auth-checking','1');
+  const style=document.createElement('style');
+  style.textContent='html[data-cm-auth-checking] #login-gate > *, html[data-cm-auth-checking] #gate > *, html[data-cm-auth-checking] #authGate > * {visibility:hidden!important;pointer-events:none!important} html[data-cm-auth-checking] #login-gate::after, html[data-cm-auth-checking] #gate::after, html[data-cm-auth-checking] #authGate::after {content:"직원 로그인 상태 확인 중…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;background:#fff;color:#263c40;border-radius:8px;font:600 14px sans-serif;z-index:100;white-space:nowrap}';
+  document.head.appendChild(style);
+  const done=()=>root.removeAttribute('data-cm-auth-checking');
+  const local=auth=>auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  setTimeout(done,12000);
+  window.CMStaffSession={
+    async signIn(auth,email,password){
+      try{await local(auth);}catch(_){/* Storage can be disabled by the browser. Keep standard sign-in available. */}
+      return auth.signInWithEmailAndPassword(email,password);
+    },
+    listen(auth,change,error){
+      let serial=0;
+      return auth.onAuthStateChanged(async user=>{
+        const turn=++serial;
+        if(user&&!user.isAnonymous){
+          root.setAttribute('data-cm-auth-checking','1');
+          try{await local(auth);}catch(_){}
+          try{
+            const result=await user.getIdTokenResult(),at=Date.parse(result.authTime);
+            if(turn!==serial||auth.currentUser?.uid!==user.uid)return;
+            if(Number.isFinite(at)&&Date.now()-at>=TTL){await auth.signOut();return;}
+          }catch(_){/* The existing Firebase rules remain authoritative if offline. */}
+        }
+        if(turn!==serial)return;
+        try{await change(user);}finally{if(turn===serial)done();}
+      },e=>{done();if(typeof error==='function')error(e);else change(null);});
+    }
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>청인마루 · 거래처 접속 현황</title>
@@ -198,7 +236,7 @@ function checkGate(){
   const email = document.getElementById('gateEmail').value.trim();
   const pw = document.getElementById('gatePw').value;
   document.getElementById('gateErr').style.display = 'none';
-  firebase.auth().signInWithEmailAndPassword(email, pw)
+  CMStaffSession.signIn(firebase.auth(),email,pw)
     .catch(function(err){
       console.error('로그인 실패', err);
       document.getElementById('gateErr').style.display = 'block';
@@ -212,7 +250,7 @@ function enterDashboard(user){
   document.getElementById('staffBadge').style.display = 'flex';
   loadData();
 }
-firebase.auth().onAuthStateChanged(function(user){
+CMStaffSession.listen(firebase.auth(),function(user){
   if (user && !user.isAnonymous){
     enterDashboard(user);
   } else {

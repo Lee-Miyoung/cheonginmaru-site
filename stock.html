@@ -1,6 +1,44 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+/* Employee sign-in stays in Firebase's own browser persistence. No password or token is copied. */
+(function(){
+  'use strict';
+  const TTL=7*24*60*60*1000,root=document.documentElement;
+  root.setAttribute('data-cm-auth-checking','1');
+  const style=document.createElement('style');
+  style.textContent='html[data-cm-auth-checking] #login-gate > *, html[data-cm-auth-checking] #gate > *, html[data-cm-auth-checking] #authGate > * {visibility:hidden!important;pointer-events:none!important} html[data-cm-auth-checking] #login-gate::after, html[data-cm-auth-checking] #gate::after, html[data-cm-auth-checking] #authGate::after {content:"직원 로그인 상태 확인 중…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;background:#fff;color:#263c40;border-radius:8px;font:600 14px sans-serif;z-index:100;white-space:nowrap}';
+  document.head.appendChild(style);
+  const done=()=>root.removeAttribute('data-cm-auth-checking');
+  const local=auth=>auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  setTimeout(done,12000);
+  window.CMStaffSession={
+    async signIn(auth,email,password){
+      try{await local(auth);}catch(_){/* Storage can be disabled by the browser. Keep standard sign-in available. */}
+      return auth.signInWithEmailAndPassword(email,password);
+    },
+    listen(auth,change,error){
+      let serial=0;
+      return auth.onAuthStateChanged(async user=>{
+        const turn=++serial;
+        if(user&&!user.isAnonymous){
+          root.setAttribute('data-cm-auth-checking','1');
+          try{await local(auth);}catch(_){}
+          try{
+            const result=await user.getIdTokenResult(),at=Date.parse(result.authTime);
+            if(turn!==serial||auth.currentUser?.uid!==user.uid)return;
+            if(Number.isFinite(at)&&Date.now()-at>=TTL){await auth.signOut();return;}
+          }catch(_){/* The existing Firebase rules remain authoritative if offline. */}
+        }
+        if(turn!==serial)return;
+        try{await change(user);}finally{if(turn===serial)done();}
+      },e=>{done();if(typeof error==='function')error(e);else change(null);});
+    }
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>청인마루 재고·거래처 관리</title>
@@ -676,6 +714,18 @@
         <p id="scheduled-date-hint" class="hidden text-[12px] font-black text-amber-600 mt-1"><i class="fas fa-clock mr-1"></i>미래 날짜예요 - 예정 출고로 등록되고, 그날 자동으로 처리돼요</p>
       </div>
     </div>
+    <section id="office-site-picker" class="hidden p-3 rounded-xl bg-[#F6F4EE]" aria-label="시공 현장 연결">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <b class="text-sm text-[#3A342C]">시공 현장 연결</b>
+        <button type="button" id="office-site-load" class="px-3 py-2 rounded-lg text-sm font-bold bg-[#8B5E34] text-white">시공 현장 불러오기</button>
+      </div>
+      <div id="office-site-selected" class="text-sm mt-2" aria-live="polite"></div>
+      <div id="office-site-search-panel" class="hidden mt-2">
+        <input type="search" id="office-site-search" class="input-premium" placeholder="업체명 · 현장 주소 · 시공일 검색" aria-label="시공 현장 검색">
+        <p id="office-site-status" class="text-xs text-[#8B8477] py-2" aria-live="polite"></p>
+        <div id="office-site-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+    </section>
     <div><label class="eyebrow pl-1">메모 <span id="memo-hint" class="text-[#B8B2A3] normal-case font-medium tracking-normal"></span></label><input type="text" id="in-memo" class="input-premium mt-1" placeholder="선택 입력 (반품 사유 등)"></div>
 
     <button onclick="submitMovement()" class="w-full py-4 bg-[#8B5E34] text-white rounded-2xl font-black text-base shadow-lg shadow-[#EFE2CF] active:scale-95 transition-transform">
@@ -726,7 +776,7 @@
 
   // 보안 강화: 익명 로그인 대신, 실제 직원 계정(이메일+비밀번호)으로 로그인하게 바뀜.
   // 로그인 상태는 Firebase가 알아서 기억해주므로, 브라우저를 껐다 켜도 자동으로 로그인됩니다.
-  firebase.auth().onAuthStateChanged(function(user) {
+  CMStaffSession.listen(firebase.auth(),function(user){
     if (user && !user.isAnonymous) {
       authReady = true;
       document.getElementById('fb-badge').innerText = '🟢 실시간 연결됨 (전체 기기 공유)';
@@ -791,7 +841,7 @@
     const email = document.getElementById('staff-email').value.trim();
     const pw = document.getElementById('app-password').value;
     document.getElementById('login-err').style.display = 'none';
-    firebase.auth().signInWithEmailAndPassword(email, pw)
+    CMStaffSession.signIn(firebase.auth(),email,pw)
       .catch(function(err) {
         console.error('로그인 실패', err);
         document.getElementById('login-err').style.display = 'block';
@@ -1785,8 +1835,89 @@
     hint.classList.toggle('hidden', !show);
   }
 
+
+  // Employee-only, read-only site list from the two existing OFFICE data collections.
+  // Stock movements are saved only through the original submitMovement() workflow.
+  let selectedOfficeSite=null,officeSiteRows=[],officeSiteLoading=false,officeSiteRequest=0,officeSiteLimit=12;
+  const officeSiteText=v=>typeof v==='string'?v.trim():'';
+  const officeSiteKey=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  function officeSiteDate(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';}
+  function buildOfficeSiteRows(jobData,calendarData){
+    const rows=[];
+    for(const [id,j] of Object.entries(jobData||{})){
+      const info=j?.info;if(!info?.name||!info.address)continue;
+      const date=officeSiteDate(j.install?.date||String(info.note||'').split('\n').find(x=>x.startsWith('공사일：'))?.slice(4).trim());
+      if(!date||date<'2026-12-01'||['완료','해당 없음'].includes(j.install?.status)||(/^ecount-/.test(id)&&!j.install?.status))continue;
+      rows.push({source:'office',id,date,name:officeSiteText(info.client)||officeSiteText(info.name),address:officeSiteText(info.address),status:j.install?.status||'예정'});
+    }
+    for(const [id,e] of Object.entries(calendarData?.events||{})){
+      if(e?.calendar!=='내 할 일'||e.completed===true||typeof e.title!=='string'||typeof e.start!=='string')continue;
+      const date=officeSiteDate(e.start.slice(0,10));if(!date||date<'2026-12-01')continue;
+      const slash=e.title.indexOf('/'),name=slash>0?e.title.slice(0,slash).trim():e.title.trim(),address=slash>0?e.title.slice(slash+1).trim():'';
+      if(!address)continue;
+      rows.push({source:'naver',id,date,name,address,status:'예정'});
+    }
+    // One option for identical address/date. Prefer the manually managed OFFICE job.
+    const unique=new Map();
+    for(const row of rows){
+      const key=row.date+'|'+officeSiteKey(row.address);
+      if(!unique.has(key))unique.set(key,row);
+    }
+    const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    return [...unique.values()].sort((a,b)=>Number(a.date<today)-Number(b.date<today)||a.date.localeCompare(b.date)||a.name.localeCompare(b.name,'ko'));
+  }
+  function officeSiteNode(tag,text='',cls=''){
+    const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;
+  }
+  function renderLinkedOfficeSite(){
+    const host=document.getElementById('office-site-selected');if(!host)return;
+    host.replaceChildren();
+    if(!selectedOfficeSite)return;
+    const r=selectedOfficeSite;
+    host.append(officeSiteNode('b','연결: '+r.name+' · '+r.date),officeSiteNode('p',r.address,'text-xs mt-1'));
+    const apply=officeSiteNode('button','시공일을 출고일로 적용','mt-2 mr-2 px-2 py-1 rounded bg-white border text-xs font-bold');
+    apply.type='button';apply.onclick=()=>{document.getElementById('in-date').value=r.date;syncDateDisplay('in-date');checkScheduledDateHint();};
+    const unlink=officeSiteNode('button','연결 해제','mt-2 px-2 py-1 rounded bg-white border text-xs font-bold');unlink.type='button';unlink.onclick=()=>{selectedOfficeSite=null;renderLinkedOfficeSite();};
+    host.append(officeSiteNode('p','실제 출고일·로트·박스수는 저장 전에 확인하세요.','text-xs text-[#8B8477] mt-1'),apply,unlink);
+  }
+  function clearLinkedOfficeSite(){
+    selectedOfficeSite=null;officeSiteRequest++;officeSiteLoading=false;officeSiteRows=[];
+    document.getElementById('office-site-search-panel')?.classList.add('hidden');renderLinkedOfficeSite();
+  }
+  function drawOfficeSiteRows(){
+    const host=document.getElementById('office-site-list'),q=officeSiteKey(document.getElementById('office-site-search').value),status=document.getElementById('office-site-status');
+    host.replaceChildren();const rows=officeSiteRows.filter(r=>!q||officeSiteKey([r.name,r.address,r.date].join(' ')).includes(q));
+    status.textContent=rows.length+'건 · 시공 예정 현장';
+    for(const r of rows.slice(0,officeSiteLimit)){
+      const card=officeSiteNode('button','','block w-full text-left p-2 rounded-lg bg-white border border-[#E9DFD2]');
+      card.type='button';card.append(officeSiteNode('b',r.date+' · '+r.name,'text-sm'),officeSiteNode('p',r.address,'text-xs mt-1'),officeSiteNode('small',r.source==='office'?'OFFICE':'대표 네이버','text-xs text-[#8B8477]'));
+      card.onclick=()=>{if(currentType!=='출고'||!authReady)return;selectedOfficeSite=r;document.getElementById('in-memo').value=r.name+' / '+r.address;document.getElementById('office-site-search-panel').classList.add('hidden');renderLinkedOfficeSite();};
+      host.append(card);
+    }
+    if(rows.length>officeSiteLimit){const more=officeSiteNode('button','더 보기','w-full text-sm font-bold py-2');more.type='button';more.onclick=()=>{officeSiteLimit+=24;drawOfficeSiteRows();};host.append(more);}
+    if(!rows.length)host.append(officeSiteNode('p','검색 결과가 없습니다.','text-xs text-[#8B8477]'));
+  }
+  async function loadOfficeSites(){
+    if(currentType!=='출고'||!authReady||officeSiteLoading)return;
+    document.getElementById('office-site-search-panel').classList.remove('hidden');
+    document.getElementById('office-site-status').textContent='최신 시공 현장 불러오는 중…';
+    document.getElementById('office-site-list').replaceChildren();officeSiteLoading=true;const request=++officeSiteRequest,uid=firebase.auth().currentUser?.uid;
+    try{
+      const results=await Promise.allSettled([fbDatabase.ref('office_field_jobs').once('value'),fbDatabase.ref('office_naver_schedule').once('value')]);
+      if(request!==officeSiteRequest||uid!==firebase.auth().currentUser?.uid||currentType!=='출고'||!authReady)return;
+      if(results.every(x=>x.status==='rejected'))throw Error('시공 현장 조회 권한 확인 필요');
+      officeSiteRows=buildOfficeSiteRows(results[0].status==='fulfilled'?results[0].value.val():{},results[1].status==='fulfilled'?results[1].value.val():{});officeSiteLimit=12;
+      drawOfficeSiteRows();if(results.some(x=>x.status==='rejected'))document.getElementById('office-site-status').textContent+=' · 일부 자료 조회 불가';
+    }catch(_){if(request===officeSiteRequest)document.getElementById('office-site-status').textContent='현장을 불러오지 못했습니다. 직원 로그인과 연결을 확인해 주세요.';}
+    finally{if(request===officeSiteRequest)officeSiteLoading=false;}
+  }
+  document.getElementById('office-site-load').addEventListener('click',loadOfficeSites);
+  document.getElementById('office-site-search').addEventListener('input',()=>{officeSiteLimit=12;drawOfficeSiteRows();});
+
   function setType(t) {
+    if(t!=='출고'||currentType!=='출고')clearLinkedOfficeSite();
     currentType = t;
+    document.getElementById('office-site-picker').classList.toggle('hidden',t!=='출고');
     const styles = {
       '입고': ['text-white bg-[#8B5E34]','text-[#B8B2A3]','text-[#B8B2A3]'],
       '출고': ['text-[#B8B2A3]','text-white bg-rose-500','text-[#B8B2A3]'],
@@ -2917,6 +3048,7 @@
       author: getCurrentAuthor(),
       ts: Date.now()
     };
+    if(currentType==='출고'&&selectedOfficeSite)record.officeSiteRef={source:selectedOfficeSite.source,id:selectedOfficeSite.id,installDate:selectedOfficeSite.date};
     if (currentType === '입고') {
       record.returnable = document.getElementById('in-returnable').checked;
       record.returnDeadline = document.getElementById('in-return-deadline').value || '';
@@ -2927,6 +3059,7 @@
     const isScheduled = isFutureShipment(record);
 
     function resetFormAfterSave() {
+      clearLinkedOfficeSite();
       document.getElementById('in-qty').value = '';
       document.getElementById('in-price').value = '';
       document.getElementById('in-price-vat').value = '';

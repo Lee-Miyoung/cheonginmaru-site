@@ -1879,15 +1879,15 @@
     for(const [id,j] of Object.entries(jobData||{})){
       const info=j?.info;if(!info?.name||!info.address)continue;
       const date=officeSiteDate(j.install?.date||String(info.note||'').split('\n').find(x=>x.startsWith('공사일：'))?.slice(4).trim());
-      if(!date||date<'2026-12-01'||['완료','해당 없음'].includes(j.install?.status)||(/^ecount-/.test(id)&&!j.install?.status))continue;
+      if(!date||date<'2026-12-01'||j.install?.status==='해당 없음')continue;
       rows.push({source:'office',id,date,name:officeSiteText(info.client)||officeSiteText(info.name),address:officeSiteText(info.address),status:j.install?.status||'예정'});
     }
     for(const [id,e] of Object.entries(calendarData?.events||{})){
-      if(e?.calendar!=='내 할 일'||e.completed===true||typeof e.title!=='string'||typeof e.start!=='string')continue;
+      if(e?.calendar!=='내 할 일'||typeof e.title!=='string'||typeof e.start!=='string')continue;
       const date=officeSiteDate(e.start.slice(0,10));if(!date||date<'2026-12-01')continue;
       const slash=e.title.indexOf('/'),name=slash>0?e.title.slice(0,slash).trim():e.title.trim(),address=slash>0?e.title.slice(slash+1).trim():'';
       if(!address)continue;
-      rows.push({source:'naver',id,date,name,address,status:'예정'});
+      rows.push({source:'naver',id,date,name,address,status:e.completed===true?'완료':'예정'});
     }
     // One option for identical address/date. Prefer the manually managed OFFICE job.
     const unique=new Map();
@@ -1919,7 +1919,7 @@
   function drawOfficeSiteRows(){
     const host=document.getElementById('office-site-list'),q=officeSiteKey(document.getElementById('office-site-search').value),status=document.getElementById('office-site-status');
     host.replaceChildren();const rows=officeSiteRows.filter(r=>!q||officeSiteKey([r.name,r.address,r.date].join(' ')).includes(q));
-    status.textContent=rows.length+'건 · 시공 예정 현장';
+    status.textContent=rows.length+'건 · 2026년 12월 이후 시공현장';
     for(const r of rows.slice(0,officeSiteLimit)){
       const card=officeSiteNode('button','','block w-full text-left p-2 rounded-lg bg-white border border-[#E9DFD2]');
       card.type='button';card.append(officeSiteNode('b',r.date+' · '+r.name,'text-sm'),officeSiteNode('p',r.address,'text-xs mt-1'),officeSiteNode('small',r.source==='office'?'OFFICE':'대표 네이버','text-xs text-[#8B8477]'));

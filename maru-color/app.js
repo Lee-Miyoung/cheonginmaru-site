@@ -1,0 +1,421 @@
+'use strict';
+const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
+const baseNames={ply:'합판',board:'보드'};
+const lineBase=i=>[2,4].includes(i)?'board':'ply';
+const opposite=base=>base==='ply'?'board':'ply';
+const baseBadge=(base,long=false)=>'<span class="baseBadge '+base+'">'+baseNames[base]+(long?' 베이스':'')+'</span>';
+const mixed=items=>items.some(p=>p.base==='ply') && items.some(p=>p.base==='board');
+const missingBase=items=>items.length && !mixed(items)?opposite(items[0].base):null;
+const products=inventory.map(p=>{
+  const [brand,series,width,length]=lines[p.line];
+  const label=brand+' '+series;
+  const spec=width+' × '+length.toLocaleString('en-US')+' × 7.5 mm';
+  const dimensions=width+'<i>×</i>'+length+'<i>×</i>7.5';
+  const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name;
+  const tone=p.tone || groups[p.group]+' 계열';
+  return {...p,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
+});
+const norm=v=>v.toLowerCase().replace(/텍스처/g,'텍스쳐').replace(/[^가-힣a-z0-9]/g,'');
+const match=(p,v)=>v.trim().split(/\s+/).every(term=>norm([p.label,p.name,p.code,p.tag,p.tone,groups[p.group],baseNames[p.base]+' 베이스 강마루',p.spec,p.line===2?'SB마루강':''].join(' ')).includes(norm(term)));
+let activeLines=[],pending=[],base='all';
+const find = id=>products.find(p=>p.id===id);
+const $ = id=>document.getElementById(id);
+const icons={
+  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+  compare:'<rect x="2.5" y="4" width="7.5" height="16" rx="1.7"/><rect x="14" y="4" width="7.5" height="16" rx="1.7"/>',
+  room:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 18 5-5 3 2 5-6 4 5"/>',
+  grain:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 11h6m0 4h6m0-7h6"/>',
+  expand:'<path d="M8.5 3H3v5.5M15.5 3H21v5.5M3 15.5V21h5.5M21 15.5V21h-5.5"/>',
+  left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+  close:'<path d="m5 5 14 14M19 5 5 19"/>',plus:'<path d="M5 12h14m-7-7v14"/>',
+  minus:'<path d="M5 12h14"/>',check:'<path d="m4 12 5 5L20 6"/>',
+  reset:'<path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/>',
+  edit:'<path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  search:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>'
+};
+function icon(id){
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[id]+'</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
+const colorKeys=['all','white','gray','beige','natural','brown','black'];
+let color=Math.max(0,colorKeys.indexOf(new URLSearchParams(location.search).get('color'))), mode='room', compareMode='room', selected=[], draft=[];
+const basePass=p=>base==='all'||p.base===base;
+$('bases').onclick=e=>{
+  const button=e.target.closest('[data-base]');if(!button)return;
+  base=button.dataset.base;renderGallery();
+};
+const layers=[];
+function show(d) {
+  if(d.open) return;
+  layers.push(d);
+  document.documentElement.classList.add('locked');
+  d.showModal();
+  d.scrollTop=0;
+}
+for(const d of document.querySelectorAll('dialog')){
+  d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('close',()=>{
+    const i=layers.indexOf(d);if(i>=0) layers.splice(i,1);
+    if(!layers.length) document.documentElement.classList.remove('locked');
+    hideNotice();
+  });
+  let outside=false;
+  function off(e){const r=d.getBoundingClientRect();return e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom;}
+  d.onpointerdown=e=>outside=off(e);
+  d.addEventListener('click',e=>{if(outside && e.target===d && off(e)) d.close();outside=false;});
+}
+let timeout;
+function hideNotice(){clearTimeout(timeout);$('toast').hidden=true;}
+function notice(text){
+  hideNotice();
+  const host=layers.at(-1)||document.body;
+  host.append($('toast'));$('toast').textContent=text;$('toast').hidden=false;
+  timeout=setTimeout(hideNotice,2600);
+}
+const scenes=[711,5017,2119,11091,10742,1187].map(id=>({id,src:id===711?find(id).extras[1]:find(id).room}));
+let sceneIndex=0;
+function shift(n){
+  sceneIndex=(sceneIndex+n+scenes.length)%scenes.length;
+  const s=scenes[sceneIndex], p=find(s.id);
+  $('scene').src=s.src;$('scene').alt=p.name+' 공간 사진';$('heroName').textContent=p.label+' · '+p.short;
+  $('scene').dataset.code=p.code;
+}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('heroOpen').onclick=()=>{
+  const s=scenes[sceneIndex];openPhoto(find(s.id),s.src,scenes.map(s=>find(s.id)));
+};
+let startSwipe;
+document.querySelector('.hero').addEventListener('touchstart',e=>{
+  startSwipe=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;
+},{passive:true});
+document.querySelector('.hero').addEventListener('touchend',e=>{
+  if(!startSwipe)return;
+  const dx=e.changedTouches[0].clientX-startSwipe[0],dy=e.changedTouches[0].clientY-startSwipe[1];
+  if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(dy)) shift(dx>0?-1:1);startSwipe=null;
+},{passive:true});
+function modeControls(node,handler){
+  node.innerHTML='<button data-mode="room">'+icon('room')+'공간 사진</button><button data-mode="pattern">'+icon('grain')+'패턴 사진</button>';
+  node.onclick=e=>{const b=e.target.closest('button');if(b)handler(b.dataset.mode);};
+}
+function setMode(node,v){
+  for(const b of node.children)b.setAttribute('aria-pressed',b.dataset.mode===v);
+}
+const lineName=i=>lines[i].slice(0,2).join(' ');
+const lineCount=i=>products.filter(p=>p.line===i).length;
+$('refList').innerHTML=lines.map((l,i)=>'<a href="'+l[4]+'" target="_blank" rel="noopener noreferrer"><b>'+lineName(i)+'</b><span>'+lineCount(i)+'종</span></a>').join('')+
+  '<a href="https://www.nova-design.co.kr/ko/nova/catalogue/list.php" target="_blank" rel="noopener noreferrer">노바 통합 카탈로그<span>2026</span></a><a href="https://www.greendongwha.com/product/dwelling" target="_blank" rel="noopener noreferrer">동화자연마루 제품 페이지<span>주거용</span></a>';
+$('sources').onclick=()=>show($('references'));
+function markLines(){
+  [...$('lineButtons').children].forEach((b,i)=>b.setAttribute('aria-pressed',pending.includes(i)));
+  $('allLines').textContent=pending.length===6?'전체 해제':'전체 선택';
+  $('applyLines').disabled=!pending.length;
+  $('applyLines').textContent=pending.length===6?'전체 보기':pending.length+'개 제품군 보기';
+}
+$('chooseSeries').onclick=()=>{
+  pending=activeLines.length?activeLines.slice():[];
+  $('lineButtons').replaceChildren(...lines.map((l,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<i>'+icon('check')+'</i><span>'+lineName(i)+'</span>'+baseBadge(lineBase(i))+'<small>'+lineCount(i)+'종</small>';
+    b.onclick=()=>{pending=pending.includes(i)?pending.filter(j=>j!==i):pending.concat(i);markLines();};
+    return b;
+  }));
+  markLines();show($('lineSelect'));
+};
+$('allLines').onclick=()=>{pending=pending.length===6?[]:lines.map((_,i)=>i);markLines();};
+$('applyLines').onclick=()=>{
+  activeLines=pending.length===6?[]:pending.slice();$('lineSelect').close();
+  $('lineTitle').textContent=activeLines.length?(activeLines.length===1?lineName(activeLines[0]):activeLines.length+'개 제품군'):'전체 제품군';
+  renderGallery();
+};
+$('query').oninput=()=>renderGallery();
+$('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
+  setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
+};
+function setColor(value){
+  color=value;
+  const url=new URL(location.href);
+  if(value)url.searchParams.set('color',colorKeys[value]);else url.searchParams.delete('color');
+  if(url.href!==location.href)history.replaceState(null,'',url);
+}
+function makeFilters(){
+  $('filters').innerHTML=groups.map((g,i)=>{
+    const sample=[0,5024,11091,712,714,715,710][i];
+    return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i?'<img alt="" src="'+find(sample).mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
+  }).join('');
+  $('filters').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    setColor(Number(b.dataset.color));
+    for(const el of $('filters').children)el.setAttribute('aria-pressed',el===b);
+    renderGallery();
+  };
+}
+function labelButton(b,p){
+  const on=selected.includes(p);
+  b.setAttribute('aria-pressed',on);
+  b.setAttribute('aria-label',p.name+(on?' 비교에서 빼기':' 비교에 추가'));
+  b.innerHTML=icon(on?'check':'plus')+(on?'선택됨':'비교');
+}
+function renderGallery(){
+  const subset=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
+  const byColor=subset.filter(p=>!color||p.group===color);
+  for(const btn of $('bases').children){
+    const key=btn.dataset.base;
+    btn.setAttribute('aria-pressed',key===base);
+    if(key!=='all')btn.querySelector('span').textContent=byColor.filter(p=>p.base===key).length;
+  }
+  const list=byColor.filter(basePass);
+  setMode($('modes'),mode);
+  $('total').textContent=subset.filter(basePass).length;
+  $('result').textContent='총 '+list.length+'종';
+  $('clearFilters').hidden=!(base!=='all'||color||activeLines.length||$('query').value);
+  $('empty').hidden=!!list.length;
+  $('gallery').replaceChildren(...list.map((p,i)=>{
+    const item=document.createElement('article');
+    item.dataset.id=p.id;item.dataset.base=p.base;
+    const src=mode==='room' && p.id===711?p.extras[0]:p[mode];
+    const alt=p.name+(mode==='room'?' 공간 사진':' 패턴 사진');
+    const tag='<span class="photoLabels">'+baseBadge(p.base)+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
+    item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'fetchpriority="high"')+' src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
+      '<div class="details"><button class="caption" aria-label="'+baseNames[p.base]+' 베이스 '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b></button><button class="pickButton"></button></div>';
+    item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
+    item.querySelector('.pickButton').onclick=()=>toggle(p);
+    return item;
+  }));
+  updateSelection();
+}
+function changeSet(arr,p){
+  if(arr.includes(p)) arr.splice(arr.indexOf(p),1);
+  else if(arr.length===2 && !mixed([...arr,p])){
+    notice(baseNames[opposite(p.base)]+' 베이스를 한 가지 골라 주세요.');return false;
+  }
+  else if(arr.length<3) arr.push(p);
+  else {notice('최대 3개까지 비교할 수 있습니다. 선택한 패턴을 하나 빼 주세요.');return false;}
+  return true;
+}
+function toggle(p){if(changeSet(selected,p))updateSelection();}
+function updateSelection(){
+  document.querySelectorAll('article[data-id]').forEach(item=>{
+    const p=find(Number(item.dataset.id));
+    item.classList.toggle('selected',selected.includes(p));labelButton(item.querySelector('.pickButton'),p);
+  });
+  if($('viewer').open)labelButton($('detailAdd'),current);
+  $('count').textContent=selected.length;
+  $('tray').hidden=!selected.length;
+  document.body.classList.toggle('withTray',!!selected.length);
+  $('picks').replaceChildren(...selected.map(p=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label',p.name+' 선택 해제');
+    b.innerHTML='<img src="'+p.mini('pattern')+'" alt=""><span>'+p.short+'</span>'+icon('close');
+    b.onclick=()=>toggle(p);return b;
+  }));
+  const need=missingBase(selected);
+  $('compareLabel').textContent=need ? baseNames[need]+' 색 찾기' : selected.length+'종 비교하기';
+}
+$('reset').onclick=()=>{selected=[];updateSelection();};
+$('pickColor').innerHTML=groups.map((g,i)=>'<option value="'+i+'">'+(i?g:'전체 색상')+'</option>').join('');
+function openPicker(initial){
+  draft=Array.isArray(initial)?initial.slice():selected.slice();
+  $('pickQuery').value='';$('pickColor').value='0';
+  renderPicker();show($('picker'));$('pickList').scrollTop=0;
+}
+function renderPicker(){
+  const anchor=draft[0],q=$('pickQuery').value,c=Number($('pickColor').value);
+  const need=missingBase(draft);
+  $('pickerTitle').textContent=need ? baseNames[need]+' 베이스 선택':'비교할 패턴 선택';
+  const list=products.filter(p=>(!need||p.base===need) && (!c||p.group===c) && match(p,q) && !draft.includes(p));
+  const similar=anchor?anchor.similar.map(find).filter(p=>p.base!==anchor.base && list.includes(p)):[];
+  const rest=list.filter(p=>!similar.includes(p));
+  const opts=$('options');opts.replaceChildren();
+  function section(title,items,sub){
+    if(!items.length)return;
+    const h=document.createElement('h3');h.textContent=title;opts.append(h);
+    if(sub){const s=document.createElement('p');s.textContent=sub;opts.append(s);}
+    for(const p of items){
+      const b=document.createElement('button');b.dataset.id=p.id;
+      b.setAttribute('aria-pressed',draft.includes(p));b.dataset.base=p.base;
+      b.setAttribute('aria-label',baseNames[p.base]+' '+p.label+' '+p.name+(draft.includes(p)?' 선택 해제':' 선택'));
+      b.innerHTML='<img loading="lazy" alt="" src="'+p.mini('pattern')+'"><span><small>'+baseNames[p.base]+' · '+p.label+'</small>'+p.short+(p.tag==='재고문의'?'<small>재고문의</small>':'')+'</span><i>'+icon('check')+'</i>';
+      b.onclick=()=>{
+        if(!changeSet(draft,p))return;
+        if(missingBase(draft))$('pickQuery').value='';
+        renderPicker();$('pickList').scrollTop=0;
+        $('pickQuery').blur();
+      };opts.append(b);
+    }
+  }
+  section('선택한 패턴',draft);
+  if(anchor)section(anchor.short+' · 비슷한 색',similar,'공식 패턴 사진에서 색이 비슷한 '+baseNames[opposite(anchor.base)]+' 베이스 제품입니다.');
+  section(c||q?'검색 결과':(similar.length?'다른 패턴':'전체 패턴'),rest);
+  $('emptyPick').hidden=!!list.length;
+  $('pickerDone').disabled=!mixed(draft);
+  $('pickerDone').textContent='비교하기 ('+draft.length+'/3)';
+}
+$('pickQuery').oninput=$('pickColor').onchange=()=>{renderPicker();$('pickList').scrollTop=0;};
+$('pickerReset').onclick=()=>{draft=[];$('pickQuery').value='';$('pickColor').value='0';renderPicker();$('pickList').scrollTop=0;};
+$('pickerDone').onclick=()=>{
+  if(!mixed(draft))return;
+  selected=draft.slice();$('picker').close();updateSelection();openCompare();
+};
+$('editSet').onclick=()=>openPicker();
+$('openTray').onclick=$('compareNow').onclick=()=>mixed(selected)?openCompare():openPicker();
+$('related').onclick=()=>{
+  const p=current;
+  if(selected.length>=3 && !selected.includes(p)){notice('비교함에서 패턴을 하나 빼 주세요.');return;}
+  const next=[p,...selected.filter(v=>v!==p)];
+  if(next.length===3 && !mixed(next)){notice('합판과 보드를 함께 비교할 수 있도록 선택한 패턴을 하나 빼 주세요.');return;}
+  $('viewer').close();openPicker(next);
+};
+// Scale each image from its unmodified source. The comparison uses one shared transform.
+function zoomButtons(node,apply){
+  node.innerHTML='<button aria-label="축소">'+icon('minus')+'</button><button aria-label="배율 초기화" title="배율 초기화">100%</button><button aria-label="확대">'+icon('plus')+'</button>';
+  const [down,reset,up]=node.children;
+  down.onclick=()=>apply(-.5);up.onclick=()=>apply(.5);reset.onclick=()=>apply(0);
+  return scale=>{down.disabled=scale<=1;up.disabled=scale>=4;reset.textContent=Math.round(scale*100)+'%';};
+}
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+let shared=1;
+const syncDisplay=zoomButtons($('syncZoom'),inc=>{
+  shared=inc?clamp(shared+inc,1,4):1;
+  syncDisplay(shared);
+  $('columns').style.setProperty('--zoom',shared);
+});
+function openCompare(){
+  if(!mixed(selected))return openPicker();
+  if(!$('comparison').open) compareMode=mode;
+  drawComparison();show($('comparison'));
+}
+function drawComparison(){
+  setMode($('compareModes'),compareMode);
+  shared=1;syncDisplay(1);
+  $('columns').style.setProperty('--zoom',1);
+  $('columns').style.setProperty('--n',selected.length);
+  const ordered=selected.slice().sort((a,b)=>Number(a.base==='board')-Number(b.base==='board'));
+  $('columns').replaceChildren(...ordered.map(p=>{
+    const item=document.createElement('section');
+    item.dataset.base=p.base;
+    const alt=compareMode==='room'?'pattern':'room';
+    item.innerHTML='<div class="colName">'+baseBadge(p.base,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
+      '<button class="comparePhoto" aria-label="'+p.name+' 크게 보기"><img alt="'+p.name+'" src="'+p[compareMode]+'"><span class="magnify">'+icon('expand')+'</span></button>'+
+      '<button class="strip" aria-label="'+p.name+(alt==='room'?' 공간':' 패턴')+' 사진 확대"><img alt="" src="'+p[alt]+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag].filter(Boolean).join(' · ')+'</small>';
+    item.querySelector('.comparePhoto').onclick=()=>openPhoto(p,p[compareMode],ordered);
+    item.querySelector('.strip').onclick=()=>openPhoto(p,p[alt],ordered);
+    return item;
+  }));
+}
+modeControls($('compareModes'),kind=>{compareMode=kind;drawComparison();});
+modeControls($('modes'),kind=>{mode=kind;renderGallery();});
+let current, photoList=[], family='room', scale=1, tx=0, ty=0;
+const stage=$('pan'), big=$('big');
+const pointers=new Map();
+let drag, lastTap, tapPoint;
+const zoomDisplay=zoomButtons($('detailZoom'),step=>adjust(step?scale+step:1));
+function moveImage(){
+  const maxX=Math.max(0,(big.offsetWidth*scale-stage.clientWidth)/2);
+  const maxY=Math.max(0,(big.offsetHeight*scale-stage.clientHeight)/2);
+  tx=clamp(tx,-maxX,maxX);ty=clamp(ty,-maxY,maxY);
+  big.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+  zoomDisplay(scale);stage.classList.toggle('zoomed',scale>1);
+}
+function adjust(next,x=0,y=0){
+  const prev=scale;scale=clamp(next,1,4);
+  tx=x-(x-tx)*scale/prev;ty=y-(y-ty)*scale/prev;
+  moveImage();
+}
+function openPhoto(p,src,list){
+  current=p;photoList=list;
+  $('detailName').textContent=p.name;$('detailCode').textContent=p.label+' · '+baseNames[p.base]+' 베이스';
+  $('tone').textContent=[p.tone,p.code,p.tag].filter(Boolean).join(' · ');$('detailText').textContent=p.spec;
+  $('related').hidden=$('comparison').open;
+  $('related').textContent=baseNames[opposite(p.base)]+' 색 찾기';
+  $('official').href=p.url;
+  $('detailAdd').hidden=$('comparison').open;
+  labelButton($('detailAdd'),p);
+  $('detailAdd').onclick=()=>toggle(p);
+  $('back').hidden=$('forward').hidden=list.length<2;
+  const files=[p.room,p.pattern,...p.extras];
+  $('variants').replaceChildren(...files.map((f,i)=>{
+    const el=document.createElement('button');
+    const kind=['공간 사진','패턴 사진','카탈로그 사진 1','카탈로그 사진 2'][i];
+    el.innerHTML='<img src="'+f+'" alt="'+kind+'">';
+    el.title=kind;
+    el.onclick=()=>chooseImage(f);
+    return el;
+  }));
+  show($('viewer'));chooseImage(src);
+}
+function chooseImage(src){
+  const p=current;
+  scale=1;tx=ty=0;pointers.clear();drag=null;lastTap=0;
+  family=src===p.pattern?'pattern':'room';
+  big.alt=p.name+(family==='room'?' 공간 사진':' 패턴 사진');
+  big.style.width="auto";big.src=src;if(big.complete)fitPhoto();
+  [...$('variants').children].forEach(b=>b.setAttribute('aria-pressed',b.firstChild.getAttribute('src')===src));
+  moveImage();
+}
+function cycle(direction){
+  if(photoList.length<2)return;
+  const p=photoList[(photoList.indexOf(current)+direction+photoList.length)%photoList.length];
+  openPhoto(p,p[family],photoList);
+}
+$('back').onclick=()=>cycle(-1);$('forward').onclick=()=>cycle(1);
+function fitPhoto(){
+  if(big.naturalWidth && big.naturalHeight && stage.clientWidth){
+    const ratio=big.naturalWidth/big.naturalHeight;
+    big.style.width=Math.min(stage.clientWidth,stage.clientHeight*ratio)+'px';
+  }
+  moveImage();
+}
+big.onload=fitPhoto;
+function point(e){
+  const r=stage.getBoundingClientRect();
+  return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+}
+function gesture(){
+  const [a,b]=pointers.values();
+  if(!a) return null;
+  return {x:b?(a.x+b.x)/2:a.x,y:b?(a.y+b.y)/2:a.y,dist:b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):0};
+}
+stage.onpointerdown=e=>{
+  if(e.button!==0 || pointers.size>=2)return;
+  stage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,point(e));drag=gesture();
+  tapPoint=pointers.size===1?{...drag,at:performance.now()}:null;
+};
+stage.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,point(e));
+  const g=gesture();
+  if(g.dist && drag.dist)adjust(scale*g.dist/drag.dist,drag.x,drag.y);
+  tx+=g.x-drag.x;ty+=g.y-drag.y;drag=g;moveImage();
+};
+stage.onpointerup=e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);drag=gesture();
+  if(tapPoint){
+    const now=performance.now(),p=point(e);
+    const dx=p.x-tapPoint.x,dy=p.y-tapPoint.y;
+    if(Math.hypot(dx,dy)<9 && now-tapPoint.at<370){
+      if(lastTap && now-lastTap<350){adjust(scale>1?1:2.5,p.x,p.y);lastTap=0;}
+      else lastTap=now;
+    }else if(scale===1 && Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(dy))cycle(dx>0?-1:1);
+    tapPoint=null;
+  }
+};
+stage.onpointercancel=e=>{pointers.delete(e.pointerId);drag=gesture();tapPoint=null;};
+stage.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();
+  const p=point(e);adjust(scale+(e.deltaY<0?.25:-.25),p.x,p.y);
+},{passive:false});
+window.addEventListener('resize',()=>{if($('viewer').open)fitPhoto();});
+document.addEventListener('keydown',e=>{
+  if(!$('viewer').open)return;
+  if(e.key==='ArrowLeft')cycle(-1);
+  if(e.key==='ArrowRight')cycle(1);
+  if(e.key==='+' || e.key==='=') adjust(scale+.5);
+  if(e.key==='-')adjust(scale-.5);
+  if(e.key==='0')adjust(1);
+});
+makeFilters();
+renderGallery();

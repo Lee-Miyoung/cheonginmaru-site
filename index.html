@@ -789,6 +789,14 @@
   }
   .brands-catalog-note b{font-weight:800;}
 
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+  .hero-ctas .btn{justify-content:center}
+  @media (min-width:481px) and (max-width:1230px){.hero-ctas .btn{padding-inline:16px}}
+  .maru-color-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+  .maru-color-cta span{font-size:14px;font-weight:500;color:var(--ink-soft)}
+  .maru-color-cta .btn{padding:12px 20px}
+  @media(max-width:480px){.maru-color-cta .btn{width:100%;justify-content:center}}
+
   /* ---------- PARTNER BRANDS ---------- */
   .brand-grid{
     display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
@@ -2088,6 +2096,7 @@
       <a href="#brand-7">수입원목마루(성원외)</a>
       <a href="#brand-8">데코타일·장판 외 기타</a>
     </div>
+    <a href="/maru-color/">마루 색상 비교</a>
     <div class="mobile-menu-row">
       <a href="#services" class="mm-main-link">시공서비스</a>
       <button type="button" class="mm-chev-btn" data-target="mm-sub-services" aria-label="시공서비스 목록 펼치기">
@@ -2146,6 +2155,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#services" class="btn btn-ghost">시공 서비스 보기</a>
+          <a href="/maru-color/" class="btn btn-ghost">마루 색상 비교</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -2177,6 +2187,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
           <span>브랜드명 옆 <b>종 모양 아이콘</b>을 누르면 <b>단종·재고 등 최신 공지</b>를 바로 확인할 수 있어요.</span>
         </p>
+        <div class="maru-color-cta">
+          <a href="/maru-color/" class="btn btn-forest">마루 색상 비교</a>
+          <span>합판·보드 베이스 강마루 81종 &nbsp;·&nbsp; 폭 161~165mm</span>
+        </div>
       </div>
       <div class="brand-grid reveal-stagger reveal" id="brandGrid"></div>
     </div>

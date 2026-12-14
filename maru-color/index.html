@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://cheonginmaru.com/maru-color/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="마루 색상 비교 | 청인마루">
+  <meta property="og:description" content="노바·한솔·구정·동화 강마루 81종의 공간 사진과 패턴을 보고, 합판과 보드 베이스의 색상을 비교해 보세요.">
+  <meta property="og:image" content="https://cheonginmaru.com/maru-color/images/KT711-p25.jpg">
+  <meta property="og:url" content="https://cheonginmaru.com/maru-color/">
+  <title>마루 색상 비교 | 청인마루</title>
+  <meta name="description" content="노바·한솔·구정·동화 강마루 81종 중 합판 베이스와 보드 베이스의 색상, 나뭇결과 규격을 나란히 비교하세요.">
+  <link rel="preload" href="GallerySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="GallerySerif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/KT711-p25.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="products.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" aria-label="청인마루 홈페이지로" class="brand"><img src="images/cheongin.webp" alt="청인마루 공간의 위로가 되다"></a>
+    <nav aria-label="상담 도구">
+      <button class="catalog" id="sources" aria-haspopup="dialog"><span data-icon="book"></span>공식 자료</button>
+      <button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>비교함<span id="count">0</span></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-label="마루 공간 사진">
+    <img class="scene" src="images/KT711-p25.jpg" alt="멜란지 화이트 거실" fetchpriority="high" id="scene">
+    <div class="wrap heroContent">
+      <div class="intro">
+        <div class="eyebrow">청인마루 자재 상담</div>
+        <div class="headline">
+          <h1>마루 색상 비교</h1>
+          <div class="sizeRange" aria-label="비교 대상 규격 범위"><span><b>폭</b>161~165mm</span><span><b>길이</b>1,200~1,210mm</span></div>
+        </div>
+        <div class="spec"><span>노바 · 한솔 · 구정 · 동화</span><span>6개 제품군 &nbsp;81종</span></div>
+      </div>
+      <div class="heroNav">
+        <button id="heroOpen" aria-haspopup="dialog"><span id="heroName" aria-live="polite">동화 강 텍스쳐 · 멜란지 화이트</span><span data-icon="expand"></span></button>
+        <button id="prev" class="circle" aria-label="이전 공간"><span data-icon="left"></span></button>
+        <button id="next" class="circle" aria-label="다음 공간"><span data-icon="right"></span></button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap collection" aria-label="제품 사진과 패턴 선택">
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="색상 계열"></div>
+      <div class="modes" id="modes" role="group" aria-label="갤러리 사진 종류"></div>
+    </div>
+    <div class="refine">
+      <div id="bases" role="group" aria-label="강마루 베이스">
+        <button data-base="all" aria-pressed="true">전체</button>
+        <button data-base="ply" aria-pressed="false">합판 베이스 <span></span></button>
+        <button data-base="board" aria-pressed="false">보드 베이스 <span></span></button>
+      </div>
+      <button id="chooseSeries" aria-haspopup="dialog"><span data-icon="edit"></span><span id="lineTitle">전체 제품군</span><span data-icon="down"></span></button>
+      <label class="searchbox"><span data-icon="search"></span><input type="search" id="query" placeholder="브랜드, 모델명 검색" aria-label="브랜드, 모델명 검색" autocomplete="off"></label>
+      <span id="result" aria-live="polite"></span>
+      <button id="clearFilters" hidden>필터 초기화</button>
+    </div>
+    <div id="empty" hidden>선택한 조건에 맞는 패턴이 없습니다. <button class="quiet">전체 보기</button></div>
+    <div class="grid" id="gallery"></div>
+    <p class="note">베이스 구분은 청인마루 상담 기준입니다. 색상 계열은 제조사의 사진과 설명을 바탕으로 분류했습니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
+  </section>
+</main>
+<footer>
+  <div class="wrap credits">
+    <div><strong>청인마루</strong><span>공간의 위로가 되다</span></div>
+    <p>사진 및 제품 정보 &nbsp; 노바마루 · 한솔홈데코 · 구정마루 · 동화자연마루</p>
+  </div>
+</footer>
+<aside id="tray" aria-label="비교할 패턴" hidden>
+  <div class="wrap trayContent">
+    <div id="picks"></div><div class="trayAction">
+      <button id="reset" class="quiet"><span data-icon="reset"></span>초기화</button>
+      <button id="compareNow" class="solid"><span data-icon="compare"></span><span id="compareLabel">비교하기</span></button>
+    </div>
+  </div>
+</aside>
+<dialog id="lineSelect" aria-labelledby="lineHead">
+  <div class="dialogTop"><h2 id="lineHead">제품군 선택</h2><button data-close aria-label="제품군 닫기" class="iconButton"><span data-icon="close"></span></button></div>
+  <p class="explain">함께 보고 싶은 제품군을 여러 개 선택할 수 있습니다.</p>
+  <div id="lineButtons"></div>
+  <div class="pickerActions"><button id="allLines" class="quiet">전체 선택</button><button id="applyLines" class="solid">적용</button></div>
+</dialog>
+<dialog id="references" aria-labelledby="refsHead">
+  <div class="dialogTop"><h2 id="refsHead">제조사 공식 자료</h2><button data-close aria-label="공식 자료 닫기" class="iconButton"><span data-icon="close"></span></button></div>
+  <p class="explain">제품군을 누르면 공식 제품 목록이나 카탈로그가 열립니다.</p>
+  <div id="refList"></div>
+  <p class="explain">색상 필터와 비슷한 색 추천은 상담용입니다. 제조사별 촬영 조명과 패턴 사진의 축척에는 차이가 있습니다.</p>
+</dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="dialogTop">
+    <h2 id="pickerTitle">비교할 패턴 선택</h2>
+    <button aria-label="선택창 닫기" data-close class="iconButton"><span data-icon="close"></span></button>
+  </div>
+  <p class="explain">합판과 보드에서 하나씩 골라 주세요. 한 가지 더 추가할 수 있습니다.</p>
+  <div class="pickerFilter"><label class="searchbox"><span data-icon="search"></span><input type="search" id="pickQuery" placeholder="브랜드, 모델명 검색" aria-label="비교할 모델 검색"></label><select aria-label="비교 색상 계열" id="pickColor"></select></div>
+  <div id="pickList"><div id="options"></div><p id="emptyPick" hidden>일치하는 모델이 없습니다.</p></div>
+  <div class="pickerActions"><button id="pickerReset" class="quiet"><span data-icon="reset"></span>초기화</button><button id="pickerDone" class="solid">비교하기</button></div>
+</dialog>
+<dialog id="comparison" aria-labelledby="comparisonTitle">
+  <div class="dialogTop">
+    <h2 id="comparisonTitle">합판 · 보드 비교</h2>
+    <button id="editSet" class="textButton"><span data-icon="edit"></span>선택 변경</button>
+    <button aria-label="비교창 닫기" data-close class="iconButton"><span data-icon="close"></span></button>
+  </div>
+  <div class="compareTools"><div class="modes" id="compareModes" role="group" aria-label="비교 사진 종류"></div>
+    <div class="zoomTools" id="syncZoom" role="group" aria-label="한 번에 확대"></div>
+  </div>
+  <div id="columns"></div>
+  <div class="compareFoot"><span>규격은 폭 × 길이 × 두께 순이며 단위는 mm입니다.</span><span>사진의 색감과 무늬 크기는 실물과 다를 수 있습니다.</span></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="detailName">
+  <div class="dialogTop">
+    <div class="photoTitle"><h2 id="detailName"></h2><span id="detailCode"></span></div>
+    <button id="detailAdd" class="pickButton"></button>
+    <button aria-label="큰 사진 닫기" data-close class="iconButton"><span data-icon="close"></span></button>
+  </div>
+  <div id="photoStage">
+    <div id="pan"><img alt="" id="big" draggable="false"></div>
+    <button class="circle" aria-label="이전 패턴" id="back"><span data-icon="left"></span></button>
+    <button class="circle" aria-label="다음 패턴" id="forward"><span data-icon="right"></span></button>
+    <div class="zoomTools" id="detailZoom" role="group" aria-label="사진 확대"></div>
+  </div>
+  <div class="detailControls">
+    <div id="variants" role="group" aria-label="사진 선택"></div>
+    <div class="description"><b id="tone"></b><span id="detailText"></span></div>
+    <button id="related" class="pickButton">비슷한 색 비교</button><a class="official" id="official" href="https://www.greendongwha.com/product/dwelling" target="_blank" rel="noopener noreferrer">공식 제품 정보</a>
+  </div>
+</dialog>
+<div class="notice" id="toast" role="status" hidden></div>
+<noscript>사진 확대와 비교 기능을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

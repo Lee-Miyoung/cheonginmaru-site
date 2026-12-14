@@ -27,7 +27,7 @@ const allProducts=inventory.map(p=>{
   const dimensions=width+'<i>×</i>'+length+'<i>×</i>'+thickness;
   const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name.replace(/1900$/,'');
   const tone=p.tone || groups[p.group]+' 계열';
-  return {...p,width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
+  return {...p,cases:window.MaruCases?.forProduct(p.id)||[],width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
 });
 let products=[],activeSeries=[],colors=[],scenes=[],sceneIndex=0;
 const saved=new Map();
@@ -56,6 +56,12 @@ function icon(id){
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
 const colorKeys=['all','white','gray','beige','natural','brown','black'];
 let color=Math.max(0,colorKeys.indexOf(new URLSearchParams(location.search).get('color'))), mode='room', compareMode='room', selected=[], draft=[];
+const params=new URLSearchParams(location.search);
+let casesOnly=params.get('cases')==='1' && !!window.MaruCases;
+const featuredCase=new Map();
+const caseFor=p=>featuredCase.get(p.id)||p.cases[0];
+$('caseFilter').hidden=!window.MaruCases;
+$('caseFilter').onclick=()=>{casesOnly=!casesOnly;updateAddress();renderGallery();};
 const basePass=p=>base==='all'||p.base===base;
 $('bases').onclick=e=>{
   const button=e.target.closest('[data-base]');if(!button)return;
@@ -147,7 +153,7 @@ $('applyLines').onclick=()=>{
 };
 $('query').oninput=()=>renderGallery();
 $('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
-  setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
+  casesOnly=false;setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
 };
 function setColor(value){
   color=value;updateAddress();
@@ -170,8 +176,24 @@ function labelButton(b,p){
   b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 비교에서 빼기':' 비교에 추가'));
   b.innerHTML=icon(on?'check':'plus')+(on?'선택됨':'비교');
 }
+function appendCaseButton(parent,p,compact=false){
+  const site=caseFor(p);
+  if(!site)return;
+  const b=document.createElement('button');
+  b.className='caseButton';
+  b.setAttribute('aria-label',p.label+' '+p.short+' 시공사례 '+p.cases.length+'건 보기');
+  b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML=(compact?'':'<img alt="" loading="lazy" src="'+site.src+'">')+
+    '<span>시공사례 '+p.cases.length+'건</span>'+icon('right');
+  b.onclick=()=>openCase(p,caseFor(p));
+  parent.append(b);
+}
 function renderGallery(){
-  const subset=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
+  const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
+  const installed=matching.filter(p=>p.cases.length);
+  $('caseFilter').setAttribute('aria-pressed',casesOnly);
+  $('caseCount').textContent=installed.filter(p=>basePass(p)&&(!color||p.group===color)).length+'종';
+  const subset=casesOnly?installed:matching;
   const byColor=subset.filter(p=>!color||p.group===color);
   for(const btn of $('bases').children){
     const key=btn.dataset.base;
@@ -182,7 +204,7 @@ function renderGallery(){
   setMode($('modes'),mode);
   $('total').textContent=subset.filter(basePass).length;
   $('result').textContent='총 '+list.length+'종';
-  $('clearFilters').hidden=!(base!=='all'||color||activeLines.length||$('query').value);
+  $('clearFilters').hidden=!(casesOnly||base!=='all'||color||activeLines.length||$('query').value);
   $('empty').hidden=!!list.length;
   $('gallery').replaceChildren(...list.map((p,i)=>{
     const item=document.createElement('article');
@@ -194,6 +216,7 @@ function renderGallery(){
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
+    appendCaseButton(item,p);
     return item;
   }));
   updateSelection();
@@ -312,6 +335,10 @@ function comparisonImage(target,p,kind){
   full.src=p[kind];
 }
 function drawComparison(){
+  const canShowCases=selected.every(p=>p.cases.length);
+  $('caseMode').hidden=!canShowCases;
+  if(!canShowCases && compareMode==='sites')compareMode='room';
+  const onSite=compareMode==='sites';
   setMode($('compareModes'),compareMode);
   shared=1;syncDisplay(1);
   $('columns').style.setProperty('--zoom',1);
@@ -322,18 +349,26 @@ function drawComparison(){
   $('columns').replaceChildren(...ordered.map(p=>{
     const item=document.createElement('section');
     item.dataset.base=p.base;
-    const alt=compareMode==='room'?'pattern':'room';
+    const site=onSite?caseFor(p):null;
+    const alt=compareMode==='pattern'?'room':'pattern';
+    const title=site?'시공사례 · '+site.title:photoName(p,compareMode);
     item.innerHTML='<div class="colName">'+badge(p.line,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
-      '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,compareMode)+' 크게 보기"><img alt="'+p.name+'" src="'+p.mini(compareMode)+'"><span class="magnify">'+icon('expand')+'</span></button>'+
+      '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+title+' 크게 보기"><img alt="'+p.name+' '+title+'" src="'+(site?site.src:p.mini(compareMode))+'"><span class="magnify">'+icon('expand')+'</span></button>'+
       '<button class="strip" aria-label="'+p.name+' '+photoName(p,alt)+' 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag,p.kind?photoName(p,'room'):''].filter(Boolean).join(' · ')+'</small>';
-    comparisonImage(item.querySelector('.comparePhoto'),p,compareMode);
+    const tag=item.querySelector('.compareTag');
+    if(site){
+      tag.classList.add('projectCaption');
+      tag.textContent=[site.title,site.area,site.size].filter(Boolean).join(' · ');
+    }else comparisonImage(item.querySelector('.comparePhoto'),p,compareMode);
+    appendCaseButton(tag,p,true);
     comparisonImage(item.querySelector('.strip'),p,alt);
-    item.querySelector('.comparePhoto').onclick=()=>openPhoto(p,p[compareMode],ordered);
+    item.querySelector('.comparePhoto').onclick=()=>site?openCase(p,site):openPhoto(p,p[compareMode],ordered);
     item.querySelector('.strip').onclick=()=>openPhoto(p,p[alt],ordered);
     return item;
   }));
 }
 modeControls($('compareModes'),kind=>{compareMode=kind;drawComparison();});
+$('compareModes').insertAdjacentHTML('beforeend','<button id="caseMode" data-mode="sites" hidden>시공사례</button>');
 modeControls($('modes'),kind=>{mode=kind;renderGallery();});
 let current, photoList=[], family='room', scale=1, tx=0, ty=0;
 const stage=$('pan'), big=$('big');
@@ -352,7 +387,55 @@ function adjust(next,x=0,y=0){
   tx=x-(x-tx)*scale/prev;ty=y-(y-ty)*scale/prev;
   moveImage();
 }
+// 시공사례는 제조사 사진과 분리하고, 같은 확대·이동 조작을 사용합니다.
+let activeCase=null;
+function openCase(p,site){
+  current=p;activeCase=site;
+  featuredCase.set(p.id,site);
+  const thumb=document.querySelector('article[data-id="'+p.id+'"] .caseButton img');
+  if(thumb)thumb.src=site.src;
+  const pos=p.cases.indexOf(site);
+  $('viewer').classList.add('onSite');
+  $('detailName').textContent=p.short;
+  $('detailCode').textContent=p.label+' · 청인마루 시공사례';
+  $('detailAdd').hidden=$('comparison').open;
+  labelButton($('detailAdd'),p);
+  $('detailAdd').onclick=()=>toggle(p);
+  $('caseTitle').textContent=site.title;
+  $('caseIndex').textContent=(pos+1)+' / '+p.cases.length;
+  $('caseNote').textContent=[site.area,site.size].filter(Boolean).join(' · ');
+  $('casePosts').replaceChildren(...[site.post,site.extraPost].filter(Boolean).map((post,i)=>{
+    const link=document.createElement('a');
+    link.href='https://blog.naver.com/chonginmaru/'+post;
+    link.textContent=i?'다른 시공 글 ↗':'블로그 전체 사진 ↗';
+    link.target='_blank';link.rel='noopener noreferrer';
+    return link;
+  }));
+  $('showOfficial').onclick=()=>openPhoto(p,p.room,photoList.includes(p)?photoList:[p]);
+  $('back').hidden=$('forward').hidden=p.cases.length===1;
+  $('back').setAttribute('aria-label','이전 시공사례');
+  $('forward').setAttribute('aria-label','다음 시공사례');
+  show($('viewer'));chooseImage(site.src);
+  big.alt=p.label+' '+p.short+' · '+site.title+' 시공사례';
+  $('viewer').scrollTop=0;
+}
+$('viewer').addEventListener('close',()=>{
+  activeCase=null;
+  if($('comparison').open && compareMode==='sites')drawComparison();
+  const url=new URL(location.href);
+  if(url.searchParams.has('product')){
+    url.searchParams.delete('product');url.searchParams.delete('case');url.searchParams.delete('from');
+    history.replaceState(null,'',url);
+  }
+});
 function openPhoto(p,src,list){
+  activeCase=null;
+  $('viewer').classList.remove('onSite');
+  $('viewer').scrollTop=0;
+  $('back').setAttribute('aria-label','이전 패턴');
+  $('forward').setAttribute('aria-label','다음 패턴');
+  $('detailCases').replaceChildren();
+  appendCaseButton($('detailCases'),p);
   current=p;photoList=list;
   $('detailName').textContent=p.line===6?p.short:p.name;$('detailCode').textContent=p.label+' · '+category(p);
   $('tone').textContent=[p.tone,p.english,p.code,p.tag].filter(Boolean).join(' · ');$('detailText').textContent=p.spec;
@@ -385,6 +468,11 @@ function chooseImage(src){
   moveImage();
 }
 function cycle(direction){
+  if(activeCase){
+    const list=current.cases;
+    if(list.length>1)openCase(current,list[(list.indexOf(activeCase)+direction+list.length)%list.length]);
+    return;
+  }
   if(photoList.length<2)return;
   const p=photoList[(photoList.indexOf(current)+direction+photoList.length)%photoList.length];
   openPhoto(p,p[family],photoList);
@@ -450,6 +538,7 @@ document.addEventListener('keydown',e=>{
 });
 function updateAddress(){
   const url=new URL(location.href);
+  if(casesOnly)url.searchParams.set('cases','1');else url.searchParams.delete('cases');
   if(band==='165')url.searchParams.delete('width');else url.searchParams.set('width',band);
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
   if(url.href!==location.href)history.replaceState(null,'',url);
@@ -498,5 +587,19 @@ function chooseBand(next,initial=false){
 $('widths').onclick=e=>{
   const button=e.target.closest('[data-width]');if(button && button.parentNode===$('widths'))chooseBand(button.dataset.width);
 };
+const linkedProduct=allProducts.find(p=>p.id===Number(params.get('product')) && p.cases.length);
+if(linkedProduct){
+  band=bandOf(linkedProduct.line);
+  const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
+  if(origin)featuredCase.set(linkedProduct.id,origin);
+  selected=[linkedProduct];
+  color=0;
+}
 chooseBand(band,true);
+if(linkedProduct){
+  const p=linkedProduct;
+  const site=p.cases.find(s=>s.post===params.get('case')||s.extraPost===params.get('case'));
+  if(site)openCase(p,site);
+  else openPhoto(p,p.room,[p]);
+}
 

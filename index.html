@@ -1376,6 +1376,23 @@
     box-shadow:var(--shadow-sm);
   }
   a.portfolio-card{cursor:pointer;}
+  .portfolio-with-color{display:flex;flex-direction:column;min-width:0;gap:6px}
+  .portfolio-with-color .portfolio-card{flex:1}
+  .portfolio-color-link{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 16px;min-height:44px;border:1px solid rgba(26,48,38,.18);
+    background:#f1f4f1;color:var(--forest);border-radius:12px;
+    font-size:13px;font-weight:700;line-height:1.5;word-break:keep-all;
+  }
+  .portfolio-color-link span{font-weight:600;font-size:12px;white-space:nowrap}
+  .portfolio-color-link:hover{background:var(--forest);color:white}
+  #lightboxColors:not(:empty){display:grid;gap:9px;margin-bottom:10px}
+  #lightboxColors small{color:var(--ink-soft);font-size:13px;line-height:1.55}
+  #lightboxColors .portfolio-color-link{flex-wrap:wrap}
+  @media(max-width:768px){
+    #lightboxOverlay .lightbox-caption{padding:22px 18px}
+    #lightboxOverlay .lightbox-caption .btn{white-space:normal;padding-inline:12px}
+  }
   .portfolio-card:hover {
     transform: translateY(-8px);box-shadow: var(--shadow-lg);border-color: transparent;
   }
@@ -5812,11 +5829,13 @@
       <h3 id="lightboxTitle"></h3>
       <p id="lightboxDesc"></p>
       <div class="portfolio-spec-row" id="lightboxSpec"></div>
+      <div id="lightboxColors"></div>
       <a href="#" target="_blank" rel="noopener" class="btn btn-outline-copper" id="lightboxLink">네이버 블로그에서 전체 사진 보기</a>
     </div>
   </div>
 </div>
 
+<script src="/maru-color/cases.js?v=204f74e75d45"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6031,8 +6050,21 @@
     { category:"타일형강마루", title:"경기 부천 상가", desc:"타일 패턴 강마루로 매장 시공", color:"#D9C8AE" },
   ];
 
-  let portfolioItems = FALLBACK_PORTFOLIO_ITEMS;
   const portfolioGrid = document.getElementById('portfolioGrid');
+  // 시트 연결이 늦거나 끊겨도 홈페이지에 발행된 사례에서 색상 비교를 열 수 있습니다.
+  const publishedPortfolio = Array.from(portfolioGrid.querySelectorAll('.portfolio-card'), card=>{
+    const text = node=>(node?.textContent||'').trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const specs = Array.from(card.querySelectorAll('.portfolio-spec'), el=>'('+text(el)+')');
+    const image = card.querySelector('img')?.getAttribute('src')?.split('/').pop()||'';
+    const href = card.getAttribute('href')||'';
+    return {
+      category:text(card.querySelector('.pill')), title:text(card.querySelector('h3')),
+      desc:[text(card.querySelector('p')),...specs].join(' '),
+      image:/^[a-z0-9_.-]+$/i.test(image)?image:'',
+      link:/^https?:\/\//i.test(href)?href.replace(/"/g,'&quot;'):''
+    };
+  });
+  let portfolioItems = publishedPortfolio.length ? publishedPortfolio : FALLBACK_PORTFOLIO_ITEMS;
   const portfolioFilters = document.getElementById('portfolioFilters');
   const portfolioPagination = document.getElementById('portfolioPagination');
   let activeCategories = new Set(); 
@@ -6082,10 +6114,50 @@
     return null;
   }
 
+  function matchedProject(card){
+    const src = card.querySelector('.portfolio-thumb img')?.getAttribute('src');
+    return window.MaruCases?.forCard(src, card.getAttribute('href'));
+  }
+  function colorLinks(site, detailed){
+    if(!site) return [];
+    const links = site.ids.map(id=>{
+      const pattern = window.MaruCases.patterns[id];
+      const link = document.createElement('a');
+      link.className = 'portfolio-color-link';
+      link.href = '/maru-color/?width=' + pattern.band + '&product=' + id + '&from=' + site.post;
+      const label = (detailed ? pattern.series + ' · ' : '') + pattern.name;
+      link.textContent = label;
+      link.setAttribute('aria-label', pattern.series+' '+pattern.name+' 색상 비교');
+      const action = document.createElement('span');
+      action.textContent = '색상 비교 →';
+      link.append(action);
+      return link;
+    });
+    if(detailed && (site.size || site.area)){
+      const note = document.createElement('small');
+      note.textContent = [site.area,site.size].filter(Boolean).join(' · ');
+      links.unshift(note);
+    }
+    return links;
+  }
+  function addPortfolioColors(){
+    if(!window.MaruCases) return;
+    for(const card of portfolioGrid.querySelectorAll(':scope > .portfolio-card')){
+      const links = colorLinks(matchedProject(card),false);
+      if(!links.length) continue;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'portfolio-with-color';
+      card.replaceWith(wrapper);
+      wrapper.append(card,...links);
+    }
+  }
+
   function portfolioMatchesSearch(item, rawQuery){
     const terms = rawQuery.trim().split(/\s+/).filter(Boolean).map(normalizeKoreanSearch);
     if(!terms.length) return true;
-    const haystack = normalizeKoreanSearch([item.category, item.title, item.desc].filter(Boolean).join(' '));
+    const site = window.MaruCases?.forCard(item.image,item.link);
+    const names = site?.ids.map(id=>window.MaruCases.patterns[id].name).join(' ');
+    const haystack = normalizeKoreanSearch([item.category, item.title, item.desc, names].filter(Boolean).join(' '));
     return terms.every(t => haystack.includes(t) || splitCompoundTerm(t, haystack) !== null);
   }
 
@@ -6324,6 +6396,7 @@
     `;
     }).join('');
 
+    addPortfolioColors();
     if(totalPages <= 1){
       portfolioPagination.innerHTML = '';
       return;
@@ -6343,7 +6416,12 @@
       renderPortfolio();
       return;
     }
-    portfolioGrid.innerHTML = '<p class="portfolio-loading">시공 사례를 불러오는 중...</p>';
+    if(publishedPortfolio.length){
+      renderFilters();
+      renderPortfolio();
+    } else {
+      portfolioGrid.innerHTML = '<p class="portfolio-loading">시공 사례를 불러오는 중...</p>';
+    }
     Papa.parse(PORTFOLIO_SHEET_CSV_URL, {
       download:true,
       header:true,
@@ -6374,12 +6452,11 @@
             ]
           : allNewestFirst;
 
-        portfolioItems = sourceRows.length ? sourceRows : FALLBACK_PORTFOLIO_ITEMS;
+        if(sourceRows.length) portfolioItems = sourceRows;
         renderFilters();
         renderPortfolio();
       },
       error: function(){
-        portfolioItems = FALLBACK_PORTFOLIO_ITEMS;
         renderFilters();
         renderPortfolio();
       }
@@ -6389,7 +6466,6 @@
   try {
     loadPortfolioFromSheet();
   } catch(e){
-    portfolioItems = FALLBACK_PORTFOLIO_ITEMS;
     renderFilters();
     renderPortfolio();
   }
@@ -6453,6 +6529,8 @@
       titleEl.textContent = title ? title.textContent : '';
       descEl.innerHTML = desc ? desc.innerHTML : '';
       specEl.innerHTML = specRow ? specRow.innerHTML : '';
+      document.getElementById('lightboxColors').replaceChildren(...colorLinks(matchedProject(card),true));
+      specEl.parentElement.scrollTop = 0;
 
       if(href){
         linkEl.href = href;

@@ -2706,15 +2706,16 @@
       const qty=Number(r.qty)||0;
       if(r.type!=='입고'){if((r.type==='출고'&&!isFutureShipment(r))||r.type==='반품')deductions.push([recordKey,r,qty]);continue;}
       const explicit=String(r.lot||'').trim();
-      const key=explicit?lotKey(r):productKey(r)+'||inbound||'+recordKey;
+      const returnSource=!explicit&&r.sourceType==='site_return'&&r.stockSourceKey?String(r.stockSourceKey):'';
+      const key=explicit?lotKey(r):productKey(r)+'||inbound||'+(returnSource||recordKey);
       let row=layers.get(key);
       if(!row){
-        row={brand:r.brand,name:r.name,model:r.model,lot:explicit,sourceKey:explicit?'':recordKey,prodDate:'',orderDate:'',inDate:'',actualSpec:'',stock:0,lastTs:0,lastInTs:0};
+        row={brand:r.brand,name:r.name,model:r.model,lot:explicit,sourceKey:explicit?'':(returnSource||recordKey),prodDate:'',orderDate:'',inDate:'',actualSpec:'',stock:0,lastTs:0,lastInTs:0};
         layers.set(key,row);
         if(!explicit){const pk=productKey(r);if(!blankByProduct.has(pk))blankByProduct.set(pk,[]);blankByProduct.get(pk).push(row);}
       }
       row.stock+=qty;row.lastInTs=Math.max(row.lastInTs,Number(r.ts)||0);row.lastTs=Math.max(row.lastTs,Number(r.ts)||0);
-      row.prodDate=r.prodDate||row.prodDate;row.orderDate=r.orderDate||row.orderDate;row.inDate=r.date||row.inDate;row.actualSpec=r.actualSpec||row.actualSpec;
+      row.prodDate=r.prodDate||row.prodDate;row.orderDate=r.orderDate||row.orderDate;if(r.sourceType!=='site_return')row.inDate=r.date||row.inDate;row.actualSpec=r.actualSpec||row.actualSpec;
     }
     for(const [,r,rawQty] of deductions){
       let remain=rawQty;if(!(remain>0))continue;

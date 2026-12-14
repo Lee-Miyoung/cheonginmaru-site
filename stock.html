@@ -716,7 +716,7 @@
     </div>
     <section id="office-site-picker" class="hidden p-3 rounded-xl bg-[#F6F4EE]" aria-label="시공 현장 연결">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <b class="text-sm text-[#3A342C]">시공 현장 연결</b>
+        <b class="text-sm text-[#3A342C]">시공 현장</b>
         <button type="button" id="office-site-load" class="px-3 py-2 rounded-lg text-sm font-bold bg-[#8B5E34] text-white">시공 현장 불러오기</button>
       </div>
       <div id="office-site-selected" class="text-sm mt-2" aria-live="polite"></div>
@@ -1904,7 +1904,7 @@
       const date=officeSiteDate(e.start.slice(0,10));if(!date||date<'2026-12-01')continue;
       const slash=e.title.indexOf('/'),name=slash>0?e.title.slice(0,slash).trim():e.title.trim(),address=slash>0?e.title.slice(slash+1).trim():'';
       if(!address)continue;
-      rows.push({source:'naver',id,date,name,address,status:e.completed===true?'완료':'예정'});
+      rows.push({source:'naver',id:e.eventId||id,date,name,address,status:e.completed===true?'완료':'예정'});
     }
     // One option for identical address/date. Prefer the manually managed OFFICE job.
     const unique=new Map();
@@ -1919,16 +1919,21 @@
     const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;
   }
   function renderLinkedOfficeSite(){
-    const host=document.getElementById('office-site-selected');if(!host)return;
-    host.replaceChildren();
+    const host=document.getElementById('office-site-selected'),loadBtn=document.getElementById('office-site-load');if(!host)return;
+    host.replaceChildren();if(loadBtn)loadBtn.classList.toggle('hidden',!!selectedOfficeSite);
     if(!selectedOfficeSite)return;
     const r=selectedOfficeSite;
-    host.append(officeSiteNode('b','연결: '+r.name+' · '+r.date),officeSiteNode('p',r.address,'text-xs mt-1'));
-    const apply=officeSiteNode('button','시공일을 출고일로 적용','mt-2 mr-2 px-2 py-1 rounded bg-white border text-xs font-bold');
+    const title=officeSiteNode('b','자동 연결 · '+r.name+' · '+r.date,'block text-sm text-[#245747]');
+    const address=officeSiteNode('p',r.address,'text-xs mt-1 text-[#5B6E66]');
+    const change=officeSiteNode('button','현장 변경','mt-2 mr-2 px-3 py-2 rounded-lg bg-[#8B5E34] text-white text-xs font-black');
+    change.type='button';change.onclick=()=>{document.getElementById('office-site-search-panel').classList.remove('hidden');loadOfficeSites();};
+    const apply=officeSiteNode('button','시공일 다시 적용','mt-2 mr-2 px-3 py-2 rounded-lg bg-white border text-xs font-bold');
     apply.type='button';apply.onclick=()=>{document.getElementById('in-date').value=r.date;syncDateDisplay('in-date');checkScheduledDateHint();};
-    const unlink=officeSiteNode('button','연결 해제','mt-2 px-2 py-1 rounded bg-white border text-xs font-bold');unlink.type='button';unlink.onclick=()=>{selectedOfficeSite=null;renderLinkedOfficeSite();};
-    host.append(officeSiteNode('p','실제 출고일·로트·박스수는 저장 전에 확인하세요.','text-xs text-[#8B8477] mt-1'),apply,unlink);
+    const unlink=officeSiteNode('button','연결 해제','mt-2 px-3 py-2 rounded-lg bg-white border text-xs font-bold');
+    unlink.type='button';unlink.onclick=()=>{selectedOfficeSite=null;renderLinkedOfficeSite();};
+    host.append(title,address,change,apply,unlink);
   }
+
   function clearLinkedOfficeSite(){
     selectedOfficeSite=null;officeSiteRequest++;officeSiteLoading=false;officeSiteRows=[];
     document.getElementById('office-site-search-panel')?.classList.add('hidden');renderLinkedOfficeSite();
@@ -1957,7 +1962,7 @@
       if(results.every(x=>x.status==='rejected'))throw Error('시공 현장 조회 권한 확인 필요');
       officeSiteRows=buildOfficeSiteRows(results[0].status==='fulfilled'?results[0].value.val():{},results[1].status==='fulfilled'?results[1].value.val():{});officeSiteLimit=12;
       if(pendingOfficeSiteLink){
-        const linked=officeSiteRows.find(r=>r.source===pendingOfficeSiteLink.source&&r.id===pendingOfficeSiteLink.id);
+        const linked=officeSiteRows.find(r=>r.source===pendingOfficeSiteLink.source&&String(r.id)===String(pendingOfficeSiteLink.id))||officeSiteRows.find(r=>r.date===pendingOfficeSiteLink.date);
         if(linked){
           selectedOfficeSite=linked;
           document.getElementById('in-memo').value=linked.name+' / '+linked.address;

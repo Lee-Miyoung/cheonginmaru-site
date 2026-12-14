@@ -2207,6 +2207,28 @@
       return;
     }
 
+    // 검색·OFFICE 연결 중에는 합산 아코디언보다 실제 출고할 개별 로트를 먼저 보여줍니다.
+    if (q) {
+      const guide=document.createElement('div');
+      guide.className='px-3 py-2.5 rounded-xl bg-[#F1F5F1] text-[13px] font-black text-[var(--moss)]';
+      guide.textContent='개별 로트 '+items.length+'건 · 실제 출고할 항목을 선택하세요';
+      listEl.appendChild(guide);
+      items.sort((a,b)=>String(a.model||'').localeCompare(String(b.model||''),'ko')||String(b.orderDate||b.inDate||'').localeCompare(String(a.orderDate||a.inDate||''))).forEach(s=>{
+        const selected=selectedReturnItem&&selectedReturnItem.brand===s.brand&&selectedReturnItem.name===s.name&&selectedReturnItem.model===s.model&&selectedReturnItem.lot===s.lot;
+        const row=document.createElement('button');row.type='button';
+        row.className='w-full text-left grid grid-cols-[minmax(0,1fr)_auto] gap-2 px-3.5 py-3 rounded-xl border bg-white '+(selected?'border-[#8B5E34] bg-[#F6EFE6]':'border-[var(--line)]');
+        const info=document.createElement('span');info.className='min-w-0';
+        const brand=document.createElement('small');brand.className='block text-[12px] font-bold text-[#8B8477]';brand.textContent=s.brand+' · '+s.name;
+        const model=document.createElement('b');model.className='block text-[16px] font-black text-[#3A342C]';model.textContent=s.model;
+        const lot=document.createElement('span');lot.className='block text-[13px] font-bold text-[#8B5E34] mt-1';
+        lot.textContent=(s.lot?'로트 '+s.lot:'로트 미기재')+(s.prodDate?' · 생산 '+s.prodDate:'')+(s.inDate?' · 입고 '+s.inDate:'');
+        info.append(brand,model,lot);
+        const qty=document.createElement('b');qty.className='self-center text-[16px] font-black text-[#3A342C] num whitespace-nowrap';qty.textContent='이 로트 '+Number(s.stock||0).toLocaleString('ko-KR')+' BOX';
+        row.append(info,qty);row.onclick=()=>selectReturnItem(s);listEl.appendChild(row);
+      });
+      return;
+    }
+
     // 재고 현황이랑 동일하게 브랜드별로 묶어서, 최근 활동순으로 정렬
     const groups = {};
     items.forEach(s => { (groups[s.brand] = groups[s.brand] || []).push(s); });

@@ -546,7 +546,8 @@
       </div>
       <div><label class="eyebrow pl-1">메모</label><input type="text" id="edit-memo" class="input-premium mt-1" placeholder="선택 입력"></div>
       <div><label class="eyebrow pl-1">작성자</label>
-        <select id="edit-author" class="input-premium mt-1">
+        <input id="edit-author" class="input-premium mt-1" type="text" readonly aria-label="실제 기록자">
+          <select class="hidden" aria-hidden="true">
           <option value="송원덕">송원덕 (사장님)</option>
           <option value="실장님">실장님</option>
           <option value="기타">기타</option>
@@ -606,11 +607,7 @@
     </button>
     <div class="card p-3 premium-shadow flex items-center justify-between">
       <span class="text-[13px] font-bold text-[#8B8477]"><i class="fas fa-user mr-1.5"></i>작성자</span>
-      <select id="author-select" class="bg-transparent text-[14px] font-black text-[#3A342C] outline-none" onchange="saveAuthorPref()">
-        <option value="송원덕">송원덕 (사장님)</option>
-        <option value="실장님">실장님</option>
-        <option value="기타">기타</option>
-      </select>
+      <span id="author-select" class="text-[14px] font-black text-[#3A342C] break-all">로그인 계정 확인 중</span>
     </div>
   </div>
 
@@ -1479,15 +1476,28 @@
   }
 
   // ===== 작성자 (누가 입력했는지 기록에 남김) =====
+  function getSignedInUser() {
+    const user = firebase.auth().currentUser;
+    return user && !user.isAnonymous ? user : null;
+  }
   function loadAuthorPref() {
-    const saved = localStorage.getItem('cm_stock_author') || '송원덕';
-    document.getElementById('author-select').value = saved;
+    const user = getSignedInUser();
+    const label = document.getElementById('author-select');
+    if (label) label.textContent = user?.email || '로그인 계정 확인 필요';
+    localStorage.removeItem('cm_stock_author');
   }
-  function saveAuthorPref() {
-    localStorage.setItem('cm_stock_author', document.getElementById('author-select').value);
-  }
+  function saveAuthorPref() { loadAuthorPref(); }
   function getCurrentAuthor() {
-    return document.getElementById('author-select').value || '미지정';
+    return getSignedInUser()?.email || '로그인 계정 확인 필요';
+  }
+  function getCurrentAuthorAudit() {
+    const user = getSignedInUser();
+    return { author:getCurrentAuthor(), authorUid:user?.uid||'', authorEmail:user?.email||'' };
+  }
+  function movementTypeLabel(r) {
+    if (!r) return '';
+    if (r.type === '입고' && (r.inboundKind === '잔량입고' || /(?:시공\s*잔량|현장\s*잔량|잔량\s*(?:회수|입고))/i.test(String(r.memo||'')))) return '잔량입고';
+    return r.type || '';
   }
 
   // ===== 반품기한 임박/초과 알림 =====
@@ -2779,7 +2789,7 @@
         <div class="w-1.5 shrink-0 rounded-full ${dotColor}"></div>
         <div class="flex-1 pb-3 border-b border-[var(--line)]">
           <div class="flex items-center gap-1.5 mb-1">
-            <span class="text-[13px] font-black px-1.5 py-0.5 rounded-full ${badgeStyle}">${isScheduled ? '예정 출고' : r.type}</span>
+            <span class="text-[13px] font-black px-1.5 py-0.5 rounded-full ${badgeStyle}">${isScheduled ? '예정 출고' : typeLabel}</span>
             <span class="text-[13px] text-[#B8B2A3] font-bold">${dateLabel} ${r.date||''}${r.type==='입고' && r.orderDate ? (' · 발주 '+r.orderDate) : ''}</span>
             <span class="text-[15px] font-black text-[#3A342C] num ml-auto">${(r.qty||0).toLocaleString()} BOX</span>
             <button onclick="openEditRecord('${r.key}')" class="text-[#8B5E34] px-1"><i class="fas fa-pen text-[13px]"></i></button>
@@ -3172,7 +3182,8 @@
       priceIncVat: parseInt((document.getElementById('in-price-vat').value||'0').replace(/,/g,'')) || 0,
       vendor: document.getElementById('in-vendor').value,
       memo: document.getElementById('in-memo').value,
-      author: getCurrentAuthor(),
+      ...getCurrentAuthorAudit(),
+      inboundKind: currentType==='입고' && /(?:시공\s*잔량|현장\s*잔량|잔량\s*(?:회수|입고))/i.test(document.getElementById('in-memo').value) ? '잔량입고' : '',
       ts: Date.now()
     };
     if(currentType==='출고'&&selectedOfficeSite)record.officeSiteRef={source:selectedOfficeSite.source,id:selectedOfficeSite.id,installDate:selectedOfficeSite.date};
@@ -3341,7 +3352,7 @@
       qty,
       vendor: '',
       memo,
-      author: getCurrentAuthor(),
+      ...getCurrentAuthorAudit(),
       batchId: item.brand + '__' + finalDate, // 같은 브랜드+같은 날 반품은 기록 목록에서 한 묶음으로 보여주기 위한 표시
       ts: Date.now()
     };
@@ -3540,7 +3551,7 @@
       qty: r.qty,
       vendor: toName,
       memo: r.note || '시공잔량',
-      author: getCurrentAuthor(),
+      ...getCurrentAuthorAudit(),
       batchId: brand + '__' + dateVal,
       ts: Date.now()
     }));
@@ -3670,7 +3681,8 @@
   function buildLogRow(r) {
     const isScheduled = isFutureShipment(r);
     const badgeStyle = isScheduled ? 'bg-amber-100 text-amber-600' : r.type==='입고' ? 'bg-[#EFE2CF] text-[#8B5E34]' : r.type==='반품' ? 'bg-amber-100 text-amber-600' : 'bg-rose-100 text-rose-600';
-    const dateLabel = r.type==='입고' ? '입고' : r.type==='출고' ? '출고' : '반품';
+    const typeLabel = movementTypeLabel(r);
+    const dateLabel = typeLabel;
     const row = document.createElement('div');
     row.className = 'bg-white border border-[var(--line)] rounded-xl p-3 flex justify-between items-center';
     row.innerHTML = `
@@ -3758,7 +3770,7 @@
     const r = movements[key];
     if (!r) return showToast('기록을 찾을 수 없습니다');
     editingRecordKey = key;
-    document.getElementById('edit-item-label').innerText = `${r.type} · ${r.brand} · ${r.name} · ${r.model}`;
+    document.getElementById('edit-item-label').innerText = `${movementTypeLabel(r)} · ${r.brand} · ${r.name} · ${r.model}`;
     document.getElementById('edit-lot').value = r.lot || '';
     document.getElementById('edit-qty').value = r.qty || '';
     document.getElementById('edit-vendor').value = r.vendor || '';
@@ -3812,7 +3824,9 @@
       qty,
       vendor: document.getElementById('edit-vendor').value,
       memo: document.getElementById('edit-memo').value,
-      author: document.getElementById('edit-author').value,
+      author: original.author || getCurrentAuthor(),
+      authorUid: original.authorUid || getSignedInUser()?.uid || '',
+      authorEmail: original.authorEmail || original.author || getCurrentAuthor(),
       prodDate: document.getElementById('edit-prod-date').value,
       orderDate: document.getElementById('edit-order-date').value,
       date: document.getElementById('edit-date').value
@@ -3846,7 +3860,7 @@
       return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
     };
     const rows = list.map(r => [
-      r.type, r.date||'', r.orderDate||'', r.prodDate||'', r.brand||'', r.name||'', r.model||'', r.lot||'',
+      movementTypeLabel(r), r.date||'', r.orderDate||'', r.prodDate||'', r.brand||'', r.name||'', r.model||'', r.lot||'',
       r.qty||0, r.price||'', r.priceIncVat||'', r.shippingFee||'', r.vendor||'',
       r.type==='입고' ? (r.returnable===false?'불가':'가능') : '', r.returnDeadline||'', r.memo||'', r.author||''
     ].map(esc).join(','));

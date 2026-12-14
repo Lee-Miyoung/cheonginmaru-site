@@ -543,6 +543,55 @@ function updateAddress(){
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
+// 관리자가 저장한 순서만 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
+const layoutUrl='https://cheongin-color-order.dappercider3.chatgpt.site/api/order';
+const cacheKey='cm-maru-order-v1';
+function validatedOrders(data){
+  if(!data?.bands||typeof data.bands!=='object')throw new Error('Invalid order');
+  const out={};
+  for(const key of Object.keys(bands)){
+    const row=data.bands[key];
+    if(!row)continue;
+    const valid=(a,n)=>Array.isArray(a)&&a.length<=n&&a.every(i=>Number.isSafeInteger(i)&&i>0);
+    if(!valid(row.ids,700)||!valid(row.groups,6)||!Number.isSafeInteger(row.rev))throw new Error('Invalid row');
+    out[key]={ids:row.ids,groups:row.groups,rev:row.rev};
+  }
+  return out;
+}
+let orders={};
+try{orders=validatedOrders(JSON.parse(localStorage.getItem(cacheKey)));}catch{}
+function sortProducts(){
+  const rank=new Map(orders[band]?.ids.map((id,i)=>[id,i]));
+  products=allProducts.filter(p=>activeSeries.includes(p.line));
+  products.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
+  const defaults=groups.map((_,i)=>i).filter(i=>i&&products.some(p=>p.group===i));
+  colors=[0,...new Set([...(orders[band]?.groups||[]).filter(g=>defaults.includes(g)),...defaults])];
+}
+function pickColors(){
+  const previous=$('pickColor').value;
+  $('pickColor').innerHTML=colors.map(i=>'<option value="'+i+'">'+(i?groups[i]:'전체 색상')+'</option>').join('');
+  if(colors.includes(Number(previous)))$('pickColor').value=previous||'0';
+}
+let refreshing=false;
+async function loadOrder(){
+  if(refreshing)return;
+  refreshing=true;
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);
+  try{
+    const response=await fetch(layoutUrl,{signal:ac.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+    if(!response.ok)return;
+    const next=validatedOrders(await response.json());
+    for(const key in orders)if((next[key]?.rev||0)<orders[key].rev)next[key]=orders[key];
+    const changed=JSON.stringify(orders[band])!==JSON.stringify(next[band]);
+    orders=next;
+    try{localStorage.setItem(cacheKey,JSON.stringify({bands:orders}));}catch{}
+    if(changed){
+      sortProducts();makeFilters();pickColors();renderGallery();
+      if($('picker').open)renderPicker();
+    }
+  }catch{/* 최근에 저장된 순서 또는 기본 목록을 유지합니다. */}
+  finally{clearTimeout(timer);refreshing=false;}
+}
 function chooseBand(next,initial=false){
   if(!initial){
     if(next===band)return;
@@ -552,9 +601,8 @@ function chooseBand(next,initial=false){
   const config=bands[band];
   document.body.dataset.width=band;
   activeSeries=lines.map((_,i)=>i).filter(i=>bandOf(i)===band);
-  products=allProducts.filter(p=>activeSeries.includes(p.line));
+  sortProducts();
   const brands=[...new Set(products.map(p=>p.brand))];
-  colors=groups.map((_,i)=>i).filter(i=>!i||products.some(p=>p.group===i));
   if(!initial){
     const state=saved.get(band);
     selected=state?.selected||[];
@@ -576,7 +624,7 @@ function chooseBand(next,initial=false){
   $('bases').setAttribute('aria-label',byWidth()?'제조사':'마루 베이스');
   const categories=byWidth()?['노바','구정','성원','동화']:['ply','board'];
   $('bases').innerHTML='<button data-base="all">전체</button>'+categories.map(key=>'<button data-base="'+key+'">'+(byWidth()?key:baseNames[key]+' 베이스')+' <span></span></button>').join('');
-  $('pickColor').innerHTML=colors.map(i=>'<option value="'+i+'">'+(i?groups[i]:'전체 색상')+'</option>').join('');
+  pickColors();
   $('photoNote').textContent=band==='200'?'성원 오르보는 공간 사진 대신 제조사 패턴 전체와 나뭇결 확대 사진을 보여 드립니다. ':band==='190'?'공간 사진이 없는 제품에는 제조사의 패턴 사진을 표시합니다. ':'';
   $('filters').style.setProperty('--colors',colors.length);
   sceneIndex=0;
@@ -603,3 +651,7 @@ if(linkedProduct){
   else openPhoto(p,p.room,[p]);
 }
 
+
+loadOrder();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder()});
+window.addEventListener('pageshow',e=>{if(e.persisted)loadOrder()});

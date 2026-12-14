@@ -2784,7 +2784,8 @@
       const dotColor = isScheduled ? 'bg-amber-400' : r.type==='입고' ? 'bg-[#8B5E34]' : r.type==='반품' ? 'bg-amber-500' : 'bg-rose-400';
       const row = document.createElement('div');
       row.className = 'flex gap-3';
-      const dateLabel = r.type==='입고' ? '입고' : r.type==='출고' ? '출고' : '반품';
+      const typeLabel = movementTypeLabel(r);
+      const dateLabel = typeLabel;
       row.innerHTML = `
         <div class="w-1.5 shrink-0 rounded-full ${dotColor}"></div>
         <div class="flex-1 pb-3 border-b border-[var(--line)]">
@@ -3688,7 +3689,7 @@
     row.innerHTML = `
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5 mb-0.5">
-          <span class="text-[15px] font-black px-1.5 py-0.5 rounded-full ${badgeStyle}">${isScheduled ? '예정 출고' : r.type}</span>
+          <span class="text-[15px] font-black px-1.5 py-0.5 rounded-full ${badgeStyle}">${isScheduled ? '예정 출고' : typeLabel}</span>
           <span class="text-[13px] text-[#B8B2A3] font-bold">${dateLabel} ${r.date||''}${r.type==='입고' && r.orderDate?(' · 발주 '+r.orderDate):''}</span>
           ${r.author ? `<span class="text-[12px] text-[#CFC9BB] font-bold ml-auto"><i class="fas fa-user mr-0.5"></i>${r.author}</span>` : ''}
         </div>

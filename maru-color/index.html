@@ -8,17 +8,16 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="마루 색상 비교 | 청인마루">
-  <meta property="og:description" content="노바·한솔·구정·동화 강마루 81종의 공간 사진과 패턴을 보고, 합판과 보드 베이스의 색상을 비교해 보세요.">
+  <meta property="og:description" content="마루 143종의 색상과 나뭇결을 폭에 따라 비교하세요. 161~165mm, 190mm대, 200mm 이상 제품의 사진과 규격을 볼 수 있습니다.">
   <meta property="og:image" content="https://cheonginmaru.com/maru-color/images/KT711-p25.jpg">
   <meta property="og:url" content="https://cheonginmaru.com/maru-color/">
   <title>마루 색상 비교 | 청인마루</title>
-  <meta name="description" content="노바·한솔·구정·동화 강마루 81종 중 합판 베이스와 보드 베이스의 색상, 나뭇결과 규격을 나란히 비교하세요.">
-  <link rel="preload" href="GallerySans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="GallerySerif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/KT711-p25.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="products.js"></script>
-  <script defer src="app.js?v=56b6af8f13"></script>
+  <meta name="description" content="마루 143종의 색상과 나뭇결을 폭에 따라 비교하세요. 161~165mm, 190mm대, 200mm 이상 제품의 사진과 규격을 볼 수 있습니다.">
+  <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=0ebf93ea2a19">
+  <script defer src="products.js?v=7b545ec2a934"></script>
+  <script defer src="app.js?v=f6c61ec70c55"></script>
 </head>
 <body>
 <header>
@@ -32,15 +31,15 @@
 </header>
 <main id="main">
   <section class="hero" aria-label="마루 공간 사진">
-    <img class="scene" src="images/KT711-p25.jpg" alt="멜란지 화이트 거실" fetchpriority="high" id="scene">
+    <img class="scene" alt="" fetchpriority="high" id="scene">
     <div class="wrap heroContent">
       <div class="intro">
         <div class="eyebrow">청인마루 자재 상담</div>
         <div class="headline">
           <h1>마루 색상 비교</h1>
-          <div class="sizeRange" aria-label="비교 대상 규격 범위"><span><b>폭</b>161~165mm</span><span><b>길이</b>1,200~1,210mm</span></div>
+          <div class="sizeRange" aria-label="비교 대상 규격 범위"><span><b>폭</b><span id="widthRange"></span></span><span><b>길이</b><span id="lengthRange"></span></span></div>
         </div>
-        <div class="spec"><span>노바 · 한솔 · 구정 · 동화</span><span>6개 제품군 &nbsp;81종</span></div>
+        <div class="spec"><span id="brandNames"></span><span id="lineCount"></span></div>
       </div>
       <div class="heroNav">
         <button id="heroOpen" aria-haspopup="dialog"><span id="heroName" aria-live="polite">동화 강 텍스쳐 · 멜란지 화이트</span><span data-icon="expand"></span></button>
@@ -49,6 +48,11 @@
       </div>
     </div>
   </section>
+  <div class="wrap" id="widths" role="group" aria-label="마루 폭 선택">
+    <button data-width="165"><i aria-hidden="true"></i>161~165mm<small>81종</small></button>
+    <button data-width="190"><i aria-hidden="true"></i>190mm대<small>35종</small></button>
+    <button data-width="200"><i aria-hidden="true"></i>200mm 이상<small>27종</small></button>
+  </div>
   <section class="wrap collection" aria-label="제품 사진과 패턴 선택">
     <div class="toolbar">
       <div class="filters" id="filters" role="group" aria-label="색상 계열"></div>
@@ -67,13 +71,13 @@
     </div>
     <div id="empty" hidden>선택한 조건에 맞는 패턴이 없습니다. <button class="quiet">전체 보기</button></div>
     <div class="grid" id="gallery"></div>
-    <p class="note">베이스 구분은 청인마루 상담 기준입니다. 색상 계열은 제조사의 사진과 설명을 바탕으로 분류했습니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
+    <p class="note"><span id="photoNote"></span>베이스 구분은 청인마루 상담 기준입니다. 색상 계열은 제조사의 사진과 설명을 바탕으로 분류했습니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
   </section>
 </main>
 <footer>
   <div class="wrap credits">
     <div><strong>청인마루</strong><span>공간의 위로가 되다</span></div>
-    <p>사진 및 제품 정보 &nbsp; 노바마루 · 한솔홈데코 · 구정마루 · 동화자연마루</p>
+    <p>사진 및 제품 정보 &nbsp; 노바마루 · 한솔홈데코 · 구정마루 · 동화자연마루 · 성원</p>
   </div>
 </footer>
 <aside id="tray" aria-label="비교할 패턴" hidden>
@@ -101,7 +105,7 @@
     <h2 id="pickerTitle">비교할 패턴 선택</h2>
     <button aria-label="선택창 닫기" data-close class="iconButton"><span data-icon="close"></span></button>
   </div>
-  <p class="explain">합판과 보드에서 하나씩 골라 주세요. 한 가지 더 추가할 수 있습니다.</p>
+  <p class="explain" id="pickerHint">합판과 보드에서 하나씩 골라 주세요. 한 가지 더 추가할 수 있습니다.</p>
   <div class="pickerFilter"><label class="searchbox"><span data-icon="search"></span><input type="search" id="pickQuery" placeholder="브랜드, 모델명 검색" aria-label="비교할 모델 검색"></label><select aria-label="비교 색상 계열" id="pickColor"></select></div>
   <div id="pickList"><div id="options"></div><p id="emptyPick" hidden>일치하는 모델이 없습니다.</p></div>
   <div class="pickerActions"><button id="pickerReset" class="quiet"><span data-icon="reset"></span>초기화</button><button id="pickerDone" class="solid">비교하기</button></div>
@@ -116,7 +120,7 @@
     <div class="zoomTools" id="syncZoom" role="group" aria-label="한 번에 확대"></div>
   </div>
   <div id="columns"></div>
-  <div class="compareFoot"><span>규격은 폭 × 길이 × 두께 순이며 단위는 mm입니다.</span><span>사진의 색감과 무늬 크기는 실물과 다를 수 있습니다.</span></div>
+  <p id="compareNote" hidden></p><div class="compareFoot"><span>규격은 폭 × 길이 × 두께 순이며 단위는 mm입니다.</span><span>사진의 색감과 무늬 크기는 실물과 다를 수 있습니다.</span></div>
 </dialog>
 <dialog id="viewer" aria-labelledby="detailName">
   <div class="dialogTop">
@@ -132,7 +136,7 @@
   </div>
   <div class="detailControls">
     <div id="variants" role="group" aria-label="사진 선택"></div>
-    <div class="description"><b id="tone"></b><span id="detailText"></span></div>
+    <div class="description"><b id="tone"></b><span id="detailText"></span><span id="specNote" hidden></span></div>
     <button id="related" class="pickButton">비슷한 색 비교</button><a class="official" id="official" href="https://www.greendongwha.com/product/dwelling" target="_blank" rel="noopener noreferrer">공식 제품 정보</a>
   </div>
 </dialog>

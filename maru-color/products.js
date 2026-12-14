@@ -1,4 +1,4 @@
-const lines=[["노바", "블랙라벨", 165, 1200, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=34"], ["한솔", "울트라 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010064&proMode=productList"], ["한솔", "SB강 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010043&depth3MenuId=MENU0000000000010341&proMode=productList"], ["구정", "그랜드 텍스쳐 165", 165, 1200, "https://www.kujungmaru.com/product?category_id=79"], ["동화", "진 테라 161", 161, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=32"], ["동화", "강 텍스쳐", 165, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=33"]];
+const lines=[["노바", "블랙라벨", 165, 1200, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=34"], ["한솔", "울트라 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010064&proMode=productList"], ["한솔", "SB강 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010043&depth3MenuId=MENU0000000000010341&proMode=productList"], ["구정", "그랜드 텍스쳐 165", 165, 1200, "https://www.kujungmaru.com/product?category_id=79"], ["동화", "진 테라 161", 161, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=32"], ["동화", "강 텍스쳐", 165, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=33"], ["노바", "플로", 190, null, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24", 7.5], ["동화", "진 테라 맥스", 195, 2040, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=13", 7.5], ["동화", "진 텍스쳐", 192, 1200, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=22", 7.5], ["노바", "트라베", 230, 2420, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35", 8.5], ["구정", "누보 215", 215, 1815, "https://www.kujungmaru.com/product?category_id=122", 8.7], ["구정", "아크", 290, 2420, "https://www.kujungmaru.com/product?category_id=123", 8.7], ["구정", "블론테", 230, 2420, "https://www.kujungmaru.com/product?category_id=90", 8.7], ["성원", "오르보", 240, 2200, "https://swnass.com/orvo", 12], ["동화", "듀오 텍스쳐 맥스", 232, 2400, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=13", 10.5]];
 const inventory=[
  {
   "id": 2119,
@@ -1626,6 +1626,1158 @@ const inventory=[
    11084,
    1193,
    2161
+  ]
+ },
+ {
+  "id": 1276,
+  "line": 6,
+  "name": "로엔오크1900",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n276-room.png",
+  "pattern": "images/n276-pattern.jpg",
+  "extras": [],
+  "length": 1900,
+  "similar": [
+   36003,
+   33044
+  ]
+ },
+ {
+  "id": 36002,
+  "line": 7,
+  "name": "베이지",
+  "group": 3,
+  "tone": "",
+  "code": "JM6002",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=9",
+  "room": "images/JM6002-room.jpg",
+  "pattern": "images/JM6002-pattern.jpg",
+  "extras": [],
+  "similar": [
+   33032,
+   1143
+  ]
+ },
+ {
+  "id": 33040,
+  "line": 8,
+  "name": "실키 크리미",
+  "group": 1,
+  "tone": "",
+  "code": "JT3040",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=19",
+  "room": "images/JT3040-room.jpg",
+  "pattern": "images/JT3040-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36001,
+   1201
+  ]
+ },
+ {
+  "id": 1277,
+  "line": 6,
+  "name": "헤리티지오크1900",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n277-room.png",
+  "pattern": "images/n277-pattern.jpg",
+  "extras": [],
+  "length": 1900,
+  "similar": [
+   33044,
+   36003
+  ]
+ },
+ {
+  "id": 36001,
+  "line": 7,
+  "name": "화이트",
+  "group": 1,
+  "tone": "",
+  "code": "JM6001",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=9",
+  "room": "images/JM6001-room.jpg",
+  "pattern": "images/JM6001-pattern.jpg",
+  "extras": [],
+  "similar": [
+   33040
+  ]
+ },
+ {
+  "id": 33034,
+  "line": 8,
+  "name": "리베로 그레이",
+  "group": 2,
+  "tone": "",
+  "code": "JT3034",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=14",
+  "room": "images/JT3034-room.jpg",
+  "pattern": "images/JT3034-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1202,
+   36004
+  ]
+ },
+ {
+  "id": 1145,
+  "line": 6,
+  "name": "시그니처오크1900",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n145-room.jpg",
+  "pattern": "images/n145-pattern.png",
+  "extras": [],
+  "length": 1900,
+  "similar": [
+   33029,
+   36003
+  ]
+ },
+ {
+  "id": 33030,
+  "line": 8,
+  "name": "레노 내추럴",
+  "group": 4,
+  "tone": "",
+  "code": "JT3030",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=12",
+  "room": "images/JT3030-room.jpg",
+  "pattern": "images/JT3030-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36004,
+   1145
+  ]
+ },
+ {
+  "id": 36003,
+  "line": 7,
+  "name": "내추럴",
+  "group": 4,
+  "tone": "",
+  "code": "JM6003",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=10",
+  "room": "images/JM6003-room.jpg",
+  "pattern": "images/JM6003-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1276,
+   33044
+  ]
+ },
+ {
+  "id": 1274,
+  "line": 6,
+  "name": "돌체샌드1900",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n274-room.png",
+  "pattern": "images/n274-pattern.jpg",
+  "extras": [],
+  "length": 1900,
+  "similar": [
+   33035,
+   36006
+  ]
+ },
+ {
+  "id": 33032,
+  "line": 8,
+  "name": "레노 피치",
+  "group": 3,
+  "tone": "",
+  "code": "JT3032",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=9",
+  "room": "images/JT3032-room.jpg",
+  "pattern": "images/JT3032-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36002,
+   1143
+  ]
+ },
+ {
+  "id": 36006,
+  "line": 7,
+  "name": "브라운",
+  "group": 5,
+  "tone": "",
+  "code": "JM6006",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=12",
+  "room": "images/JM6006-room.jpg",
+  "pattern": "images/JM6006-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1141,
+   33031
+  ]
+ },
+ {
+  "id": 1201,
+  "line": 6,
+  "name": "샬롯그레이",
+  "group": 2,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n201-room.png",
+  "pattern": "images/n201-pattern.png",
+  "extras": [],
+  "length": 1600,
+  "kind": "원장",
+  "similar": [
+   33043,
+   36002
+  ]
+ },
+ {
+  "id": 33043,
+  "line": 8,
+  "name": "레트로 그레이",
+  "group": 2,
+  "tone": "",
+  "code": "JT3043",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=21",
+  "room": "images/JT3043-room.jpg",
+  "pattern": "images/JT3043-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1201,
+   36002
+  ]
+ },
+ {
+  "id": 1203,
+  "line": 6,
+  "name": "쉐이드",
+  "group": 2,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n203-room.png",
+  "pattern": "images/n203-pattern.png",
+  "extras": [],
+  "length": 1600,
+  "kind": "원장",
+  "similar": [
+   33035,
+   36006
+  ]
+ },
+ {
+  "id": 33035,
+  "line": 8,
+  "name": "리베로 스모키",
+  "group": 2,
+  "tone": "",
+  "code": "JT3035",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=15",
+  "room": "images/JT3035-room.jpg",
+  "pattern": "images/JT3035-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1203,
+   36006
+  ]
+ },
+ {
+  "id": 33041,
+  "line": 8,
+  "name": "소울 베이지",
+  "group": 3,
+  "tone": "",
+  "code": "JT3041",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=19",
+  "room": "images/JT3041-room.jpg",
+  "pattern": "images/JT3041-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1143,
+   36003
+  ]
+ },
+ {
+  "id": 1144,
+  "line": 6,
+  "name": "멜로우오크",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n144-room.jpg",
+  "pattern": "images/n144-pattern.jpg",
+  "extras": [],
+  "length": 1600,
+  "similar": [
+   33041,
+   36003
+  ]
+ },
+ {
+  "id": 1143,
+  "line": 6,
+  "name": "애프터눈오크1900",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "길이 확인",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n143-room.jpg",
+  "pattern": "images/n143-pattern.png",
+  "extras": [],
+  "length": 1600,
+  "note": "제조사 상품명에는 1900, 규격표에는 길이 1,600mm로 기재되어 있습니다. 주문 전 길이를 확인해 주세요.",
+  "similar": [
+   33041,
+   36003
+  ]
+ },
+ {
+  "id": 33033,
+  "line": 8,
+  "name": "레노 샌드",
+  "group": 3,
+  "tone": "",
+  "code": "JT3033",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=10",
+  "room": "images/JT3033-room.jpg",
+  "pattern": "images/JT3033-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1143,
+   36003
+  ]
+ },
+ {
+  "id": 33044,
+  "line": 8,
+  "name": "레트로 베이지",
+  "group": 3,
+  "tone": "",
+  "code": "JT3044",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=21",
+  "room": "images/JT3044-room.jpg",
+  "pattern": "images/JT3044-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1145,
+   36003
+  ]
+ },
+ {
+  "id": 33038,
+  "line": 8,
+  "name": "아르보 라이트",
+  "group": 4,
+  "tone": "",
+  "code": "JT3038",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=16",
+  "room": "images/JT3038-room.jpg",
+  "pattern": "images/JT3038-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1144,
+   36003
+  ]
+ },
+ {
+  "id": 33036,
+  "line": 8,
+  "name": "알토 내추럴",
+  "group": 4,
+  "tone": "",
+  "code": "JT3036",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=18",
+  "room": "images/JT3036-room.jpg",
+  "pattern": "images/JT3036-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36003,
+   1143
+  ]
+ },
+ {
+  "id": 33039,
+  "line": 8,
+  "name": "아르보 내추럴",
+  "group": 4,
+  "tone": "",
+  "code": "JT3039",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=17",
+  "room": "images/JT3039-room.jpg",
+  "pattern": "images/JT3039-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1145,
+   36003
+  ]
+ },
+ {
+  "id": 33029,
+  "line": 8,
+  "name": "레노 라이트",
+  "group": 4,
+  "tone": "",
+  "code": "JT3029",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=11",
+  "room": "images/JT3029-room.jpg",
+  "pattern": "images/JT3029-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1145,
+   36003
+  ]
+ },
+ {
+  "id": 36004,
+  "line": 7,
+  "name": "오리진",
+  "group": 4,
+  "tone": "",
+  "code": "JM6004",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=11",
+  "room": "images/JM6004-room.jpg",
+  "pattern": "images/JM6004-pattern.jpg",
+  "extras": [],
+  "similar": [
+   33037,
+   1276
+  ]
+ },
+ {
+  "id": 1202,
+  "line": 6,
+  "name": "듀이브라운",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n202-room.png",
+  "pattern": "images/n202-pattern.png",
+  "extras": [],
+  "length": 1600,
+  "kind": "원장",
+  "similar": [
+   33034,
+   36003
+  ]
+ },
+ {
+  "id": 33037,
+  "line": 8,
+  "name": "알토 모카",
+  "group": 5,
+  "tone": "",
+  "code": "JT3037",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=18",
+  "room": "images/JT3037-room.jpg",
+  "pattern": "images/JT3037-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36004,
+   1145
+  ]
+ },
+ {
+  "id": 1142,
+  "line": 6,
+  "name": "플럼브라운",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n142-room.jpg",
+  "pattern": "images/n142-pattern.jpg",
+  "extras": [],
+  "length": 1600,
+  "similar": [
+   33042,
+   36005
+  ]
+ },
+ {
+  "id": 33042,
+  "line": 8,
+  "name": "소울 시에나",
+  "group": 5,
+  "tone": "",
+  "code": "JT3042",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=20",
+  "room": "images/JT3042-room.jpg",
+  "pattern": "images/JT3042-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36005,
+   1142
+  ]
+ },
+ {
+  "id": 36005,
+  "line": 7,
+  "name": "클레이",
+  "group": 5,
+  "tone": "",
+  "code": "JM6005",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=12",
+  "room": "images/JM6005-room.jpg",
+  "pattern": "images/JM6005-pattern.jpg",
+  "extras": [],
+  "similar": [
+   33042,
+   1142
+  ]
+ },
+ {
+  "id": 1141,
+  "line": 6,
+  "name": "테디브라운오크",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n141-room.jpg",
+  "pattern": "images/n141-pattern.jpg",
+  "extras": [],
+  "length": 1600,
+  "similar": [
+   36006,
+   33042
+  ]
+ },
+ {
+  "id": 33031,
+  "line": 8,
+  "name": "레노 브라운",
+  "group": 5,
+  "tone": "",
+  "code": "JT3031",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=13",
+  "room": "images/JT3031-room.jpg",
+  "pattern": "images/JT3031-pattern.jpg",
+  "extras": [],
+  "similar": [
+   36005,
+   1141
+  ]
+ },
+ {
+  "id": 1140,
+  "line": 6,
+  "name": "코코월넛",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "재고문의",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n140-room.jpg",
+  "pattern": "images/n140-pattern.jpg",
+  "extras": [],
+  "length": 1600,
+  "similar": [
+   36006,
+   33031
+  ]
+ },
+ {
+  "id": 1275,
+  "line": 6,
+  "name": "노체월넛1900",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
+  "room": "images/n275-room.png",
+  "pattern": "images/n275-pattern.jpg",
+  "extras": [],
+  "length": 1900,
+  "similar": []
+ },
+ {
+  "id": 1271,
+  "line": 9,
+  "name": "로엔오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35",
+  "room": "images/n271-room.jpg",
+  "pattern": "images/n276-pattern.jpg",
+  "extras": [],
+  "similar": [
+   30305,
+   2323,
+   2128,
+   42601,
+   2320
+  ]
+ },
+ {
+  "id": 2324,
+  "line": 10,
+  "name": "얼리 오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=324",
+  "room": "images/g324-room.jpg",
+  "pattern": "images/g324-pattern.webp",
+  "extras": [],
+  "similar": [
+   2303,
+   42601,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 2323,
+  "line": 11,
+  "name": "살로네 오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=323",
+  "room": "images/g323-room.jpg",
+  "pattern": "images/g323-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1270,
+   30305,
+   2128,
+   42601,
+   2320
+  ]
+ },
+ {
+  "id": 2127,
+  "line": 12,
+  "name": "본 오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=127",
+  "room": "images/g127-room.jpg",
+  "pattern": "images/g127-pattern.jpg",
+  "extras": [],
+  "similar": [
+   2320,
+   42602,
+   1270,
+   2323,
+   30306
+  ]
+ },
+ {
+  "id": 42601,
+  "line": 13,
+  "name": "오가닉 코튼",
+  "group": 3,
+  "tone": "",
+  "code": "SH12-2601",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=58",
+  "room": "images/SH2601-room.webp",
+  "pattern": "images/SH2601-pattern.webp",
+  "extras": [
+   "images/SH2601-sample.webp"
+  ],
+  "english": "ORGANIC COTTON",
+  "kind": "패턴",
+  "similar": [
+   2321,
+   2304,
+   2323,
+   30305,
+   1270
+  ]
+ },
+ {
+  "id": 30305,
+  "line": 14,
+  "name": "사비아 라이트",
+  "group": 3,
+  "tone": "",
+  "code": "DM305",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=8",
+  "room": "images/DM305-room.jpg",
+  "pattern": "images/DM305-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1270,
+   2323,
+   2128,
+   42601,
+   2320
+  ]
+ },
+ {
+  "id": 2322,
+  "line": 10,
+  "name": "무어 그레이",
+  "group": 2,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=322",
+  "room": "images/g322-room.jpg",
+  "pattern": "images/g322-pattern.webp",
+  "extras": [],
+  "similar": [
+   2303,
+   42601,
+   2323,
+   30305,
+   1270
+  ]
+ },
+ {
+  "id": 2303,
+  "line": 12,
+  "name": "무어 그레이",
+  "group": 2,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=303",
+  "room": "images/g303-room.jpg",
+  "pattern": "images/g303-pattern.jpg",
+  "extras": [],
+  "similar": [
+   2322,
+   42603,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 1270,
+  "line": 9,
+  "name": "헤리티지오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35",
+  "room": "images/n270-room.jpg",
+  "pattern": "images/n277-pattern.jpg",
+  "extras": [],
+  "similar": [
+   2323,
+   30305,
+   2128,
+   42601,
+   2320
+  ]
+ },
+ {
+  "id": 42604,
+  "line": 13,
+  "name": "도브 그레이",
+  "group": 2,
+  "tone": "",
+  "code": "SH12-2604",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=53",
+  "room": "images/SH2604-room.webp",
+  "pattern": "images/SH2604-pattern.webp",
+  "extras": [
+   "images/SH2604-sample.webp"
+  ],
+  "english": "DOVE GREY",
+  "kind": "패턴",
+  "similar": [
+   2322,
+   2303
+  ]
+ },
+ {
+  "id": 30304,
+  "line": 14,
+  "name": "돌체 브라운",
+  "group": 5,
+  "tone": "",
+  "code": "DM304",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=12",
+  "room": "images/DM304-room.jpg",
+  "pattern": "images/DM304-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1280,
+   42606,
+   2325
+  ]
+ },
+ {
+  "id": 2325,
+  "line": 10,
+  "name": "얼리 브라운",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=325",
+  "room": "images/g325-room.jpg",
+  "pattern": "images/g325-pattern.webp",
+  "extras": [],
+  "similar": [
+   1272,
+   30304,
+   42605
+  ]
+ },
+ {
+  "id": 2321,
+  "line": 10,
+  "name": "헤이즈 오크",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=321",
+  "room": "images/g321-room.jpg",
+  "pattern": "images/g321-pattern.webp",
+  "extras": [],
+  "similar": [
+   2304,
+   42607,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 2304,
+  "line": 12,
+  "name": "헤이즈 오크",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=304",
+  "room": "images/g304-room.jpg",
+  "pattern": "images/g304-pattern.jpg",
+  "extras": [],
+  "similar": [
+   2321,
+   42607,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 2128,
+  "line": 12,
+  "name": "브라이트 오크",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=128",
+  "room": "images/g128-room.jpg",
+  "pattern": "images/g128-pattern.jpg",
+  "extras": [],
+  "similar": [
+   42601,
+   2321,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 30302,
+  "line": 14,
+  "name": "돌체 내추럴",
+  "group": 3,
+  "tone": "",
+  "code": "DM302",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=11",
+  "room": "images/DM302-room.jpg",
+  "pattern": "images/DM302-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1271,
+   42605,
+   2323,
+   2320,
+   2127
+  ]
+ },
+ {
+  "id": 1272,
+  "line": 9,
+  "name": "돌체샌드",
+  "group": 3,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35",
+  "room": "images/n272-room.jpg",
+  "pattern": "images/n274-pattern.jpg",
+  "extras": [],
+  "similar": [
+   2325,
+   30304,
+   42605
+  ]
+ },
+ {
+  "id": 42603,
+  "line": 13,
+  "name": "클래식 오크",
+  "group": 4,
+  "tone": "",
+  "code": "SH12-2603",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=56",
+  "room": "images/SH2603-room.webp",
+  "pattern": "images/SH2603-pattern.webp",
+  "extras": [
+   "images/SH2603-sample.webp"
+  ],
+  "english": "CLASSIC OAK",
+  "kind": "패턴",
+  "similar": [
+   2321,
+   2304,
+   2323
+  ]
+ },
+ {
+  "id": 42607,
+  "line": 13,
+  "name": "AB 오크",
+  "group": 4,
+  "tone": "",
+  "code": "SH12-2607",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=124",
+  "room": "images/SH2607-room.webp",
+  "pattern": "images/SH2607-pattern.webp",
+  "extras": [
+   "images/SH2607-sample.webp"
+  ],
+  "english": "AB OAK",
+  "kind": "패턴",
+  "similar": [
+   2304,
+   2321,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 42602,
+  "line": 13,
+  "name": "샌드 오크",
+  "group": 4,
+  "tone": "",
+  "code": "SH12-2602",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=57",
+  "room": "images/SH2602-room.webp",
+  "pattern": "images/SH2602-pattern.webp",
+  "extras": [
+   "images/SH2602-sample.webp"
+  ],
+  "english": "SAND OAK",
+  "kind": "패턴",
+  "similar": [
+   2174,
+   2320,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 2174,
+  "line": 12,
+  "name": "엘리엇 오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=174",
+  "room": "images/g174-room.jpg",
+  "pattern": "images/g174-pattern.jpg",
+  "extras": [],
+  "similar": [
+   42602,
+   2320,
+   2323,
+   1270,
+   30305
+  ]
+ },
+ {
+  "id": 2320,
+  "line": 10,
+  "name": "본 오크",
+  "group": 4,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.kujungmaru.com/product/detail?id=320",
+  "room": "images/g320-room.jpg",
+  "pattern": "images/g320-pattern.webp",
+  "extras": [],
+  "similar": [
+   2127,
+   42602,
+   1270,
+   2323,
+   30306
+  ]
+ },
+ {
+  "id": 30306,
+  "line": 14,
+  "name": "브램튼 내추럴",
+  "group": 4,
+  "tone": "",
+  "code": "DM306",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=9",
+  "room": "images/DM306-room.jpg",
+  "pattern": "images/DM306-pattern.jpg",
+  "extras": [],
+  "similar": [
+   1271,
+   2320,
+   2127,
+   2323,
+   42605
+  ]
+ },
+ {
+  "id": 30307,
+  "line": 14,
+  "name": "브램튼 새들",
+  "group": 4,
+  "tone": "",
+  "code": "DM307",
+  "tag": "",
+  "url": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=10",
+  "room": "images/DM307-room.jpg",
+  "pattern": "images/DM307-pattern.jpg",
+  "extras": [],
+  "similar": [
+   42605
+  ]
+ },
+ {
+  "id": 42605,
+  "line": 13,
+  "name": "버터 블론드",
+  "group": 5,
+  "tone": "",
+  "code": "SH12-2605",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=51",
+  "room": "images/SH2605-room.webp",
+  "pattern": "images/SH2605-pattern.webp",
+  "extras": [
+   "images/SH2605-sample.webp"
+  ],
+  "english": "BUTTER BLONDE",
+  "kind": "패턴",
+  "similar": [
+   30307,
+   1272,
+   2325
+  ]
+ },
+ {
+  "id": 42606,
+  "line": 13,
+  "name": "리치 브라운",
+  "group": 5,
+  "tone": "",
+  "code": "SH12-2606",
+  "tag": "",
+  "url": "https://swnass.com/orvo/?idx=50",
+  "room": "images/SH2606-room.webp",
+  "pattern": "images/SH2606-pattern.webp",
+  "extras": [
+   "images/SH2606-sample.webp"
+  ],
+  "english": "RICH BROWN",
+  "kind": "패턴",
+  "similar": [
+   30304,
+   2325
+  ]
+ },
+ {
+  "id": 1280,
+  "line": 9,
+  "name": "노체월넛",
+  "group": 5,
+  "tone": "",
+  "code": "",
+  "tag": "",
+  "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35",
+  "room": "images/n280-room.jpg",
+  "pattern": "images/n275-pattern.jpg",
+  "extras": [],
+  "similar": [
+   30304
   ]
  }
 ];

@@ -1,5 +1,5 @@
-@font-face{font-family:GallerySans;font-weight:100 900;font-display:swap;src:url(GallerySans.woff2) format("woff2")}
-@font-face{font-family:GallerySerif;font-weight:400;font-display:swap;src:url(GallerySerif.woff2) format("woff2")}
+@font-face{font-family:GallerySans;font-weight:100 900;font-display:swap;src:url(GallerySans.woff2?v=821eaff6b87b) format("woff2")}
+@font-face{font-family:GallerySerif;font-weight:400;font-display:swap;src:url(GallerySerif.woff2?v=ff832642cf18) format("woff2")}
 :root{--ink:#24221e;--muted:#706c66;--line:#e4e1dc;--cream:#f6f5f2;--button:#332e28;--pad:clamp(24px,5.6vw,112px);--gap:clamp(16px,1.6vw,32px);--radius:10px;--header:80px;color-scheme:light}
 *{box-sizing:border-box}
 html{background:white;scroll-padding-top:var(--header)}
@@ -706,3 +706,77 @@ dialog::backdrop{background:#181410a3;backdrop-filter:blur(4px);-webkit-backdrop
 #columns .colName{justify-content:flex-start}
 #columns .colName .series{margin-top:auto}
 #columns .baseBadge{margin-bottom:6px}
+
+/* Width selection and dimensions */
+#widths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);gap:0}
+#widths button{height:68px;position:relative;gap:11px;color:#696158;font-weight:530;font-size:1.1rem;letter-spacing:-.02em}
+#widths button[aria-pressed=true]{font-weight:680;color:#322a22}
+#widths button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:3px;background:#504032}
+#widths button:hover{background:#f9f8f6}
+#widths small{font-size:.86rem;font-weight:500;color:#73685d}
+#widths i{display:block;width:25px;height:22px;border:1.4px solid;border-radius:3px;background:linear-gradient(to right,transparent 22%,currentColor 22% 26%,transparent 26% 48%,currentColor 48% 52%,transparent 52% 74%,currentColor 74% 78%,transparent 78%)}
+#widths [data-width="190"] i{background:linear-gradient(to right,transparent 31%,currentColor 31% 35%,transparent 35% 65%,currentColor 65% 69%,transparent 69%)}
+#widths [data-width="200"] i{background:linear-gradient(to right,transparent 48%,currentColor 48% 52%,transparent 52%)}
+.baseBadge.width{color:white;background:#4a3b2cea;font-variant-numeric:tabular-nums}
+#bases button[aria-pressed=true]{font-weight:650}
+.caption small{font-size:.88rem;line-height:1.4;letter-spacing:-.01em;font-weight:460;color:#655e56;font-variant-numeric:tabular-nums}
+#compareNote,#viewer #specNote{font-size:.86rem;color:#705337;line-height:1.4;margin:5px 0;max-width:34em;white-space:normal}
+#compareNote{margin-top:16px}
+#viewer .description:has(#specNote:not([hidden])){min-width:0;flex:1}
+#columns .colName{height:auto}
+#columns .series,#columns h3{overflow-wrap:anywhere}
+#columns .dimensions{white-space:nowrap;letter-spacing:-.025em}
+#columns .compareTag{overflow-wrap:anywhere}
+#heroOpen{min-width:0}
+#lineTitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#lineCount{white-space:pre}
+#refList{padding-bottom:15px}
+@media(min-width:1011px){
+ .toolbar{padding-top:22px}
+ .refine{flex-wrap:wrap}
+}
+@media(max-width:1100px){
+ #widths button{height:60px;gap:8px;font-size:1.02rem}
+ .caption small{font-size:.835rem}
+ .details:has(small){align-items:flex-start}
+}
+@media(min-width:621px) and (max-width:760px){
+ .refine #bases{flex-basis:100%}
+}
+@media(max-width:760px){
+ #widths button{gap:5px;height:54px;font-size:.96rem}
+ #widths small{display:none}
+ #widths i{width:20px;height:18px}
+ #widths button[aria-pressed=true]::after{height:2px}
+ .spec,.spec span+span{gap:10px}
+ #heroOpen{text-align:left;line-height:1.35}
+ #viewer .description:has(#specNote:not([hidden])){flex:auto}
+}
+@media(max-width:620px){
+ .filters{grid-template-columns:repeat(var(--colors),minmax(0,1fr))}
+ #widths button{font-size:clamp(.86rem,3.8vw,1rem);height:50px;gap:0;letter-spacing:-.03em;white-space:nowrap}
+ #widths i{display:none}
+ .caption small{font-size:clamp(.74rem,3.33vw,.85rem);letter-spacing:-.035em}
+ .caption{max-width:100%;overflow-wrap:anywhere}
+ .details:has(small){align-items:stretch}
+ #viewer .description:has(#specNote:not([hidden])){grid-column:1/-1;padding-right:0}
+ #viewer .description:has(#specNote:not([hidden]))+.pickButton+.official{grid-row:3}
+ #viewer .detailControls:has(#specNote:not([hidden])){gap:7px}
+ #viewer:has(#specNote:not([hidden])) #photoStage{height:calc(91dvh - 290px)}
+ #columns .dimensions{font-size:clamp(.70rem,3.08vw,.89rem)}
+ #columns .dimensions i{margin:0}
+ body[data-width="200"] #bases button{gap:3px;font-size:.88rem}
+ .spec,.spec span+span{font-size:clamp(.81rem,3.7vw,.95rem);gap:9px}
+}
+@media(max-width:370px){
+ #widths button{font-size:.81rem}
+ body[data-width="200"] #bases button{font-size:.81rem}
+ #columns .dimensions{font-size:.665rem}
+ #viewer #variants button{width:39px;height:39px}
+ #viewer .photoTitle span{font-size:.78rem}
+}
+@media(min-width:761px) and (max-width:1024px){
+ body[data-width="200"] #picks button{font-size:.83rem;overflow-wrap:anywhere}
+ body[data-width="200"] #picks img{display:none}
+ body[data-width="200"] #picks button{display:flex}
+}

@@ -1,22 +1,38 @@
 'use strict';
 const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
+const bands={
+  '165':{title:'161~165mm',scenes:[711,5017,2119,11091,10742,1187]},
+  '190':{title:'190mm대',scenes:[33030,1276,36004,33034,36002,1277]},
+  '200':{title:'200mm 이상',scenes:[30305,1271,2323,2127,2324,30304]}
+};
+const bandOf=i=>lines[i][2]>=200?'200':lines[i][2]>=190?'190':'165';
+const initialWidth=new URLSearchParams(location.search).get('width');
+let band=Object.keys(bands).includes(initialWidth)?initialWidth:'165';
+const byWidth=()=>band==='200';
 const baseNames={ply:'합판',board:'보드'};
-const lineBase=i=>[2,4].includes(i)?'board':'ply';
+const lineBase=i=>bandOf(i)==='200'?lines[i][0]:[2,4,7,8].includes(i)?'board':'ply';
 const opposite=base=>base==='ply'?'board':'ply';
 const baseBadge=(base,long=false)=>'<span class="baseBadge '+base+'">'+baseNames[base]+(long?' 베이스':'')+'</span>';
-const mixed=items=>items.some(p=>p.base==='ply') && items.some(p=>p.base==='board');
-const missingBase=items=>items.length && !mixed(items)?opposite(items[0].base):null;
-const products=inventory.map(p=>{
-  const [brand,series,width,length]=lines[p.line];
+const badge=(i,long=false)=>byWidth()?'<span class="baseBadge width">'+lines[i][2]+'mm</span>':baseBadge(lineBase(i),long);
+const category=p=>byWidth()?p.width+'mm':baseNames[p.base]+' 베이스';
+const mixed=items=>byWidth()?items.length>=2:items.some(p=>p.base==='ply') && items.some(p=>p.base==='board');
+const missingBase=items=>!byWidth() && items.length && !mixed(items)?opposite(items[0].base):null;
+const num=n=>n.toLocaleString('en-US');
+const photoName=(p,key)=>key==='pattern'?'패턴 사진':p.kind==='패턴'?'패턴 전체':p.kind==='원장'?'패턴 전체':'공간 사진';
+const allProducts=inventory.map(p=>{
+  const [brand,series,width,standard,,thickness=7.5]=lines[p.line];
+  const length=p.length||standard;
   const label=brand+' '+series;
-  const spec=width+' × '+length.toLocaleString('en-US')+' × 7.5 mm';
-  const dimensions=width+'<i>×</i>'+length+'<i>×</i>7.5';
-  const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name;
+  const spec=width+' × '+num(length)+' × '+thickness+' mm';
+  const dimensions=width+'<i>×</i>'+length+'<i>×</i>'+thickness;
+  const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name.replace(/1900$/,'');
   const tone=p.tone || groups[p.group]+' 계열';
-  return {...p,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
+  return {...p,width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
 });
+let products=[],activeSeries=[],colors=[],scenes=[],sceneIndex=0;
+const saved=new Map();
 const norm=v=>v.toLowerCase().replace(/텍스처/g,'텍스쳐').replace(/[^가-힣a-z0-9]/g,'');
-const match=(p,v)=>v.trim().split(/\s+/).every(term=>norm([p.label,p.name,p.code,p.tag,p.tone,groups[p.group],baseNames[p.base]+' 베이스 강마루',p.spec,p.line===2?'SB마루강':''].join(' ')).includes(norm(term)));
+const match=(p,v)=>v.trim().split(/\s+/).every(term=>norm([p.label,p.label.replace('진 ',''),p.name,p.english||'',p.code,p.tag,p.tone,groups[p.group],category(p),p.spec,p.line===2?'SB마루강':''].join(' ')).includes(norm(term)));
 let activeLines=[],pending=[],base='all';
 const find = id=>products.find(p=>p.id===id);
 const $ = id=>document.getElementById(id);
@@ -73,8 +89,6 @@ function notice(text){
   host.append($('toast'));$('toast').textContent=text;$('toast').hidden=false;
   timeout=setTimeout(hideNotice,2600);
 }
-const scenes=[711,5017,2119,11091,10742,1187].map(id=>({id,src:id===711?find(id).extras[1]:find(id).room}));
-let sceneIndex=0;
 function shift(n){
   sceneIndex=(sceneIndex+n+scenes.length)%scenes.length;
   const s=scenes[sceneIndex], p=find(s.id);
@@ -102,45 +116,45 @@ function setMode(node,v){
   for(const b of node.children)b.setAttribute('aria-pressed',b.dataset.mode===v);
 }
 const lineName=i=>lines[i].slice(0,2).join(' ');
-const lineCount=i=>products.filter(p=>p.line===i).length;
+const lineCount=i=>allProducts.filter(p=>p.line===i).length;
 $('refList').innerHTML=lines.map((l,i)=>'<a href="'+l[4]+'" target="_blank" rel="noopener noreferrer"><b>'+lineName(i)+'</b><span>'+lineCount(i)+'종</span></a>').join('')+
   '<a href="https://www.nova-design.co.kr/ko/nova/catalogue/list.php" target="_blank" rel="noopener noreferrer">노바 통합 카탈로그<span>2026</span></a><a href="https://www.greendongwha.com/product/dwelling" target="_blank" rel="noopener noreferrer">동화자연마루 제품 페이지<span>주거용</span></a>';
 $('sources').onclick=()=>show($('references'));
+function setLineTitle(){
+  $('lineTitle').textContent=activeLines.length?(activeLines.length===1?lineName(activeLines[0]):activeLines.length+'개 제품군'):'전체 제품군';
+}
 function markLines(){
-  [...$('lineButtons').children].forEach((b,i)=>b.setAttribute('aria-pressed',pending.includes(i)));
-  $('allLines').textContent=pending.length===6?'전체 해제':'전체 선택';
+  [...$('lineButtons').children].forEach((b,i)=>b.setAttribute('aria-pressed',pending.includes(activeSeries[i])));
+  const all=pending.length===activeSeries.length;
+  $('allLines').textContent=all?'전체 해제':'전체 선택';
   $('applyLines').disabled=!pending.length;
-  $('applyLines').textContent=pending.length===6?'전체 보기':pending.length+'개 제품군 보기';
+  $('applyLines').textContent=all?'전체 보기':pending.length+'개 제품군 보기';
 }
 $('chooseSeries').onclick=()=>{
-  pending=activeLines.length?activeLines.slice():[];
-  $('lineButtons').replaceChildren(...lines.map((l,i)=>{
+  pending=activeLines.slice();
+  $('lineButtons').replaceChildren(...activeSeries.map(i=>{
     const b=document.createElement('button');
-    b.innerHTML='<i>'+icon('check')+'</i><span>'+lineName(i)+'</span>'+baseBadge(lineBase(i))+'<small>'+lineCount(i)+'종</small>';
+    b.innerHTML='<i>'+icon('check')+'</i><span>'+lineName(i)+'</span>'+badge(i)+'<small>'+lineCount(i)+'종</small>';
     b.onclick=()=>{pending=pending.includes(i)?pending.filter(j=>j!==i):pending.concat(i);markLines();};
     return b;
   }));
   markLines();show($('lineSelect'));
 };
-$('allLines').onclick=()=>{pending=pending.length===6?[]:lines.map((_,i)=>i);markLines();};
+$('allLines').onclick=()=>{pending=pending.length===activeSeries.length?[]:activeSeries.slice();markLines();};
 $('applyLines').onclick=()=>{
-  activeLines=pending.length===6?[]:pending.slice();$('lineSelect').close();
-  $('lineTitle').textContent=activeLines.length?(activeLines.length===1?lineName(activeLines[0]):activeLines.length+'개 제품군'):'전체 제품군';
-  renderGallery();
+  activeLines=pending.length===activeSeries.length?[]:pending.slice();$('lineSelect').close();
+  setLineTitle();renderGallery();
 };
 $('query').oninput=()=>renderGallery();
 $('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
   setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
 };
 function setColor(value){
-  color=value;
-  const url=new URL(location.href);
-  if(value)url.searchParams.set('color',colorKeys[value]);else url.searchParams.delete('color');
-  if(url.href!==location.href)history.replaceState(null,'',url);
+  color=value;updateAddress();
 }
 function makeFilters(){
-  $('filters').innerHTML=groups.map((g,i)=>{
-    const sample=[0,5024,11091,712,714,715,710][i];
+  $('filters').innerHTML=colors.map(i=>{
+    const g=groups[i], sample=band==='165'?[0,5024,11091,712,714,715,710][i]:products.find(p=>p.group===i)?.id;
     return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i?'<img alt="" src="'+find(sample).mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
   }).join('');
   $('filters').onclick=e=>{
@@ -153,7 +167,7 @@ function makeFilters(){
 function labelButton(b,p){
   const on=selected.includes(p);
   b.setAttribute('aria-pressed',on);
-  b.setAttribute('aria-label',p.name+(on?' 비교에서 빼기':' 비교에 추가'));
+  b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 비교에서 빼기':' 비교에 추가'));
   b.innerHTML=icon(on?'check':'plus')+(on?'선택됨':'비교');
 }
 function renderGallery(){
@@ -174,10 +188,10 @@ function renderGallery(){
     const item=document.createElement('article');
     item.dataset.id=p.id;item.dataset.base=p.base;
     const src=mode==='room' && p.id===711?p.extras[0]:p[mode];
-    const alt=p.name+(mode==='room'?' 공간 사진':' 패턴 사진');
-    const tag='<span class="photoLabels">'+baseBadge(p.base)+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
+    const alt=(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,mode);
+    const tag='<span class="photoLabels">'+badge(p.line)+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
     item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'fetchpriority="high"')+' src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
-      '<div class="details"><button class="caption" aria-label="'+baseNames[p.base]+' 베이스 '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b></button><button class="pickButton"></button></div>';
+      '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
     return item;
@@ -205,15 +219,14 @@ function updateSelection(){
   document.body.classList.toggle('withTray',!!selected.length);
   $('picks').replaceChildren(...selected.map(p=>{
     const b=document.createElement('button');
-    b.setAttribute('aria-label',p.name+' 선택 해제');
-    b.innerHTML='<img src="'+p.mini('pattern')+'" alt=""><span>'+p.short+'</span>'+icon('close');
+    b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+' 선택 해제');
+    b.innerHTML='<img src="'+p.mini('pattern')+'" alt=""><span>'+(byWidth()?p.width+' · ':'')+p.short+'</span>'+icon('close');
     b.onclick=()=>toggle(p);return b;
   }));
   const need=missingBase(selected);
-  $('compareLabel').textContent=need ? baseNames[need]+' 색 찾기' : selected.length+'종 비교하기';
+  $('compareLabel').textContent=need ? baseNames[need]+' 색 찾기' : (selected.length===1?'하나 더 선택':selected.length+'종 비교하기');
 }
 $('reset').onclick=()=>{selected=[];updateSelection();};
-$('pickColor').innerHTML=groups.map((g,i)=>'<option value="'+i+'">'+(i?g:'전체 색상')+'</option>').join('');
 function openPicker(initial){
   draft=Array.isArray(initial)?initial.slice():selected.slice();
   $('pickQuery').value='';$('pickColor').value='0';
@@ -224,7 +237,7 @@ function renderPicker(){
   const need=missingBase(draft);
   $('pickerTitle').textContent=need ? baseNames[need]+' 베이스 선택':'비교할 패턴 선택';
   const list=products.filter(p=>(!need||p.base===need) && (!c||p.group===c) && match(p,q) && !draft.includes(p));
-  const similar=anchor?anchor.similar.map(find).filter(p=>p.base!==anchor.base && list.includes(p)):[];
+  const similar=anchor?anchor.similar.map(find).filter(p=>(byWidth()?p.line!==anchor.line:p.base!==anchor.base) && list.includes(p)):[];
   const rest=list.filter(p=>!similar.includes(p));
   const opts=$('options');opts.replaceChildren();
   function section(title,items,sub){
@@ -234,8 +247,8 @@ function renderPicker(){
     for(const p of items){
       const b=document.createElement('button');b.dataset.id=p.id;
       b.setAttribute('aria-pressed',draft.includes(p));b.dataset.base=p.base;
-      b.setAttribute('aria-label',baseNames[p.base]+' '+p.label+' '+p.name+(draft.includes(p)?' 선택 해제':' 선택'));
-      b.innerHTML='<img loading="lazy" alt="" src="'+p.mini('pattern')+'"><span><small>'+baseNames[p.base]+' · '+p.label+'</small>'+p.short+(p.tag==='재고문의'?'<small>재고문의</small>':'')+'</span><i>'+icon('check')+'</i>';
+      b.setAttribute('aria-label',category(p)+' '+p.label+' '+p.name+(draft.includes(p)?' 선택 해제':' 선택'));
+      b.innerHTML='<img loading="lazy" alt="" src="'+p.mini('pattern')+'"><span><small>'+category(p)+' · '+p.label+'</small>'+p.short+(band!=='165'?'<small>'+p.spec+'</small>':'')+(p.tag?'<small>'+p.tag+'</small>':'')+'</span><i>'+icon('check')+'</i>';
       b.onclick=()=>{
         if(!changeSet(draft,p))return;
         if(missingBase(draft))$('pickQuery').value='';
@@ -245,7 +258,7 @@ function renderPicker(){
     }
   }
   section('선택한 패턴',draft);
-  if(anchor)section(anchor.short+' · 비슷한 색',similar,'공식 패턴 사진에서 색이 비슷한 '+baseNames[opposite(anchor.base)]+' 베이스 제품입니다.');
+  if(anchor)section(anchor.short+' · 비슷한 색',similar,byWidth()?'제조사 패턴 사진에서 색이 비슷한 다른 제품군입니다.':'공식 패턴 사진에서 색이 비슷한 '+baseNames[opposite(anchor.base)]+' 베이스 제품입니다.');
   section(c||q?'검색 결과':(similar.length?'다른 패턴':'전체 패턴'),rest);
   $('emptyPick').hidden=!!list.length;
   $('pickerDone').disabled=!mixed(draft);
@@ -303,14 +316,16 @@ function drawComparison(){
   shared=1;syncDisplay(1);
   $('columns').style.setProperty('--zoom',1);
   $('columns').style.setProperty('--n',selected.length);
+  $('compareNote').textContent=[...new Set(selected.map(p=>p.note?p.short+' · '+p.note:'').filter(Boolean))].join(' ');
+  $('compareNote').hidden=!$('compareNote').textContent;
   const ordered=selected.slice().sort((a,b)=>Number(a.base==='board')-Number(b.base==='board'));
   $('columns').replaceChildren(...ordered.map(p=>{
     const item=document.createElement('section');
     item.dataset.base=p.base;
     const alt=compareMode==='room'?'pattern':'room';
-    item.innerHTML='<div class="colName">'+baseBadge(p.base,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
-      '<button class="comparePhoto" aria-label="'+p.name+' 크게 보기"><img alt="'+p.name+'" src="'+p.mini(compareMode)+'"><span class="magnify">'+icon('expand')+'</span></button>'+
-      '<button class="strip" aria-label="'+p.name+(alt==='room'?' 공간':' 패턴')+' 사진 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag].filter(Boolean).join(' · ')+'</small>';
+    item.innerHTML='<div class="colName">'+badge(p.line,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
+      '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,compareMode)+' 크게 보기"><img alt="'+p.name+'" src="'+p.mini(compareMode)+'"><span class="magnify">'+icon('expand')+'</span></button>'+
+      '<button class="strip" aria-label="'+p.name+' '+photoName(p,alt)+' 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag,p.kind?photoName(p,'room'):''].filter(Boolean).join(' · ')+'</small>';
     comparisonImage(item.querySelector('.comparePhoto'),p,compareMode);
     comparisonImage(item.querySelector('.strip'),p,alt);
     item.querySelector('.comparePhoto').onclick=()=>openPhoto(p,p[compareMode],ordered);
@@ -339,10 +354,11 @@ function adjust(next,x=0,y=0){
 }
 function openPhoto(p,src,list){
   current=p;photoList=list;
-  $('detailName').textContent=p.name;$('detailCode').textContent=p.label+' · '+baseNames[p.base]+' 베이스';
-  $('tone').textContent=[p.tone,p.code,p.tag].filter(Boolean).join(' · ');$('detailText').textContent=p.spec;
+  $('detailName').textContent=p.line===6?p.short:p.name;$('detailCode').textContent=p.label+' · '+category(p);
+  $('tone').textContent=[p.tone,p.english,p.code,p.tag].filter(Boolean).join(' · ');$('detailText').textContent=p.spec;
+  $('specNote').hidden=!p.note;$('specNote').textContent=p.note||'';
   $('related').hidden=$('comparison').open;
-  $('related').textContent=baseNames[opposite(p.base)]+' 색 찾기';
+  $('related').textContent=byWidth()?'비슷한 색 비교':baseNames[opposite(p.base)]+' 색 찾기';
   $('official').href=p.url;
   $('detailAdd').hidden=$('comparison').open;
   labelButton($('detailAdd'),p);
@@ -351,7 +367,7 @@ function openPhoto(p,src,list){
   const files=[p.room,p.pattern,...p.extras];
   $('variants').replaceChildren(...files.map((f,i)=>{
     const el=document.createElement('button');
-    const kind=['공간 사진','패턴 사진','카탈로그 사진 1','카탈로그 사진 2'][i];
+    const kind=[photoName(p,'room'),'패턴 사진',p.line===13?'제품 샘플':'카탈로그 사진 1','카탈로그 사진 2'][i];
     el.innerHTML='<img src="'+f+'" alt="'+kind+'">';
     el.title=kind;
     el.onclick=()=>chooseImage(f);
@@ -363,7 +379,7 @@ function chooseImage(src){
   const p=current;
   scale=1;tx=ty=0;pointers.clear();drag=null;lastTap=0;
   family=src===p.pattern?'pattern':'room';
-  big.alt=p.name+(family==='room'?' 공간 사진':' 패턴 사진');
+  big.alt=p.name+' '+(p.line===13 && p.extras.includes(src)?'제품 샘플':photoName(p,family));
   big.style.width="auto";big.src=src;if(big.complete)fitPhoto();
   [...$('variants').children].forEach(b=>b.setAttribute('aria-pressed',b.firstChild.getAttribute('src')===src));
   moveImage();
@@ -432,5 +448,55 @@ document.addEventListener('keydown',e=>{
   if(e.key==='-')adjust(scale-.5);
   if(e.key==='0')adjust(1);
 });
-makeFilters();
-renderGallery();
+function updateAddress(){
+  const url=new URL(location.href);
+  if(band==='165')url.searchParams.delete('width');else url.searchParams.set('width',band);
+  if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
+  if(url.href!==location.href)history.replaceState(null,'',url);
+}
+function chooseBand(next,initial=false){
+  if(!initial){
+    if(next===band)return;
+    saved.set(band,{selected,color,activeLines,base,query:$('query').value});
+  }
+  band=next;
+  const config=bands[band];
+  document.body.dataset.width=band;
+  activeSeries=lines.map((_,i)=>i).filter(i=>bandOf(i)===band);
+  products=allProducts.filter(p=>activeSeries.includes(p.line));
+  const brands=[...new Set(products.map(p=>p.brand))];
+  colors=groups.map((_,i)=>i).filter(i=>!i||products.some(p=>p.group===i));
+  if(!initial){
+    const state=saved.get(band);
+    selected=state?.selected||[];
+    activeLines=state?.activeLines||[];
+    base=state?.base||'all';
+    color=state?.color??0;
+    $('query').value=state?.query||'';
+  }
+  if(!colors.includes(color))color=0;
+  updateAddress();
+  for(const b of $('widths').children)b.setAttribute('aria-pressed',b.dataset.width===band);
+  const range=(field,format)=>{const v=products.map(p=>p[field]);return format(Math.min(...v))+'~'+format(Math.max(...v))+'mm';};
+  $('widthRange').textContent=range('width',String);
+  $('lengthRange').textContent=band==='165'?'1,200~1,210mm':range('length',num);
+  $('brandNames').textContent=brands.join(' · ');
+  $('lineCount').textContent=activeSeries.length+'개 제품군  '+products.length+'종';
+  $('comparisonTitle').textContent=byWidth()?'마루 색상 비교':'합판 · 보드 비교';
+  $('pickerHint').textContent=byWidth()?'폭 200mm 이상에서 비교할 패턴을 2~3개 골라 주세요.':'합판과 보드에서 하나씩 골라 주세요. 한 가지 더 추가할 수 있습니다.';
+  $('bases').setAttribute('aria-label',byWidth()?'제조사':'마루 베이스');
+  const categories=byWidth()?['노바','구정','성원','동화']:['ply','board'];
+  $('bases').innerHTML='<button data-base="all">전체</button>'+categories.map(key=>'<button data-base="'+key+'">'+(byWidth()?key:baseNames[key]+' 베이스')+' <span></span></button>').join('');
+  $('pickColor').innerHTML=colors.map(i=>'<option value="'+i+'">'+(i?groups[i]:'전체 색상')+'</option>').join('');
+  $('photoNote').textContent=band==='200'?'성원 오르보는 공간 사진 대신 제조사 패턴 전체와 나뭇결 확대 사진을 보여 드립니다. ':band==='190'?'공간 사진이 없는 제품에는 제조사의 패턴 사진을 표시합니다. ':'';
+  $('filters').style.setProperty('--colors',colors.length);
+  sceneIndex=0;
+  scenes=config.scenes.map(id=>({id,src:id===711?find(id).extras[1]:find(id).room}));
+  shift(0);
+  setLineTitle();makeFilters();renderGallery();
+}
+$('widths').onclick=e=>{
+  const button=e.target.closest('[data-width]');if(button && button.parentNode===$('widths'))chooseBand(button.dataset.width);
+};
+chooseBand(band,true);
+

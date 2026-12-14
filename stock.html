@@ -547,6 +547,7 @@
       <div><label class="eyebrow pl-1">메모</label><input type="text" id="edit-memo" class="input-premium mt-1" placeholder="선택 입력"></div>
       <div><label class="eyebrow pl-1">작성자</label>
         <input id="edit-author" class="input-premium mt-1" type="text" readonly aria-label="실제 기록자">
+          <button id="edit-author-correct" type="button" onclick="correctEditAuthor()" class="mt-1 text-[12px] font-black text-[var(--moss)] underline">현재 로그인 계정으로 정정</button>
           <select class="hidden" aria-hidden="true">
           <option value="송원덕">송원덕 (사장님)</option>
           <option value="실장님">실장님</option>
@@ -3767,10 +3768,13 @@
 
   // ===== 기록 수정 (브랜드/제품/모델/유형은 유지, 세부 값만 수정) =====
   let editingRecordKey = null;
+  let editingAuthorCorrected = false;
   function openEditRecord(key) {
     const r = movements[key];
     if (!r) return showToast('기록을 찾을 수 없습니다');
     editingRecordKey = key;
+    editingAuthorCorrected = false;
+    document.getElementById('edit-author-correct').classList.toggle('hidden', !!(r.authorUid && r.authorEmail));
     document.getElementById('edit-item-label').innerText = `${movementTypeLabel(r)} · ${r.brand} · ${r.name} · ${r.model}`;
     document.getElementById('edit-lot').value = r.lot || '';
     document.getElementById('edit-qty').value = r.qty || '';
@@ -3806,6 +3810,15 @@
     document.getElementById('edit-record-modal').style.display = 'flex';
   }
 
+  function correctEditAuthor() {
+    if (!editingRecordKey) return;
+    const email = getCurrentAuthor();
+    document.getElementById('edit-author').value = email;
+    editingAuthorCorrected = true;
+    document.getElementById('edit-author-correct').classList.add('hidden');
+    document.getElementById('edit-status').innerText = '저장하면 기록자가 현재 로그인 계정으로 정정됩니다.';
+  }
+
   function cancelScheduledFromEdit() {
     if (!editingRecordKey) return;
     const key = editingRecordKey;
@@ -3825,9 +3838,11 @@
       qty,
       vendor: document.getElementById('edit-vendor').value,
       memo: document.getElementById('edit-memo').value,
-      author: original.author || getCurrentAuthor(),
-      authorUid: original.authorUid || getSignedInUser()?.uid || '',
-      authorEmail: original.authorEmail || original.author || getCurrentAuthor(),
+      author: editingAuthorCorrected ? getCurrentAuthor() : (original.author || getCurrentAuthor()),
+      authorUid: editingAuthorCorrected ? (getSignedInUser()?.uid||'') : (original.authorUid||''),
+      authorEmail: editingAuthorCorrected ? (getSignedInUser()?.email||'') : (original.authorEmail||''),
+      previousAuthor: editingAuthorCorrected ? (original.previousAuthor||original.author||'') : (original.previousAuthor||''),
+      authorCorrectedAt: editingAuthorCorrected ? Date.now() : (original.authorCorrectedAt||0),
       prodDate: document.getElementById('edit-prod-date').value,
       orderDate: document.getElementById('edit-order-date').value,
       date: document.getElementById('edit-date').value

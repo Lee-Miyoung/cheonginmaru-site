@@ -1962,7 +1962,9 @@
       if(results.every(x=>x.status==='rejected'))throw Error('시공 현장 조회 권한 확인 필요');
       officeSiteRows=buildOfficeSiteRows(results[0].status==='fulfilled'?results[0].value.val():{},results[1].status==='fulfilled'?results[1].value.val():{});officeSiteLimit=12;
       if(pendingOfficeSiteLink){
-        const linked=officeSiteRows.find(r=>r.source===pendingOfficeSiteLink.source&&String(r.id)===String(pendingOfficeSiteLink.id))||officeSiteRows.find(r=>r.date===pendingOfficeSiteLink.date);
+        const exact=officeSiteRows.find(r=>r.source===pendingOfficeSiteLink.source&&String(r.id)===String(pendingOfficeSiteLink.id));
+        const sameDay=officeSiteRows.filter(r=>r.date===pendingOfficeSiteLink.date);
+        const linked=exact||(sameDay.length===1?sameDay[0]:null);
         if(linked){
           selectedOfficeSite=linked;
           document.getElementById('in-memo').value=linked.name+' / '+linked.address;

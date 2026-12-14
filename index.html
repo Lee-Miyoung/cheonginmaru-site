@@ -1935,6 +1935,13 @@
     }
 
     .mobile-menu{padding:12px 32px 24px;}
+    .mobile-menu.open{
+      max-height:calc(100vh - 76px);
+      max-height:calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+      overflow-y:auto;overscroll-behavior:contain;
+    }
+    .mobile-menu.open > *{flex-shrink:0;}
+    body:has(#mobileMenu.open) :is(#noticeReopenBtn,.fab-kakao){visibility:hidden;pointer-events:none;}
     .mascot-sticker{width:88px;}
 
     .brand-card {

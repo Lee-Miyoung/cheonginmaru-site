@@ -285,6 +285,19 @@ function openCompare(){
   if(!$('comparison').open) compareMode=mode;
   drawComparison();show($('comparison'));
 }
+// Keep the matching manufacturer thumbnail visible while the original decodes.
+function comparisonImage(target,p,kind){
+  const thumb=target.querySelector('img');
+  const full=new Image();
+  full.alt=thumb.alt;
+  full.decoding='async';
+  const upgrade=()=>{if(thumb.parentElement===target && full.naturalWidth)thumb.replaceWith(full);};
+  full.onload=()=>{
+    if(full.decode)full.decode().then(upgrade,upgrade);
+    else upgrade();
+  };
+  full.src=p[kind];
+}
 function drawComparison(){
   setMode($('compareModes'),compareMode);
   shared=1;syncDisplay(1);
@@ -296,8 +309,10 @@ function drawComparison(){
     item.dataset.base=p.base;
     const alt=compareMode==='room'?'pattern':'room';
     item.innerHTML='<div class="colName">'+baseBadge(p.base,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
-      '<button class="comparePhoto" aria-label="'+p.name+' 크게 보기"><img alt="'+p.name+'" src="'+p[compareMode]+'"><span class="magnify">'+icon('expand')+'</span></button>'+
-      '<button class="strip" aria-label="'+p.name+(alt==='room'?' 공간':' 패턴')+' 사진 확대"><img alt="" src="'+p[alt]+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag].filter(Boolean).join(' · ')+'</small>';
+      '<button class="comparePhoto" aria-label="'+p.name+' 크게 보기"><img alt="'+p.name+'" src="'+p.mini(compareMode)+'"><span class="magnify">'+icon('expand')+'</span></button>'+
+      '<button class="strip" aria-label="'+p.name+(alt==='room'?' 공간':' 패턴')+' 사진 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag].filter(Boolean).join(' · ')+'</small>';
+    comparisonImage(item.querySelector('.comparePhoto'),p,compareMode);
+    comparisonImage(item.querySelector('.strip'),p,alt);
     item.querySelector('.comparePhoto').onclick=()=>openPhoto(p,p[compareMode],ordered);
     item.querySelector('.strip').onclick=()=>openPhoto(p,p[alt],ordered);
     return item;

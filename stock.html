@@ -1827,6 +1827,11 @@
   function formatMoney(el){ let v=el.value.replace(/[^0-9]/g,''); el.value = v? parseInt(v).toLocaleString():''; }
 
   let selectedReturnItem = null;
+  function sameStockLayer(a,b){
+    if(!a||!b||a.brand!==b.brand||a.name!==b.name||a.model!==b.model)return false;
+    if(a.sourceKey||b.sourceKey)return !!a.sourceKey&&a.sourceKey===b.sourceKey;
+    return String(a.lot||'')===String(b.lot||'');
+  }
 
   // OFFICE 일정에서 넘어온 제품·수량·시공일을 출고 입력에 안전하게 연결합니다.
   // 계정 비밀번호나 인증 토큰은 주소에 넣지 않습니다.
@@ -2168,7 +2173,7 @@
               ${pickerSpecMismatch
                 ? `<p class="text-[13px] font-black text-[var(--rust)]"><i class="fas fa-triangle-exclamation mr-1"></i>스펙 다름: ${s.actualSpec}</p>`
                 : (pickerSpec ? `<p class="text-[13px] font-black text-[#8B5E34]"><i class="fas fa-ruler-combined mr-1"></i>${pickerSpec}</p>` : '')}
-              <p class="text-[13px] text-[#B8B2A3] font-bold mt-0.5">${s.lot ? ('로트 '+s.lot) : '로트 미기재'}${s.prodDate ? (' · 생산 '+s.prodDate) : ''}</p>
+              <p class="text-[13px] text-[#B8B2A3] font-bold mt-0.5">${s.lot ? ('로트 '+s.lot) : '개별 입고 · 로트 미기재'}${s.prodDate ? (' · 생산 '+s.prodDate) : ''}</p>
               ${s.orderDate ? `<p class="text-[13px] font-black mt-0.5" style="color:${color}"><i class="fas fa-calendar-day mr-1"></i>발주 ${s.orderDate}</p>` : ''}
             </div>
             <span class="text-[15px] font-black text-[#3A342C] num shrink-0"><span class="text-[11px] font-bold text-[#8B8477]">이 로트</span> ${s.stock.toLocaleString()} <span class="text-[13px] font-bold text-[#B8B2A3]">BOX</span></span>
@@ -2214,14 +2219,14 @@
       guide.textContent='개별 로트 '+items.length+'건 · 실제 출고할 항목을 선택하세요';
       listEl.appendChild(guide);
       items.sort((a,b)=>String(a.model||'').localeCompare(String(b.model||''),'ko')||String(b.orderDate||b.inDate||'').localeCompare(String(a.orderDate||a.inDate||''))).forEach(s=>{
-        const selected=selectedReturnItem&&selectedReturnItem.brand===s.brand&&selectedReturnItem.name===s.name&&selectedReturnItem.model===s.model&&selectedReturnItem.lot===s.lot;
+        const selected=sameStockLayer(selectedReturnItem,s);
         const row=document.createElement('button');row.type='button';
         row.className='w-full text-left grid grid-cols-[minmax(0,1fr)_auto] gap-2 px-3.5 py-3 rounded-xl border bg-white '+(selected?'border-[#8B5E34] bg-[#F6EFE6]':'border-[var(--line)]');
         const info=document.createElement('span');info.className='min-w-0';
         const brand=document.createElement('small');brand.className='block text-[12px] font-bold text-[#8B8477]';brand.textContent=s.brand+' · '+s.name;
         const model=document.createElement('b');model.className='block text-[16px] font-black text-[#3A342C]';model.textContent=s.model;
         const lot=document.createElement('span');lot.className='block text-[13px] font-bold text-[#8B5E34] mt-1';
-        lot.textContent=(s.lot?'로트 '+s.lot:'로트 미기재')+(s.prodDate?' · 생산 '+s.prodDate:'')+(s.inDate?' · 입고 '+s.inDate:'');
+        lot.textContent=(s.lot?'로트 '+s.lot:'개별 입고 · 로트 미기재')+(s.prodDate?' · 생산 '+s.prodDate:'')+(s.inDate?' · 입고 '+s.inDate:'');
         info.append(brand,model,lot);
         const qty=document.createElement('b');qty.className='self-center text-[16px] font-black text-[#3A342C] num whitespace-nowrap';qty.textContent='이 로트 '+Number(s.stock||0).toLocaleString('ko-KR')+' BOX';
         row.append(info,qty);row.onclick=()=>selectReturnItem(s);listEl.appendChild(row);
@@ -2345,7 +2350,7 @@
           const mBody = document.createElement('div');
           mBody.className = modelIsOpen ? 'divide-y divide-[var(--line)] bg-[#FCFBF8] pl-4' : 'hidden';
           modelLots.forEach(s => {
-            const isSelected = selectedReturnItem && selectedReturnItem.brand===s.brand && selectedReturnItem.name===s.name && selectedReturnItem.model===s.model && selectedReturnItem.lot===s.lot;
+            const isSelected = sameStockLayer(selectedReturnItem,s);
             const specMismatch = s.actualSpec && s.actualSpec !== spec;
             const row = document.createElement('button');
             row.type = 'button';
@@ -2399,7 +2404,7 @@
       panel.className = 'rounded-xl p-3.5 border border-[var(--line)] bg-[#FBF9F5]';
       panel.innerHTML = `
         <p class="text-[13px] font-bold text-[#B8B2A3]">${sItem.brand} · ${sItem.name}</p>
-        <p class="text-[15px] font-black text-[#3A342C]">${sItem.model} ${sItem.lot ? ('· 로트 '+sItem.lot) : ''}</p>
+        <p class="text-[15px] font-black text-[#3A342C]">${sItem.model} ${sItem.lot ? ('· 로트 '+sItem.lot) : (sItem.sourceKey?'· 개별 입고 선택':'')}</p>
         <p class="text-[13px] font-black text-[#3A342C] mt-1 num">현재 재고 ${sItem.stock.toLocaleString()} BOX 중에서 출고</p>
       `;
       panel.classList.remove('hidden');
@@ -2656,27 +2661,36 @@
 
   // ===== Firebase 실시간 데이터를 기반으로 brand+name+model+로트번호별 현재재고 재계산 =====
   function recalcStockSummary() {
-    const map = {};
-    Object.values(movements).forEach(r => {
-      if (!r.brand || !r.name || !r.model) return;
-      const lot = r.lot || '';
-      const key = `${r.brand}||${r.name}||${r.model}||${lot}`;
-      if (!map[key]) map[key] = { brand:r.brand, name:r.name, model:r.model, lot, prodDate:'', orderDate:'', inDate:'', actualSpec:'', stock:0, lastTs:0, lastInTs:0 };
-      const qty = Number(r.qty) || 0;
-      if (r.type === '입고') map[key].stock += qty;
-      else if (r.type === '반품') map[key].stock -= qty;
-      else if (r.type === '출고' && !isFutureShipment(r)) map[key].stock -= qty; // 미래 날짜 출고(예정)는 아직 실제로 나간 게 아니라 재고 차감 안 함
-      // 이 로트에 입고가 여러 번 있었으면, 가장 최근 입고 건 기준으로 생산일자/발주일자/입고일자/실제규격 표시
-      if (r.type === '입고' && (r.ts||0) >= map[key].lastInTs) {
-        map[key].lastInTs = r.ts || 0;
-        map[key].prodDate = r.prodDate || map[key].prodDate;
-        map[key].orderDate = r.orderDate || map[key].orderDate;
-        map[key].inDate = r.date || map[key].inDate;
-        map[key].actualSpec = r.actualSpec || '';
+    const layers=new Map(),blankByProduct=new Map(),deductions=[];
+    const productKey=r=>[r.brand,r.name,r.model].join('||');
+    const lotKey=r=>productKey(r)+'||lot||'+String(r.lot||'');
+    const ordered=Object.entries(movements).sort((a,b)=>String(a[1]?.date||'').localeCompare(String(b[1]?.date||''))||(Number(a[1]?.ts)||0)-(Number(b[1]?.ts)||0));
+    for(const [recordKey,r] of ordered){
+      if(!r?.brand||!r.name||!r.model)continue;
+      const qty=Number(r.qty)||0;
+      if(r.type!=='입고'){if((r.type==='출고'&&!isFutureShipment(r))||r.type==='반품')deductions.push([recordKey,r,qty]);continue;}
+      const explicit=String(r.lot||'').trim();
+      const key=explicit?lotKey(r):productKey(r)+'||inbound||'+recordKey;
+      let row=layers.get(key);
+      if(!row){
+        row={brand:r.brand,name:r.name,model:r.model,lot:explicit,sourceKey:explicit?'':recordKey,prodDate:'',orderDate:'',inDate:'',actualSpec:'',stock:0,lastTs:0,lastInTs:0};
+        layers.set(key,row);
+        if(!explicit){const pk=productKey(r);if(!blankByProduct.has(pk))blankByProduct.set(pk,[]);blankByProduct.get(pk).push(row);}
       }
-      if ((r.ts||0) > map[key].lastTs) map[key].lastTs = r.ts || 0; // 이 품목의 가장 최근 활동 시각
-    });
-    stockSummary = Object.values(map).sort((a,b) => b.lastTs - a.lastTs);
+      row.stock+=qty;row.lastInTs=Math.max(row.lastInTs,Number(r.ts)||0);row.lastTs=Math.max(row.lastTs,Number(r.ts)||0);
+      row.prodDate=r.prodDate||row.prodDate;row.orderDate=r.orderDate||row.orderDate;row.inDate=r.date||row.inDate;row.actualSpec=r.actualSpec||row.actualSpec;
+    }
+    for(const [,r,rawQty] of deductions){
+      let remain=rawQty;if(!(remain>0))continue;
+      const explicit=String(r.lot||'').trim();
+      const direct=r.stockSourceKey&&layers.get(productKey(r)+'||inbound||'+r.stockSourceKey);
+      if(direct){direct.stock-=remain;direct.lastTs=Math.max(direct.lastTs,Number(r.ts)||0);continue;}
+      if(explicit){const row=layers.get(lotKey(r));if(row){row.stock-=remain;row.lastTs=Math.max(row.lastTs,Number(r.ts)||0);}continue;}
+      const candidates=(blankByProduct.get(productKey(r))||[]).slice().sort((a,b)=>String(a.inDate||a.orderDate||'').localeCompare(String(b.inDate||b.orderDate||''))||a.lastInTs-b.lastInTs);
+      for(const row of candidates){if(remain<=0)break;const used=Math.min(Math.max(0,row.stock),remain);row.stock-=used;remain-=used;row.lastTs=Math.max(row.lastTs,Number(r.ts)||0);}
+      if(remain>0&&candidates.length)candidates[candidates.length-1].stock-=remain;
+    }
+    stockSummary=[...layers.values()].sort((a,b)=>b.lastTs-a.lastTs);
   }
 
   let expandedBrands = new Set();
@@ -3113,6 +3127,7 @@
       type: currentType,
       brand, name, model,
       lot: document.getElementById('in-lot').value.trim(),
+      stockSourceKey: (currentType==='출고'||currentType==='반품')&&selectedReturnItem?.sourceKey ? selectedReturnItem.sourceKey : '',
       prodDate: document.getElementById('in-prod-date').value,
       qty,
       price: parseInt((document.getElementById('in-price').value||'0').replace(/,/g,'')) || 0,

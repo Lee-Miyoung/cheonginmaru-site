@@ -5835,7 +5835,7 @@
   </div>
 </div>
 
-<script src="/maru-color/cases.js?v=204f74e75d45"></script>
+<script src="/maru-color/cases.js?v=b9c53ba10e9c"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6133,7 +6133,7 @@
       link.append(action);
       return link;
     });
-    if(detailed && (site.size || site.area)){
+    if(detailed && !site.installedSpec && (site.size || site.area)){
       const note = document.createElement('small');
       note.textContent = [site.area,site.size].filter(Boolean).join(' · ');
       links.unshift(note);
@@ -6143,7 +6143,10 @@
   function addPortfolioColors(){
     if(!window.MaruCases) return;
     for(const card of portfolioGrid.querySelectorAll(':scope > .portfolio-card')){
-      const links = colorLinks(matchedProject(card),false);
+      const site = matchedProject(card);
+      const links = colorLinks(site,false);
+      const spec = card.querySelector('.portfolio-spec');
+      if(spec && site?.installedSpec) spec.textContent = site.size;
       if(!links.length) continue;
       const wrapper = document.createElement('div');
       wrapper.className = 'portfolio-with-color';

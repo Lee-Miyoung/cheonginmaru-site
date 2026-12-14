@@ -1931,12 +1931,13 @@ const inventory=[
   "group": 3,
   "tone": "",
   "code": "",
-  "tag": "재고문의",
+  "tag": "길이 변경",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
   "room": "images/n144-room.jpg",
   "pattern": "images/n144-pattern.jpg",
   "extras": [],
-  "length": 1600,
+  "length": 1900,
+  "note": "청인마루 확인 기준으로 길이가 1,600mm에서 1,900mm로 변경됐습니다. 제조사 페이지와 제품 사진은 기존 규격 기준입니다.",
   "similar": [
    33041,
    36003

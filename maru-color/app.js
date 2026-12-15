@@ -182,7 +182,7 @@ function labelButton(b,p){
 }
 function appendCaseButton(parent,p,compact=false){
   const site=caseFor(p);
-  if(!site)return;
+  if(!site){window.MaruPortfolio.appendBlogLinks(parent,[],p.id);return;}
   const b=document.createElement('button');
   b.className='caseButton';
   b.setAttribute('aria-label',p.label+' '+p.short+' 시공사례 '+p.cases.length+'건 보기');
@@ -191,7 +191,7 @@ function appendCaseButton(parent,p,compact=false){
     '<span>시공사례 '+p.cases.length+'건</span>'+icon('right');
   b.onclick=()=>openCase(p,caseFor(p));
   parent.append(b);
-  window.MaruPortfolio.appendBlogLinks(parent,p.cases);
+  window.MaruPortfolio.appendBlogLinks(parent,p.cases,p.id);
 }
 function renderGallery(){
   const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));

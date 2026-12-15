@@ -1,0 +1,84 @@
+"""청인마루 공개 RSS의 시공 기록을 제품별 블로그 링크로 갱신한다."""
+import html
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+CAT = ROOT / "maru-color"
+OUTPUT = CAT / "blog-feed.js"
+PREFIX = "window.MaruBlogFeed="
+RSS = "https://rss.blog.naver.com/chonginmaru.xml"
+
+def norm(s):
+    return re.sub(r"[^가-힣a-z0-9]", "", unicodedata.normalize("NFKC", s).lower()).replace("텍스처", "텍스쳐")
+
+def catalog():
+    js = """
+const fs=require('fs'),vm=require('vm'),c={window:{}};
+vm.createContext(c);
+for(const p of ['products','tile-catalog'])vm.runInContext(fs.readFileSync(p+'.js','utf8'),c);
+const rows=vm.runInContext('inventory.map(p=>{const [brand,series,w,l,,t=7.5]=lines[p.line];return {id:p.id,brand,series,name:p.name,size:[w,p.length||l,t]}})',c);
+console.log(JSON.stringify(rows.concat(c.window.MaruTileCatalog)));
+"""
+    return json.loads(subprocess.check_output(["node", "-e", js], cwd=CAT))
+
+def match(title, desc, products):
+    title = unicodedata.normalize("NFKC", title)
+    if re.search(r"\d+\s*종|패턴\s*특징|제품\s*소개", title):
+        return None
+    if not re.search(r"시공|현장|아파트|단독주택", title):
+        return None
+    place = re.search(r"아파트|주택|빌라|오피스텔|빌딩|타운|하이빌|[가-힣]+(?:동|구|시|군|읍|면)\s", title)
+    text = norm(title)
+    found = []
+    for p in products:
+        series = re.sub(r"(?:165|161|215)$", "", norm(p["series"]))
+        model = norm(re.sub(r"1900$|^그랜드 | 165$", "", p["name"]))
+        if p["brand"] and norm(p["brand"]) in text and series and series in text and model and model in text:
+            found.append(p)
+    clean = re.sub(r"\([WLT]\)|(?<=\d),(?=\d{3})", "", desc, flags=re.I)
+    dims = {tuple(map(float,m)) for m in re.findall(r"(\d{2,4})\s*[x×*]\s*(\d{2,4})\s*[x×*]\s*(\d+(?:\.\d+)?)",clean,re.I)}
+    if dims:
+        found=[p for p in found if tuple(p["size"]) in dims]
+    if place and len(found)==1 and len(dims)<=1:
+        return {"product":str(found[0]["id"])}
+    return {"reason":"현장·제품·규격 확인 필요"}
+
+def main():
+    data = Path(sys.argv[1]).read_bytes() if len(sys.argv)>1 else urllib.request.urlopen(RSS,timeout=40).read()
+    channel = ET.fromstring(data).find("channel")
+    if channel is None or not channel.findall("item"):
+        raise ValueError("블로그 RSS에 글이 없습니다")
+    records = json.loads(OUTPUT.read_text()[len(PREFIX):].strip().removesuffix(";")) if OUTPUT.exists() else {}
+    products = catalog()
+    validated = 0
+    for item in channel.findall("item"):
+        link=urlsplit(item.findtext("link",""))
+        post=re.fullmatch(r"/chonginmaru/(\d+)",link.path)
+        if link.scheme!="https" or link.hostname!="blog.naver.com" or not post:
+            continue
+        validated+=1
+        key=post[1]
+        title=html.unescape(item.findtext("title","")).strip()
+        desc=html.unescape(re.sub("<[^>]+>"," ",item.findtext("description","")))
+        result=match(title,desc,products)
+        if result:
+            records[key]={"title":title,**result}
+        else:
+            records.pop(key,None)
+    if not validated:
+        raise ValueError("청인마루 글 주소를 확인할 수 없습니다")
+    content=PREFIX+json.dumps(records,ensure_ascii=False,sort_keys=True,indent=1)+";\n"
+    temp=OUTPUT.with_suffix(".tmp")
+    temp.write_text(content)
+    temp.replace(OUTPUT)
+
+if __name__=="__main__":
+    main()

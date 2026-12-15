@@ -147,12 +147,24 @@ function load(){if(!request)request=new Promise(resolve=>{
  });return request}
 rebuild(fallback);
 legacy.forCard=lookup;
-function appendBlogLinks(parent,cases){
+const feedByProduct=new Map();
+for(const [post,row] of Object.entries(window.MaruBlogFeed||{}).reverse()){
+ if(!/^\d+$/.test(post)||!row.product)continue;
+ const id=String(row.product);
+ if(!feedByProduct.has(id))feedByProduct.set(id,[]);
+ feedByProduct.get(id).push({post,title:row.title});
+}
+function appendBlogLinks(parent,cases,productId){
  const posts=new Map();
  for(const site of cases||[]){
   for(const post of [site.post,site.extraPost]){
    if(/^\d+$/.test(String(post||''))&&!posts.has(String(post)))posts.set(String(post),site.title);
   }
+ }
+ for(const site of feedByProduct.get(String(productId))||[]){
+  if(posts.has(site.post)||overrides[site.post]||Object.keys(overrides).some(k=>k.startsWith(site.post+'/')))continue;
+  if(statuses.some(s=>s.post===site.post&&(s.status==='연결'||s.status==='제외')))continue;
+  posts.set(site.post,site.title);
  }
  if(!posts.size)return;
  const multiple=posts.size>1;

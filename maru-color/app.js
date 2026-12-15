@@ -1,4 +1,5 @@
 'use strict';
+if(!['tile','dry'].includes(new URLSearchParams(location.search).get('shape'))){
 const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
 const bands={
   '165':{title:'161~168mm',scenes:[711,5017,2119,11091,10742,1187]},
@@ -186,7 +187,7 @@ function appendCaseButton(parent,p,compact=false){
   b.className='caseButton';
   b.setAttribute('aria-label',p.label+' '+p.short+' 시공사례 '+p.cases.length+'건 보기');
   b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML=(compact?'':'<img alt="" loading="lazy" src="'+site.src+'">')+
+  b.innerHTML=(compact?'':'<img alt="" loading="lazy" decoding="async" src="'+site.src+'">')+
     '<span>시공사례 '+p.cases.length+'건</span>'+icon('right');
   b.onclick=()=>openCase(p,caseFor(p));
   parent.append(b);
@@ -215,7 +216,7 @@ function renderGallery(){
     const src=mode==='room' && p.id===711?p.extras[0]:p[mode];
     const alt=(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,mode);
     const tag='<span class="photoLabels">'+badge(p.line)+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
-    item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'fetchpriority="high"')+' src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
+    item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'loading="eager" fetchpriority="auto"')+' decoding="async" src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'||p.base==='mineral'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
@@ -766,7 +767,9 @@ if(sharedSet){
   notice('이 조합을 열 수 없습니다. 비교할 제품을 다시 선택해 주세요.');
 }
 
-window.MaruPortfolio?.load().then(changed=>{if(changed){renderGallery();if($('comparison').open)drawComparison();}});
+window.maruParserReady.then(()=>window.MaruPortfolio?.load()).then(changed=>{if(changed){renderGallery();if($('comparison').open)drawComparison();}});
 loadOrder();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder()});
 window.addEventListener('pageshow',e=>{if(e.persisted)loadOrder()});
+
+}

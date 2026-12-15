@@ -13,19 +13,24 @@
   <meta property="og:url" content="https://cheonginmaru.com/maru-color/">
   <title>마루 색상 비교 | 청인마루</title>
   <meta name="description" content="우드형·타일형·강화마루의 사진, 색상과 규격을 비교하세요. 실물 시공사례를 확인할 수 있습니다.">
+  <script>
+  (function(){var q=new URLSearchParams(location.search), s=q.get('shape');if(s==='tile'||s==='dry'){document.documentElement.dataset.catalog=s;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=s==='dry'?'/images/portfolio/portfolio_22.jpg':'/images/portfolio/portfolio_66.jpg';l.fetchPriority='high';document.head.appendChild(l);}window.maruParserReady=new Promise(function(resolve){window.maruParserDone=resolve;setTimeout(resolve,5000);});})();
+  </script>
+  <style>html[data-catalog] #main{display:none!important}</style>
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=nest-wood-20261215">
-  <link rel="stylesheet" href="tile.css?v=dry-gallery-20261215">
+  <link rel="stylesheet" href="tile.css?v=20261215-speed">
   <script defer src="products.js?v=nest-wood-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" onload="maruParserDone()" onerror="maruParserDone()"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=dry-gallery-20261215"></script>
   <script defer src="portfolio-sync.js?v=dry-gallery-20261215b"></script>
-  <script defer src="app.js?v=nest-wood-20261215"></script>
+  <script defer src="app.js?v=20261215-speed"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=dry-gallery-20261215b"></script>
+  <script defer src="tile-photo-cache.js?v=20261215-speed"></script>
+  <script defer src="tile.js?v=20261215-speed"></script>
 </head>
 <body>
 <header>
@@ -83,20 +88,20 @@
     </div>
     <div id="empty" hidden>선택한 조건에 맞는 패턴이 없습니다. <button class="quiet">전체 보기</button></div>
     <div class="grid" id="gallery"></div>
-    <p class="note"><span id="photoNote"></span>베이스와 색상 계열은 청인마루의 상담용 분류입니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
+    <p class="note"><span id="photoNote" hidden></span>실제 색상은 실물 샘플로 확인해 주세요.</p>
   </section>
 </main>
 <main id="tilePanel" class="tile-main" hidden>
  <section class="hero tile-hero" aria-label="마루 대표 사진"><img class="scene" id="tileHeroImage" alt="" fetchpriority="high"><div class="wrap heroContent"><div class="intro"><div class="eyebrow">청인마루 자재 상담</div><div class="headline"><h1 id="tileHeroTitle">타일형 마루 색상 비교</h1><div class="spec"><span id="tileHeroDesc">정사각 · 직사각 · 석재 패턴</span></div></div><div class="spec" id="tileHeroBrands"></div></div><div class="heroNav"><button id="tileHeroOpen" aria-haspopup="dialog"><span id="tileHeroName"></span> ↗</button><button class="circle" id="tileHeroPrev" aria-label="이전 공간">‹</button><button class="circle" id="tileHeroNext" aria-label="다음 공간">›</button></div></div></section>
  <div class="wrap tile-body">
- <div class="tile-heading"><p id="tileHeadingText">규격과 색상 계열을 선택해 제조사별 패턴을 비교해 보세요.</p><button id="tileRefs" class="quiet">공식 자료</button></div>
+ <div class="tile-heading"><button id="tileRefs" class="quiet">공식 자료</button></div>
  <div id="tileBands" role="group" aria-label="타일형 마루 규격 분류"></div>
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
  <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
  <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
  <div id="tileList" class="tile-list"></div>
- <p class="note">제품 규격은 청인마루 등록 자료 기준입니다. 제조사 사진이 등록되지 않은 모델은 사진 준비 중으로 표시합니다. 시공 당시 규격이 다르면 시공사례에서 별도로 확인할 수 있습니다. 색상 계열은 제품명·공개 자료를 기준으로 한 참고 분류입니다. 확인이 어려운 제품은 색상 미확인으로 표시하며, 최종 색상은 실물 샘플을 확인해 주세요.</p>
+ <p class="note">실제 색상은 실물 샘플로 확인해 주세요.</p>
  <p id="tileStatus" role="status"></p>
  </div>
 </main>

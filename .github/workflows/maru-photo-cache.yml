@@ -1,0 +1,29 @@
+name: 마루 비교 사진 최적화
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cache-maru-photos.js'
+      - 'maru-color/tile-catalog.js'
+      - '.github/workflows/maru-photo-cache.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: maru-photo-cache
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: node scripts/cache-maru-photos.js
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore: optimize public flooring photos"
+          file_pattern: maru-color/photo-cache/** maru-color/tile-photo-cache.js

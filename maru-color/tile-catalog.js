@@ -1,4 +1,4 @@
-/* 공개용 제품 마스터와 제조사/공식 대리점 사진 링크. 가격 및 거래처 자료 제외. */
+/* 공개용 제품 마스터 및 공개 제품자료 링크. 가격/거래처 정보 제외. */
 window.MaruTileCatalog=[
  {
   "id": "c-동화-진그란데-슬레이트모티브-325-805-7",
@@ -1324,9 +1324,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/195_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/195_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/195_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-아로하베이지-395-790-75",
@@ -1338,9 +1339,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/133_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/133_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/133_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-베이비블룸-395-790-75",
@@ -1352,9 +1354,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/134_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/134_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/134_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-해글리토스-395-790-75",
@@ -1366,9 +1369,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/244_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/244_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/244_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-데이지모션-395-790-75",
@@ -1380,9 +1384,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/135_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/135_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/135_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-마블로단테-395-790-75",
@@ -1394,9 +1399,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/136_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/136_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/136_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-델피늄그레이-395-790-75",
@@ -1408,9 +1414,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/137_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/137_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/137_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-릴리안포츠-395-790-75",
@@ -1422,9 +1429,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/246_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/246_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/246_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스-플라야스폿-395-790-75",
@@ -1436,9 +1444,10 @@ window.MaruTileCatalog=[
    790,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/245_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/245_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/245_2",
+  "baseSource": "https://kujunghousing.kr/product/nova_terrace.html"
  },
  {
   "id": "c-노바-테라스스퀘어-아보리샌즈-595-595-8",
@@ -1600,9 +1609,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1728276516787--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=194"
+  "url": "https://www.kujungmaru.com/product/detail?id=194",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-구정-마뷸러스리브-젠틀판타지-393-797-77",
@@ -1614,9 +1624,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1729209577998--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=191"
+  "url": "https://www.kujungmaru.com/product/detail?id=191",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-구정-마뷸러스리브-웜브리즈-393-797-77",
@@ -1628,9 +1639,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1728275774923--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=195"
+  "url": "https://www.kujungmaru.com/product/detail?id=195",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-구정-마뷸러스리브-셀럽베이지-393-797-77",
@@ -1642,9 +1654,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727349118027--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=190"
+  "url": "https://www.kujungmaru.com/product/detail?id=190",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-구정-마뷸러스리브-실버문-393-797-77",
@@ -1656,9 +1669,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727346763771--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=193"
+  "url": "https://www.kujungmaru.com/product/detail?id=193",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-구정-마뷸러스젠-그레이지-597-597-87",
@@ -1866,9 +1880,10 @@ window.MaruTileCatalog=[
    900,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1745405457158--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=274"
+  "url": "https://www.kujungmaru.com/product/detail?id=274",
+  "baseSource": "https://www.cstimes.com/news/articleView.html?idxno=643770"
  },
  {
   "id": "c-구정-마뷸러스엘-젠틀판타지-900-900-87",
@@ -1880,9 +1895,10 @@ window.MaruTileCatalog=[
    900,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1745405137062--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=272"
+  "url": "https://www.kujungmaru.com/product/detail?id=272",
+  "baseSource": "https://www.cstimes.com/news/articleView.html?idxno=643770"
  },
  {
   "id": "c-구정-마뷸러스엘-모로칸크림-900-900-87",
@@ -1894,9 +1910,10 @@ window.MaruTileCatalog=[
    900,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1745405360507--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=273"
+  "url": "https://www.kujungmaru.com/product/detail?id=273",
+  "baseSource": "https://www.cstimes.com/news/articleView.html?idxno=643770"
  },
  {
   "id": "c-구정-마뷸러스엘-문더스트-900-900-87",
@@ -1908,9 +1925,10 @@ window.MaruTileCatalog=[
    900,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1754886207130--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=291"
+  "url": "https://www.kujungmaru.com/product/detail?id=291",
+  "baseSource": "https://www.cstimes.com/news/articleView.html?idxno=643770"
  },
  {
   "id": "c-구정-마뷸러스엘-라이트듄-900-900-87",
@@ -1922,9 +1940,10 @@ window.MaruTileCatalog=[
    900,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1754886292023--.jpg",
-  "url": "https://www.kujungmaru.com/product/detail?id=292"
+  "url": "https://www.kujungmaru.com/product/detail?id=292",
+  "baseSource": "https://www.cstimes.com/news/articleView.html?idxno=643770"
  },
  {
   "id": "c-네스트-돌마루spc-미틈nfs01-310-620-6",
@@ -2210,9 +2229,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20221221/0e52c64a11faa.jpg",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토베이지-395-800-75",
@@ -2224,9 +2244,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20221223/6811db06bdc89.jpg",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-그리지오-395-800-75",
@@ -2238,9 +2259,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/25d02eff9ba35.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌화이트-395-800-75",
@@ -2252,9 +2274,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/3a53c41bdc6e0.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌그레이-395-800-75",
@@ -2266,9 +2289,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/962fe5ed372c9.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-이모션-395-800-75",
@@ -2280,9 +2304,10 @@ window.MaruTileCatalog=[
    800,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20250718/fd6f0bafb86c9.jpg",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토화이트-597-597-75",
@@ -2294,9 +2319,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241206/f2b979a9f3491.jpg",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토베이지-597-597-75",
@@ -2308,9 +2334,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/daac0706c3220.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-그리지오-597-597-75",
@@ -2322,9 +2349,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/56042db96058e.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌화이트-597-597-75",
@@ -2336,9 +2364,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/6c50f8687dd93.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌그레이-597-597-75",
@@ -2350,9 +2379,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20241214/00d9e9289f79a.png",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-디엔메종-디앤스톤-이모션-597-597-75",
@@ -2364,9 +2394,10 @@ window.MaruTileCatalog=[
    597,
    7.5
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://cdn.imweb.me/thumbnail/20250718/f66f660b617a0.jpg",
-  "url": "https://www.dmaison.co.kr/dandstone"
+  "url": "https://www.dmaison.co.kr/dandstone",
+  "baseSource": "https://fliphtml5.com/graphicskorea/wcgg/"
  },
  {
   "id": "c-lx하우시스-에디톤-솔티애쉬-450-900-5",
@@ -2630,9 +2661,10 @@ window.MaruTileCatalog=[
    797,
    7.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "",
-  "url": "https://www.kujungmaru.com/product?category_id=105"
+  "url": "https://www.kujungmaru.com/product?category_id=105",
+  "baseSource": "https://www.edaily.co.kr/news/read?newsId=01810566638959440"
  },
  {
   "id": "c-이건마루-grin스퀘어-데저트그림-597-597-105-3",

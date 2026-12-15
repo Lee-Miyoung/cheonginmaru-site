@@ -106,6 +106,7 @@ function rebuild(input){
    let product=tiles.get(tile.id);if(!product){product={...tile,cases:[]};tiles.set(tile.id,product);}
    if(!product.cases.some(c=>c.post===site.post&&c.image===site.image))product.cases.push(site);
    site.tileId=tile.id;
+   site.tileShape=(window.MaruTileCatalog||[]).some(p=>p.base==='강화'&&makeTile(p.brand,p.series,p.name,p.size).id===tile.id)?'dry':'tile';
   }
   for(const id of ids){
    const list=buckets.get(id);if(!list)continue;

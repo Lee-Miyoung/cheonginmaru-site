@@ -5960,8 +5960,8 @@
 <script src="/maru-color/products.js?v=nest-wood-20261215"></script>
 <script src="/maru-color/cases.js?v=case-auto-20261215"></script>
 <script src="/maru-color/case-overrides.js?v=20261215c"></script>
-<script src="/maru-color/tile-catalog.js?v=stone-shape-20261215"></script>
-<script src="/maru-color/portfolio-sync.js?v=nest-wood-20261215"></script>
+<script src="/maru-color/tile-catalog.js?v=dry-gallery-20261215"></script>
+<script src="/maru-color/portfolio-sync.js?v=dry-gallery-20261215b"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6249,8 +6249,8 @@
     if(site.tileId){
       const link=document.createElement('a');
       link.className='portfolio-color-link';
-      link.href='/maru-color/?shape=tile&product='+encodeURIComponent(site.tileId);
-      link.textContent='타일형 마루';
+      link.href='/maru-color/?shape='+(site.tileShape==='dry'?'dry':'tile')+'&product='+encodeURIComponent(site.tileId);
+      link.textContent=site.tileShape==='dry'?'강화마루/건식시공':'타일형 마루';
       const action=document.createElement('span');action.textContent='색상 비교 →';link.append(action);
       return [link];
     }

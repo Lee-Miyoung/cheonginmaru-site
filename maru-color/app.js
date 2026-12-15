@@ -324,7 +324,7 @@ function comparisonQuery(){
   if(compareMode==='pattern')q.set('view','pattern');
   if(compareMode==='sites'&&selected.every(p=>caseFor(p))){
     q.set('view','sites');
-    q.set('posts',selected.map(p=>caseFor(p).post).join('-'));
+    q.set('caseIds',selected.map(p=>caseFor(p).caseId).join(','));
   }
   return q;
 }
@@ -475,7 +475,7 @@ function openCase(p,site){
   $('detailAdd').onclick=()=>toggle(p);
   $('caseTitle').textContent=site.title;
   $('caseIndex').textContent=(pos+1)+' / '+p.cases.length;
-  $('caseNote').textContent=[site.area,site.size].filter(Boolean).join(' · ');
+  $('caseNote').textContent=[site.area,site.size,site.catalogNote].filter(Boolean).join(' · ');
   $('casePosts').replaceChildren(...[site.post,site.extraPost].filter(Boolean).map((post,i)=>{
     const link=document.createElement('a');
     link.href='https://blog.naver.com/chonginmaru/'+post;
@@ -483,6 +483,10 @@ function openCase(p,site){
     link.target='_blank';link.rel='noopener noreferrer';
     return link;
   }));
+  const homeLink=document.createElement('a');
+  homeLink.href=window.MaruCases.portfolioHref(site);
+  homeLink.textContent='홈페이지 시공사례 ↗';
+  $('casePosts').append(homeLink);
   $('showOfficial').onclick=()=>openPhoto(p,p.room,photoList.includes(p)?photoList:[p]);
   $('back').hidden=$('forward').hidden=p.cases.length===1;
   $('back').setAttribute('aria-label','이전 시공사례');
@@ -614,7 +618,7 @@ document.addEventListener('keydown',e=>{
 });
 function updateAddress(){
   const url=new URL(location.href);
-  for(const name of ['compare','view','posts'])url.searchParams.delete(name);
+  for(const name of ['compare','view','posts','caseIds'])url.searchParams.delete(name);
   if(casesOnly)url.searchParams.set('cases','1');else url.searchParams.delete('cases');
   if(band==='165')url.searchParams.delete('width');else url.searchParams.set('width',band);
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
@@ -736,7 +740,7 @@ const sharedSet=sharedSelection();
 const linkedProduct=!sharedSet&&allProducts.find(p=>p.id===Number(params.get('product')) && p.cases.length);
 if(linkedProduct){
   band=bandOf(linkedProduct.line);
-  const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
+  const origin=linkedProduct.cases.find(s=>window.MaruCases.matchesReference(s,params.get('from')));
   if(origin)featuredCase.set(linkedProduct.id,origin);
   selected=[linkedProduct];
   color=requestedColor=0;
@@ -746,9 +750,9 @@ if(sharedSet){
   selected=sharedSet.items;
   color=requestedColor=0;casesOnly=false;
   if(params.get('view')==='sites'){
-    const posts=(params.get('posts')||'').split('-');
+    const posts=params.has('caseIds')?params.get('caseIds').split(','):(params.get('posts')||'').split('-');
     selected.forEach((p,i)=>{
-      const site=p.cases.find(s=>s.post===posts[i]);
+      const site=p.cases.find(s=>window.MaruCases.matchesReference(s,posts[i]));
       if(site)featuredCase.set(p.id,site);
     });
   }
@@ -758,7 +762,7 @@ if(sharedSet){
   openCompare(params.get('view')||'room');
 }else if(linkedProduct){
   const p=linkedProduct;
-  const site=p.cases.find(s=>s.post===params.get('case')||s.extraPost===params.get('case'));
+  const site=p.cases.find(s=>window.MaruCases.matchesReference(s,params.get('case')));
   if(site)openCase(p,site);
   else openPhoto(p,p.room,[p]);
 }else if(params.has('compare')){

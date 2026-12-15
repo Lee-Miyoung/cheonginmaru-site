@@ -1,0 +1,1861 @@
+[
+  {
+    "id": 2119,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "비비드",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "비비드",
+      "그랜드 비비드 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11086,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "캐시미어화이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "캐시미어화이트",
+      "캐시미어화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5019,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "노르딕 화이트",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "노르딕 화이트",
+      "노르딕 화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1183,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "스노우필드",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "스노우필드",
+      "스노우필드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10747,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "데이화이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "데이화이트",
+      "데이화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2189,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "스웨디쉬",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "스웨디쉬",
+      "그랜드 스웨디쉬 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5011,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "보타니 화이트",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "보타니 화이트",
+      "보타니 화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5024,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "오프 화이트",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "오프 화이트",
+      "오프 화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1251,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "나잇포그",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "나잇포그",
+      "나잇포그"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2116,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "얼바인",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "얼바인",
+      "그랜드 얼바인 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 711,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "멜란지 화이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "멜란지 화이트",
+      "멜란지 화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1250,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "유세이지",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "유세이지",
+      "유세이지"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11091,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "인피니티그레이",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "인피니티그레이",
+      "인피니티그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10746,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "로우그레이",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "로우그레이",
+      "로우그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2117,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "애비뉴",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "애비뉴",
+      "그랜드 애비뉴 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 706,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "멜란지 그레이",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "멜란지 그레이",
+      "멜란지 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10535,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "로이드그레이",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "로이드그레이",
+      "로이드그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1192,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "블루밍오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "블루밍오크",
+      "블루밍오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1176,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "솔티",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "솔티",
+      "솔티"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1186,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "미스틱그레이",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "미스틱그레이",
+      "미스틱그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1181,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "네바다",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "네바다",
+      "네바다"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5025,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "피치",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "피치",
+      "피치"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5021,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "바닐라",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "바닐라",
+      "바닐라"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10743,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "폴리아라이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "폴리아라이트",
+      "폴리아라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11088,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "소프트컷",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "소프트컷",
+      "소프트컷"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10745,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "데이라이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "데이라이트",
+      "데이라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1249,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "글라이드",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "글라이드",
+      "글라이드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1179,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "스완",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "스완",
+      "스완"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1177,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "포니애쉬",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "포니애쉬",
+      "포니애쉬"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1180,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "그레이스",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "그레이스",
+      "그레이스"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 712,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "리네아 라이트",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "리네아 라이트",
+      "리네아 라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1248,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "오드페일",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "오드페일",
+      "오드페일"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11090,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "리바오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "리바오크",
+      "리바오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 713,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "리네아 내추럴",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "리네아 내추럴",
+      "리네아 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 705,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "멜란지 베이지",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "멜란지 베이지",
+      "멜란지 베이지"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10723,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "보르도오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "보르도오크",
+      "보르도오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1247,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "프릴리아",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "프릴리아",
+      "프릴리아"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10722,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "플레이오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "플레이오크",
+      "플레이오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1190,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "남산오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "남산오크",
+      "남산오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5012,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "보타니 라이트",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "보타니 라이트",
+      "보타니 라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10534,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "폴리아오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "폴리아오크",
+      "폴리아오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2123,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "브라이트 오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "브라이트 오크",
+      "그랜드 브라이트 오크 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 707,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "프렌치 오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "프렌치 오크",
+      "프렌치 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5014,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "보타니 엠버",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "보타니 엠버",
+      "보타니 엠버"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10744,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "데이오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "데이오크",
+      "데이오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5015,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "모나 내추럴",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "모나 내추럴",
+      "모나 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2124,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "본 오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "본 오크",
+      "그랜드 본 오크 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5013,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "보타니 내추럴",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "보타니 내추럴",
+      "보타니 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2122,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "스테디",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "스테디",
+      "그랜드 스테디 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5020,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "허니",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "허니",
+      "허니"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2164,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "헤론 오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "헤론 오크",
+      "그랜드 헤론 오크 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11085,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "캐시미어오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "캐시미어오크",
+      "캐시미어오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5017,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "루미나 내추럴",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "루미나 내추럴",
+      "루미나 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5016,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "모나 엠버",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "모나 엠버",
+      "모나 엠버"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 714,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "블론디 오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "블론디 오크",
+      "블론디 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10533,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "밸리내추럴",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "밸리내추럴",
+      "밸리내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2188,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "오크 뉴",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "오크 뉴",
+      "그랜드 오크 뉴 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11092,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "인피니티오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "인피니티오크",
+      "인피니티오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1187,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "블랑오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "블랑오크",
+      "블랑오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1182,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "벨라오크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "벨라오크",
+      "벨라오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 708,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "프렌치 시에나",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "프렌치 시에나",
+      "프렌치 시에나"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2162,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "로그 브라운",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "로그 브라운",
+      "그랜드 로그 브라운 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1194,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "뮤트브라운",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "뮤트브라운",
+      "뮤트브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5022,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "캐러멜",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "캐러멜",
+      "캐러멜"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1189,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "헬렌티크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "헬렌티크",
+      "헬렌티크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1178,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "헤이즐티크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "헤이즐티크",
+      "헤이즐티크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2163,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "바이즈 티크",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "바이즈 티크",
+      "그랜드 바이즈 티크 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11089,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "리바딥오크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "리바딥오크",
+      "리바딥오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5023,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "아몬드",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "아몬드",
+      "아몬드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11087,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "프라임티크",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "프라임티크",
+      "프라임티크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10742,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "바크브라운",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "바크브라운",
+      "바크브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 715,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "돌체 브라운",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "돌체 브라운",
+      "돌체 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10741,
+    "brand": "한솔",
+    "series": "SB강 165",
+    "model": "바크딥브라운",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "바크딥브라운",
+      "바크딥브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1193,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "클래시월넛",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "클래시월넛",
+      "클래시월넛"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5018,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "루미나 브라운",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "루미나 브라운",
+      "루미나 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 10721,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "노블월넛",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "노블월넛",
+      "노블월넛"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2161,
+    "brand": "구정",
+    "series": "그랜드 텍스쳐 165",
+    "model": "러스틱",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "러스틱",
+      "그랜드 러스틱 165"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1185,
+    "brand": "노바",
+    "series": "블랙라벨",
+    "model": "누아르블랙",
+    "spec": "165×1200×7.5",
+    "band": 165,
+    "aliases": [
+      "누아르블랙",
+      "누아르블랙"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 5026,
+    "brand": "동화",
+    "series": "진 테라 161",
+    "model": "블랙빈",
+    "spec": "161×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "블랙빈",
+      "블랙빈"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 11084,
+    "brand": "한솔",
+    "series": "울트라 165",
+    "model": "캐시미어블랙",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "캐시미어블랙",
+      "캐시미어블랙"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 710,
+    "brand": "동화",
+    "series": "강 텍스쳐",
+    "model": "스모크 블랙",
+    "spec": "165×1205×7.5",
+    "band": 165,
+    "aliases": [
+      "스모크 블랙",
+      "스모크 블랙"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1276,
+    "brand": "노바",
+    "series": "플로",
+    "model": "로엔오크",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "로엔오크",
+      "로엔오크1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36002,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "베이지",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "베이지",
+      "베이지"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33040,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "실키 크리미",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "실키 크리미",
+      "실키 크리미"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1277,
+    "brand": "노바",
+    "series": "플로",
+    "model": "헤리티지오크",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "헤리티지오크",
+      "헤리티지오크1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36001,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "화이트",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "화이트",
+      "화이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33034,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "리베로 그레이",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "리베로 그레이",
+      "리베로 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1145,
+    "brand": "노바",
+    "series": "플로",
+    "model": "시그니처오크",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "시그니처오크",
+      "시그니처오크1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33030,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레노 내추럴",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레노 내추럴",
+      "레노 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36003,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "내추럴",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "내추럴",
+      "내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1274,
+    "brand": "노바",
+    "series": "플로",
+    "model": "돌체샌드",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "돌체샌드",
+      "돌체샌드1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33032,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레노 피치",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레노 피치",
+      "레노 피치"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36006,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "브라운",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "브라운",
+      "브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1201,
+    "brand": "노바",
+    "series": "플로",
+    "model": "샬롯그레이",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "샬롯그레이",
+      "샬롯그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33043,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레트로 그레이",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레트로 그레이",
+      "레트로 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1203,
+    "brand": "노바",
+    "series": "플로",
+    "model": "쉐이드",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "쉐이드",
+      "쉐이드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33035,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "리베로 스모키",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "리베로 스모키",
+      "리베로 스모키"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33041,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "소울 베이지",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "소울 베이지",
+      "소울 베이지"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1144,
+    "brand": "노바",
+    "series": "플로",
+    "model": "멜로우오크",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "멜로우오크",
+      "멜로우오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1143,
+    "brand": "노바",
+    "series": "플로",
+    "model": "애프터눈오크",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "애프터눈오크",
+      "애프터눈오크1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33033,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레노 샌드",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레노 샌드",
+      "레노 샌드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33044,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레트로 베이지",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레트로 베이지",
+      "레트로 베이지"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33038,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "아르보 라이트",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "아르보 라이트",
+      "아르보 라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33036,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "알토 내추럴",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "알토 내추럴",
+      "알토 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33039,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "아르보 내추럴",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "아르보 내추럴",
+      "아르보 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33029,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레노 라이트",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레노 라이트",
+      "레노 라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36004,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "오리진",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "오리진",
+      "오리진"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1202,
+    "brand": "노바",
+    "series": "플로",
+    "model": "듀이브라운",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "듀이브라운",
+      "듀이브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33037,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "알토 모카",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "알토 모카",
+      "알토 모카"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1142,
+    "brand": "노바",
+    "series": "플로",
+    "model": "플럼브라운",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "플럼브라운",
+      "플럼브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33042,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "소울 시에나",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "소울 시에나",
+      "소울 시에나"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 36005,
+    "brand": "동화",
+    "series": "진 테라 맥스",
+    "model": "클레이",
+    "spec": "195×2040×7.5",
+    "band": 190,
+    "aliases": [
+      "클레이",
+      "클레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1141,
+    "brand": "노바",
+    "series": "플로",
+    "model": "테디브라운오크",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "테디브라운오크",
+      "테디브라운오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 33031,
+    "brand": "동화",
+    "series": "진 텍스쳐",
+    "model": "레노 브라운",
+    "spec": "192×1200×7.5",
+    "band": 190,
+    "aliases": [
+      "레노 브라운",
+      "레노 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1140,
+    "brand": "노바",
+    "series": "플로",
+    "model": "코코월넛",
+    "spec": "190×1600×7.5",
+    "band": 190,
+    "aliases": [
+      "코코월넛",
+      "코코월넛"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1275,
+    "brand": "노바",
+    "series": "플로",
+    "model": "노체월넛",
+    "spec": "190×1900×7.5",
+    "band": 190,
+    "aliases": [
+      "노체월넛",
+      "노체월넛1900"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1271,
+    "brand": "노바",
+    "series": "트라베",
+    "model": "로엔오크",
+    "spec": "230×2420×8.5",
+    "band": 200,
+    "aliases": [
+      "로엔오크",
+      "로엔오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2324,
+    "brand": "구정",
+    "series": "누보 215",
+    "model": "얼리 오크",
+    "spec": "215×1815×8.7",
+    "band": 200,
+    "aliases": [
+      "얼리 오크",
+      "얼리 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2323,
+    "brand": "구정",
+    "series": "아크",
+    "model": "살로네 오크",
+    "spec": "290×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "살로네 오크",
+      "살로네 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2127,
+    "brand": "구정",
+    "series": "블론테",
+    "model": "본 오크",
+    "spec": "230×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "본 오크",
+      "본 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42601,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "오가닉 코튼",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "오가닉 코튼",
+      "오가닉 코튼"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 30305,
+    "brand": "동화",
+    "series": "듀오 텍스쳐 맥스",
+    "model": "사비아 라이트",
+    "spec": "232×2400×10.5",
+    "band": 200,
+    "aliases": [
+      "사비아 라이트",
+      "사비아 라이트"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2322,
+    "brand": "구정",
+    "series": "누보 215",
+    "model": "무어 그레이",
+    "spec": "215×1815×8.7",
+    "band": 200,
+    "aliases": [
+      "무어 그레이",
+      "무어 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2303,
+    "brand": "구정",
+    "series": "블론테",
+    "model": "무어 그레이",
+    "spec": "230×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "무어 그레이",
+      "무어 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1270,
+    "brand": "노바",
+    "series": "트라베",
+    "model": "헤리티지오크",
+    "spec": "230×2420×8.5",
+    "band": 200,
+    "aliases": [
+      "헤리티지오크",
+      "헤리티지오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42604,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "도브 그레이",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "도브 그레이",
+      "도브 그레이"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 30304,
+    "brand": "동화",
+    "series": "듀오 텍스쳐 맥스",
+    "model": "돌체 브라운",
+    "spec": "232×2400×10.5",
+    "band": 200,
+    "aliases": [
+      "돌체 브라운",
+      "돌체 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2325,
+    "brand": "구정",
+    "series": "누보 215",
+    "model": "얼리 브라운",
+    "spec": "215×1815×8.7",
+    "band": 200,
+    "aliases": [
+      "얼리 브라운",
+      "얼리 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2321,
+    "brand": "구정",
+    "series": "누보 215",
+    "model": "헤이즈 오크",
+    "spec": "215×1815×8.7",
+    "band": 200,
+    "aliases": [
+      "헤이즈 오크",
+      "헤이즈 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2304,
+    "brand": "구정",
+    "series": "블론테",
+    "model": "헤이즈 오크",
+    "spec": "230×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "헤이즈 오크",
+      "헤이즈 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2128,
+    "brand": "구정",
+    "series": "블론테",
+    "model": "브라이트 오크",
+    "spec": "230×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "브라이트 오크",
+      "브라이트 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 30302,
+    "brand": "동화",
+    "series": "듀오 텍스쳐 맥스",
+    "model": "돌체 내추럴",
+    "spec": "232×2400×10.5",
+    "band": 200,
+    "aliases": [
+      "돌체 내추럴",
+      "돌체 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1272,
+    "brand": "노바",
+    "series": "트라베",
+    "model": "돌체샌드",
+    "spec": "230×2420×8.5",
+    "band": 200,
+    "aliases": [
+      "돌체샌드",
+      "돌체샌드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42603,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "클래식 오크",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "클래식 오크",
+      "클래식 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42607,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "AB 오크",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "AB 오크",
+      "AB 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42602,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "샌드 오크",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "샌드 오크",
+      "샌드 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2174,
+    "brand": "구정",
+    "series": "블론테",
+    "model": "엘리엇 오크",
+    "spec": "230×2420×8.7",
+    "band": 200,
+    "aliases": [
+      "엘리엇 오크",
+      "엘리엇 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 2320,
+    "brand": "구정",
+    "series": "누보 215",
+    "model": "본 오크",
+    "spec": "215×1815×8.7",
+    "band": 200,
+    "aliases": [
+      "본 오크",
+      "본 오크"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 30306,
+    "brand": "동화",
+    "series": "듀오 텍스쳐 맥스",
+    "model": "브램튼 내추럴",
+    "spec": "232×2400×10.5",
+    "band": 200,
+    "aliases": [
+      "브램튼 내추럴",
+      "브램튼 내추럴"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 30307,
+    "brand": "동화",
+    "series": "듀오 텍스쳐 맥스",
+    "model": "브램튼 새들",
+    "spec": "232×2400×10.5",
+    "band": 200,
+    "aliases": [
+      "브램튼 새들",
+      "브램튼 새들"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42605,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "버터 블론드",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "버터 블론드",
+      "버터 블론드"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 42606,
+    "brand": "성원",
+    "series": "오르보",
+    "model": "리치 브라운",
+    "spec": "240×2200×12",
+    "band": 200,
+    "aliases": [
+      "리치 브라운",
+      "리치 브라운"
+    ],
+    "inactive": false
+  },
+  {
+    "id": 1280,
+    "brand": "노바",
+    "series": "트라베",
+    "model": "노체월넛",
+    "spec": "230×2420×8.5",
+    "band": 200,
+    "aliases": [
+      "노체월넛",
+      "노체월넛"
+    ],
+    "inactive": false
+  }
+]

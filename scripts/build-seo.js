@@ -16,6 +16,15 @@
 const fs = require('fs');
 const path = require('path');
 const Papa = require('papaparse');
+const vm = require('node:vm');
+const crypto = require('node:crypto');
+const I = require('../maru-color/case-identity');
+const {syncCases,registryText} = require('./sync-cases');
+const ROOT = path.join(__dirname,'..');
+const REGISTRY_PATH = path.join(ROOT,'maru-color/case-registry.js');
+const COMPARE_PATH = path.join(ROOT,'maru-color/index.html');
+const REVIEW_PATH = path.join(__dirname,'case-review.json');
+const APPROVAL_PATH = path.join(__dirname,'case-approvals.json');
 
 const INDEX_PATH = path.join(__dirname, '..', 'index.html');
 const SITEMAP_PATH = path.join(__dirname, '..', 'sitemap.xml');
@@ -45,7 +54,7 @@ function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function highlightPortfolioDesc(text) {
@@ -96,7 +105,7 @@ function renderCard(item) {
   const category = escapeHtml(item.category || '');
 
   return `
-      <${tag} class="portfolio-card"${attrs}>
+      <${tag} class="portfolio-card"${item.matchedCaseId ? ` data-case-id="${escapeHtml(item.matchedCaseId)}"` : ''}${attrs}>
         <div class="portfolio-thumb" ${item.image ? '' : `style="background-color:${color}"`}>
           ${item.image ? `<img src="images/portfolio/${escapeHtml(item.image)}" alt="${title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
           <span class="pill">${category}</span>
@@ -112,42 +121,49 @@ function renderCard(item) {
 
 async function main() {
   console.log('▶ 구글 시트(시공사례) 불러오는 중...');
-  const res = await fetch(PORTFOLIO_SHEET_CSV_URL);
-  if (!res.ok) {
-    throw new Error(`시트를 가져오지 못했습니다 (status ${res.status})`);
-  }
-  const csvText = await res.text();
+  const fixture=process.env.PORTFOLIO_TEST_CSV;
+  let csvText;
+  if(fixture) csvText=fs.readFileSync(fixture,'utf8');
+  else { const res=await fetch(PORTFOLIO_SHEET_CSV_URL); if(!res.ok)throw new Error('시트를 가져오지 못했습니다 (status '+res.status+')'); csvText=await res.text(); }
 
   const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
-  const rows = parsed.data
-    .map(r => ({
-      category: (r['카테고리'] || '').trim(),
-      title: (r['제목(현장명)'] || r['제목'] || '').trim(),
-      desc: (r['설명'] || '').trim(),
-      image: (r['사진파일명'] || '').trim(),
-      link: (r['블로그 링크'] || r['링크'] || '').trim()
-    }))
-    .filter(r => r.title);
-
-  const items = rows.length ? rows.slice().reverse() : [];
-  console.log(`▶ 시공사례 ${items.length}건 발견`);
-
-  const html = items.map(renderCard).join('\n');
-
-  let indexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
-  const startIdx = indexHtml.indexOf(SSR_START);
-  const endIdx = indexHtml.indexOf(SSR_END);
-  if (startIdx === -1 || endIdx === -1) {
-    throw new Error('index.html에서 SSR 마커(SSR:PORTFOLIO:START/END)를 찾을 수 없습니다.');
+  if(parsed.errors.length || !parsed.meta.fields?.includes('설명')) {
+    throw new Error('시공사례 CSV 형식 확인 필요');
   }
+  const rows = parsed.data.map(I.sheetRow).filter(r=>r.title);
+  if(!rows.length) throw new Error('시공사례가 비어 있어 기존 발행본을 보존합니다.');
 
-  const before = indexHtml.slice(0, startIdx + SSR_START.length);
-  const after = indexHtml.slice(endIdx);
-  indexHtml = `${before}\n${html}\n${after}`;
-
-  fs.writeFileSync(INDEX_PATH, indexHtml, 'utf8');
-  console.log(`✅ index.html에 시공사례 ${items.length}건을 정적으로 반영했습니다.`);
-
+  const context=vm.createContext({window:{},URL});
+  vm.runInContext(fs.readFileSync(path.join(ROOT,'maru-color/products.js'),'utf8')+';this.catalog={lines,inventory}',context);
+  vm.runInContext(fs.readFileSync(REGISTRY_PATH,'utf8'),context);
+  const old=context.window.MaruCaseRegistry;
+  const catalog=I.catalogOf(context.catalog.lines,context.catalog.inventory);
+  const approvals=fs.existsSync(APPROVAL_PATH)?JSON.parse(fs.readFileSync(APPROVAL_PATH,'utf8')):{};
+  const {registry,reviews}=syncCases(old,rows,catalog,approvals,image=>fs.existsSync(path.join(ROOT,'images/portfolio',image)));
+  context.window.MaruCaseRegistry=registry;
+  context.window.MaruCaseIdentity=I;
+  vm.runInContext(fs.readFileSync(path.join(ROOT,'maru-color/cases.js'),'utf8'),context);
+  const cases=context.window.MaruCases;
+  const items=rows.slice().reverse().map(r=>{
+    let link='';
+    try{const u=new URL(r.link);if(['http:','https:'].includes(u.protocol))link=u.href;}catch{}
+    return {...r,link,image:I.imageName(r.image),matchedCaseId:cases.forItem(r)?.caseId||''};
+  });
+  const html=items.map(renderCard).join('\n');
+  const indexHtml=fs.readFileSync(INDEX_PATH,'utf8');
+  const startIdx=indexHtml.indexOf(SSR_START), endIdx=indexHtml.indexOf(SSR_END);
+  if(startIdx<0||endIdx<startIdx)throw new Error('SSR 마커 오류');
+  const registrySource=registryText(registry);
+  const version=crypto.createHash('sha256').update(registrySource).digest('hex').slice(0,12);
+  const versioned=html=>html.replace(/case-registry\.js(?:\?v=[^"']*)?/g,'case-registry.js?v='+version);
+  const updatedIndex=versioned(indexHtml.slice(0,startIdx+SSR_START.length)+'\n'+html+'\n'+indexHtml.slice(endIdx));
+  const updatedCompare=versioned(fs.readFileSync(COMPARE_PATH,'utf8'));
+  // 검증이 끝난 후만 세 파일과 검수 목록을 갱신한다. Actions에서 한 커밋으로 반영한다.
+  fs.writeFileSync(REGISTRY_PATH,registrySource,'utf8');
+  fs.writeFileSync(REVIEW_PATH,JSON.stringify(reviews,null,2)+'\n','utf8');
+  fs.writeFileSync(INDEX_PATH,updatedIndex,'utf8');
+  fs.writeFileSync(COMPARE_PATH,updatedCompare,'utf8');
+  console.log('✅ 사례 '+items.length+'건, 연결 '+registry.projects.length+'건, 검수 '+reviews.length+'건');
   // 사이트맵의 마지막 수정일도 오늘 날짜로 갱신 (검색엔진에 "계속 관리 중" 신호를 줌)
   if (fs.existsSync(SITEMAP_PATH)) {
     const today = new Date().toISOString().slice(0, 10);

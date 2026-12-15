@@ -5917,7 +5917,9 @@
   </div>
 </div>
 
-<script src="/maru-color/cases.js?v=b9c53ba10e9c"></script>
+<script src="/maru-color/case-identity.js?v=20261215-case-id"></script>
+<script src="/maru-color/case-registry.js?v=407580025fb4"></script>
+<script src="/maru-color/cases.js?v=20261215-case-id"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6141,6 +6143,7 @@
     const href = card.getAttribute('href')||'';
     return {
       category:text(card.querySelector('.pill')), title:text(card.querySelector('h3')),
+      caseId:card.dataset.caseId||'',
       desc:[text(card.querySelector('p')),...specs].join(' '),
       image:/^[a-z0-9_.-]+$/i.test(image)?image:'',
       link:/^https?:\/\//i.test(href)?href.replace(/"/g,'&quot;'):''
@@ -6197,16 +6200,15 @@
   }
 
   function matchedProject(card){
-    const src = card.querySelector('.portfolio-thumb img')?.getAttribute('src');
-    return window.MaruCases?.forCard(src, card.getAttribute('href'));
+    return window.MaruCases?.forCase(card.dataset.caseId);
   }
   function colorLinks(site, detailed){
     if(!site) return [];
-    const links = site.ids.map(id=>{
+    const links = site.ids.filter(id=>window.MaruCases.comparisonHref(site,id)).map(id=>{
       const pattern = window.MaruCases.patterns[id];
       const link = document.createElement('a');
       link.className = 'portfolio-color-link';
-      link.href = '/maru-color/?width=' + pattern.band + '&product=' + id + '&from=' + site.post;
+      link.href = window.MaruCases.comparisonHref(site,id);
       const label = (detailed ? pattern.series + ' · ' : '') + pattern.name;
       link.textContent = label;
       link.setAttribute('aria-label', pattern.series+' '+pattern.name+' 색상 비교');
@@ -6215,9 +6217,9 @@
       link.append(action);
       return link;
     });
-    if(detailed && !site.installedSpec && (site.size || site.area)){
+    if(detailed && ((!site.installedSpec && (site.size || site.area)) || site.catalogNote)){
       const note = document.createElement('small');
-      note.textContent = [site.area,site.size].filter(Boolean).join(' · ');
+      note.textContent = [site.area,!site.installedSpec&&site.size,site.catalogNote].filter(Boolean).join(' · ');
       links.unshift(note);
     }
     return links;
@@ -6240,7 +6242,7 @@
   function portfolioMatchesSearch(item, rawQuery){
     const terms = rawQuery.trim().split(/\s+/).filter(Boolean).map(normalizeKoreanSearch);
     if(!terms.length) return true;
-    const site = window.MaruCases?.forCard(item.image,item.link);
+    const site = window.MaruCases?.forItem(item);
     const names = site?.ids.map(id=>window.MaruCases.patterns[id].name).join(' ');
     const haystack = normalizeKoreanSearch([item.category, item.title, item.desc, names].filter(Boolean).join(' '));
     return terms.every(t => haystack.includes(t) || splitCompoundTerm(t, haystack) !== null);
@@ -6448,6 +6450,7 @@
     const items = filtered.slice(start, start + PORTFOLIO_PAGE_SIZE);
 
     portfolioGrid.innerHTML = items.map(i=>{
+      const site = window.MaruCases?.forItem(i);
       const tag = i.link ? 'a' : 'div';
       const attrs = i.link ? ` href="${i.link}" target="_blank" rel="noopener"` : '';
       const color = i.color || '#C99456';
@@ -6466,7 +6469,7 @@
         .map(s => `<span class="portfolio-spec">${s}</span>`)
         .join('');
       return `
-      <${tag} class="portfolio-card"${attrs}>
+      <${tag} class="portfolio-card"${site ? ` data-case-id="${site.caseId}"` : ''}${attrs}>
         <div class="portfolio-thumb" ${i.image ? '' : `style="background-color:${color}"`}>
           ${i.image ? `<img src="images/portfolio/${i.image}" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
           <span class="pill">${i.category}</span>
@@ -6495,6 +6498,18 @@
     portfolioPagination.innerHTML = pageBtns;
   }
 
+  const requestedPortfolioCase = new URLSearchParams(location.search).get('portfolioCase');
+  let requestedCaseFound = false;
+  function showRequestedPortfolioCase(){
+    if(!requestedPortfolioCase || requestedCaseFound || !window.MaruCases) return;
+    const idx = portfolioItems.findIndex(item=>window.MaruCases.forItem(item)?.caseId===requestedPortfolioCase);
+    if(idx < 0) return;
+    requestedCaseFound = true;
+    activeCategories.clear(); portfolioSearchTerm=''; currentPage=Math.floor(idx/PORTFOLIO_PAGE_SIZE)+1;
+    renderFilters(); renderPortfolio();
+    const card = Array.from(portfolioGrid.querySelectorAll('.portfolio-card')).find(c=>c.dataset.caseId===requestedPortfolioCase);
+    if(card){card.tabIndex=0; card.focus({preventScroll:true}); card.scrollIntoView({block:'center'});}
+  }
   function loadPortfolioFromSheet(){
     if(!PORTFOLIO_SHEET_CSV_URL){
       renderFilters();
@@ -6513,14 +6528,15 @@
       skipEmptyLines:true,
       complete: function(results){
         const rows = results.data
-          .map(r => ({
-            category: (r['카테고리']||'').trim(),
-            title: (r['제목(현장명)']||r['제목']||'').trim(),
-            desc: (r['설명']||'').trim(),
-            image: (r['사진파일명']||'').trim(),
-            link: (r['블로그 링크']||r['링크']||'').trim(),
-            featured: (r['대표사례']||'').trim() !== ''
-          }))
+          .map(r => {
+            const row = window.MaruCaseIdentity.sheetRow(r);
+            // 동일 원문으로 연결 조회 후 텍스트/속성에 안전하게 삽입.
+            const site = window.MaruCases?.forItem(row);
+            const esc = v => String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+            let link = '';
+            try { const url = new URL(row.link); if(['https:','http:'].includes(url.protocol)) link=esc(url.href); } catch {}
+            return {...row,caseId:site?.caseId||row.caseId, category:esc(row.category),title:esc(row.title),desc:esc(row.desc),image:window.MaruCaseIdentity.imageName(row.image),link};
+          })
           .filter(r => r.title);
 
         // "대표사례" 칸에 표시해둔 카테고리는 맨 앞쪽에 우선 노출되고,
@@ -6540,16 +6556,19 @@
         if(sourceRows.length) portfolioItems = sourceRows;
         renderFilters();
         renderPortfolio();
+        requestedCaseFound=false; showRequestedPortfolioCase();
       },
       error: function(){
         renderFilters();
         renderPortfolio();
+        showRequestedPortfolioCase();
       }
     });
   }
 
   try {
     loadPortfolioFromSheet();
+    showRequestedPortfolioCase();
   } catch(e){
     renderFilters();
     renderPortfolio();

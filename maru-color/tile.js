@@ -102,7 +102,7 @@ function card(p,index){const article=el('article','','tile-card'),pic=button('',
  if(p.historical)info.append(el('small','시공 당시 규격'));
  const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'비교에 추가',()=>{if(selected.has(p.id))selected.delete(p.id);else if(selected.size<3)selected.add(p.id);else{$('tileStatus').textContent='최대 3개까지 비교할 수 있습니다.';return;}$('tileStatus').textContent='';updateSelection();},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
  if(p.specNote?.includes('재확인 필요'))info.append(el('small','규격 확인 필요'));if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));if(p.cases.length)foot.append(button('시공사례 '+p.cases.length,()=>show([p],'case')));
- info.append(foot);article.append(pic,info);return article;}
+ info.append(foot);source.appendBlogLinks(info,p.cases);article.append(pic,info);return article;}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function show(items,kind='product'){
  let active=kind;

@@ -2,7 +2,17 @@
 function row(values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr;}
 const compact=v=>String(v).replace(/\s/g,'').toLowerCase();
 function wood(){const q=compact($$('adminQuery').value);$$('adminList').replaceChildren(...source.wood.filter(p=>compact([p.brand,p.series,p.name,p.id].join('')).includes(q)).map(p=>row([p.id,p.brand+' '+p.series+' · '+p.name,p.size.join(' × ')])));}
-function cases(){const q=compact($$('caseQuery').value),list=source.statuses();$$('caseList').replaceChildren(...list.filter(s=>compact(s.title).includes(q)&&(!$$('unlinked').checked||s.status==='미연결')).map(s=>row([s.title,s.status])));}
+function cases(){const q=compact($$('caseQuery').value),list=source.statuses();$$('caseList').replaceChildren(...list.filter(s=>compact(s.title).includes(q)&&(!$$('unlinked').checked||s.status.startsWith('미연결'))).map(s=>{
+ const tr=row([s.title,s.status]);
+ if(/^\d+$/.test(s.post)){
+  const a=document.createElement('a');
+  a.href='https://blog.naver.com/chonginmaru/'+s.post;
+  a.textContent=s.title;
+  a.target='_blank';a.rel='noopener noreferrer';
+  tr.cells[0].replaceChildren(a);
+ }
+ return tr;
+}));}
 $$('adminQuery').oninput=wood;$$('caseQuery').oninput=cases;$$('unlinked').onchange=cases;wood();cases();source.load().then(ok=>{$$('adminStatus').textContent=(ok?'최신 시트 기준':'기존 홈페이지 공개 기록 기준')+' · 연결 '+source.statuses().filter(s=>s.status==='연결').length+'건';cases()});
 const changes=JSON.parse(JSON.stringify(window.MaruCaseOverrides||{}));const editIds=$$('editIds'),editBrand=$$('editBrand'),editSeries=$$('editSeries'),editModel=$$('editModel'),editSpec=$$('editSpec');let editing=[];const overrideKey=s=>source.statuses().filter(x=>x.post===s.post).length===1?s.post:s.post+'/'+s.image;
 function refreshCode(){ $$('overrideCode').value='window.MaruCaseOverrides = '+JSON.stringify(changes,null,2)+';\n';}

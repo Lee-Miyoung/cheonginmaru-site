@@ -1958,7 +1958,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs01.png",
   "url": ""
  },
  {
@@ -1972,7 +1972,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs02.png",
   "url": ""
  },
  {
@@ -1986,7 +1986,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs03.png",
   "url": ""
  },
  {
@@ -2000,7 +2000,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs04.png",
   "url": ""
  },
  {
@@ -2014,7 +2014,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs05.png",
   "url": ""
  },
  {
@@ -2028,7 +2028,7 @@ window.MaruTileCatalog=[
    6
   ],
   "base": "SPC",
-  "image": "",
+  "image": "/maru-color/product-photos/nest-nfs06.png",
   "url": ""
  },
  {

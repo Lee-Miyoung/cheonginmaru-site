@@ -191,6 +191,7 @@ function appendCaseButton(parent,p,compact=false){
     '<span>시공사례 '+p.cases.length+'건</span>'+icon('right');
   b.onclick=()=>openCase(p,caseFor(p));
   parent.append(b);
+  window.MaruPortfolio.appendBlogLinks(parent,p.cases);
 }
 function renderGallery(){
   const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));

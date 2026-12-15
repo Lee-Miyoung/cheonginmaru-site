@@ -27,6 +27,24 @@ function tileIdentity(r){
   const dry=(window.MaruTileCatalog||[]).filter(p=>p.base==='강화'&&norm(r.brand||r.desc).includes(norm(p.brand))&&norm(r.series||r.desc).includes(norm(p.series).replace(/^강화마루/,''))&&(norm(r.model||r.desc).includes(norm(p.name))||norm(r.model||r.desc).includes(norm(p.name).replace(/(?:cl|cs|co|ey|st)\d+$/,'')))&&(ss.length===1&&p.size.join()===ss[0].join()||r.post==='224221195609'&&p.brand==='동화'&&p.series==='클릭'&&p.name==='오크 스트립 CL302'));
   if(dry.length===1){const p=dry[0];return makeTile(p.brand,p.series,p.name,p.size);}
  }
+ if(!r.manual && !r.excluded && !r.manualTile && !r.brand && !r.series && ss.length===1){
+  const [w,l,t]=ss[0];
+  const catalog=window.MaruTileCatalog||[];
+  const exact=catalog.filter(p=>{
+   const [pw,pl,pt]=p.size;
+   if(t!==pt||!((pw===w&&pl===l)||(pw===l&&pl===w)))return false;
+   if(p.brand==='네스트'&&p.series==='돌마루 SPC'){
+    const code=p.name.match(/NFS\s*(\d+)/i);
+    const match=r.desc.match(/\bNFS\s*(\d+)\b/i)||r.desc.match(/NFS\s*(\d+)(?!\d)/i);
+    const pattern=norm(p.name.split('(')[0]);
+    return code&&match&&code[1]===match[1]&&d.includes('네스트')&&d.includes('돌마루')&&d.includes(pattern);
+   }
+   return r.category.includes('타일형')&&r.category.includes('벽장재')&&
+    d.includes(norm(p.brand))&&d.includes(norm(p.series)+'마루')&&
+    norm(r.model)===norm(p.name)&&d.includes(norm(p.name));
+  });
+  if(exact.length===1){const p=exact[0];return makeTile(p.brand,p.series,p.name,p.size);}
+ }
  if(ss.length!==1)return;
  if(r.brand&&r.series&&r.model&&r.spec&&(/타일|스톤/.test(r.category)||r.manualTile))return makeTile(r.brand,r.series,r.model,ss[0]);
  if(!/타일|스톤/.test(r.category)||/벽장재|합판\+보드/.test(r.category))return;
@@ -116,7 +134,7 @@ function rebuild(input){
   }
   const connected=ids.length||site.tileId;
   if(connected){links.set(r.image+'/'+r.post,site);if(counts.get(r.post)===1)links.set('post:'+r.post,site);}
-  statuses.push({title:r.title,status:connected?'연결':'미연결',post:r.post,image:r.image,category:r.category,ids,tileId:site.tileId});
+  statuses.push({title:r.title,status:connected?'연결':/^벽장재(?:_|$)/.test(r.category)?'벽장재 시공':r.category==='원목마루'?'미연결 · 원목마루':'미연결',post:r.post,image:r.image,category:r.category,ids,tileId:site.tileId});
  }
  for(const [id,list] of buckets)legacy.setProduct(id,list);
  ready=true;
@@ -129,5 +147,31 @@ function load(){if(!request)request=new Promise(resolve=>{
  });return request}
 rebuild(fallback);
 legacy.forCard=lookup;
-return {sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+function appendBlogLinks(parent,cases){
+ const posts=new Map();
+ for(const site of cases||[]){
+  for(const post of [site.post,site.extraPost]){
+   if(/^\d+$/.test(String(post||''))&&!posts.has(String(post)))posts.set(String(post),site.title);
+  }
+ }
+ if(!posts.size)return;
+ const multiple=posts.size>1;
+ const group=document.createElement(multiple?'details':'div');
+ if(multiple){
+  const summary=document.createElement('summary');
+  summary.textContent='현장 블로그 '+posts.size+'건';
+  group.append(summary);
+ }
+ for(const [post,title] of posts){
+  const a=document.createElement('a');
+  a.href='https://blog.naver.com/chonginmaru/'+post;
+  a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=multiple?(title||'현장 시공글'):'현장 블로그 보기';
+  a.setAttribute('aria-label',(title||'청인마루')+' 블로그 시공글 보기');
+  a.style.display='block';
+  group.append(a);
+ }
+ parent.append(group);
+}
+return {appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

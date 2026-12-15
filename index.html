@@ -792,11 +792,6 @@
   .hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
   .hero-ctas .btn{justify-content:center}
   @media (min-width:481px) and (max-width:1230px){.hero-ctas .btn{padding-inline:16px}}
-  .maru-color-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
-  .maru-color-cta span{font-size:14px;font-weight:500;color:var(--ink-soft)}
-  .maru-color-cta .btn{padding:12px 20px}
-  @media(max-width:480px){.maru-color-cta .btn{width:100%;justify-content:center}}
-
   /* ---------- PARTNER BRANDS ---------- */
   .brand-grid{
     display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
@@ -2021,6 +2016,72 @@
     .fab-kakao:active{transform:scale(0.94);}
     .fab-kakao svg{width:28px;height:28px;}
   }
+  /* 마루 색상 비교 */
+  .hero-ctas .btn{padding-inline:19px;min-height:56px}
+  .hero-ctas .color-hero-link{gap:11px;color:#213629;background:#fff9ef;border-color:#fff9ef;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .hero-ctas .color-hero-link:hover{background:#fff;border-color:#fff;box-shadow:0 5px 20px #0806044d}
+  .hero-ctas .color-hero-link:active{color:white}
+  .color-samples{display:inline-flex;overflow:hidden;border-radius:4px;gap:1px;box-shadow:0 0 0 1px #3728191f}
+  .color-samples img{display:block;width:15px;height:30px;object-fit:cover}
+  .mobile-menu>a.color-menu-link{display:flex;gap:12px;align-items:center;color:var(--forest);font-weight:800}
+  .color-menu-link .color-samples img{width:11px;height:23px}
+  .floor-guide{padding:54px 0;background:#f7f5f0;border-bottom:1px solid var(--line)}
+  .floor-guide .wrap{display:grid;grid-template-columns: minmax(310px, .88fr) minmax(0,1.45fr);gap:clamp(25px,4vw,72px);align-items:center}
+  .floor-guide h2{font-size:clamp(25px,2.45vw,34px);line-height:1.4;letter-spacing:-.055em;margin:0;color:var(--forest)}
+  .floor-guide p{margin:12px 0 22px;font-size:16px;color:var(--ink-soft);line-height:1.7}
+  .floor-guide .btn{padding:11px 20px;font-size:15px;justify-content:center}
+  .floor-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+  .floor-bands a{min-width:0;display:block;color:var(--forest)}
+  .floor-bands .band-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:9px;aspect-ratio:1.25;background:#fff}
+  .band-pics img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;transition:transform .25s var(--ease)}
+  .floor-bands .band-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-top:11px;gap:2px 6px;font-size:17px;letter-spacing:-.03em}
+  .floor-bands .band-label small{color:var(--ink-soft);font-size:14px;white-space:nowrap}
+  .floor-bands a:hover .band-label b{text-decoration:underline;text-underline-offset:4px}
+  .floor-bands a:focus-visible,.color-hero-link:focus-visible{outline:3px solid var(--copper);outline-offset:5px}
+  @media (prefers-reduced-motion:no-preference) and (hover:hover){.floor-bands a:hover img{transform:scale(1.045)}}
+  @media(max-width:960px){
+    .floor-guide .wrap{grid-template-columns:1fr;gap:22px}
+    .floor-guide{padding:40px 0}
+    .floor-guide .intro-copy{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:18px}
+    .floor-guide .intro-copy p{margin:8px 0 0}
+    .floor-guide .intro-copy .btn{grid-column:2;grid-row:1/3}
+    .floor-bands .band-pics{aspect-ratio:1.55}
+  }
+  @media(max-width:660px){
+    .hero{padding:54px 0 68px}
+    .hero-inner{gap:38px;grid-template-columns:minmax(0,1fr)}
+    .hero p.lede{margin-bottom:25px;font-size:16px;line-height:1.75}
+    .hero-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .hero-ctas .btn{padding:10px 4px;font-size:14px;gap:7px;min-height:48px}
+    .hero-ctas .color-hero-link{grid-column:1/-1;grid-row:1;font-size:17px;min-height:58px;gap:12px}
+    .hero-ctas .color-samples img{width:19px;height:32px}
+    .hero .wrap,.floor-guide .wrap{padding-inline:clamp(16px,5vw,30px)}
+    .floor-guide{padding:34px 0}
+    .floor-guide .wrap,.floor-guide .intro-copy{display:contents}
+    .floor-guide{display:grid;padding-inline:clamp(16px,5vw,30px)}
+    .floor-guide .intro-copy h2{font-size:clamp(22px,6vw,27px)}
+    .floor-guide .intro-copy p{font-size:15px;margin:9px 0 18px}
+    .floor-guide .intro-copy .btn{order:1;margin-top:20px;justify-self:start;width:min(100%,240px);grid-column:auto;grid-row:auto}
+    .floor-bands{gap:8px}
+    .floor-bands .band-pics{aspect-ratio:.82;gap:1px;border-radius:6px}
+    .floor-bands .band-label{flex-direction:column;align-items:center;margin-top:9px;font-size:clamp(14px,3.8vw,16px);line-height:1.4}
+  }
+  @media(min-width:1281px){
+    .nav{gap:16px;padding-inline:24px}
+    .nav .mobile-actions{display:none}
+    .navlinks{align-items:center;gap:clamp(14px,1.2vw,19px);font-size:14px;white-space:nowrap}
+    .navlinks .compare-nav-link{color:var(--forest);font-weight:800;border-bottom:2px solid var(--gold);padding:8px 0 6px}
+    .nav .header-btns .btn{font-size:13.5px;padding-inline:17px}
+    .hero{padding-block:clamp(32px,6vh,95px) clamp(48px,7vh,100px)}
+    .hero-frame{width:100%;max-height:clamp(398px,62vh,725px)}
+    .hero-slide{object-position:50% 68%}
+  }
+  @media(min-width:661px) and (max-width:1280px){
+    .hero{padding-block:56px 64px}
+    .hero-inner{gap:42px}
+    .hero-frame{width:100%;max-height:clamp(380px,56vw,580px)}
+    .hero-slide{object-position:50% 64%}
+  }
 </style>
 </head>
 <body>
@@ -2081,6 +2142,7 @@
       <a href="#brands">브랜드</a>
       <a href="#services">시공서비스</a>
       <a href="#process">시공과정</a>
+      <a href="/maru-color/" class="compare-nav-link">색상 비교</a>
       <a href="#portfolio" class="nav-hot-link">시공사례<span class="nav-hot-badge">HOT</span></a>
       <a href="#reviews">고객후기</a>
       <a href="#faq">자주묻는질문</a>
@@ -2120,7 +2182,7 @@
       <a href="#brand-7">수입원목마루(성원외)</a>
       <a href="#brand-8">데코타일·장판 외 기타</a>
     </div>
-    <a href="/maru-color/">마루 색상 비교</a>
+    <a class="color-menu-link" href="/maru-color/"><span class="color-samples" aria-hidden="true"><img src="/maru-color/thumb/KT711-pattern.webp" alt=""><img src="/maru-color/thumb/KT712-pattern.webp" alt=""><img src="/maru-color/thumb/KT715-pattern.webp" alt=""></span>마루 색상 비교</a>
     <div class="mobile-menu-row">
       <a href="#services" class="mm-main-link">시공서비스</a>
       <button type="button" class="mm-chev-btn" data-target="mm-sub-services" aria-label="시공서비스 목록 펼치기">
@@ -2178,8 +2240,8 @@
             빠른 견적 문의
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#services" class="btn btn-ghost">시공 서비스 보기</a>
-          <a href="/maru-color/" class="btn btn-ghost">마루 색상 비교</a>
+          <a href="/maru-color/" class="btn color-hero-link"><span class="color-samples" aria-hidden="true"><img src="/maru-color/thumb/KT711-pattern.webp" alt=""><img src="/maru-color/thumb/KT712-pattern.webp" alt=""><img src="/maru-color/thumb/KT715-pattern.webp" alt=""></span>마루 색상 비교하기</a>
+          <a href="#portfolio" class="btn btn-ghost">시공사례 보기</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -2192,6 +2254,30 @@
           <b>20+</b>
           <span>년 경력, 누적 2만 건 이상 시공</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="floor-guide" aria-labelledby="floorGuideTitle">
+    <div class="wrap">
+      <div class="intro-copy">
+        <h2 id="floorGuideTitle">우리 집에 어울리는 마루는?</h2>
+        <p>마루 143종 중 2~3종을 골라<br>색감과 나뭇결을 나란히 비교해 보세요.</p>
+        <a class="btn btn-forest" href="/maru-color/">마루 색상 비교하기</a>
+      </div>
+      <div class="floor-bands">
+        <a href="/maru-color/?width=165" aria-label="161~165mm 마루 81종 색상 비교">
+          <span class="band-pics"><img src="/maru-color/thumb/JE5024-pattern.webp" alt="동화 진 테라 161 오프 화이트" loading="lazy" decoding="async"><img src="/maru-color/thumb/KT712-pattern.webp" alt="동화 강 텍스쳐 리네아 라이트" loading="lazy" decoding="async"><img src="/maru-color/thumb/KT715-pattern.webp" alt="동화 강 텍스쳐 돌체 브라운" loading="lazy" decoding="async"></span>
+          <span class="band-label"><b>161~165mm</b><small>81종</small></span>
+        </a>
+        <a href="/maru-color/?width=190" aria-label="190mm대 마루 35종 색상 비교">
+          <span class="band-pics"><img src="/maru-color/thumb/JM6001-pattern.webp" alt="동화 진 테라 맥스 화이트" loading="lazy" decoding="async"><img src="/maru-color/thumb/n144-pattern.webp" alt="노바 플로 멜로우오크" loading="lazy" decoding="async"><img src="/maru-color/thumb/JT3031-pattern.webp" alt="동화 진 텍스쳐 레노 브라운" loading="lazy" decoding="async"></span>
+          <span class="band-label"><b>190mm대</b><small>35종</small></span>
+        </a>
+        <a href="/maru-color/?width=200" aria-label="200mm 이상 마루 27종 색상 비교">
+          <span class="band-pics"><img src="/maru-color/thumb/DM305-pattern.webp" alt="동화 듀오 텍스쳐 맥스 사비아 라이트" loading="lazy" decoding="async"><img src="/maru-color/thumb/g127-pattern.webp" alt="구정 블론테 본 오크" loading="lazy" decoding="async"><img src="/maru-color/thumb/DM307-pattern.webp" alt="동화 듀오 텍스쳐 맥스 브램튼 새들" loading="lazy" decoding="async"></span>
+          <span class="band-label"><b>200mm 이상</b><small>27종</small></span>
+        </a>
       </div>
     </div>
   </section>
@@ -2211,10 +2297,6 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
           <span>브랜드명 옆 <b>종 모양 아이콘</b>을 누르면 <b>단종·재고 등 최신 공지</b>를 바로 확인할 수 있어요.</span>
         </p>
-        <div class="maru-color-cta">
-          <a href="/maru-color/" class="btn btn-forest">마루 색상 비교</a>
-          <span>총 143종 &nbsp;·&nbsp; 폭 161~165mm, 190mm대, 200mm 이상</span>
-        </div>
       </div>
       <div class="brand-grid reveal-stagger reveal" id="brandGrid"></div>
     </div>

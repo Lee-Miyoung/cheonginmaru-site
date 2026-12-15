@@ -318,10 +318,78 @@ const syncDisplay=zoomButtons($('syncZoom'),inc=>{
   syncDisplay(shared);
   $('columns').style.setProperty('--zoom',shared);
 });
-function openCompare(){
+// Public comparison URLs are built from the catalog, never from a partner or referring URL.
+function comparisonQuery(){
+  const q=new URLSearchParams({width:band,compare:selected.map(p=>p.id).join('-')});
+  if(compareMode==='pattern')q.set('view','pattern');
+  if(compareMode==='sites'&&selected.every(p=>caseFor(p))){
+    q.set('view','sites');
+    q.set('posts',selected.map(p=>caseFor(p).post).join('-'));
+  }
+  return q;
+}
+function sharedSelection(){
+  const raw=params.get('compare');
+  if(!raw||!/^[1-9]\d{0,8}(?:-[1-9]\d{0,8}){1,2}$/.test(raw))return;
+  const items=raw.split('-').map(n=>allProducts.find(p=>p.id===Number(n)));
+  if(items.includes(undefined)||new Set(items).size!==items.length)return;
+  const width=bandOf(items[0].line);
+  if(items.some(p=>bandOf(p.line)!==width)||(initialWidth&&initialWidth!==width))return;
+  if(width!=='200'&&new Set(items.map(p=>p.base)).size!==2)return;
+  return {items,width};
+}
+function shareData(){
+  const url=new URL('https://cheonginmaru.com/maru-color/');
+  url.search=comparisonQuery().toString();
+  const title='청인마루 · 마루 색상 '+selected.length+'종 비교';
+  const text=selected.map(p=>p.label+' '+p.short).join(' / ');
+  return {title,text,url:url.href};
+}
+function offerCopy(data,kakao){
+  $('shareText').value=kakao?[data.title,data.text,data.url].join('\n'):data.url;
+  $('shareInstructions').textContent=kakao?'아래 내용을 복사해 카카오톡 대화방에 붙여넣으세요.':'아래 주소를 복사해 보내면 같은 제품을 나란히 볼 수 있습니다.';
+  $('copyMessage').textContent=kakao?'제품명과 링크 복사':'링크 복사';
+  $('shareResult').textContent='';
+  show($('shareDialog'));
+}
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch{return false}
+}
+$('shareText').onclick=e=>e.currentTarget.select();
+$('copyMessage').onclick=async()=>{
+  const field=$('shareText');
+  field.focus();field.select();field.setSelectionRange(0,field.value.length);
+  const ok=await copyText(field.value);
+  $('shareResult').textContent=ok?'복사했습니다. 대화방에 붙여넣으세요.':'선택한 내용을 길게 눌러 복사하거나 Ctrl+C를 눌러 주세요.';
+};
+$('copyCompare').onclick=async()=>{
+  const data=shareData();
+  const copied=await copyText(data.url);
+  if(!$('comparison').open)return;
+  if(copied)notice('비교 링크를 복사했습니다.');
+  else offerCopy(data,false);
+};
+$('shareCompare').onclick=async()=>{
+  const data=shareData();
+  if(typeof navigator.share==='function'){
+    try{
+      await navigator.share(data);
+      return;
+    }catch(e){
+      if(e.name==='AbortError')return;
+    }
+  }
+  if($('comparison').open)offerCopy(data,true);
+};
+$('comparison').addEventListener('close',updateAddress);
+
+function openCompare(view){
   if(!mixed(selected))return openPicker();
-  if(!$('comparison').open) compareMode=mode;
-  drawComparison();show($('comparison'));
+  if(!$('comparison').open) compareMode=['pattern','sites'].includes(view)?view:mode;
+  drawComparison();show($('comparison'));updateAddress();
 }
 // Keep the matching manufacturer thumbnail visible while the original decodes.
 function comparisonImage(target,p,kind){
@@ -340,6 +408,7 @@ function drawComparison(){
   const canShowCases=selected.every(p=>p.cases.length);
   $('caseMode').hidden=!canShowCases;
   if(!canShowCases && compareMode==='sites')compareMode='room';
+  if($('comparison').open)updateAddress();
   const onSite=compareMode==='sites';
   setMode($('compareModes'),compareMode);
   shared=1;syncDisplay(1);
@@ -545,9 +614,11 @@ document.addEventListener('keydown',e=>{
 });
 function updateAddress(){
   const url=new URL(location.href);
+  for(const name of ['compare','view','posts'])url.searchParams.delete(name);
   if(casesOnly)url.searchParams.set('cases','1');else url.searchParams.delete('cases');
   if(band==='165')url.searchParams.delete('width');else url.searchParams.set('width',band);
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
+  if($('comparison').open)url.search=comparisonQuery().toString();
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
 // 관리자가 저장한 순서와 제품별 색상 분류를 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
@@ -661,7 +732,8 @@ function chooseBand(next,initial=false){
 $('widths').onclick=e=>{
   const button=e.target.closest('[data-width]');if(button && button.parentNode===$('widths'))chooseBand(button.dataset.width);
 };
-const linkedProduct=allProducts.find(p=>p.id===Number(params.get('product')) && p.cases.length);
+const sharedSet=sharedSelection();
+const linkedProduct=!sharedSet&&allProducts.find(p=>p.id===Number(params.get('product')) && p.cases.length);
 if(linkedProduct){
   band=bandOf(linkedProduct.line);
   const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
@@ -669,14 +741,29 @@ if(linkedProduct){
   selected=[linkedProduct];
   color=requestedColor=0;
 }
+if(sharedSet){
+  band=sharedSet.width;
+  selected=sharedSet.items;
+  color=requestedColor=0;casesOnly=false;
+  if(params.get('view')==='sites'){
+    const posts=(params.get('posts')||'').split('-');
+    selected.forEach((p,i)=>{
+      const site=p.cases.find(s=>s.post===posts[i]);
+      if(site)featuredCase.set(p.id,site);
+    });
+  }
+}
 chooseBand(band,true);
-if(linkedProduct){
+if(sharedSet){
+  openCompare(params.get('view')||'room');
+}else if(linkedProduct){
   const p=linkedProduct;
   const site=p.cases.find(s=>s.post===params.get('case')||s.extraPost===params.get('case'));
   if(site)openCase(p,site);
   else openPhoto(p,p.room,[p]);
+}else if(params.has('compare')){
+  notice('이 조합을 열 수 없습니다. 비교할 제품을 다시 선택해 주세요.');
 }
-
 
 loadOrder();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder()});

@@ -15,10 +15,10 @@
   <meta name="description" content="마루 143종의 색상과 나뭇결을 폭에 따라 비교하세요. 161~165mm, 190mm대, 200mm 이상 제품의 사진과 규격을 볼 수 있습니다.">
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=dfe6914a68e8">
+  <link rel="stylesheet" href="style.css?v=48e9ba06753e">
   <script defer src="products.js?v=flo-1900-20261215"></script>
   <script defer src="cases.js?v=b9c53ba10e9c"></script>
-  <script defer src="app.js?v=flo-1900-20261215"></script>
+  <script defer src="app.js?v=18185ec87080"></script>
 </head>
 <body>
 <header>
@@ -119,6 +119,12 @@
   <div class="dialogTop">
     <h2 id="comparisonTitle">합판 · 보드 비교</h2>
     <button id="editSet" class="textButton"><span data-icon="edit"></span>선택 변경</button>
+    <div class="compare-share">
+      <button id="shareCompare" type="button" title="공유창에서 카카오톡을 선택하세요">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>카카오톡 공유
+      </button>
+      <button type="button" id="copyCompare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 14 4-4m-6 0-3 3a4.3 4.3 0 0 0 6 6l3-3m2-2 3-3a4.3 4.3 0 0 0-6-6l-3 3"/></svg>링크 복사</button>
+    </div>
     <button aria-label="비교창 닫기" data-close class="iconButton"><span data-icon="close"></span></button>
   </div>
   <div class="compareTools"><div class="modes" id="compareModes" role="group" aria-label="비교 사진 종류"></div>
@@ -126,6 +132,13 @@
   </div>
   <div id="columns"></div>
   <p id="compareNote" hidden></p><div class="compareFoot"><span>규격은 폭 × 길이 × 두께 순이며 단위는 mm입니다.</span><span>사진의 색감과 무늬 크기는 실물과 다를 수 있습니다.</span></div>
+</dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <div class="dialogTop"><h2 id="shareTitle">마루 비교 공유</h2><button type="button" data-close class="iconButton" aria-label="공유창 닫기"><span data-icon="close"></span></button></div>
+  <p id="shareInstructions"></p>
+  <textarea id="shareText" readonly aria-label="공유할 내용" rows="5" spellcheck="false"></textarea>
+  <button type="button" id="copyMessage">제품명과 링크 복사</button>
+  <p id="shareResult" role="status"></p>
 </dialog>
 <dialog id="viewer" aria-labelledby="detailName">
   <div class="dialogTop">

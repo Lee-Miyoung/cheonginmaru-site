@@ -1352,6 +1352,30 @@
     #partnerWatermark.visible{display:block!important;opacity:.18;position:fixed;inset:0;width:100%;height:100%;z-index:400;pointer-events:none}
     #partnerWatermark.no-print{display:none!important}
   }
+  @media screen{
+    .site-link-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .site-link-row .compare-floor{border-color:#bdcdbb;background:#ecf3e9}
+    .site-link-row .compare-floor:hover{background:#dfebdc}
+    .site-link-row .compare-floor:focus-visible{outline:3px solid #386047;outline-offset:2px}
+  }
+  @media screen and (min-width:760px) and (max-width:1020px){
+    .site-link-row .site-link{padding-inline:10px;gap:8px}
+    .site-link-row .sl-arrow{display:none}
+    .site-link-row .sl-text b{font-size:14px}
+  }
+  @media screen and (max-width:759px){
+    .site-link-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .site-link-row .site-link{flex-direction:row;justify-content:flex-start;gap:9px;padding:9px 10px;text-align:left}
+    .site-link-row .sl-text{align-items:flex-start;text-align:left}
+    .site-link-row .sl-text b{font-size:14px}
+    .site-link-row .sl-text small{font-size:11px}
+  }
+  @media screen and (max-width:365px){
+    .site-link-row .site-link{padding:9px 6px;gap:6px}
+    .site-link-row .sl-home-icon{width:28px;height:28px}
+    .site-link-row .sl-text b{font-size:13px}
+  }
+  @media print{.site-link-row .compare-floor{display:none!important}}
 </style>
 </head>
 <body>
@@ -1452,6 +1476,11 @@
       <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6.5h5V20"/></svg></span>
       <span class="sl-text"><small>회사소개 · 카탈로그</small><b>홈페이지</b></span>
       <span class="sl-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="/maru-color/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="site-link compare-floor" aria-label="고객용 마루 색상 비교 새 창에서 열기">
+      <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 10h6m0 5h6m0-8h6"/></svg></span>
+      <span class="sl-text"><small>고객용 · 가격 제외</small><b>마루 색상 비교</b></span>
+      <span class="sl-arrow" aria-hidden="true">↗</span>
     </a>
     <a href="/#portfolio" referrerpolicy="no-referrer" onclick="rememberPartnerReturn()" class="site-link" aria-label="청인마루 시공사례 바로가기">
       <span class="sl-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span>

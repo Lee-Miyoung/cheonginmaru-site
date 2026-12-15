@@ -1,4 +1,4 @@
-const lines=[["노바", "블랙라벨", 165, 1200, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=34"], ["한솔", "울트라 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010064&proMode=productList"], ["한솔", "SB강 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010043&depth3MenuId=MENU0000000000010341&proMode=productList"], ["구정", "그랜드 텍스쳐 165", 165, 1200, "https://www.kujungmaru.com/product?category_id=79"], ["동화", "진 테라 161", 161, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=32"], ["동화", "강 텍스쳐", 165, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=33"], ["노바", "플로", 190, null, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24", 7.5], ["동화", "진 테라 맥스", 195, 2040, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=13", 7.5], ["동화", "진 텍스쳐", 192, 1200, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=22", 7.5], ["노바", "트라베", 230, 2420, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35", 8.5], ["구정", "누보 215", 215, 1815, "https://www.kujungmaru.com/product?category_id=122", 8.7], ["구정", "아크", 290, 2420, "https://www.kujungmaru.com/product?category_id=123", 8.7], ["구정", "블론테", 230, 2420, "https://www.kujungmaru.com/product?category_id=90", 8.7], ["성원", "오르보", 240, 2200, "https://swnass.com/orvo", 12], ["동화", "듀오 텍스쳐 맥스", 232, 2400, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=13", 10.5]];
+const lines=[["노바", "블랙라벨", 165, 1200, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=34"], ["한솔", "울트라 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010064&proMode=productList"], ["한솔", "SB강 165", 165, 1205, "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010043&depth3MenuId=MENU0000000000010341&proMode=productList"], ["구정", "그랜드 텍스쳐 165", 165, 1200, "https://www.kujungmaru.com/product?category_id=79"], ["동화", "진 테라 161", 161, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=32"], ["동화", "강 텍스쳐", 165, 1205, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=33"], ["노바", "플로", 190, 1900, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24", 7.5], ["동화", "진 테라 맥스", 195, 2040, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf#page=13", 7.5], ["동화", "진 텍스쳐", 192, 1200, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf#page=22", 7.5], ["노바", "트라베", 230, 2420, "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=35", 8.5], ["구정", "누보 215", 215, 1815, "https://www.kujungmaru.com/product?category_id=122", 8.7], ["구정", "아크", 290, 2420, "https://www.kujungmaru.com/product?category_id=123", 8.7], ["구정", "블론테", 230, 2420, "https://www.kujungmaru.com/product?category_id=90", 8.7], ["성원", "오르보", 240, 2200, "https://swnass.com/orvo", 12], ["동화", "듀오 텍스쳐 맥스", 232, 2400, "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf#page=13", 10.5]];
 const inventory=[
  {
   "id": 2119,
@@ -1644,7 +1644,8 @@ const inventory=[
   "similar": [
    36003,
    33044
-  ]
+  ],
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다."
  },
  {
   "id": 36002,
@@ -1696,7 +1697,8 @@ const inventory=[
   "similar": [
    33044,
    36003
-  ]
+  ],
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다."
  },
  {
   "id": 36001,
@@ -1747,7 +1749,8 @@ const inventory=[
   "similar": [
    33029,
    36003
-  ]
+  ],
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다."
  },
  {
   "id": 33030,
@@ -1799,7 +1802,8 @@ const inventory=[
   "similar": [
    33035,
    36006
-  ]
+  ],
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다."
  },
  {
   "id": 33032,
@@ -1852,7 +1856,8 @@ const inventory=[
   "similar": [
    33043,
    36002
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 33043,
@@ -1888,7 +1893,8 @@ const inventory=[
   "similar": [
    33035,
    36006
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 33035,
@@ -1937,7 +1943,7 @@ const inventory=[
   "pattern": "images/n144-pattern.jpg",
   "extras": [],
   "length": 1900,
-  "note": "청인마루 확인 기준으로 길이가 1,600mm에서 1,900mm로 변경됐습니다. 제조사 페이지와 제품 사진은 기존 규격 기준입니다.",
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다.",
   "similar": [
    33041,
    36003
@@ -1950,13 +1956,13 @@ const inventory=[
   "group": 3,
   "tone": "",
   "code": "",
-  "tag": "길이 확인",
+  "tag": "길이 변경",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=2&sr_id=24",
   "room": "images/n143-room.jpg",
   "pattern": "images/n143-pattern.png",
   "extras": [],
-  "length": 1600,
-  "note": "제조사 상품명에는 1900, 규격표에는 길이 1,600mm로 기재되어 있습니다. 주문 전 길이를 확인해 주세요.",
+  "length": 1900,
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다.",
   "similar": [
    33041,
    36003
@@ -2098,7 +2104,8 @@ const inventory=[
   "similar": [
    33034,
    36003
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 33037,
@@ -2133,7 +2140,8 @@ const inventory=[
   "similar": [
    33042,
    36005
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 33042,
@@ -2185,7 +2193,8 @@ const inventory=[
   "similar": [
    36006,
    33042
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 33031,
@@ -2220,7 +2229,8 @@ const inventory=[
   "similar": [
    36006,
    33031
-  ]
+  ],
+  "note": "구규격 1,600mm 재고문의 상품입니다. 신규 생산분은 1,900mm이며, 해당 패턴의 신규 생산·재고 여부는 주문 시 확인해 주세요."
  },
  {
   "id": 1275,
@@ -2235,7 +2245,8 @@ const inventory=[
   "pattern": "images/n275-pattern.jpg",
   "extras": [],
   "length": 1900,
-  "similar": []
+  "similar": [],
+  "note": "신규 생산분은 1,900mm입니다. 기존 1,600mm 시공사례는 당시 규격을 유지합니다."
  },
  {
   "id": 1271,

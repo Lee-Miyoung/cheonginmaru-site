@@ -16,14 +16,15 @@
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=48e9ba06753e">
-  <link rel="stylesheet" href="tile.css?v=20261215d">
+  <link rel="stylesheet" href="tile.css?v=size-catalog-20261215">
   <script defer src="products.js?v=flo-1900-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="portfolio-sync.js?v=20261215d"></script>
   <script defer src="app.js?v=case-auto-20261215"></script>
-  <script defer src="tile.js?v=20261215d"></script>
+  <script defer src="tile-catalog.js?v=20261215"></script>
+  <script defer src="tile.js?v=size-catalog-20261215"></script>
 </head>
 <body>
 <header>
@@ -84,7 +85,17 @@
     <p class="note"><span id="photoNote"></span>베이스와 색상 계열은 청인마루의 상담용 분류입니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
   </section>
 </main>
-<main id="tilePanel" class="wrap tile-main" hidden><h1>타일형 마루 색상 비교</h1><p>청인마루 실제 시공 사진을 규격별로 비교하세요. 시공 당시 기록 기준이며 현재 판매 규격이나 제조사 전체 라인업과 다를 수 있습니다.</p><div class="tile-filters"><label>형태<select id="shape"><option value="">전체</option><option value="square">정사각형</option><option value="rect">직사각형</option></select></label><label>규격<select id="tileSize"></select></label><label>제조사<select id="tileBrand"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div><div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div><div id="tileList" class="tile-list"></div><p id="tileStatus" role="status">현재 등록된 시공사례를 불러오는 중입니다.</p></main>
+<main id="tilePanel" class="wrap tile-main" hidden>
+ <div class="tile-heading"><div><h1>타일형 마루 색상 비교</h1><p>규격을 선택하고 제조사별 제품 패턴을 비교해 보세요.</p></div><button id="tileRefs" class="quiet">공식 자료</button></div>
+ <div id="tileBands" role="group" aria-label="타일형 마루 규격 분류"></div>
+ <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
+ <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
+ <div class="tile-filters"><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
+ <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
+ <div id="tileList" class="tile-list"></div>
+ <p class="note">제품 규격은 청인마루 등록 자료 기준입니다. 제조사 사진이 등록되지 않은 모델은 사진 준비 중으로 표시합니다. 시공 당시 규격이 다르면 시공사례에서 별도로 확인할 수 있습니다. 최종 색상은 실물 샘플을 확인해 주세요.</p>
+ <p id="tileStatus" role="status"></p>
+</main>
 <dialog id="tileDialog"><div class="tile-dialog-head"><h2 id="tileDialogTitle">실제 시공 사진</h2><button id="closeTile" data-close class="solid">닫기</button></div><div id="tileDialogBody"></div></dialog>
 <footer>
   <div class="wrap credits">

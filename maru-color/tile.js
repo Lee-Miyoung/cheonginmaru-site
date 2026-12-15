@@ -1,6 +1,11 @@
 'use strict';
 (()=>{
-const $=id=>document.getElementById(id), source=window.MaruPortfolio, catalog=window.MaruTileCatalog||[];
+const $=id=>document.getElementById(id), source=window.MaruPortfolio, fullCatalog=window.MaruTileCatalog||[];
+const hiddenSeries=Array.isArray(window.MaruTileVisibility?.hiddenSeries)?window.MaruTileVisibility.hiddenSeries:[];
+const visibilityKey=(b,s)=>String(b||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()+'|'+String(s||'').normalize('NFKC').replace(/\s/g,'').toLowerCase();
+const hiddenKeys=new Set(hiddenSeries.filter(x=>Array.isArray(x)&&x.length===2).map(x=>visibilityKey(...x)));
+const hiddenProduct=p=>hiddenKeys.has(visibilityKey(p.brand,p.series));
+const catalog=fullCatalog.filter(p=>!hiddenProduct(p));
 const params=new URLSearchParams(location.search), isTile=params.get('shape')==='tile';
 if(!$('tilePanel'))return;
 $('tilePanel').hidden=!isTile;$('main').hidden=isTile;
@@ -40,6 +45,7 @@ function sync(){
  current=catalog.map(p=>({...p,cases:[],oldIds:[]}));
  historical=[];
  for(const old of source.tiles()){
+  if(hiddenProduct(old))continue;
   const hit=current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)&&norm(p.name)===norm(old.name)&&p.size.join()===old.size.join());
   if(hit.length===1){hit[0].oldIds.push(old.id);for(const c of old.cases)if(!hit[0].cases.some(q=>q.post===c.post&&q.image===c.image))hit[0].cases.push(c);}
   else {const bases=[...new Set(current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)).map(p=>p.base).filter(Boolean))];historical.push({...old,historical:true,oldIds:[old.id],image:'',url:'',base:bases.length===1?bases[0]:'',baseInferred:bases.length===1});}

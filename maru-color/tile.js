@@ -10,8 +10,8 @@ $('openTray').hidden=isTile;$('sources').hidden=isTile;
 if(!isTile)return;
 $('tray').hidden=true;
 const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
-const bn=b=>norm(b).replace(/자연마루|홈데코|마루$/,'');
-const sn=s=>norm(s).replace(/^마뷸러스/,'');
+const bn=b=>norm(b).replace(/자연마루|홈데코|마루$|하우시스$/,'');
+const sn=s=>norm(s).replace(/^마뷸러스/,'').replace(/^grin/,'그린');
 const dimensions=p=>p.size.slice(0,2).join(' × ');
 const spec=p=>p.size.join(' × ')+' mm';
 const groups=[

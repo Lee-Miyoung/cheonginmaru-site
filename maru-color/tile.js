@@ -34,7 +34,7 @@ const groups=[
 const group=p=>groups.find(g=>g[2](p))[0];
 const colors=[['all','전체'],['white','화이트·아이보리'],['beige','베이지·크림'],['gray','그레이'],['dark','차콜·블랙'],['other','미분류']];
 function tone(p){const n=norm(p.name);return /블랙|차콜|다크|black|charcoal/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑/.test(n)?'white':/베이지|크림|beige|cream|샌드/.test(n)?'beige':/그레이|그레이지|gray|grey|실버/.test(n)?'gray':'other';}
-let current=[], historical=[], selected=new Set(), mode='product', band='sq600', exact='', color='all', target=params.get('product');
+let current=[], historical=[], selected=new Set(), mode='product', band=groups.some(g=>g[0]===params.get('band'))?params.get('band'):'sq600', exact='', color='all', target=params.get('product');
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 const button=(label,fn,pressed)=>{const b=el('button',label);b.type='button';if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));b.onclick=fn;return b;};
 const opts=(id,values,title)=>{const node=$(id),old=node.value;node.replaceChildren(new Option(title,''),...values.map(v=>new Option(v,v)));if(values.includes(old))node.value=old;};

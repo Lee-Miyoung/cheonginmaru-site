@@ -16,16 +16,16 @@
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=48e9ba06753e">
-  <link rel="stylesheet" href="tile.css?v=merged-base-20261215">
+  <link rel="stylesheet" href="tile.css?v=stone-shape-20261215">
   <script defer src="products.js?v=flo-1900-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
-  <script defer src="tile-catalog.js?v=merged-base-20261215"></script>
+  <script defer src="tile-catalog.js?v=stone-shape-20261215"></script>
   <script defer src="portfolio-sync.js?v=tile-catalog-link-20261215"></script>
   <script defer src="app.js?v=case-auto-20261215"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=home-band-20261215"></script>
+  <script defer src="tile.js?v=stone-shape-20261215"></script>
 </head>
 <body>
 <header>
@@ -87,14 +87,14 @@
   </section>
 </main>
 <main id="tilePanel" class="wrap tile-main" hidden>
- <div class="tile-heading"><div><h1>타일형 마루 색상 비교</h1><p>규격을 선택하고 제조사별 제품 패턴을 비교해 보세요.</p></div><button id="tileRefs" class="quiet">공식 자료</button></div>
+ <div class="tile-heading"><div><h1>타일형 마루 색상 비교</h1><p>정사각·직사각 규격과 색상 계열을 선택해 제조사별 패턴을 비교해 보세요.</p></div><button id="tileRefs" class="quiet">공식 자료</button></div>
  <div id="tileBands" role="group" aria-label="타일형 마루 규격 분류"></div>
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
- <div class="tile-filters"><label>베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
+ <div class="tile-filters"><label>베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
  <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
  <div id="tileList" class="tile-list"></div>
- <p class="note">제품 규격은 청인마루 등록 자료 기준입니다. 제조사 사진이 등록되지 않은 모델은 사진 준비 중으로 표시합니다. 시공 당시 규격이 다르면 시공사례에서 별도로 확인할 수 있습니다. 최종 색상은 실물 샘플을 확인해 주세요.</p>
+ <p class="note">제품 규격은 청인마루 등록 자료 기준입니다. 제조사 사진이 등록되지 않은 모델은 사진 준비 중으로 표시합니다. 시공 당시 규격이 다르면 시공사례에서 별도로 확인할 수 있습니다. 색상 계열은 제품명·공개 자료를 기준으로 한 참고 분류입니다. 확인이 어려운 제품은 색상 미확인으로 표시하며, 최종 색상은 실물 샘플을 확인해 주세요.</p>
  <p id="tileStatus" role="status"></p>
 </main>
 <dialog id="tileDialog"><div class="tile-dialog-head"><h2 id="tileDialogTitle">실제 시공 사진</h2><button id="closeTile" data-close class="solid">닫기</button></div><div id="tileDialogBody"></div></dialog>

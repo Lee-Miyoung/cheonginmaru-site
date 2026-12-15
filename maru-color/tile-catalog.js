@@ -2035,13 +2035,14 @@ window.MaruTileCatalog=[
   "series": "미네랄마루",
   "name": "아크로",
   "size": [
-   400,
-   800,
+   405,
+   810,
    8.2
   ],
   "base": "미네랄",
-  "image": "",
-  "url": ""
+  "image": "https://www.nestshop.co.kr/web/product/medium/202509/5c076cc20c7ca616cac675e35396f75c.jpg",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=284&cate_no=94&display_group=1",
+  "specNote": "NM1001 · 스톤형(타일 컬렉션)"
  },
  {
   "id": "c-네스트-미네랄마루-세일트-400-800-82",
@@ -2049,13 +2050,14 @@ window.MaruTileCatalog=[
   "series": "미네랄마루",
   "name": "세일트",
   "size": [
-   400,
-   800,
+   405,
+   810,
    8.2
   ],
   "base": "미네랄",
-  "image": "",
-  "url": ""
+  "image": "https://www.nestshop.co.kr/web/product/medium/202509/19e4b44e65b38b9cb70102fa775d0c2b.jpg",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=285&cate_no=94&display_group=1",
+  "specNote": "NM1002 · 스톤형(타일 컬렉션)"
  },
  {
   "id": "c-네스트-미네랄마루-멜나이트-400-800-82",
@@ -2063,13 +2065,14 @@ window.MaruTileCatalog=[
   "series": "미네랄마루",
   "name": "멜나이트",
   "size": [
-   400,
-   800,
+   405,
+   810,
    8.2
   ],
   "base": "미네랄",
-  "image": "",
-  "url": ""
+  "image": "https://www.nestshop.co.kr/web/product/medium/202509/1f51cf20bfcdcee8f8e1f8fdac1ef4c9.jpg",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=286&cate_no=94&display_group=1",
+  "specNote": "NM1003 · 스톤형(타일 컬렉션)"
  },
  {
   "id": "c-네스트-미네랄마루-하울라이트-400-800-82",
@@ -2077,13 +2080,14 @@ window.MaruTileCatalog=[
   "series": "미네랄마루",
   "name": "하울라이트",
   "size": [
-   400,
-   800,
+   405,
+   810,
    8.2
   ],
   "base": "미네랄",
-  "image": "",
-  "url": ""
+  "image": "https://www.nestshop.co.kr/web/product/medium/202509/ef8de97170f6dc3f08fe50c44db786f4.jpg",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=287&cate_no=94&display_group=1",
+  "specNote": "NM1004 · 스톤형(타일 컬렉션)"
  },
  {
   "id": "c-네스트-미네랄마루-문스톤-400-800-82",
@@ -2091,13 +2095,14 @@ window.MaruTileCatalog=[
   "series": "미네랄마루",
   "name": "문스톤",
   "size": [
-   400,
-   800,
+   405,
+   810,
    8.2
   ],
   "base": "미네랄",
-  "image": "",
-  "url": ""
+  "image": "https://www.nestshop.co.kr/web/product/medium/202509/ee68cb3015960e3fe51a945d1ce1d238.jpg",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=288&cate_no=94&display_group=1",
+  "specNote": "NM1005 · 스톤형(타일 컬렉션)"
  },
  {
   "id": "c-이건마루-grin스퀘어-데저트크림-395-800-105",
@@ -2409,7 +2414,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/26d896a3-c1dd-4ea0-ac4f-525c930d0740.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/100764"
  },
@@ -2423,7 +2428,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/e5de2df3-3fc1-44cb-83d5-fe8373843ec1.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/100763"
  },
@@ -2437,7 +2442,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/6937a150-d0af-4b99-b4d4-87f7123e301f.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/100766"
  },
@@ -2451,7 +2456,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/ad1bfa36-0605-4cf8-9f4c-67338d94832f.png/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/100761"
  },
@@ -2465,7 +2470,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/774ac824-6e9a-4ecb-a5f3-c88cdd9e566b.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/100767"
  },
@@ -2479,7 +2484,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/3856d146-3195-4330-8eed-fe93e0d7119f.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103225"
  },
@@ -2493,7 +2498,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/54e92315-aa46-41a7-a92d-d72a5cd40075.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103204"
  },
@@ -2507,7 +2512,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/aef34d3d-95c5-49ef-85f4-fc52b01b7da5.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103206"
  },
@@ -2521,7 +2526,7 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/26/ca2e994d-2f24-475f-bbf9-2c94ff6a3a3b.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103298"
  },
@@ -2535,7 +2540,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/af7129d5-47c7-49d0-9aed-82ef792d570a.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/102904"
  },
@@ -2549,7 +2554,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/d071a09f-4c37-44cc-8096-9e72bc3c8abf.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/102905"
  },
@@ -2563,7 +2568,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202507/07/3e0dd6d0-b64d-4092-b040-ee01827d4517.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/102920"
  },
@@ -2577,7 +2582,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202507/07/adf0adaf-3628-4e89-bd43-884dfd28f855.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/102921"
  },
@@ -2591,7 +2596,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/248fd224-c26a-4e7f-a986-2dee3c3d13ca.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103227"
  },
@@ -2605,7 +2610,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202606/12/d39fa5cd-b71c-4137-b622-1f5d68ce773c.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103395"
  },
@@ -2619,7 +2624,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/bcdbf30c-0450-4438-8297-3d5297623606.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103207"
  },
@@ -2633,7 +2638,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/62c41ad9-9a6a-40d8-ab21-2f0303dfee82.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103205"
  },
@@ -2647,7 +2652,7 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "미네랄",
+  "base": "NSC",
   "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/26/386242d0-bb0f-4cba-83a0-2bbc60001910.jpg/dims/resize/240x240",
   "url": "https://www.lxzin.com/zin/product/103299"
  },

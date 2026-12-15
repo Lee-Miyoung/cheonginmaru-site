@@ -55,7 +55,17 @@ const key=r=>r.caseId?'id:'+r.caseId:r.post?'post:'+r.post:'';
 const cardKeys=r=>[r.image+'/'+r.post,'post:'+r.post];
 function rebuild(input){
  links.clear();tiles.clear();statuses.length=0;
- const rows=input.map(validRow).filter(r=>r.title&&r.image&&r.post);if(!rows.length)return;
+ const live=input.map(validRow).filter(r=>r.title&&r.image&&r.post);if(!live.length)return;
+ const seed=fallback.map(validRow).filter(r=>r.title&&r.image&&r.post);
+ const used=new Set();
+ const merged=live.map(r=>{let match=seed.find(s=>s.post===r.post&&s.image===r.image);if(!match&&seed.filter(s=>s.post===r.post).length===1&&live.filter(s=>s.post===r.post).length===1)match=seed.find(s=>s.post===r.post);if(!match)return r;used.add(match);if(r.excluded||r.manual||r.brand&&r.series&&r.model&&r.spec)return r;
+  const knownModel=match.model||tileIdentity(match)?.name;const sameModel=knownModel&&norm(r.desc).includes(norm(knownModel));
+  const sameCategory=norm(r.category)===norm(match.category)||(/타일|스톤/.test(r.category)&&/타일|스톤/.test(match.category));
+  if(sameModel&&sameCategory){if(!r.model)r.model=knownModel;const previousTile=tileIdentity(match);const dimensions=sizes(r.spec||r.desc);if(!dimensions.length&&sizes(match.desc).length===1)r.spec=sizeText(sizes(match.desc)[0]);if(previousTile&&(!dimensions.length||dimensions.length===1&&dimensions[0].join()===previousTile.size.join()))return {...r,brand:previousTile.brand,series:previousTile.series,model:previousTile.name,spec:sizeText(previousTile.size)};}
+  // 원본 공개 사례는 시트의 설명 형식이 달라 자동 해석이 불가능할 때만 보존한다.
+  const prior=tileIdentity(match), current=sizes(r.spec||r.desc);if(!tileIdentity(r)&&prior&&sameCategory&&(!current.length||(current.length===1&&current[0].join()===prior.size.join())))return {...r,brand:prior.brand,series:prior.series,model:prior.name,spec:sizeText(prior.size)};
+  return r;});
+ const rows=input===fallback?live:[...merged,...seed.filter(s=>!used.has(s)&&!live.some(r=>r.post===s.post&&(r.excluded||r.manual||r.brand&&r.series&&r.model&&r.spec)))];
  // 같은 글에 여러 사진/제품이 있는 경우 사진별로 등록하되 글 단독 연결은 유일할 때만 허용.
  const counts=new Map();for(const r of rows)counts.set(r.post,(counts.get(r.post)||0)+1);
  const removed=new Set();

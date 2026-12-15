@@ -360,7 +360,8 @@ function drawComparison(){
     const tag=item.querySelector('.compareTag');
     if(site){
       tag.classList.add('projectCaption');
-      tag.textContent=[site.title,site.area,site.size].filter(Boolean).join(' · ');
+      tag.textContent=[site.title,site.area,site.size||(p.line===6?'시공 규격은 원문 참고':'')].filter(Boolean).join(' · ');
+      if(p.line===6)item.querySelector('.dimensions').insertAdjacentText('afterbegin','상품 규격 ');
     }else comparisonImage(item.querySelector('.comparePhoto'),p,compareMode);
     appendCaseButton(tag,p,true);
     comparisonImage(item.querySelector('.strip'),p,alt);

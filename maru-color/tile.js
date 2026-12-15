@@ -1,5 +1,6 @@
 'use strict';
-const $=id=>document.getElementById(id), source=window.MaruPortfolio;
+(()=>{const $=id=>document.getElementById(id), source=window.MaruPortfolio;
+const isTile=new URLSearchParams(location.search).get('shape')==='tile';if($('tilePanel')){ $('tilePanel').hidden=!isTile;$('main').hidden=isTile;if(isTile){$('woodForm').removeAttribute('aria-current');$('tileForm').setAttribute('aria-current','page');}else{$('woodForm').setAttribute('aria-current','page');$('tileForm').removeAttribute('aria-current');}$('openTray').hidden=isTile;$('sources').hidden=isTile;$('tray').hidden=isTile;if(!isTile)return; }
 let products=[], selected=new Set(), target=new URLSearchParams(location.search).get('product');
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 const size=p=>p.size.slice(0,2).join(' × ')+' mm';
@@ -29,3 +30,4 @@ function show(items){
 $('clearTile').onclick=()=>{selected.clear();['shape','tileSize','tileBrand','tileQuery'].forEach(id=>$(id).value='');render()};
 $('compareTile').onclick=()=>show(products.filter(p=>selected.has(p.id)));$('closeTile').onclick=()=>$('tileDialog').close();
 present();source.load().then(ok=>{present();$('tileStatus').textContent=ok?'최신 시공사례 반영 완료':'홈페이지에 공개된 기존 시공사례를 표시 중입니다.';});
+})();

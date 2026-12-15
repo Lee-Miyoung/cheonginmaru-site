@@ -8,19 +8,22 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="마루 색상 비교 | 청인마루">
-  <meta property="og:description" content="마루 143종의 색상과 나뭇결을 폭에 따라 비교하세요. 161~165mm, 190mm대, 200mm 이상 제품의 사진과 규격을 볼 수 있습니다.">
+  <meta property="og:description" content="우드형 및 타일형 마루의 사진, 색상과 규격을 비교하세요.">
   <meta property="og:image" content="https://cheonginmaru.com/maru-color/images/KT711-p25.jpg">
   <meta property="og:url" content="https://cheonginmaru.com/maru-color/">
   <title>마루 색상 비교 | 청인마루</title>
-  <meta name="description" content="마루 143종의 색상과 나뭇결을 폭에 따라 비교하세요. 161~165mm, 190mm대, 200mm 이상 제품의 사진과 규격을 볼 수 있습니다.">
+  <meta name="description" content="우드형 및 타일형 마루의 사진, 색상과 규격을 비교하세요. 실물 시공사례를 확인할 수 있습니다.">
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=48e9ba06753e">
+  <link rel="stylesheet" href="tile.css?v=20261215d">
   <script defer src="products.js?v=flo-1900-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script defer src="case-overrides.js?v=20261215c"></script><script defer src="portfolio-sync.js?v=20261215c"></script>
+  <script defer src="case-overrides.js?v=20261215c"></script>
+  <script defer src="portfolio-sync.js?v=20261215d"></script>
   <script defer src="app.js?v=case-auto-20261215"></script>
+  <script defer src="tile.js?v=20261215d"></script>
 </head>
 <body>
 <header>
@@ -32,6 +35,7 @@
     </nav>
   </div>
 </header>
+<div class="wrap maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형 마루</a><a id="tileForm" href="/maru-color/?shape=tile">타일형 마루</a></div>
 <main id="main">
   <section class="hero" aria-label="마루 공간 사진">
     <img class="scene" alt="" fetchpriority="high" id="scene">
@@ -51,7 +55,6 @@
       </div>
     </div>
   </section>
-  <div class="wrap" style="display:flex;gap:10px;margin-top:20px"><a href="/maru-color/" aria-current="page" style="padding:10px 18px;border-radius:24px;background:#332e28;color:white">우드형 마루</a><a href="tile.html" style="padding:10px 18px;border:1px solid #d9d5ce;border-radius:24px">타일형 마루</a></div>
   <div class="wrap" id="widths" role="group" aria-label="마루 폭 선택">
     <button data-width="165"><i aria-hidden="true"></i>161~165mm<small>81종</small></button>
     <button data-width="190"><i aria-hidden="true"></i>190mm대<small>35종</small></button>
@@ -81,6 +84,8 @@
     <p class="note"><span id="photoNote"></span>베이스와 색상 계열은 청인마루의 상담용 분류입니다. 조명과 화면에 따라 색이 달라 보일 수 있으니 최종 색상은 실물 샘플로 확인해 주세요.</p>
   </section>
 </main>
+<main id="tilePanel" class="wrap tile-main" hidden><h1>타일형 마루 색상 비교</h1><p>청인마루 실제 시공 사진을 규격별로 비교하세요. 시공 당시 기록 기준이며 현재 판매 규격이나 제조사 전체 라인업과 다를 수 있습니다.</p><div class="tile-filters"><label>형태<select id="shape"><option value="">전체</option><option value="square">정사각형</option><option value="rect">직사각형</option></select></label><label>규격<select id="tileSize"></select></label><label>제조사<select id="tileBrand"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div><div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div><div id="tileList" class="tile-list"></div><p id="tileStatus" role="status">현재 등록된 시공사례를 불러오는 중입니다.</p></main>
+<dialog id="tileDialog"><div class="tile-dialog-head"><h2 id="tileDialogTitle">실제 시공 사진</h2><button id="closeTile" class="solid">닫기</button></div><div id="tileDialogBody"></div></dialog>
 <footer>
   <div class="wrap credits">
     <div><strong>청인마루</strong><span>공간의 위로가 되다</span></div>

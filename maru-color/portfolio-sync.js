@@ -22,7 +22,12 @@ function fromSheet(r){return {category:r['카테고리'],title:r['제목(현장�
 function validRow(r){return {...r,title:decode(r.title),desc:decode(r.desc),category:decode(r.category),image:imageOf(r.image),post:postOf(r.link),caseId:String(r.caseId||'').trim(),manual:String(r.manual||'').trim(),brand:decode(r.brand),series:decode(r.series),model:decode(r.model),spec:decode(r.spec),excluded:/^(1|true|yes|제외|예|y)$/i.test(String(r.excluded||'').trim())}}
 const makeTile=(brand,series,name,size)=>({id:'t-'+[brand,series,name,...size].map(norm).join('-'),brand,series,name,size});
 function tileIdentity(r){
- const d=norm(r.desc), ss=sizes(r.spec||r.desc);if(ss.length!==1)return;
+ const d=norm(r.desc), ss=sizes(r.spec||r.desc);
+ if(/강화마루/.test(r.category+' '+r.series+' '+r.desc)){
+  const dry=(window.MaruTileCatalog||[]).filter(p=>p.base==='강화'&&norm(r.brand||r.desc).includes(norm(p.brand))&&norm(r.series||r.desc).includes(norm(p.series).replace(/^강화마루/,''))&&(norm(r.model||r.desc).includes(norm(p.name))||norm(r.model||r.desc).includes(norm(p.name).replace(/(?:cl|cs|co|ey|st)\d+$/,'')))&&(ss.length===1&&p.size.join()===ss[0].join()||r.post==='224221195609'&&p.brand==='동화'&&p.series==='클릭'&&p.name==='오크 스트립 CL302'));
+  if(dry.length===1){const p=dry[0];return makeTile(p.brand,p.series,p.name,p.size);}
+ }
+ if(ss.length!==1)return;
  if(r.brand&&r.series&&r.model&&r.spec&&(/타일|스톤/.test(r.category)||r.manualTile))return makeTile(r.brand,r.series,r.model,ss[0]);
  if(!/타일|스톤/.test(r.category)||/벽장재|합판\+보드/.test(r.category))return;
  // 공개 제품 마스터에서 제조사·제품군·모델·규격이 모두 일치할 때만 자동 연결.

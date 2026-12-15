@@ -876,3 +876,5 @@ dialog::backdrop{background:#181410a3;backdrop-filter:blur(4px);-webkit-backdrop
   #comparison #editSet svg{display:none}
   #comparison .compare-share button{font-size:.875rem;padding-inline:5px}
 }
+
+#bases button[data-base=mineral][aria-pressed=true],.baseBadge.mineral{background:#48664e;color:white}

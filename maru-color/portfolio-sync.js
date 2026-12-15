@@ -46,9 +46,15 @@ function tileIdentity(r){
  return makeTile(def[0],def[1],name,ss[0]);
 }
 function woodIds(r){
- const spec=sizes(r.spec||r.desc);if(spec.length!==1||/타일|스톤|벽장재|원목|미네랄/.test(r.category))return [];
+ const spec=sizes(r.spec||r.desc);if(spec.length!==1||/타일|스톤|벽장재|원목/.test(r.category))return [];
  const [w,l,t]=spec[0], d=norm(r.desc);
  const hit=wood.filter(p=>{
+  if(p.brand==='네스트'&&p.series==='미네랄마루 우드형'){
+   if(w!==168||t!==8.2||![1212,1218].includes(l)||!/우드형|우드컬렉션|미네랄/.test(r.category+' '+r.series+' '+r.desc))return false;
+   const brand=norm(r.brand||r.desc),name=norm(r.model||r.desc),series=norm(r.series||r.desc);
+   return brand.includes('네스트')&&series.includes('미네랄마루')&&name.includes(norm(p.name));
+  }
+  if(/미네랄/.test(r.category))return false;
   const sameSize=p.size[0]===w&&p.size[2]===t&&(p.size[1]===l||(p.brand==='노바'&&p.series==='플로'&&l===1600));
   if(!sameSize)return false;
   if(r.brand||r.series||r.model&&r.spec) return norm(r.brand)===norm(p.brand)&&seriesAliases(p.series).includes(norm(r.series))&&norm(r.model)===norm(p.name);

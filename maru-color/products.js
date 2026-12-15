@@ -2793,3 +2793,103 @@ const inventory=[
   ]
  }
 ];
+// 네스트 공식 우드 컬렉션. 기존 제품 번호와 순서는 유지합니다.
+lines.push(["네스트","미네랄마루 우드형",168,1218,"https://www.nestshop.co.kr/product/list.html?cate_no=104",8.2]);
+inventory.push(...[
+ {
+  "id": 52001,
+  "line": 15,
+  "name": "리파드",
+  "group": 4,
+  "tone": "따뜻한 내추럴 우드",
+  "code": "NM2001",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=331&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/398d61d0446dcb537c521a7898becca4.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/398d61d0446dcb537c521a7898becca4.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ },
+ {
+  "id": 52002,
+  "line": 15,
+  "name": "퍼미스",
+  "group": 3,
+  "tone": "밝은 베이지 우드",
+  "code": "NM2002",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=332&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/4b9e71162657bf50c66f43fae3a7ef35.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/4b9e71162657bf50c66f43fae3a7ef35.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ },
+ {
+  "id": 52003,
+  "line": 15,
+  "name": "카르세",
+  "group": 1,
+  "tone": "크림 화이트 우드",
+  "code": "NM2003",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=333&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/33801c4ec6caf060d46e252fc4f5737e.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/33801c4ec6caf060d46e252fc4f5737e.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ },
+ {
+  "id": 52004,
+  "line": 15,
+  "name": "재스퍼",
+  "group": 4,
+  "tone": "골든 내추럴 우드",
+  "code": "NM2004",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=334&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/ae6b28e516f081aa208de4ff9e472c2e.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/ae6b28e516f081aa208de4ff9e472c2e.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ },
+ {
+  "id": 52005,
+  "line": 15,
+  "name": "아가테",
+  "group": 5,
+  "tone": "차분한 브라운 우드",
+  "code": "NM2005",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=335&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/0373c33afcbf4b191f8b893a46f42ee4.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/0373c33afcbf4b191f8b893a46f42ee4.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ },
+ {
+  "id": 52006,
+  "line": 15,
+  "name": "지오드",
+  "group": 2,
+  "tone": "그레이지 우드",
+  "code": "NM2006",
+  "tag": "우드 컬렉션",
+  "url": "https://www.nestshop.co.kr/product/detail.html?product_no=336&cate_no=104&display_group=1",
+  "room": "https://www.nestshop.co.kr/web/product/medium/202509/7f0d20f8e02d9d544fe3e2dcb353af12.jpg",
+  "pattern": "https://www.nestshop.co.kr/web/product/medium/202509/7f0d20f8e02d9d544fe3e2dcb353af12.jpg",
+  "extras": [],
+  "kind": "패턴",
+  "similar": [],
+  "note": "제조사 공식 패턴 사진 기준의 참고 색상입니다."
+ }
+]);

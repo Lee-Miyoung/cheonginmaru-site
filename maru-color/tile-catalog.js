@@ -1,4 +1,4 @@
-/* 공개용 제품 마스터와 등록된 제조사 사진 링크. 가격 및 거래처 자료 제외. */
+/* 공개용 제품 마스터와 제조사/공식 대리점 사진 링크. 가격 및 거래처 자료 제외. */
 window.MaruTileCatalog=[
  {
   "id": "c-동화-진그란데-슬레이트모티브-325-805-7",
@@ -209,7 +209,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/6e912311-784b-46bf-9078-bc647ca710f7-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EB%AA%A8%ED%8B%B0%ED%94%84.png",
   "url": "https://www.greendongwha.com/product/detail/2871",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-슬레이트스틸-675-1210-75",
@@ -224,7 +224,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b5562d20-bf80-445c-b1f1-57fe0084a19a-%EC%8A%A4%ED%80%98%EC%96%B4%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EC%8A%A4%ED%8B%B8.png",
   "url": "https://www.greendongwha.com/product/detail/2872",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드모티프-675-1210-75",
@@ -237,9 +237,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
   "url": "https://www.greendongwha.com/product/detail/2873",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드스틸-675-1210-75",
@@ -252,8 +252,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
-  "url": "https://www.greendongwha.com/product/detail/2874"
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
+  "url": "https://www.greendongwha.com/product/detail/2874",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-이모션블랑-675-1210-75",
@@ -267,7 +268,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/22565091-74c8-4598-86a0-ca5fecb0b60b-main_jin-grande-square_Emotion-Blanc3.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2602"
+  "url": "https://www.greendongwha.com/product/detail/2602",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-사하라라이트-675-1210-75",
@@ -281,7 +283,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ba950ea1-8e77-42bc-b2b5-bbc0cca60a0b-main_-jin-grande-square_Sahara-Light.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2603"
+  "url": "https://www.greendongwha.com/product/detail/2603",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-플로쏘-675-1210-75",
@@ -296,7 +299,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c290c586-dc4f-41e9-981f-b16c76204e5a-main_jin-grande-square_Flosso.jpg",
   "url": "https://www.greendongwha.com/product/detail/2600",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-테살로화이트-675-1210-75",
@@ -311,7 +314,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ade0a2c4-1cc6-4021-b2e9-24b635e28e34-main_-jin-grande-square_Tessalo-White.jpg",
   "url": "https://www.greendongwha.com/product/detail/2606",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테그레이-675-1210-75",
@@ -326,7 +329,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/84e88782-192c-4450-8e90-dfe2cf384cfd-main_-jin-grande-square_Monte-Gray.jpg",
   "url": "https://www.greendongwha.com/product/detail/2604",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테화이트-675-1210-75",
@@ -340,7 +343,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/396fb723-40d8-468e-9a6e-184c91e020c5-main_-jin-grande-square%20%EB%AA%AC%ED%85%8C%20%ED%99%94%EC%9D%B4%ED%8A%B8.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2599"
+  "url": "https://www.greendongwha.com/product/detail/2599",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-콰이엇웨이브-675-1210-75",
@@ -355,7 +359,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/0092320e-837d-49d3-b865-122b2f935299-%EC%BD%B0%EC%9D%B4%EC%97%87%EC%9B%A8%EC%9D%B4%EB%B8%8C_m%20650x650.JPG",
   "url": "https://www.greendongwha.com/product/detail/2899",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-코지그레이-675-1210-75",
@@ -370,7 +374,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/49e3bf37-7554-45b6-895b-6c314abbfe72-%EC%BD%94%EC%A7%80%EA%B7%B8%EB%A0%88%EC%9D%B4_m%20805x805.JPG",
   "url": "https://www.greendongwha.com/product/detail/2897",
-  "referenceSize": "675 × 675 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-슬레이트모티프-675-675-75",
@@ -384,7 +388,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/6e912311-784b-46bf-9078-bc647ca710f7-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EB%AA%A8%ED%8B%B0%ED%94%84.png",
-  "url": "https://www.greendongwha.com/product/detail/2871"
+  "url": "https://www.greendongwha.com/product/detail/2871",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-슬레이트스틸-675-675-75",
@@ -398,7 +403,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b5562d20-bf80-445c-b1f1-57fe0084a19a-%EC%8A%A4%ED%80%98%EC%96%B4%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EC%8A%A4%ED%8B%B8.png",
-  "url": "https://www.greendongwha.com/product/detail/2872"
+  "url": "https://www.greendongwha.com/product/detail/2872",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드모티프-675-675-75",
@@ -411,8 +417,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2873"
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
+  "url": "https://www.greendongwha.com/product/detail/2873",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드스틸-675-675-75",
@@ -425,9 +432,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
   "url": "https://www.greendongwha.com/product/detail/2874",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-이모션블랑-675-675-75",
@@ -442,7 +449,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/22565091-74c8-4598-86a0-ca5fecb0b60b-main_jin-grande-square_Emotion-Blanc3.jpg",
   "url": "https://www.greendongwha.com/product/detail/2602",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-사하라라이트-675-675-75",
@@ -457,7 +464,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ba950ea1-8e77-42bc-b2b5-bbc0cca60a0b-main_-jin-grande-square_Sahara-Light.jpg",
   "url": "https://www.greendongwha.com/product/detail/2603",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-플로쏘-675-675-75",
@@ -471,7 +478,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/c290c586-dc4f-41e9-981f-b16c76204e5a-main_jin-grande-square_Flosso.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2600"
+  "url": "https://www.greendongwha.com/product/detail/2600",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-테살로화이트-675-675-75",
@@ -485,7 +493,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ade0a2c4-1cc6-4021-b2e9-24b635e28e34-main_-jin-grande-square_Tessalo-White.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2606"
+  "url": "https://www.greendongwha.com/product/detail/2606",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테그레이-675-675-75",
@@ -499,7 +508,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/84e88782-192c-4450-8e90-dfe2cf384cfd-main_-jin-grande-square_Monte-Gray.jpg",
-  "url": "https://www.greendongwha.com/product/detail/2604"
+  "url": "https://www.greendongwha.com/product/detail/2604",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테화이트-675-675-75",
@@ -514,7 +524,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/396fb723-40d8-468e-9a6e-184c91e020c5-main_-jin-grande-square%20%EB%AA%AC%ED%85%8C%20%ED%99%94%EC%9D%B4%ED%8A%B8.jpg",
   "url": "https://www.greendongwha.com/product/detail/2599",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-콰이엇웨이브-675-675-75",
@@ -528,7 +538,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/0092320e-837d-49d3-b865-122b2f935299-%EC%BD%B0%EC%9D%B4%EC%97%87%EC%9B%A8%EC%9D%B4%EB%B8%8C_m%20650x650.JPG",
-  "url": "https://www.greendongwha.com/product/detail/2899"
+  "url": "https://www.greendongwha.com/product/detail/2899",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-코지그레이-675-675-75",
@@ -542,7 +553,8 @@ window.MaruTileCatalog=[
   ],
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/49e3bf37-7554-45b6-895b-6c314abbfe72-%EC%BD%94%EC%A7%80%EA%B7%B8%EB%A0%88%EC%9D%B4_m%20805x805.JPG",
-  "url": "https://www.greendongwha.com/product/detail/2897"
+  "url": "https://www.greendongwha.com/product/detail/2897",
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-슬레이트모티프-805-805-75",
@@ -557,7 +569,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/6e912311-784b-46bf-9078-bc647ca710f7-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EB%AA%A8%ED%8B%B0%ED%94%84.png",
   "url": "https://www.greendongwha.com/product/detail/2871",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-슬레이트스틸-805-805-75",
@@ -572,7 +584,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/b5562d20-bf80-445c-b1f1-57fe0084a19a-%EC%8A%A4%ED%80%98%EC%96%B4%EC%8A%AC%EB%A0%88%EC%9D%B4%ED%8A%B8%EC%8A%A4%ED%8B%B8.png",
   "url": "https://www.greendongwha.com/product/detail/2872",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드모티프-805-805-75",
@@ -585,9 +597,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/d2b1c1ff-ffd9-40d8-a705-4349069c4f6f-%EC%A7%84%EA%B7%B8%EB%9E%80%EB%8D%B0%EC%8A%A4%ED%80%98%EC%96%B4%2C%EB%94%94%ED%95%98%EC%9E%84%20%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%20%EB%AA%A8%ED%8B%B0%ED%94%84_%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%20%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%20%EC%8A%A4%ED%8B%B8.jpg",
   "url": "https://www.greendongwha.com/product/detail/2873",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-포틀랜드스틸-805-805-75",
@@ -600,9 +612,9 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "보드",
-  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%80%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
+  "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/2c492672-4872-4ce9-bfa7-bf5a9724869f-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%9B%94%ED%8F%AC%ED%8B%B8%EB%9E%9C%EB%93%9C%EB%AA%A8%ED%8B%B0%ED%94%84.png",
   "url": "https://www.greendongwha.com/product/detail/2874",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-이모션블랑-805-805-75",
@@ -617,7 +629,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/22565091-74c8-4598-86a0-ca5fecb0b60b-main_jin-grande-square_Emotion-Blanc3.jpg",
   "url": "https://www.greendongwha.com/product/detail/2602",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-사하라라이트-805-805-75",
@@ -632,7 +644,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/ba950ea1-8e77-42bc-b2b5-bbc0cca60a0b-main_-jin-grande-square_Sahara-Light.jpg",
   "url": "https://www.greendongwha.com/product/detail/2603",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테그레이-805-805-75",
@@ -647,7 +659,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/84e88782-192c-4450-8e90-dfe2cf384cfd-main_-jin-grande-square_Monte-Gray.jpg",
   "url": "https://www.greendongwha.com/product/detail/2604",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-몬테화이트-805-805-75",
@@ -662,7 +674,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/396fb723-40d8-468e-9a6e-184c91e020c5-main_-jin-grande-square%20%EB%AA%AC%ED%85%8C%20%ED%99%94%EC%9D%B4%ED%8A%B8.jpg",
   "url": "https://www.greendongwha.com/product/detail/2599",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-콰이엇웨이브-805-805-75",
@@ -677,7 +689,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/0092320e-837d-49d3-b865-122b2f935299-%EC%BD%B0%EC%9D%B4%EC%97%87%EC%9B%A8%EC%9D%B4%EB%B8%8C_m%20650x650.JPG",
   "url": "https://www.greendongwha.com/product/detail/2899",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-진그란데스퀘어-코지그레이-805-805-75",
@@ -692,7 +704,7 @@ window.MaruTileCatalog=[
   "base": "보드",
   "image": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/itemMaster/49e3bf37-7554-45b6-895b-6c314abbfe72-%EC%BD%94%EC%A7%80%EA%B7%B8%EB%A0%88%EC%9D%B4_m%20805x805.JPG",
   "url": "https://www.greendongwha.com/product/detail/2897",
-  "referenceSize": "675 × 1210 mm"
+  "photoNote": "제조사 공통 패턴 사진"
  },
  {
   "id": "c-동화-강스퀘어-플로쏘화이트-597-597-95",
@@ -1438,9 +1450,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/213_3",
-  "url": "https://www.nova-design.co.kr/ko/data/product/213_3"
+  "url": "https://www.nova-design.co.kr/ko/data/product/213_3",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-아로하베이지-595-595-8",
@@ -1452,9 +1465,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/215_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/215_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/215_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-베이비블룸-595-595-8",
@@ -1466,9 +1480,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/216_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/216_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/216_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-릴리안포츠-595-595-8",
@@ -1480,9 +1495,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/214_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/214_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/214_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-데이지모션-595-595-8",
@@ -1494,9 +1510,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/221_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/221_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/221_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-마티에르-595-595-8",
@@ -1508,9 +1525,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/222_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/222_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/222_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-베나토-595-595-8",
@@ -1522,9 +1540,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/220_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/220_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/220_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-토스카나-595-595-8",
@@ -1536,9 +1555,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/218_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/218_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/218_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-아라베스크-595-595-8",
@@ -1550,9 +1570,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/219_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/219_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/219_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-노바-테라스스퀘어-이스타리아-595-595-8",
@@ -1564,9 +1585,10 @@ window.MaruTileCatalog=[
    595,
    8
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://www.nova-design.co.kr/ko/data/product/217_2",
-  "url": "https://www.nova-design.co.kr/ko/data/product/217_2"
+  "url": "https://www.nova-design.co.kr/ko/data/product/217_2",
+  "specNote": "청인마루 자료 595각 기준 · 제조사 최신 규격 재확인 필요"
  },
  {
   "id": "c-구정-마뷸러스리브-모로칸크림-393-797-77",
@@ -1648,7 +1670,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727347542223--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=184"
  },
@@ -1662,7 +1684,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727344424154--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=97"
  },
@@ -1676,7 +1698,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727343630986--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=98"
  },
@@ -1690,7 +1712,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1728276649232--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=94"
  },
@@ -1704,7 +1726,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727345246287--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=169"
  },
@@ -1718,7 +1740,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727344019790-toxlsghkdlxm.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=95"
  },
@@ -1732,7 +1754,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727347320675--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=183"
  },
@@ -1746,7 +1768,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1753682275843-1.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=290"
  },
@@ -1760,7 +1782,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727348090065--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=186"
  },
@@ -1774,7 +1796,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727346732750--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=172"
  },
@@ -1788,7 +1810,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1728275892886--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=96"
  },
@@ -1802,7 +1824,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1729209633483--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=93"
  },
@@ -1816,7 +1838,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727346330147--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=171"
  },
@@ -1830,7 +1852,7 @@ window.MaruTileCatalog=[
    597,
    8.7
   ],
-  "base": "",
+  "base": "합판",
   "image": "https://r2-kujung.kujungmaru.com/product/1727345570558--.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=170"
  },
@@ -2068,9 +2090,10 @@ window.MaruTileCatalog=[
    800,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq2.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-브리즈그레이-395-800-105",
@@ -2082,9 +2105,10 @@ window.MaruTileCatalog=[
    800,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq1.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-세레나포그-395-800-105",
@@ -2096,9 +2120,10 @@ window.MaruTileCatalog=[
    800,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq6.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-밀키웨이다크-395-800-105",
@@ -2110,23 +2135,25 @@ window.MaruTileCatalog=[
    800,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq10.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-데저트그림-597-597-105",
   "brand": "이건마루",
   "series": "Grin 스퀘어",
-  "name": "데저트 그림",
+  "name": "데저트 크림",
   "size": [
    597,
    597,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq2.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-브리즈그레이-597-597-105",
@@ -2138,9 +2165,10 @@ window.MaruTileCatalog=[
    597,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq1.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-글램스톤-597-597-105",
@@ -2152,23 +2180,25 @@ window.MaruTileCatalog=[
    597,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq5.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-이건마루-grin스퀘어-콜라클라우드-597-597-105",
   "brand": "이건마루",
   "series": "Grin 스퀘어",
-  "name": "콜라 클라우드",
+  "name": "코랄 클라우드",
   "size": [
    597,
    597,
    10.5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq4.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토화이트-395-800-75",
@@ -2181,8 +2211,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20221221/0e52c64a11faa.jpg",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토베이지-395-800-75",
@@ -2195,8 +2225,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20221223/6811db06bdc89.jpg",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-그리지오-395-800-75",
@@ -2209,8 +2239,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/25d02eff9ba35.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌화이트-395-800-75",
@@ -2223,8 +2253,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/3a53c41bdc6e0.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌그레이-395-800-75",
@@ -2237,8 +2267,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/962fe5ed372c9.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-이모션-395-800-75",
@@ -2251,13 +2281,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20250718/fd6f0bafb86c9.jpg",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토화이트-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "포르토화이트",
   "size": [
    597,
@@ -2265,13 +2295,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241206/f2b979a9f3491.jpg",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-포르토베이지-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "포르토베이지",
   "size": [
    597,
@@ -2279,13 +2309,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/daac0706c3220.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-그리지오-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "그리지오",
   "size": [
    597,
@@ -2293,13 +2323,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/56042db96058e.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌화이트-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "로렌화이트",
   "size": [
    597,
@@ -2307,13 +2337,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/6c50f8687dd93.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-로렌그레이-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "로렌그레이",
   "size": [
    597,
@@ -2321,13 +2351,13 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20241214/00d9e9289f79a.png",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-디엔메종-디앤스톤-이모션-597-597-75",
   "brand": "디엔메종",
-  "series": "디앤스톤",
+  "series": "디앤스퀘어",
   "name": "이모션",
   "size": [
    597,
@@ -2335,8 +2365,8 @@ window.MaruTileCatalog=[
    7.5
   ],
   "base": "",
-  "image": "",
-  "url": ""
+  "image": "https://cdn.imweb.me/thumbnail/20250718/f66f660b617a0.jpg",
+  "url": "https://www.dmaison.co.kr/dandstone"
  },
  {
   "id": "c-lx하우시스-에디톤-솔티애쉬-450-900-5",
@@ -2348,9 +2378,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/26d896a3-c1dd-4ea0-ac4f-525c930d0740.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/100764"
  },
  {
   "id": "c-lx하우시스-에디톤-솔티크림-450-900-5",
@@ -2362,9 +2392,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/e5de2df3-3fc1-44cb-83d5-fe8373843ec1.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/100763"
  },
  {
   "id": "c-lx하우시스-에디톤-샌드아이보리-450-900-5",
@@ -2376,9 +2406,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/6937a150-d0af-4b99-b4d4-87f7123e301f.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/100766"
  },
  {
   "id": "c-lx하우시스-에디톤-콘크리트라이트-450-900-5",
@@ -2390,9 +2420,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/ad1bfa36-0605-4cf8-9f4c-67338d94832f.png/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/100761"
  },
  {
   "id": "c-lx하우시스-에디톤-라임베이지-450-900-5",
@@ -2404,9 +2434,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202305/11/774ac824-6e9a-4ecb-a5f3-c88cdd9e566b.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/100767"
  },
  {
   "id": "c-lx하우시스-에디톤-코튼베이지-450-900-5",
@@ -2418,9 +2448,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/3856d146-3195-4330-8eed-fe93e0d7119f.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103225"
  },
  {
   "id": "c-lx하우시스-에디톤-새틴브리즈-450-900-5",
@@ -2432,9 +2462,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/54e92315-aa46-41a7-a92d-d72a5cd40075.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103204"
  },
  {
   "id": "c-lx하우시스-에디톤-그레이모하비-450-900-5",
@@ -2446,9 +2476,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/aef34d3d-95c5-49ef-85f4-fc52b01b7da5.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103206"
  },
  {
   "id": "c-lx하우시스-에디톤-문스톤-450-900-5",
@@ -2460,9 +2490,9 @@ window.MaruTileCatalog=[
    900,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/26/ca2e994d-2f24-475f-bbf9-2c94ff6a3a3b.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103298"
  },
  {
   "id": "c-lx하우시스-에디톤-솔티애쉬스퀘어-600-600-5",
@@ -2474,9 +2504,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/af7129d5-47c7-49d0-9aed-82ef792d570a.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/102904"
  },
  {
   "id": "c-lx하우시스-에디톤-솔티크림스퀘어-600-600-5",
@@ -2488,9 +2518,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202607/10/d071a09f-4c37-44cc-8096-9e72bc3c8abf.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/102905"
  },
  {
   "id": "c-lx하우시스-에디톤-라임베이지스퀘어-600-600-5",
@@ -2502,9 +2532,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202507/07/3e0dd6d0-b64d-4092-b040-ee01827d4517.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/102920"
  },
  {
   "id": "c-lx하우시스-에디톤-콘크리트라이트-600-600-5",
@@ -2516,9 +2546,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202507/07/adf0adaf-3628-4e89-bd43-884dfd28f855.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/102921"
  },
  {
   "id": "c-lx하우시스-에디톤-코튼베이지스퀘어-600-600-5",
@@ -2530,9 +2560,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/248fd224-c26a-4e7f-a986-2dee3c3d13ca.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103227"
  },
  {
   "id": "c-lx하우시스-에디톤-샌드아이보리스퀘어-600-600-5",
@@ -2544,9 +2574,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202606/12/d39fa5cd-b71c-4137-b622-1f5d68ce773c.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103395"
  },
  {
   "id": "c-lx하우시스-에디톤-그레이모하비스퀘어-600-600-5",
@@ -2558,9 +2588,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/bcdbf30c-0450-4438-8297-3d5297623606.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103207"
  },
  {
   "id": "c-lx하우시스-에디톤-새틴브리즈스퀘어-600-600-5",
@@ -2572,9 +2602,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/06/62c41ad9-9a6a-40d8-ab21-2f0303dfee82.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103205"
  },
  {
   "id": "c-lx하우시스-에디톤-문스톤스퀘어-600-600-5",
@@ -2586,9 +2616,9 @@ window.MaruTileCatalog=[
    600,
    5
   ],
-  "base": "",
-  "image": "",
-  "url": ""
+  "base": "미네랄",
+  "image": "https://m2img.lxzin.com/zinPrd/thumFileSeq/202602/26/386242d0-bb0f-4cba-83a0-2bbc60001910.jpg/dims/resize/240x240",
+  "url": "https://www.lxzin.com/zin/product/103299"
  },
  {
   "id": "c-구정-마뷸러스리브-뮤지엄그레이-393-797-77",
@@ -2603,5 +2633,65 @@ window.MaruTileCatalog=[
   "base": "",
   "image": "",
   "url": "https://www.kujungmaru.com/product?category_id=105"
+ },
+ {
+  "id": "c-이건마루-grin스퀘어-데저트그림-597-597-105-3",
+  "brand": "이건마루",
+  "series": "Grin 스퀘어",
+  "name": "문라이트 스모크",
+  "size": [
+   597,
+   597,
+   10.5
+  ],
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq3.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
+ },
+ {
+  "id": "c-이건마루-grin스퀘어-라니화이트-395-800-105-7",
+  "brand": "이건마루",
+  "series": "Grin 스퀘어",
+  "name": "라니 화이트",
+  "size": [
+   395,
+   800,
+   10.5
+  ],
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq7.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
+ },
+ {
+  "id": "c-이건마루-grin스퀘어-미스티샌드-395-800-105-8",
+  "brand": "이건마루",
+  "series": "Grin 스퀘어",
+  "name": "미스티 샌드",
+  "size": [
+   395,
+   800,
+   10.5
+  ],
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq8.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
+ },
+ {
+  "id": "c-이건마루-grin스퀘어-리플스노우-395-800-105-9",
+  "brand": "이건마루",
+  "series": "Grin 스퀘어",
+  "name": "리플 스노우",
+  "size": [
+   395,
+   800,
+   10.5
+  ],
+  "base": "합판",
+  "image": "https://eagonmaru.kr/images/gsq9.jpg",
+  "url": "https://eagonmaru.kr/content.htm?page_id=grinsquare",
+  "photoNote": "공식 대리점 패턴 자료"
  }
 ];

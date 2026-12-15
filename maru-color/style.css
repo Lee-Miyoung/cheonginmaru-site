@@ -845,3 +845,5 @@ dialog::backdrop{background:#181410a3;backdrop-filter:blur(4px);-webkit-backdrop
  #comparison:has(#caseMode[aria-pressed=true]) .comparePhoto{height:clamp(165px,32dvh,275px)}
  #comparison:has(#caseMode[aria-pressed=true]) .strip{height:clamp(44px,7dvh,60px)}
 }
+
+.credits #manageColors{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:#625e58;text-underline-offset:4px}

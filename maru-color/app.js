@@ -27,7 +27,7 @@ const allProducts=inventory.map(p=>{
   const dimensions=width+'<i>×</i>'+length+'<i>×</i>'+thickness;
   const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name.replace(/1900$/,'');
   const tone=p.tone || groups[p.group]+' 계열';
-  return {...p,cases:window.MaruCases?.forProduct(p.id)||[],width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
+  return {...p,originalGroup:p.group,originalTone:p.tone,cases:window.MaruCases?.forProduct(p.id)||[],width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
 });
 let products=[],activeSeries=[],colors=[],scenes=[],sceneIndex=0;
 const saved=new Map();
@@ -56,6 +56,7 @@ function icon(id){
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
 const colorKeys=['all','white','gray','beige','natural','brown','black'];
 let color=Math.max(0,colorKeys.indexOf(new URLSearchParams(location.search).get('color'))), mode='room', compareMode='room', selected=[], draft=[];
+let requestedColor=color;
 const params=new URLSearchParams(location.search);
 let casesOnly=params.get('cases')==='1' && !!window.MaruCases;
 const featuredCase=new Map();
@@ -156,12 +157,13 @@ $('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
   casesOnly=false;setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
 };
 function setColor(value){
-  color=value;updateAddress();
+  requestedColor=0;color=value;updateAddress();
 }
 function makeFilters(){
   $('filters').innerHTML=colors.map(i=>{
-    const g=groups[i], sample=band==='165'?[0,5024,11091,712,714,715,710][i]:products.find(p=>p.group===i)?.id;
-    return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i?'<img alt="" src="'+find(sample).mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
+    const g=groups[i], preferred=band==='165'&&find([0,5024,11091,712,714,715,710][i]);
+    const sample=preferred?.group===i?preferred:products.find(p=>p.group===i);
+    return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i?'<img alt="" src="'+sample.mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
   }).join('');
   $('filters').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -348,7 +350,7 @@ function drawComparison(){
   const ordered=selected.slice().sort((a,b)=>Number(a.base==='board')-Number(b.base==='board'));
   $('columns').replaceChildren(...ordered.map(p=>{
     const item=document.createElement('section');
-    item.dataset.base=p.base;
+    item.dataset.base=p.base;item.dataset.id=p.id;
     const site=onSite?caseFor(p):null;
     const alt=compareMode==='pattern'?'room':'pattern';
     const title=site?'시공사례 · '+site.title:photoName(p,compareMode);
@@ -428,6 +430,10 @@ $('viewer').addEventListener('close',()=>{
     history.replaceState(null,'',url);
   }
 });
+function showTone(p){
+  const tone=p.group===p.originalGroup?[p.tone]:['청인마루 분류 · '+p.tone,p.originalTone?'색감 설명 · '+p.originalTone:''];
+  $('tone').textContent=[...tone,p.english,p.code,p.tag].filter(Boolean).join(' · ');
+}
 function openPhoto(p,src,list){
   activeCase=null;
   $('viewer').classList.remove('onSite');
@@ -438,7 +444,7 @@ function openPhoto(p,src,list){
   appendCaseButton($('detailCases'),p);
   current=p;photoList=list;
   $('detailName').textContent=p.line===6?p.short:p.name;$('detailCode').textContent=p.label+' · '+category(p);
-  $('tone').textContent=[p.tone,p.english,p.code,p.tag].filter(Boolean).join(' · ');$('detailText').textContent=p.spec;
+  showTone(p);$('detailText').textContent=p.spec;
   $('specNote').hidden=!p.note;$('specNote').textContent=p.note||'';
   $('related').hidden=$('comparison').open;
   $('related').textContent=byWidth()?'비슷한 색 비교':baseNames[opposite(p.base)]+' 색 찾기';
@@ -543,7 +549,7 @@ function updateAddress(){
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
-// 관리자가 저장한 순서만 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
+// 관리자가 저장한 순서와 제품별 색상 분류를 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
 const layoutUrl='https://cheongin-color-order.dappercider3.chatgpt.site/api/order';
 const cacheKey='cm-maru-order-v1';
 function validatedOrders(data){
@@ -554,7 +560,12 @@ function validatedOrders(data){
     if(!row)continue;
     const valid=(a,n)=>Array.isArray(a)&&a.length<=n&&a.every(i=>Number.isSafeInteger(i)&&i>0);
     if(!valid(row.ids,700)||!valid(row.groups,6)||!Number.isSafeInteger(row.rev))throw new Error('Invalid row');
-    out[key]={ids:row.ids,groups:row.groups,rev:row.rev};
+    const assignments={};
+    for(const id of row.ids){
+      const g=row.assignments?.[id];
+      if(Number.isInteger(g)&&g>0&&g<groups.length)assignments[id]=g;
+    }
+    out[key]={ids:row.ids,groups:row.groups,rev:row.rev,assignments};
   }
   return out;
 }
@@ -563,11 +574,16 @@ try{orders=validatedOrders(JSON.parse(localStorage.getItem(cacheKey)));}catch{}
 function sortProducts(){
   const rank=new Map(orders[band]?.ids.map((id,i)=>[id,i]));
   products=allProducts.filter(p=>activeSeries.includes(p.line));
+  for(const p of products){
+    p.group=orders[band]?.assignments[p.id]??p.originalGroup;
+    p.tone=p.group===p.originalGroup?(p.originalTone||groups[p.group]+' 계열'):groups[p.group]+' 계열';
+  }
   products.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
   const defaults=groups.map((_,i)=>i).filter(i=>i&&products.some(p=>p.group===i));
   colors=[0,...new Set([...(orders[band]?.groups||[]).filter(g=>defaults.includes(g)),...defaults])];
 }
 function pickColors(){
+  $('filters').style.setProperty('--colors',colors.length);
   const previous=$('pickColor').value;
   $('pickColor').innerHTML=colors.map(i=>'<option value="'+i+'">'+(i?groups[i]:'전체 색상')+'</option>').join('');
   if(colors.includes(Number(previous)))$('pickColor').value=previous||'0';
@@ -586,18 +602,28 @@ async function loadOrder(){
     orders=next;
     try{localStorage.setItem(cacheKey,JSON.stringify({bands:orders}));}catch{}
     if(changed){
-      sortProducts();makeFilters();pickColors();renderGallery();
+      sortProducts();
+      if(requestedColor&&colors.includes(requestedColor))color=requestedColor;
+      if(!colors.includes(color))color=0;
+      updateAddress();makeFilters();pickColors();renderGallery();
+      if($('viewer').open&&current&&!activeCase)showTone(current);
+      if($('comparison').open)for(const col of $('columns').children){
+        const item=find(Number(col.dataset.id));if(item)col.querySelector('b').textContent=item.tone;
+      }
       if($('picker').open)renderPicker();
     }
+    requestedColor=0;
   }catch{/* 최근에 저장된 순서 또는 기본 목록을 유지합니다. */}
   finally{clearTimeout(timer);refreshing=false;}
 }
 function chooseBand(next,initial=false){
   if(!initial){
     if(next===band)return;
+    requestedColor=0;
     saved.set(band,{selected,color,activeLines,base,query:$('query').value});
   }
   band=next;
+  $('manageColors').search='?width='+band;
   const config=bands[band];
   document.body.dataset.width=band;
   activeSeries=lines.map((_,i)=>i).filter(i=>bandOf(i)===band);
@@ -626,7 +652,6 @@ function chooseBand(next,initial=false){
   $('bases').innerHTML='<button data-base="all">전체</button>'+categories.map(key=>'<button data-base="'+key+'">'+(byWidth()?key:baseNames[key]+' 베이스')+' <span></span></button>').join('');
   pickColors();
   $('photoNote').textContent=band==='200'?'성원 오르보는 공간 사진 대신 제조사 패턴 전체와 나뭇결 확대 사진을 보여 드립니다. ':band==='190'?'공간 사진이 없는 제품에는 제조사의 패턴 사진을 표시합니다. ':'';
-  $('filters').style.setProperty('--colors',colors.length);
   sceneIndex=0;
   scenes=config.scenes.map(id=>({id,src:id===711?find(id).extras[1]:find(id).room}));
   shift(0);
@@ -641,7 +666,7 @@ if(linkedProduct){
   const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
   if(origin)featuredCase.set(linkedProduct.id,origin);
   selected=[linkedProduct];
-  color=0;
+  color=requestedColor=0;
 }
 chooseBand(band,true);
 if(linkedProduct){

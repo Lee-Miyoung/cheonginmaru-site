@@ -5917,7 +5917,9 @@
   </div>
 </div>
 
-<script src="/maru-color/cases.js?v=b9c53ba10e9c"></script>
+<script src="/maru-color/products.js?v=flo-1900-20261215"></script>
+<script src="/maru-color/cases.js?v=case-auto-20261215"></script>
+<script src="/maru-color/portfolio-sync.js?v=20261215"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6202,6 +6204,14 @@
   }
   function colorLinks(site, detailed){
     if(!site) return [];
+    if(site.tileId){
+      const link=document.createElement('a');
+      link.className='portfolio-color-link';
+      link.href='/maru-color/tile.html?product='+encodeURIComponent(site.tileId);
+      link.textContent='타일형 마루';
+      const action=document.createElement('span');action.textContent='색상 비교 →';link.append(action);
+      return [link];
+    }
     const links = site.ids.map(id=>{
       const pattern = window.MaruCases.patterns[id];
       const link = document.createElement('a');
@@ -6512,6 +6522,7 @@
       header:true,
       skipEmptyLines:true,
       complete: function(results){
+        window.MaruPortfolio?.rebuild(results.data.map(window.MaruPortfolio.fromSheet));
         const rows = results.data
           .map(r => ({
             category: (r['카테고리']||'').trim(),

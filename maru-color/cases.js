@@ -116,5 +116,5 @@ window.MaruCases = (() => {
       return byCard.get(image.split('/').pop() + '/' + post);
     } catch { return; }
   }
-  return {forCard, patterns, forProduct:id=>byId.get(id) || []};
+  return {forCard, patterns, forProduct:id=>{if(!byId.has(id))byId.set(id,[]);return byId.get(id);},setProduct:(id,items)=>{if(!byId.has(id))byId.set(id,[]);byId.get(id).splice(0,Infinity,...items);}};
 })();

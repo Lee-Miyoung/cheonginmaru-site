@@ -733,7 +733,7 @@ $('widths').onclick=e=>{
   const button=e.target.closest('[data-width]');if(button && button.parentNode===$('widths'))chooseBand(button.dataset.width);
 };
 const sharedSet=sharedSelection();
-const linkedProduct=!sharedSet&&allProducts.find(p=>p.id===Number(params.get('product')) && p.cases.length);
+const linkedProduct=!sharedSet&&allProducts.find(p=>p.id===Number(params.get('product')));
 if(linkedProduct){
   band=bandOf(linkedProduct.line);
   const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
@@ -765,6 +765,7 @@ if(sharedSet){
   notice('이 조합을 열 수 없습니다. 비교할 제품을 다시 선택해 주세요.');
 }
 
+window.MaruPortfolio?.load().then(changed=>{if(changed){renderGallery();if($('comparison').open)drawComparison();}});
 loadOrder();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder()});
 window.addEventListener('pageshow',e=>{if(e.persisted)loadOrder()});

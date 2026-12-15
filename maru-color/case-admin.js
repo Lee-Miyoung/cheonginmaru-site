@@ -1,0 +1,6 @@
+'use strict';const $$=id=>document.getElementById(id),source=window.MaruPortfolio;
+function row(values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr;}
+const compact=v=>String(v).replace(/\s/g,'').toLowerCase();
+function wood(){const q=compact($$('adminQuery').value);$$('adminList').replaceChildren(...source.wood.filter(p=>compact([p.brand,p.series,p.name,p.id].join('')).includes(q)).map(p=>row([p.id,p.brand+' '+p.series+' · '+p.name,p.size.join(' × ')])));}
+function cases(){const q=compact($$('caseQuery').value),list=source.statuses();$$('caseList').replaceChildren(...list.filter(s=>compact(s.title).includes(q)&&(!$$('unlinked').checked||s.status==='미연결')).map(s=>row([s.title,s.status])));}
+$$('adminQuery').oninput=wood;$$('caseQuery').oninput=cases;$$('unlinked').onchange=cases;wood();cases();source.load().then(ok=>{$$('adminStatus').textContent=(ok?'최신 시트 기준':'기존 홈페이지 공개 기록 기준')+' · 연결 '+source.statuses().filter(s=>s.status==='연결').length+'건';cases()});

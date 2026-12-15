@@ -5961,7 +5961,9 @@
 <script src="/maru-color/cases.js?v=case-auto-20261215"></script>
 <script src="/maru-color/case-overrides.js?v=20261215c"></script>
 <script src="/maru-color/tile-catalog.js?v=blog-cases-20261215-2130"></script>
-<script src="/maru-color/portfolio-sync.js?v=blog-cases-20261215-2130"></script>
+<script src="/maru-color/blog-archive.js"></script>
+<script src="/maru-color/blog-feed.js"></script>
+<script src="/maru-color/portfolio-sync.js?v=archive-20261215"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
   const HERO_SLIDE_MAX = 30;
@@ -6190,7 +6192,28 @@
       link:/^https?:\/\//i.test(href)?href.replace(/"/g,'&quot;'):''
     };
   });
-  let portfolioItems = publishedPortfolio.length ? publishedPortfolio : FALLBACK_PORTFOLIO_ITEMS;
+  function withBlogCases(existing){
+    const postOf=href=>{try{
+      const u=new URL(href,location.href);
+      if(!['blog.naver.com','m.blog.naver.com'].includes(u.hostname))return '';
+      return u.pathname.match(/^\/chonginmaru\/(\d+)\/?$/i)?.[1]||
+        (u.searchParams.get('blogId')==='chonginmaru'&&u.searchParams.get('logNo'))||'';
+    }catch{return ''}};
+    const seen=new Set(existing.map(row=>postOf(row.link)));
+    const escape=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const extras=[];
+    const blocked=window.MaruCaseOverrides||{};
+    for(const [post,row] of Object.entries(window.MaruPortfolio?.blogRecords||{}).reverse()){
+      if(!/^\d+$/.test(post)||seen.has(post)||blocked[post]?.exclude||Object.entries(blocked).some(([k,v])=>k.startsWith(post+'/')&&v.exclude))continue;
+      if(!row.category&&!row.product)continue;
+      const photo=/^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(row.photo||'')?row.photo:'';
+      extras.push({category:escape(row.category||'마루 시공'),title:escape(row.siteTitle||row.title),
+        desc:escape((row.material||row.title)+(row.size?' (규격: '+row.size+')':'')),
+        blogPhoto:escape(photo),link:'https://blog.naver.com/chonginmaru/'+post});
+    }
+    return [...existing,...extras].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||Number(postOf(b.link))-Number(postOf(a.link)));
+  }
+  let portfolioItems = withBlogCases(publishedPortfolio.length ? publishedPortfolio : FALLBACK_PORTFOLIO_ITEMS);
   const portfolioFilters = document.getElementById('portfolioFilters');
   const portfolioPagination = document.getElementById('portfolioPagination');
   let activeCategories = new Set(); 
@@ -6502,6 +6525,7 @@
     portfolioGrid.innerHTML = items.map(i=>{
       const tag = i.link ? 'a' : 'div';
       const attrs = i.link ? ` href="${i.link}" target="_blank" rel="noopener"` : '';
+      const imageSrc=i.blogPhoto||(i.image?'images/portfolio/'+i.image:'');
       const color = i.color || '#C99456';
       const specMatches = extractSpecGroups(i.desc);
       let descMain = i.desc;
@@ -6519,8 +6543,8 @@
         .join('');
       return `
       <${tag} class="portfolio-card"${attrs}>
-        <div class="portfolio-thumb" ${i.image ? '' : `style="background-color:${color}"`}>
-          ${i.image ? `<img src="images/portfolio/${i.image}" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
+        <div class="portfolio-thumb" ${imageSrc ? '' : `style="background-color:${color}"`}>
+          ${imageSrc ? `<img src="${imageSrc}" referrerpolicy="no-referrer" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
           <span class="pill">${i.category}</span>
           ${i.link ? `<span class="portfolio-view">전체 사진 보기 →</span>` : ''}
         </div>
@@ -6541,6 +6565,10 @@
     let pageBtns = '';
     pageBtns += `<button class="page-btn page-nav" ${currentPage===1?'disabled':''} onclick="goToPortfolioPage(${currentPage-1})" aria-label="이전 페이지">‹</button>`;
     for(let p=1; p<=totalPages; p++){
+      if(totalPages>10 && p>1 && p<totalPages && Math.abs(p-currentPage)>2){
+        if(p===2||p===totalPages-1)pageBtns+='<span aria-hidden="true">…</span>';
+        continue;
+      }
       pageBtns += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goToPortfolioPage(${p})">${p}</button>`;
     }
     pageBtns += `<button class="page-btn page-nav" ${currentPage===totalPages?'disabled':''} onclick="goToPortfolioPage(${currentPage+1})" aria-label="다음 페이지">›</button>`;
@@ -6590,7 +6618,7 @@
             ]
           : allNewestFirst;
 
-        if(sourceRows.length) portfolioItems = sourceRows;
+        if(sourceRows.length) portfolioItems = withBlogCases(sourceRows);
         renderFilters();
         renderPortfolio();
       },

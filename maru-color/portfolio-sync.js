@@ -91,6 +91,32 @@ const links=new Map(), tiles=new Map(), statuses=[];
 let ready=false;
 const key=r=>r.caseId?'id:'+r.caseId:r.post?'post:'+r.post:'';
 const cardKeys=r=>[r.image+'/'+r.post,'post:'+r.post];
+const blogRecords={...window.MaruBlogArchive};
+for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
+ const archived=blogRecords[post];
+ if(!archived||row.title!==archived.title)blogRecords[post]=row;
+ else blogRecords[post]={...row,...archived,product:archived.product,photo:archived.photo||row.photo};
+}
+const blogsByProduct=new Map();
+for(const entry of Object.entries(blogRecords).sort(([a],[b])=>Number(b)-Number(a))){
+ const product=entry[1].product;
+ if(!product)continue;
+ const id=String(product);
+ if(!blogsByProduct.has(id))blogsByProduct.set(id,[]);
+ blogsByProduct.get(id).push(entry);
+}
+function blogCases(productId, cases){
+ const used=new Set(cases.flatMap(site=>[site.post,site.extraPost]).filter(Boolean).map(String));
+ const additions=[];
+ for(const [post,row] of blogsByProduct.get(String(productId))||[]){
+  if(!/^\d+$/.test(post)||String(row.product)!==String(productId)||used.has(post))continue;
+  if(Object.keys(overrides).some(k=>k===post||k.startsWith(post+'/')))continue;
+  if(statuses.some(s=>s.post===post&&(s.status==='연결'||s.status==='제외')))continue;
+  const src=/^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(row.photo||'')?row.photo:'';
+  additions.push({post,title:row.siteTitle||row.title,src,image:src,size:row.size||row.sourceSpec||''});
+ }
+ return additions;
+}
 function rebuild(input){
  links.clear();tiles.clear();statuses.length=0;
  const live=input.map(validRow).filter(r=>r.title&&r.image&&r.post);if(!live.length)return;
@@ -136,10 +162,17 @@ function rebuild(input){
   if(connected){links.set(r.image+'/'+r.post,site);if(counts.get(r.post)===1)links.set('post:'+r.post,site);}
   statuses.push({title:r.title,status:connected?'연결':/^벽장재(?:_|$)/.test(r.category)?'벽장재 시공':r.category==='원목마루'?'미연결 · 원목마루':'미연결',post:r.post,image:r.image,category:r.category,ids,tileId:site.tileId});
  }
- for(const [id,list] of buckets)legacy.setProduct(id,list);
+ for(const [id,list] of buckets)legacy.setProduct(id,[...list,...blogCases(id,list).filter(site=>site.src)]);
  ready=true;
 }
-const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);return legacyCards(image,href)};
+const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);const prior=legacyCards(image,href);
+ if(prior)return prior;
+ const row=blogRecords[p];
+ if(!row?.product||Object.keys(overrides).some(k=>k===p||k.startsWith(p+'/'))||statuses.some(s=>s.post===p&&(s.status==='연결'||s.status==='제외')))return;
+ const id=String(row.product), tile=(window.MaruTileCatalog||[]).find(x=>x.id===id);
+ if(tile||id.startsWith('t-'))return {ids:[],post:p,tileId:id,tileShape:tile?.base==='강화'?'dry':'tile',size:row.size};
+ if(legacy.patterns[id])return {ids:[Number(id)],post:p,size:row.size};
+};
 let request;
 function load(){if(!request)request=new Promise(resolve=>{
  if(!window.Papa){resolve(false);return}
@@ -147,43 +180,39 @@ function load(){if(!request)request=new Promise(resolve=>{
  });return request}
 rebuild(fallback);
 legacy.forCard=lookup;
-const feedByProduct=new Map();
-for(const [post,row] of Object.entries(window.MaruBlogFeed||{}).reverse()){
- if(!/^\d+$/.test(post)||!row.product)continue;
- const id=String(row.product);
- if(!feedByProduct.has(id))feedByProduct.set(id,[]);
- feedByProduct.get(id).push({post,title:row.title});
-}
 function appendBlogLinks(parent,cases,productId){
  const posts=new Map();
- for(const site of cases||[]){
+ for(const site of [...(cases||[]),...blogCases(productId,cases||[])]){
   for(const post of [site.post,site.extraPost]){
-   if(/^\d+$/.test(String(post||''))&&!posts.has(String(post)))posts.set(String(post),site.title);
+   if(/^\d+$/.test(String(post||''))&&!posts.has(post))posts.set(post,site);
   }
- }
- for(const site of feedByProduct.get(String(productId))||[]){
-  if(posts.has(site.post)||overrides[site.post]||Object.keys(overrides).some(k=>k.startsWith(site.post+'/')))continue;
-  if(statuses.some(s=>s.post===site.post&&(s.status==='연결'||s.status==='제외')))continue;
-  posts.set(site.post,site.title);
  }
  if(!posts.size)return;
  const multiple=posts.size>1;
  const group=document.createElement(multiple?'details':'div');
  if(multiple){
   const summary=document.createElement('summary');
-  summary.textContent='현장 블로그 '+posts.size+'건';
+  summary.textContent='현장 사진과 블로그 '+posts.size+'건';
   group.append(summary);
  }
- for(const [post,title] of posts){
+ for(const [post,site] of posts){
+  const title=site.title;
   const a=document.createElement('a');
   a.href='https://blog.naver.com/chonginmaru/'+post;
   a.target='_blank';a.rel='noopener noreferrer';
-  a.textContent=multiple?(title||'현장 시공글'):'현장 블로그 보기';
+  if(site.src){
+   const img=document.createElement('img');
+   img.src=site.src;img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+   img.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px';
+   img.onerror=()=>img.remove();
+   a.append(img);
+  }
+  a.append(document.createTextNode(title||'현장 블로그 보기'));
   a.setAttribute('aria-label',(title||'청인마루')+' 블로그 시공글 보기');
   a.style.display='block';
   group.append(a);
  }
  parent.append(group);
 }
-return {appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+return {blogRecords,blogCases,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

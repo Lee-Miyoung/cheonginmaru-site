@@ -425,7 +425,7 @@ function drawComparison(){
     item.dataset.base=p.base;item.dataset.id=p.id;
     const site=onSite?caseFor(p):null;
     const alt=compareMode==='pattern'?'room':'pattern';
-    const title=site?'시공사례 · '+site.title:photoName(p,compareMode);
+    const title=site?'시공사례 · '+site.title.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'):photoName(p,compareMode);
     item.innerHTML='<div class="colName">'+badge(p.line,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
       '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+title+' 크게 보기"><img alt="'+p.name+' '+title+'" src="'+(site?site.src:p.mini(compareMode))+'"><span class="magnify">'+icon('expand')+'</span></button>'+
       '<button class="strip" aria-label="'+p.name+' '+photoName(p,alt)+' 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag,p.kind?photoName(p,'room'):''].filter(Boolean).join(' · ')+'</small>';

@@ -1,4 +1,5 @@
 """청인마루 공개 RSS의 시공 기록을 제품별 블로그 링크로 갱신한다."""
+from html.parser import HTMLParser
 import html
 import json
 import re
@@ -45,11 +46,27 @@ def match(title, desc, products):
             found.append(p)
     clean = re.sub(r"\([WLT]\)|(?<=\d),(?=\d{3})", "", desc, flags=re.I)
     dims = {tuple(map(float,m)) for m in re.findall(r"(\d{2,4})\s*[x×*]\s*(\d{2,4})\s*[x×*]\s*(\d+(?:\.\d+)?)",clean,re.I)}
+    clean = re.sub(r"(?<=\d)\s*[WL](?=\s*[x×*])|(?<=[x×*])\s*[WL](?=\d)", "", clean, flags=re.I)
+    dims.update(tuple(map(float,m)) for m in re.findall(r"(\d{2,4})\s*[x×*]\s*(\d{2,4})\s*[x×*]\s*(\d+(?:\.\d+)?)",clean,re.I))
     if dims:
         found=[p for p in found if tuple(p["size"]) in dims]
     if place and len(found)==1 and len(dims)<=1:
         return {"product":str(found[0]["id"])}
     return {"reason":"현장·제품·규격 확인 필요"}
+
+class FeedPhoto(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.src = ""
+
+    def handle_starttag(self, tag, attrs):
+        if self.src or tag != "img":
+            return
+        src = dict(attrs).get("src") or ""
+        url = urlsplit(src)
+        if url.scheme == "https" and url.netloc in {"blogthumb.pstatic.net", "postfiles.pstatic.net", "blogfiles.naver.net"}:
+            self.src = src
+
 
 def main():
     data = Path(sys.argv[1]).read_bytes() if len(sys.argv)>1 else urllib.request.urlopen(RSS,timeout=40).read()
@@ -69,8 +86,30 @@ def main():
         title=html.unescape(item.findtext("title","")).strip()
         desc=html.unescape(re.sub("<[^>]+>"," ",item.findtext("description","")))
         result=match(title,desc,products)
-        if result:
-            records[key]={"title":title,**result}
+        # 검토한 광주 800각 시공글. 제목 변경 또는 다른 규격 발견 시 기존 검토 절차를 따른다.
+        if key == "224494524212" and title == "경기도 광주 상가주택 단독주택 공간기록 한솔 SB스톤 스퀘어 800각 마테라베이지 대형 타일 마루 시공":
+            reviewed_id = "c-한솔-sb스퀘어-마테라베이지-800-800-75"
+            candidates = [p for p in products if p["id"] == reviewed_id]
+            if len(candidates) == 1:
+                square = dict(candidates[0], series="스퀘어")
+                checked = match(title, desc, [square])
+                if checked and checked.get("product") == reviewed_id:
+                    result = checked
+        place = re.search(r"(?:^|\s)현장\s*[｜|:]\s*(.+?)(?=\s+(?:건축|인테리어|마루|제품|규격|시공)\s*[｜|:])", desc)
+        site = place is not None and "시공사례" in item.findtext("category", "")
+        if result or site:
+            entry = {"title": title, **(result or {"reason": "제품 확인 필요"})}
+            if site or entry.get("product"):
+                photo = FeedPhoto()
+                photo.feed(item.findtext("description", ""))
+                if photo.src:
+                    entry["photo"] = photo.src
+                if place:
+                    entry["siteTitle"] = place[1].strip()
+                entry["category"] = "벽장재" if re.search(r"벽장재|아트월|시그니월|디자인월", title) else "마루 시공"
+                if size := re.search(r"규격\s*[｜|:]\s*(.{3,85}?)(?=\s+시공\s*[｜|:])", desc):
+                    entry["sourceSpec"] = size[1].strip()
+            records[key] = entry
         else:
             records.pop(key,None)
     if not validated:

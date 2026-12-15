@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: 저장소 체크아웃
@@ -25,6 +26,9 @@ jobs:
       - name: 의존성 설치
         run: npm install
 
+      - name: 연결 규칙 회귀 검사
+        run: node --test tests/case-sync.test.js
+
       - name: 구글 시트 → index.html 정적 반영
         run: npm run build:seo
 
@@ -32,4 +36,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: 시공사례 자동 반영 (SEO 빌드)"
-          file_pattern: index.html
+          file_pattern: index.html maru-color/index.html maru-color/case-registry.js scripts/case-review.json

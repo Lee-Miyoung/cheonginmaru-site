@@ -2599,10 +2599,11 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   #tradeComparisonPreview .trade-option-grid{ min-width:510px; }
 }
 .trade-sheet.image-export .trade-comparison-tools,
-.trade-sheet.image-export.has-trade-comparison #tradeItemEditor,
-.trade-sheet.image-export.has-trade-comparison #tradeItemSummary,
+.trade-sheet.image-export.has-trade-comparison:not(.trade-image-detail) #tradeItemEditor,
+.trade-sheet.image-export.has-trade-comparison:not(.trade-image-detail) #tradeItemSummary,
 .trade-sheet.has-trade-comparison [data-k="tr-contract-clause"]{ display:none!important; }
 .trade-sheet.image-export #tradeComparisonPreview{ overflow:visible; }
+.trade-image-detail-title{ margin:12px 0 5px; color:#17345f; font-size:13px; font-weight:800; }
 .trade-sheet.image-export #tradeComparisonPreview .trade-option-grid{ min-width:0; }
 @media print{
   .trade-comparison-tools,#tradeComparisonPreview{ overflow:visible; }
@@ -5349,6 +5350,18 @@ async function saveAsImage(){
           var target = cloneSheets[i];
           if(!target) return;
           target.classList.add('image-export');
+          if(target.classList.contains('has-trade-comparison')){
+            target.classList.add('trade-image-detail');
+            var details=target.querySelector('#tradeItemEditor');
+            var label=target.querySelector('.trade-option-toggle[aria-pressed="true"]');
+            if(details && label){
+              var heading=clonedDoc.createElement('h3');
+              heading.className='trade-image-detail-title';
+              heading.textContent=label.textContent+' 품목 상세';
+              details.before(heading);
+              details.querySelectorAll('.trade-row-blank').forEach(function(row){ row.remove(); });
+            }
+          }
           if(shouldIncludeSeal()) target.classList.add('with-seal');
 
           /* 화면 편집용 요소는 이미지에 포함하지 않음 */

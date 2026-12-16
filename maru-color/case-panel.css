@@ -35,3 +35,15 @@
 #quoteItems article>*{display:block;margin:3px 0}#quoteItems img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 #quoteItems span,#quoteStatus{font-size:13px}#quoteMessage{width:100%;box-sizing:border-box;font-size:14px}#quoteActions{margin-top:12px}
 .trayAction{flex-wrap:wrap}#quoteDialog::backdrop{background:#0006}
+
+#quoteDialog{max-width:calc(100vw - 16px);box-sizing:border-box}
+#quoteItems{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#quoteItems article{min-width:0;overflow-wrap:anywhere}
+#quoteFields p,#quoteSteps li,#quoteStatus{line-height:1.6;font-size:16px}
+.estimateFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.estimateFields label{display:grid;gap:5px;font-size:15px;font-weight:600}
+.estimateFields input,.estimateFields select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #bab8ae;border-radius:8px;padding:8px;font:400 16px system-ui;background:white;color:#252521}
+#estimateMore{margin:14px 0}#estimateMore summary{cursor:pointer;padding:10px 0}#quoteActions{display:flex;gap:8px;flex-wrap:wrap}#quoteActions button,#quoteActions a{min-height:46px;font-size:16px}
+.estimateCopy{border:0;border-radius:20px;background:#334837;color:white;padding:9px 18px;cursor:pointer}
+#quoteDialog [hidden]{display:none!important}
+@media(max-width:600px){#quoteItems{grid-template-columns:1fr}#quoteItems article{display:grid;grid-template-columns:80px 1fr;column-gap:10px}#quoteItems img{grid-column:1;grid-row:1/4}#quoteItems article>:not(img){grid-column:2}.estimateFields{grid-template-columns:1fr}}

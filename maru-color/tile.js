@@ -116,7 +116,7 @@ function show(items,kind='product'){
  function draw(){
  $('tileDialogTitle').textContent=items.length>1?(isDry?'강화마루 색상 비교':'타일형 마루 색상 비교'):items[0].name+' · '+items[0].series;
  const tabs=el('div','','tile-dialog-modes');tabs.append(button('제품 사진',()=>{active='product';draw()},active==='product'));if(items.some(p=>p.cases.length))tabs.append(button('시공사례',()=>{active='case';draw()},active==='case'));
- if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(items.map(p=>p.id),true));consult.className='kakaoQuote';tabs.append(consult);}
+ if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
  for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,el('p',spec(p)),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,0,true));a.append(stage);
  if(active==='product'){if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(p.url)a.append(link('제품 자료',p.url));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}

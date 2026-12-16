@@ -80,7 +80,9 @@ function show(d) {
   d.scrollTop=0;
 }
 for(const d of document.querySelectorAll('dialog')){
-  d.querySelector('[data-close]').onclick=()=>d.close();
+  const closeButton=d.querySelector('[data-close]');
+  if(!closeButton)continue;
+  closeButton.onclick=()=>d.close();
   d.addEventListener('close',()=>{
     const i=layers.indexOf(d);if(i>=0) layers.splice(i,1);
     if(!layers.length) document.documentElement.classList.remove('locked');

@@ -29,10 +29,10 @@
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
   <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=quote-20261216"></script>
-  <script defer src="hardwood.js?v=nass3"></script><script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=nass3"></script><script defer src="app.js?v=grado1"></script>
+  <script defer src="hardwood.js?v=bands2"></script><script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=nass3"></script><script defer src="app.js?v=grado1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=nass3"></script>
+  <script defer src="tile.js?v=bands2"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -45,7 +45,7 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
 .hw-spec .hw-veneer{color:#245a46;background:#edf5ef;border-radius:4px;padding:0 .3em;font:inherit;font-weight:650}
 #quoteItems .hw-spec{display:flex!important}#quoteItems .hw-spec span{font:inherit}
 @media(max-width:600px){#quoteItems:has(.hw-spec){grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important}}
-</style></head>
+</style><style>#veneerFilter[hidden]{display:none}.hw-size-details{margin:.6rem 0}.hw-size-details summary{cursor:pointer;font-size:.9rem;color:#435248}</style></head>
 <body>
 <header>
   <div class="wrap nav">
@@ -113,7 +113,7 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
  <div id="tileBands" role="group" aria-label="마루 규격 분류"></div>
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><select class="caseOrder" id="tileOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
- <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
+ <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label id="veneerFilter" hidden>단판 두께<select id="tileVeneer"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
  <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="kakaoQuote" type="button" data-quote-consult>카카오채널 견적</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
  <div id="tileList" class="tile-list"></div>
  <p class="note">실제 색상은 실물 샘플로 확인해 주세요.</p>

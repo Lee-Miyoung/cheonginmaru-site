@@ -13,6 +13,12 @@ for(const id of ['woodForm','tileForm','dryForm','hardForm'])$(id).removeAttribu
 $(isHard?'hardForm':isDry?'dryForm':isTile?'tileForm':'woodForm').setAttribute('aria-current','page');
 $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
+$('veneerFilter').hidden=!isHard;
+if(isHard){
+ const details=document.createElement('details'),summary=document.createElement('summary');
+ summary.textContent='세부 규격 보기';details.className='hw-size-details';
+ $('tileSizes').before(details);details.append(summary,$('tileSizes'));
+}
 
 $('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
 $('tileHeroDesc').textContent=isHard?'폭×길이×두께 · 단판 (mm)':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
@@ -30,8 +36,9 @@ const dimensions=p=>p.size.slice(0,2).join(' × ');
 const spec=p=>p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':'')+(p.availability?' · '+p.availability:'');
 const baseLabel=p=>({원목:'원목마루',합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
 const baseTag=p=>el('span',baseLabel(p),'tile-base-label '+(p.base==='합판'?'tile-base-ply':p.base==='보드'?'tile-base-board':'tile-base-other'));
-const widthBand=w=>w>=150&&w<=165?150:w;
-const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b)=>a-b).map(w=>['hw'+w,w===150?'폭 150~165 mm':'폭 '+w+' mm',p=>widthBand(p.size[0])===w]):isDry?[
+const widthBand=w=>w<150?100:w<=165?150:w>=220?220:w>=180&&w<=190?190:w;
+const widthLabel=w=>({100:'150 mm 미만',150:'150~165 mm',190:'180~190 mm',220:'220 mm 이상'}[w]||w+' mm');
+const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b)=>a-b).map(w=>['hw'+w,'폭 '+widthLabel(w),p=>widthBand(p.size[0])===w]):isDry?[
  ['dry89','89 × 801 mm',p=>p.size[0]===89],['dry100','100 × 800 mm',p=>p.size[0]===100],['dry163','163 × 1207 mm',p=>p.size[0]===163],['dry190','190 × 1200 mm',p=>p.size[0]===190],['dry325','325 × 800 mm',p=>p.size[0]===325],['dry390','390 × 1200 mm',p=>p.size[0]===390],['other','기타 규격',()=>true]
 ]:[
  ['sq600','600각',p=>p.size[0]===p.size[1]&&p.size[0]>=590&&p.size[0]<=610],
@@ -49,6 +56,7 @@ const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],
 function tone(p){if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차콜|다크|black|charcoal|dark/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑|스노우|흰여울|카라라/.test(n)?'white':/그레이|그레이지|gray|grey|실버|스틸|steel|애쉬|스모크|쉐도우|그리지오/.test(n)?'gray':/베이지|크림|beige|cream|샌드|크레마|브륄레|듄/.test(n)?'beige':'other';}
 const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'기타·색상 미확인';
 const toneOrder=p=>colors.findIndex(c=>c[0]===tone(p));
+if(isHard&&/^hw\d+$/.test(params.get('band')||''))params.set('band','hw'+widthBand(Number(params.get('band').slice(2))));
 let current=[], historical=[], selected=new Set(quote.ids), mode='product', band=groups.some(g=>g[0]===params.get('band'))?params.get('band'):(isHard?'hw150':isDry?'dry190':'sq600'), exact='', color='all', target=params.get('product');
 const photoCache=window.MaruPhotoCache||{}, unavailable=new Set(), cards=new Map();let bandsRendered='';
 const imagePath=(src,kind)=>photoCache[src]?.[kind]||src;
@@ -76,7 +84,7 @@ function sync(){
  if(target){const p=[...current,...historical].find(p=>p.id===target||p.oldIds.includes(target));if(p){target=null;mode=p.historical?'case':'product';band=group(p);exact=dimensions(p);$('tileBrand').value='';$('tileSeries').value='';$('tileQuery').value='';color='all';render();show([p],p.cases.length?'case':'product');return;}}
  render();
 }
-function setBand(b){band=b;exact='';color='all';$('tileBase').value='';$('tileBrand').value='';$('tileSeries').value='';render();}
+function setBand(b){$('tileVeneer').value='';band=b;exact='';color='all';$('tileBase').value='';$('tileBrand').value='';$('tileSeries').value='';render();}
 function render(){
  const all=pool();if(!all.some(p=>group(p)===band))band=groups.find(g=>all.some(p=>group(p)===g[0]))?.[0]||'sq600';
  const visibleGroups=groups.filter(g=>all.some(p=>group(p)===g[0]));
@@ -91,7 +99,11 @@ function render(){
  const base=$('tileBase').value,brand=$('tileBrand').value,brands=sized.filter(p=>(!brand||p.brand===brand)&&(!base||p.base===base));
  opts('tileSeries',[...new Set(brands.map(p=>p.series))],'전체 제품군');
  const series=$('tileSeries').value,q=norm($('tileQuery').value);
- const matching=brands.filter(p=>(!series||p.series===series)&&norm([p.brand,p.series,p.name,spec(p)].join('')).includes(q));
+ const candidates=brands.filter(p=>(!series||p.series===series)&&norm([p.brand,p.series,p.name,spec(p)].join('')).includes(q));
+ const veneerLabel=p=>p.veneer?p.veneer+' mm':p.veneerRange?'모델별 확인 ('+p.veneerRange+' mm)':'';
+ if(isHard)opts('tileVeneer',[...new Set(candidates.map(veneerLabel).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})),'전체 단판');
+ const veneer=$('tileVeneer').value;
+ const matching=isHard&&veneer?candidates.filter(p=>veneerLabel(p)===veneer):candidates;
  $('tileColors').replaceChildren(...colors.map(([id,label,swatch])=>{const b=button(label,()=>{color=id;render()},color===id);if(swatch){const dot=el('i','','tile-color-dot');dot.style.background=swatch;dot.setAttribute('aria-hidden','true');b.prepend(dot);}const count=matching.filter(p=>id==='all'||tone(p)===id).length;b.append(el('small',String(count),'tile-color-count'));return b;}));
  $('tileModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  const list=matching.filter(p=>color==='all'||tone(p)===color).sort((a,b)=>toneOrder(a)-toneOrder(b));
@@ -139,7 +151,7 @@ function show(items,kind='product'){
 }
 $('tileOrder').onchange=render;
 $('tileModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;exact='';$('tileBrand').value='';$('tileSeries').value='';render()});
-['tileBase','tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).addEventListener(id==='tileQuery'?'input':'change',render));
+['tileBase','tileBrand','tileSeries','tileQuery','tileVeneer'].forEach(id=>$(id).addEventListener(id==='tileQuery'?'input':'change',render));
 $('clearTile').onclick=()=>{exact='';color='all';['tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render()};
 function compareSelection(){
  const items=quote.ids.map(id=>[...current,...historical].find(p=>p.id===id)).filter(Boolean);

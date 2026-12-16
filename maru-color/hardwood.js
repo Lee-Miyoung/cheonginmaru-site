@@ -1104,7 +1104,8 @@ window.MaruHardwood=[
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1698390313610-01.%20%C3%AD%C2%99%C2%94%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=148",
-  "cases": []
+  "cases": [],
+  "veneer": 1.2
  },
  {
   "id": "hw-kujung-150",
@@ -1119,7 +1120,8 @@ window.MaruHardwood=[
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1698392481633-03.%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=150",
-  "cases": []
+  "cases": [],
+  "veneer": 1.2
  },
  {
   "id": "hw-kujung-151",
@@ -1134,7 +1136,8 @@ window.MaruHardwood=[
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1698393355581-04.%20%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9A%C2%B4%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=151",
-  "cases": []
+  "cases": [],
+  "veneer": 1.2
  },
  {
   "id": "hw-kujung-154",
@@ -1149,7 +1152,8 @@ window.MaruHardwood=[
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1698394891162-06.%20%C3%AC%C2%95%C2%A0%C3%AC%C2%89%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=154",
-  "cases": []
+  "cases": [],
+  "veneer": 1.2
  },
  {
   "id": "hw-kujung-156",
@@ -1164,7 +1168,8 @@ window.MaruHardwood=[
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1698396226780-08.%20%C3%AD%C2%8B%C2%B0%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
   "url": "https://www.kujungmaru.com/product/detail?id=156",
-  "cases": []
+  "cases": [],
+  "veneer": 1.2
  },
  {
   "id": "hw-kujung-263",
@@ -1174,12 +1179,13 @@ window.MaruHardwood=[
   "size": [
    240.0,
    2200.0,
-   14.4
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796970888806/product_263_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=263",
-  "cases": []
+  "cases": [],
+  "veneer": 4
  },
  {
   "id": "hw-kujung-264",
@@ -1189,12 +1195,13 @@ window.MaruHardwood=[
   "size": [
    240.0,
    2200.0,
-   14.4
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796970851816/product_264_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=264",
-  "cases": []
+  "cases": [],
+  "veneer": 4
  },
  {
   "id": "hw-kujung-265",
@@ -1204,12 +1211,13 @@ window.MaruHardwood=[
   "size": [
    190.0,
    1900.0,
-   14.3
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796971045598/product_265_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=265",
-  "cases": []
+  "cases": [],
+  "veneer": 3
  },
  {
   "id": "hw-kujung-266",
@@ -1219,12 +1227,13 @@ window.MaruHardwood=[
   "size": [
    190.0,
    1900.0,
-   14.3
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796971034878/product_266_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=266",
-  "cases": []
+  "cases": [],
+  "veneer": 3
  },
  {
   "id": "hw-kujung-267",
@@ -1234,12 +1243,13 @@ window.MaruHardwood=[
   "size": [
    240.0,
    2200.0,
-   14.4
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796971021604/product_267_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=267",
-  "cases": []
+  "cases": [],
+  "veneer": 4
  },
  {
   "id": "hw-kujung-268",
@@ -1249,12 +1259,13 @@ window.MaruHardwood=[
   "size": [
    190.0,
    1900.0,
-   14.3
+   14
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796971008671/product_268_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=268",
-  "cases": []
+  "cases": [],
+  "veneer": 3
  },
  {
   "id": "hw-kujung-271",
@@ -1264,12 +1275,13 @@ window.MaruHardwood=[
   "size": [
    90.0,
    600.0,
-   10.3
+   10
   ],
   "base": "원목",
   "image": "https://r2-kujung.kujungmaru.com/product/1796970995131/product_271_thumbnail_url.webp",
   "url": "https://www.kujungmaru.com/product/detail?id=271",
-  "cases": []
+  "cases": [],
+  "veneer": 3
  },
  {
   "id": "hw-kujung-285",

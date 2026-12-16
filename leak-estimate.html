@@ -2566,6 +2566,32 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   .leak-photo-frame{ height:80mm; }
   .leak-photo-grid.single .leak-photo-frame{ height:160mm; }
 }
+
+.trade-comparison-tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:14px 0 8px; color:var(--brand); font-size:13px; }
+.trade-comparison-tools label{ font-weight:700; }
+.trade-comparison-tools select{ padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; background:white; font:inherit; }
+#tradeComparisonPreview{ margin:14px 0; overflow-x:auto; }
+.trade-option-grid{ display:grid; gap:10px; }
+.trade-option-card{ display:flex; flex-direction:column; min-width:0; border:1px solid #c9d6e7; border-radius:8px; overflow:hidden; color:#203750; background:#fff; font-size:12px; }
+.trade-option-title{ margin:0; padding:8px 10px; background:#17345f; color:#fff; font-size:13px; font-weight:800; }
+.trade-option-lines{ padding:0 10px; flex:1; }
+.trade-option-line{ padding:7px 0; border-bottom:1px solid #e8edf3; overflow-wrap:anywhere; }
+.trade-option-detail{ margin-top:3px; color:#52647a; font-size:11px; }
+.trade-option-subtotal{ padding:7px 10px; background:#f4f7fb; color:#425975; font-size:11px; overflow-wrap:anywhere; }
+.trade-option-total{ padding:8px 10px; background:#e8eff8; color:#17345f; font-size:13px; font-weight:900; overflow-wrap:anywhere; }
+@media screen and (max-width:600px){
+  #tradeComparisonPreview .trade-option-grid{ min-width:510px; }
+}
+.trade-sheet.image-export .trade-comparison-tools,
+.trade-sheet.image-export.has-trade-comparison #tradeItemEditor,
+.trade-sheet.image-export.has-trade-comparison #tradeItemSummary,
+.trade-sheet.has-trade-comparison [data-k="tr-contract-clause"]{ display:none!important; }
+.trade-sheet.image-export #tradeComparisonPreview{ overflow:visible; }
+.trade-sheet.image-export #tradeComparisonPreview .trade-option-grid{ min-width:0; }
+@media print{
+  .trade-comparison-tools,#tradeComparisonPreview{ overflow:visible; }
+  .trade-comparison-tools,.has-trade-comparison #tradeItemEditor,.has-trade-comparison #tradeItemSummary{ display:none!important; }
+}
 </style>
 </head>
 <body>
@@ -2968,6 +2994,19 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   </div>
 
 
+  <div class="trade-comparison-tools">
+    <label for="tradeComparisonMode">견적 방식</label>
+    <select id="tradeComparisonMode" onchange="changeTradeComparisonMode(this.value)">
+      <option value="1">일반 견적</option>
+      <option value="2">2안 비교</option>
+      <option value="3">3안 비교</option>
+    </select>
+    <label for="tradeComparisonActive" id="tradeComparisonActiveLabel" hidden>편집할 안</label>
+    <select id="tradeComparisonActive" onchange="selectTradeComparisonOption(this.value)" hidden>
+      <option value="1">A안</option><option value="2">B안</option><option value="3">C안</option>
+    </select>
+  </div>
+  <div id="tradeComparisonPreview" hidden aria-label="제품별 견적 비교"></div>
   <div class="trade-search-bar">
     <input id="tradeSearchInput" placeholder="🔍 자재명 검색 (업체용 단가 구글시트 연동)" onkeydown="if(event.key==='Enter')searchTradePrice()">
     <button onclick="searchTradePrice()">검색</button>
@@ -2977,7 +3016,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   <div id="tradeSearchHint" class="sheet-note"></div>
   <div id="tradeSearchResults"></div>
 
-  <table class="items">
+  <table class="items" id="tradeItemEditor">
     <colgroup>
       <col style="width:20%"><col style="width:14%"><col style="width:5%"><col style="width:5%">
       <col style="width:9%"><col style="width:10%"><col style="width:8%"><col style="width:10%">
@@ -2987,7 +3026,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <tbody id="tradeItemsBody"></tbody>
   </table>
 
-  <div class="quote-summary">
+  <div class="quote-summary" id="tradeItemSummary">
     <div class="summary-item"><span class="summary-label">공급가액</span><strong class="summary-value"><span id="tradeSupplySum">0</span>원</strong></div>
     <div class="summary-item"><span class="summary-label">부가세</span><strong class="summary-value"><span id="tradeVatSum">0</span>원</strong></div>
     <div class="summary-item grand"><span class="summary-label">최종 견적금액</span><strong class="summary-value"><span id="tradeGrandSum">0</span>원</strong></div>
@@ -3883,6 +3922,71 @@ function syncAreaChipsFromText(){
 
 var tradeEstimateId = null;
 var tradeItems = [];
+var tradeComparisonMode = 1;
+var tradeComparisonActive = 1;
+var tradeOptionLabels = ['A안','B안','C안'];
+function tradeOptionNumber(value){
+  return Number(value) === 3 ? 3 : Number(value) === 2 ? 2 : 1;
+}
+function tradeRowsForOption(option){
+  return tradeItems.filter(function(it){ return tradeOptionNumber(it.option) === option; });
+}
+function tradeActiveRowIndices(){
+  var indices = [];
+  tradeItems.forEach(function(it,index){
+    if(tradeOptionNumber(it.option) === tradeComparisonActive) indices.push(index);
+  });
+  return indices;
+}
+function tradeOptionTotals(rows){
+  var supply=0, vat=0;
+  rows.forEach(function(it){
+    var amount=num(it.qty)*num(it.price);
+    supply+=amount;
+    vat+=Math.round(amount*0.1);
+  });
+  return {supply:supply,vat:vat,total:supply+vat};
+}
+function changeTradeComparisonMode(value){
+  tradeComparisonMode = tradeOptionNumber(value);
+  tradeComparisonActive = Math.min(tradeComparisonActive,tradeComparisonMode);
+  renderTradeItems();
+  saveTradeLocal();
+}
+function selectTradeComparisonOption(value){
+  tradeComparisonActive = Math.min(tradeOptionNumber(value),tradeComparisonMode);
+  renderTradeItems();
+}
+function renderTradeComparison(){
+  var comparing = tradeComparisonMode > 1;
+  var preview = document.getElementById('tradeComparisonPreview');
+  var active = document.getElementById('tradeComparisonActive');
+  preview.closest('.trade-sheet').classList.toggle('has-trade-comparison',comparing);
+  document.getElementById('tradeComparisonMode').value = String(tradeComparisonMode);
+  document.getElementById('tradeComparisonActiveLabel').hidden = !comparing;
+  active.hidden = !comparing;
+  active.options[2].hidden = tradeComparisonMode < 3;
+  active.value = String(tradeComparisonActive);
+  preview.hidden = !comparing;
+  if(!comparing){ preview.replaceChildren(); return; }
+
+  var cards = tradeOptionLabels.slice(0,tradeComparisonMode).map(function(label,index){
+    var rows=tradeRowsForOption(index+1).filter(function(it){return !isTradeRowBlank(it);});
+    var amounts=tradeOptionTotals(rows);
+    var lines=rows.map(function(it){
+      var details=[it.spec,num(it.qty).toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit||''),fmt(it.price)+'원/단위'].filter(Boolean).map(esc).join(' · ');
+      var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
+      var note=it.note && !isDiscountNote ? '<div class="trade-option-detail">'+esc(it.note)+'</div>' : '';
+      return '<div class="trade-option-line"><strong>'+esc(it.name||'품목')+'</strong>'+
+        '<div class="trade-option-detail">'+details+'</div>'+note+'</div>';
+    }).join('');
+    return '<section class="trade-option-card"><h3 class="trade-option-title">'+label+'</h3>'+
+      '<div class="trade-option-lines">'+lines+'</div>'+
+      '<div class="trade-option-subtotal">공급가 '+fmt(amounts.supply)+'원 · 부가세 '+fmt(amounts.vat)+'원</div>'+
+      '<div class="trade-option-total">최종 '+fmt(amounts.total)+'원</div></section>';
+  });
+  preview.innerHTML='<div class="trade-option-grid" style="grid-template-columns:repeat('+tradeComparisonMode+',minmax(0,1fr))">'+cards.join('')+'</div>';
+}
 var tradePriceCache = null;
 var CONSUMER_UNIT_MARKUP = 10000;
 
@@ -3945,9 +4049,12 @@ function syncTradeItemPricesForRecipient(recipientType, previousType){
 function collectTradeDocData(){
   var data = {};
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
+  if(tradeComparisonMode > 1) data.__tradeComparison = String(tradeComparisonMode);
   return data;
 }
 function applyTradeDocData(data){
+  tradeComparisonMode = tradeOptionNumber(data.__tradeComparison);
+  tradeComparisonActive = 1;
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){
     var k = el.getAttribute('data-k');
     if(Object.prototype.hasOwnProperty.call(data, k)) setFieldValue(el, data[k]);
@@ -3966,8 +4073,8 @@ function loadTradeLocal(){
     if(!raw) return false;
     var parsed = JSON.parse(raw);
     applyDraftMeta('trade', parsed.meta);
-    applyTradeDocData(parsed.docData || {});
     tradeItems = parsed.items || [];
+    applyTradeDocData(parsed.docData || {});
     ensureMinTradeRows();
     renderTradeItems();
     return true;
@@ -3983,13 +4090,19 @@ function isTradeRowBlank(it){
          !String(it.note||'').trim() && num(it.price||0)===0 && (it.qty===undefined || it.qty===null || num(it.qty)===0 || num(it.qty)===1);
 }
 function ensureMinTradeRows(){
-  while(tradeItems.length < 3) tradeItems.push(makeEmptyTradeRow());
+  var count=tradeActiveRowIndices().length;
+  while(count<3){
+    tradeItems.push(Object.assign(makeEmptyTradeRow(),{option:tradeComparisonActive}));
+    count++;
+  }
 }
 function addTradeRow(prefill){
-  var row = Object.assign(makeEmptyTradeRow(), prefill || {});
+  var row = Object.assign(makeEmptyTradeRow(), prefill || {}, {option:tradeComparisonActive});
   var hasPrefill = !!(prefill && Object.keys(prefill).length);
   if(hasPrefill){
-    var blankIdx = tradeItems.findIndex(isTradeRowBlank);
+    var blankIdx = tradeItems.findIndex(function(it){
+      return tradeOptionNumber(it.option) === tradeComparisonActive && isTradeRowBlank(it);
+    });
     if(blankIdx >= 0) tradeItems[blankIdx] = row;
     else tradeItems.push(row);
   }else{
@@ -4004,8 +4117,10 @@ function addTradeDiscountRow(){
 }
 function removeTradeRow(idx){ tradeItems.splice(idx,1); ensureMinTradeRows(); renderTradeItems(); saveTradeLocal(); }
 function moveTradeRow(idx, dir){
-  var next = idx + dir;
-  if(idx < 0 || idx >= tradeItems.length || next < 0 || next >= tradeItems.length) return;
+  var activeIndices = tradeActiveRowIndices();
+  var position = activeIndices.indexOf(idx);
+  var next = activeIndices[position + dir];
+  if(position < 0 || next === undefined) return;
   var tmp = tradeItems[idx];
   tradeItems[idx] = tradeItems[next];
   tradeItems[next] = tmp;
@@ -4017,7 +4132,9 @@ function moveTradeRow(idx, dir){
 function renderTradeItems(){
   ensureMinTradeRows();
   var body = document.getElementById('tradeItemsBody');
-  body.innerHTML = tradeItems.map(function(it, idx){
+  var activeIndices = tradeActiveRowIndices();
+  body.innerHTML = activeIndices.map(function(idx, position){
+    var it=tradeItems[idx];
     var supply = (it.qty||0)*(it.price||0), vat = Math.round(supply*0.1), amt = supply+vat;
     var isDiscount = String(it.name||'').indexOf('특별할인') >= 0;
     var negCls = amt < 0 ? ' neg' : '';
@@ -4033,8 +4150,8 @@ function renderTradeItems(){
       '<td class="num amt'+negCls+'" data-calc="amt">'+(blank?'':fmt(amt))+'</td>' +
       '<td><div class="ti-wrap'+(((it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0)?' edit-only-note':'')+'" contenteditable="true" data-f="note" data-idx="'+idx+'" data-placeholder="비고">'+esc(it.note)+'</div></td>' +
       '<td class="center"><div class="row-actions">' +
-        '<button type="button" class="row-move" title="위로 이동" aria-label="위로 이동" onclick="moveTradeRow('+idx+',-1)" '+(idx===0?'disabled':'')+'>↑</button>' +
-        '<button type="button" class="row-move" title="아래로 이동" aria-label="아래로 이동" onclick="moveTradeRow('+idx+',1)" '+(idx===tradeItems.length-1?'disabled':'')+'>↓</button>' +
+        '<button type="button" class="row-move" title="위로 이동" aria-label="위로 이동" onclick="moveTradeRow('+idx+',-1)" '+(position===0?'disabled':'')+'>↑</button>' +
+        '<button type="button" class="row-move" title="아래로 이동" aria-label="아래로 이동" onclick="moveTradeRow('+idx+',1)" '+(position===activeIndices.length-1?'disabled':'')+'>↓</button>' +
         '<button type="button" class="row-del" title="행 삭제" aria-label="행 삭제" onclick="removeTradeRow('+idx+')">✕</button>' +
       '</div></td>' +
     '</tr>';
@@ -4066,11 +4183,11 @@ function updateTradeRowCalc(idx){
   recalcTradeTotals();
 }
 function recalcTradeTotals(){
-  var supplySum=0, vatSum=0;
-  tradeItems.forEach(function(it){ var s=(it.qty||0)*(it.price||0); supplySum+=s; vatSum+=Math.round(s*0.1); });
-  document.getElementById('tradeSupplySum').textContent = fmt(supplySum);
-  document.getElementById('tradeVatSum').textContent = fmt(vatSum);
-  document.getElementById('tradeGrandSum').textContent = fmt(supplySum+vatSum);
+  var amounts=tradeOptionTotals(tradeRowsForOption(tradeComparisonActive));
+  document.getElementById('tradeSupplySum').textContent = fmt(amounts.supply);
+  document.getElementById('tradeVatSum').textContent = fmt(amounts.vat);
+  document.getElementById('tradeGrandSum').textContent = fmt(amounts.total);
+  renderTradeComparison();
 }
 document.addEventListener('input', function(e){
   if(e.target.classList && e.target.classList.contains('ti-input')){
@@ -4231,7 +4348,7 @@ function buildTradeChangeSummary(oldPayload,newPayload){
   var out=[];
   var od=oldPayload.docData||{}, nd=newPayload.docData||{};
   var fields=[
-    ['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
+    ['__tradeComparison','비교 안 수'],['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
     ['tr-date','발행일'],['tr-start','실측일'],['tr-remove','철거일'],['tr-work','공사일']
   ];
   fields.forEach(function(x){
@@ -4249,6 +4366,7 @@ function buildTradeChangeSummary(oldPayload,newPayload){
   for(var i=0;i<len && out.length<14;i++){
     var a=oi[i]||{}, b=ni[i]||{};
     var label=esc(b.name||a.name||('품목 '+(i+1)));
+    if(tradeOptionNumber(a.option)!==tradeOptionNumber(b.option)) out.push('<b>'+label+'</b> 비교 안 변경');
     if(_cleanCompare(a.name)!==_cleanCompare(b.name)) out.push('<b>'+label+'</b> 품명 변경');
     if(Number(a.qty||0)!==Number(b.qty||0)) out.push('<b>'+label+'</b> 수량 : '+esc(a.qty||0)+' → '+esc(b.qty||0));
     if(Number(a.price||0)!==Number(b.price||0)) out.push('<b>'+label+'</b> 단가 : '+esc(_moneyMaybe(a.price||0))+' → '+esc(_moneyMaybe(b.price||0)));
@@ -4299,8 +4417,8 @@ function autoRegisterTradeClientFromPayload(payload){
 
 function getTradeMeta(){
   var docData = collectTradeDocData();
-  var supplySum=0; tradeItems.forEach(function(it){ supplySum += (it.qty||0)*(it.price||0); });
-  var vat = Math.round(supplySum*0.1);
+  var primary=tradeOptionTotals(tradeRowsForOption(1));
+  var grand=tradeComparisonMode>1 ? primary.total : primary.supply+Math.round(primary.supply*0.1);
   return {
     estimateId: tradeEstimateId,
     estimateNo: docData['tr-est-no'] || '',
@@ -4312,7 +4430,7 @@ function getTradeMeta(){
     issueDate: docData['tr-date'] || '',
     manager: document.getElementById('metaManagerTrade').value || '',
     status: document.getElementById('metaStatusTrade').value || '작성중',
-    grandTotal: supplySum + vat,
+    grandTotal: grand,
     docType: 'trade',
     updatedAt: Date.now()
   };
@@ -4374,8 +4492,8 @@ function loadTradeFromFirebase(id){
     .then(function(snap){
       var val = snap.val();
       if(!val){ setTradeStatus('해당 견적을 찾을 수 없음', 'err'); return; }
-      if(val.docData) applyTradeDocData(val.docData);
       tradeItems = val.items || [];
+      applyTradeDocData(val.docData || {});
       ensureMinTradeRows();
       renderTradeItems();
       syncClientPickerLabel('Trade');
@@ -4583,6 +4701,9 @@ function readEstimateBackup(file){
     requireValue(typeof value === 'string');
     doc[key] = el.classList.contains('rich-text') ? safeBackupNote(value) : value;
   });
+  if(trade && ['2','3'].includes(data.docData.__tradeComparison)){
+    doc.__tradeComparison = data.docData.__tradeComparison;
+  }
   if(!trade){
     requireValue(['0','1'].includes(data.docData.__pyeong10));
     doc.__pyeong10 = data.docData.__pyeong10;
@@ -4609,6 +4730,7 @@ function readEstimateBackup(file){
     result.qty = number(row.qty ?? 0);
     result.price = number(row.price ?? 0);
     if(trade){
+      result.option = tradeOptionNumber(row.option);
       result.source = row.source === 'sheet' ? 'sheet' : 'manual';
       result.baseTradePrice = row.baseTradePrice == null || row.baseTradePrice === '' ? null : number(row.baseTradePrice);
     }
@@ -4865,6 +4987,7 @@ async function captureSheetCanvasForPdf(sheet, sheetIndex){
   if(typeof html2canvas === 'undefined') throw new Error('html2canvas not loaded');
   return await html2canvas(sheet, {
     scale: 2,
+    windowWidth: sheet.classList.contains('has-trade-comparison') ? Math.max(1000,window.innerWidth) : window.innerWidth,
     backgroundColor: '#ffffff',
     useCORS: true,
     onclone: function(clonedDoc){
@@ -5036,6 +5159,7 @@ async function saveAsImage(){
     try{
       var canvas = await html2canvas(sheets[i], {
         scale: 2,
+        windowWidth: sheets[i].classList.contains('has-trade-comparison') ? Math.max(1000,window.innerWidth) : window.innerWidth,
         backgroundColor: '#ffffff',
         useCORS: true,
         onclone: function(clonedDoc){
@@ -5699,6 +5823,7 @@ function startLeakEstimateApp(){
       var hadTradeDraft = forceNew ? false : loadTradeLocal();
       if(forceNew){ try{ localStorage.removeItem('wd-doc-v4-trade-draft'); }catch(e){} }
       if(!hadTradeDraft){
+        tradeComparisonMode = tradeComparisonActive = 1;
         tradeItems = [makeEmptyTradeRow(), makeEmptyTradeRow(), makeEmptyTradeRow()];
         renderTradeItems();
       }
@@ -5734,11 +5859,11 @@ function contractStoredNumber(el){
 function contractMoney(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
 function cleanContractText(v){ return String(v||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
 function getTradeGrandTotalNumber(){
-  var s=0,v=0; (tradeItems||[]).forEach(function(it){ var x=(Number(it.qty)||0)*(Number(it.price)||0); s+=x; v+=Math.round(x*.1); }); return s+v;
+  return tradeOptionTotals(tradeRowsForOption(1)).total;
 }
 function contractDateKR(v){ if(!v) return '-'; var p=String(v).split('-'); return p.length===3?(Number(p[0])+'. '+Number(p[1])+'. '+Number(p[2])+'.'):v; }
 function contractItemsSummary(){
-  var rows=(tradeItems||[]).filter(function(it){return cleanContractText(it.name) && cleanContractText(it.name).indexOf('특별할인')<0;});
+  var rows=tradeRowsForOption(1).filter(function(it){return cleanContractText(it.name) && cleanContractText(it.name).indexOf('특별할인')<0;});
   var names=[], specs=[], qtys=[];
   rows.forEach(function(it){ if(names.indexOf(cleanContractText(it.name))<0) names.push(cleanContractText(it.name)); if(cleanContractText(it.spec)&&specs.indexOf(cleanContractText(it.spec))<0) specs.push(cleanContractText(it.spec)); if(Number(it.qty)||cleanContractText(it.unit)) qtys.push((Number(it.qty)||0)+(cleanContractText(it.unit)||'')); });
   return {name:names.join(' / ')||'-',spec:specs.join(' / ')||'-',qty:qtys.join(' / ')||'-'};
@@ -5754,6 +5879,7 @@ function contractSource(){
   return {d:d,name:name,phone:cleanContractText(d['tr-ref-phone'])||'-',site:cleanContractText(d['tr-site']).replace(/^\[|\]$/g,'')||'-',estNo:estNo,issue:issue,items:items,total:getTradeGrandTotalNumber(),workText:workText,survey:d['tr-date-survey']||'',demo:d['tr-date-demo']||'',manager:cleanContractText(d['tr-manager'])||'',managerPhone:cleanContractText(d['tr-manager-phone'])||''};
 }
 function openContractEditor(){
+  if(tradeComparisonMode>1){ alert('계약서는 확정된 제품으로 일반 견적을 작성한 뒤 열어 주세요.'); return; }
   var s=contractSource(); if(!s) return;
   var old=document.getElementById('contractOverlay'); if(old) old.remove();
   var pctEl=document.getElementById('trContractDepositPct');

@@ -2574,6 +2574,13 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-option-grid{ display:grid; gap:10px; }
 .trade-option-card{ display:flex; flex-direction:column; min-width:0; border:1px solid #c9d6e7; border-radius:8px; overflow:hidden; color:#203750; background:#fff; font-size:12px; }
 .trade-option-title{ margin:0; padding:8px 10px; background:#17345f; color:#fff; font-size:13px; font-weight:800; }
+.trade-option-toggle{ display:block; width:100%; padding:0; border:0; background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer; }
+.trade-option-toggle:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.trade-option-card.is-active .trade-option-title{ background:#315b91; }
+.image-export .trade-option-card.is-active .trade-option-title{ background:#17345f; }
+.trade-common-apply{ padding:3px 5px; border:1px solid #c9d6e7; border-radius:5px; background:#f4f7fb; color:#17345f; font:inherit; font-size:10px; white-space:nowrap; cursor:pointer; }
+.has-trade-comparison #tradeItemEditor col:last-child{ width:9%; }
+.has-trade-comparison #tradeItemEditor .row-actions{ flex-wrap:wrap; }
 .trade-option-lines{ padding:0 10px; flex:1; }
 .trade-option-line{ padding:7px 0; border-bottom:1px solid #e8edf3; overflow-wrap:anywhere; }
 .trade-option-detail{ margin-top:3px; color:#52647a; font-size:11px; }
@@ -3953,7 +3960,7 @@ function changeTradeComparisonMode(value){
   renderTradeItems();
   saveTradeLocal();
 }
-function selectTradeComparisonOption(value){
+function selectTradeComparisonOption(value, focusTab){
   tradeComparisonActive = Math.min(tradeOptionNumber(value),tradeComparisonMode);
   var option = tradeComparisonActive;
   if(option > 1 && tradeRowsForOption(option).every(isTradeRowBlank)){
@@ -3964,6 +3971,9 @@ function selectTradeComparisonOption(value){
     }
   }
   renderTradeItems();
+  if(focusTab){
+    document.querySelector('.trade-option-toggle[data-option="'+option+'"]').focus();
+  }
   saveTradeLocal();
 }
 function renderTradeComparison(){
@@ -3989,7 +3999,9 @@ function renderTradeComparison(){
       return '<div class="trade-option-line"><strong>'+esc(it.name||'품목')+'</strong>'+
         '<div class="trade-option-detail">'+details+'</div>'+note+'</div>';
     }).join('');
-    return '<section class="trade-option-card"><h3 class="trade-option-title">'+label+'</h3>'+
+    var selected=index+1===tradeComparisonActive;
+    return '<section class="trade-option-card'+(selected?' is-active':'')+'"><h3 class="trade-option-title">'+
+      '<button type="button" class="trade-option-toggle" data-option="'+(index+1)+'" aria-pressed="'+selected+'" onclick="selectTradeComparisonOption('+(index+1)+',true)">'+label+'</button></h3>'+
       '<div class="trade-option-lines">'+lines+'</div>'+
       '<div class="trade-option-subtotal">공급가 '+fmt(amounts.supply)+'원 · 부가세 '+fmt(amounts.vat)+'원</div>'+
       '<div class="trade-option-total">최종 '+fmt(amounts.total)+'원</div></section>';
@@ -4124,6 +4136,37 @@ function addTradeRow(prefill){
 function addTradeDiscountRow(){
   addTradeRow({ name:'특별할인', spec:'', unit:'식', qty:1, price:0, note:'단가를 마이너스로 입력하세요' });
 }
+function applyCommonTradeRow(index){
+  var source=tradeItems[index];
+  if(tradeComparisonMode<2 || isTradeRowBlank(source)) return;
+  var sourceOption=tradeOptionNumber(source.option);
+  if(!source.commonId) source.commonId=genId('COMMON');
+  for(var option=1;option<=3;option++){
+    if(option===sourceOption) continue;
+    var targetOption=option;
+    var position=tradeItems.findIndex(function(row){
+      return tradeOptionNumber(row.option)===targetOption && row.commonId===source.commonId;
+    });
+    if(position<0 && String(source.name||'').trim()){
+      position=tradeItems.findIndex(function(row){
+        return tradeOptionNumber(row.option)===targetOption && !row.commonId &&
+          String(row.name||'').trim()===String(source.name||'').trim() &&
+          String(row.spec||'').trim()===String(source.spec||'').trim();
+      });
+    }
+    if(position<0){
+      position=tradeItems.findIndex(function(row){
+        return tradeOptionNumber(row.option)===targetOption && isTradeRowBlank(row);
+      });
+    }
+    var copy=Object.assign({},source,{option:targetOption});
+    if(position<0) tradeItems.push(copy);
+    else tradeItems[position]=copy;
+  }
+  renderTradeItems();
+  saveTradeLocal();
+  setTradeStatus('공통 항목을 A·B·C안에 적용했습니다. 견적 저장을 눌러 반영하세요.','ok');
+}
 function removeTradeRow(idx){ tradeItems.splice(idx,1); ensureMinTradeRows(); renderTradeItems(); saveTradeLocal(); }
 function moveTradeRow(idx, dir){
   var activeIndices = tradeActiveRowIndices();
@@ -4162,6 +4205,7 @@ function renderTradeItems(){
         '<button type="button" class="row-move" title="위로 이동" aria-label="위로 이동" onclick="moveTradeRow('+idx+',-1)" '+(position===0?'disabled':'')+'>↑</button>' +
         '<button type="button" class="row-move" title="아래로 이동" aria-label="아래로 이동" onclick="moveTradeRow('+idx+',1)" '+(position===activeIndices.length-1?'disabled':'')+'>↓</button>' +
         '<button type="button" class="row-del" title="행 삭제" aria-label="행 삭제" onclick="removeTradeRow('+idx+')">✕</button>' +
+        (tradeComparisonMode>1 ? '<button type="button" class="trade-common-apply" title="이 항목을 A·B·C안에 적용" onclick="applyCommonTradeRow('+idx+')">공통 적용</button>' : '') +
       '</div></td>' +
     '</tr>';
   }).join('');
@@ -4740,6 +4784,7 @@ function readEstimateBackup(file){
     result.price = number(row.price ?? 0);
     if(trade){
       result.option = tradeOptionNumber(row.option);
+      if(typeof row.commonId==='string' && /^COMMON[0-9]{8}-[A-Z0-9]{1,5}$/.test(row.commonId)) result.commonId=row.commonId;
       result.source = row.source === 'sheet' ? 'sheet' : 'manual';
       result.baseTradePrice = row.baseTradePrice == null || row.baseTradePrice === '' ? null : number(row.baseTradePrice);
     }

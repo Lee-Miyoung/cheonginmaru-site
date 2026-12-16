@@ -29,7 +29,7 @@ const allProducts=inventory.map(p=>{
   const dimensions=width+'<i>×</i>'+length+'<i>×</i>'+thickness;
   const short=p.line===3?p.name.replace(/^그랜드 /,'').replace(/ 165$/,''):p.name.replace(/1900$/,'');
   const tone=p.tone || groups[p.group]+' 계열';
-  return {...p,originalGroup:p.group,originalTone:p.tone,cases:window.MaruCases?.forProduct(p.id)||[],width,length,base:lineBase(p.line),brand,series,label,short,spec,dimensions,tone,mini:k=>/^https:\/\//.test(p[k])?p[k]:p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
+  return {...p,name:window.maruDisplayName(p.id,p.name),originalGroup:p.group,originalTone:p.tone,cases:window.MaruCases?.forProduct(p.id)||[],width,length,base:lineBase(p.line),brand,series,label,short:window.maruDisplayName(p.id,short),spec,dimensions,tone,mini:k=>/^https:\/\//.test(p[k])?p[k]:p[k].replace('images/','thumb/').replace(/\.[^.]+$/,'.webp')};
 });
 let products=[],activeSeries=[],colors=[],scenes=[],sceneIndex=0;
 const saved=new Map();

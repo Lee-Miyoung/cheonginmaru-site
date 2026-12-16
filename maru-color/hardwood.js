@@ -102,28 +102,6 @@ window.MaruHardwood=[
   ]
  },
  {
-  "id": "hw-노바-W-프렌치블랙",
-  "name": "프렌치블랙",
-  "series": "W",
-  "brand": "노바",
-  "size": [
-   125,
-   900,
-   10
-  ],
-  "base": "원목",
-  "image": "/images/portfolio/portfolio_0101.jpg",
-  "cases": [
-   {
-    "post": "223279238355",
-    "image": "portfolio_0101.jpg",
-    "src": "/images/portfolio/portfolio_0101.jpg",
-    "title": "경기도 광주시 곤지암읍 열미길 단독주택",
-    "size": "125 × 900 × 10 mm"
-   }
-  ]
- },
- {
   "id": "hw-노바-아크로K-라델리온",
   "name": "라델리온",
   "series": "아크로K",
@@ -564,7 +542,7 @@ window.MaruHardwood=[
     "size": "190 × 1900 × 11 mm"
    }
   ],
-  "veneer": 1.0,
+  "veneer": 1,
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29"
  },
  {
@@ -577,7 +555,7 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/233.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
@@ -593,7 +571,7 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/234.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
@@ -620,7 +598,7 @@ window.MaruHardwood=[
     "size": "190 × 1900 × 11 mm"
    }
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29"
  },
  {
@@ -658,7 +636,7 @@ window.MaruHardwood=[
     "size": "190 × 1900 × 11 mm"
    }
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29"
  },
  {
@@ -671,7 +649,7 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/239.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
@@ -687,7 +665,7 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/236.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
@@ -703,7 +681,7 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/237.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
@@ -720,10 +698,558 @@ window.MaruHardwood=[
    1900.0,
    11.0
   ],
-  "veneer": 1.2,
+  "veneer": 1,
   "base": "원목",
   "image": "nova/240.webp",
   "url": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=29",
   "cases": []
+ },
+ {
+  "id": "hw-grado-67",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SJ14-711 PREMIUM OAK BRUSH",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/c039765c23541.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=67",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-68",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SJ14-712 PREMIUM SILVER BIRCH",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/3d69bd85d7c82.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=68",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-69",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SJ14-713 PREMIUM WARM WHITE",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/0784540eeabad.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=69",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-70",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SJ14-714 PREMIUM DESERT PALM",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/786624742d571.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=70",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-71",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SJ14-715 PREMIUM SMOKE BROWN",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/5aa47041bfa3c.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=71",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-59",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-318 PREMIUM OAK BRUSH",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/bacfb425c92a6.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=59",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-60",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-340 PREMIUM ELUNE",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/6f90b69c73d66.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=60",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-61",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-341 PREMIUM BRUMA",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/26bf6e3636a96.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=61",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-62",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-342 PREMIUM TREEVA",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/a03d6167992be.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=62",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-63",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-343 PREMIUM BARK",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/e720b427cb9ef.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=63",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-64",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-347 PREMIUM VONA",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/baeb1d26dcfd0.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=64",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-65",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-348 PREMIUM MONTENA",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/8b8f900733bb3.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=65",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-66",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-349 PREMIUM AVENA",
+  "size": [
+   190.0,
+   1900.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/818f8cd814622.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=66",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-76",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW14-3188 PREMIUM W.OAK BRUSH",
+  "size": [
+   220.0,
+   2200.0,
+   14.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/3ea498cc5d84a.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=76",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-72",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW16-842 PREMIUM OAK",
+  "size": [
+   240.0,
+   2400.0,
+   16.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/7123b0dd7b007.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=72",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-73",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW16-843 PREMIUM SYLVIA",
+  "size": [
+   240.0,
+   2400.0,
+   16.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/dcd75d1d2cb39.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=73",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-74",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW16-844 PREMIUM COCONUT MILK",
+  "size": [
+   240.0,
+   2400.0,
+   16.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/0107a24a527b3.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=74",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-75",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "SGW16-845 PREMIUM SMOKE",
+  "size": [
+   240.0,
+   2400.0,
+   16.0
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/5127552537966.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=75",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-77",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "EUP01-001",
+  "size": [
+   182.0,
+   2200.0,
+   13.3
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/9b630a4efd8fb.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=77",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-78",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "EUP01-002",
+  "size": [
+   182.0,
+   2200.0,
+   13.3
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/13fb90337c72f.png?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=78",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-grado-80",
+  "brand": "성원",
+  "series": "나스 그라도",
+  "name": "EUP03-001",
+  "size": [
+   182.0,
+   2200.0,
+   13.3
+  ],
+  "image": "https://cdn-optimized.imweb.me/upload/S20260814ddd4b2a9cad6a/46ab4333ec387.jpg?w=800",
+  "url": "https://swnass.com/nass-grado/?idx=80",
+  "seriesUrl": "https://swnass.com/nass-grado",
+  "cases": [],
+  "base": "원목"
+ },
+ {
+  "id": "hw-kujung-148",
+  "name": "화이트 오크",
+  "series": "파켓 더 헤리티지",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   10.5
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1698390313610-01.%20%C3%AD%C2%99%C2%94%C3%AC%C2%9D%C2%B4%C3%AD%C2%8A%C2%B8%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=148",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-150",
+  "name": "오크",
+  "series": "파켓 더 헤리티지",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   10.5
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1698392481633-03.%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=150",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-151",
+  "name": "브라운 오크",
+  "series": "파켓 더 헤리티지",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   10.5
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1698393355581-04.%20%C3%AB%C2%B8%C2%8C%C3%AB%C2%9D%C2%BC%C3%AC%C2%9A%C2%B4%20%C3%AC%C2%98%C2%A4%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=151",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-154",
+  "name": "애쉬",
+  "series": "파켓 더 헤리티지",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   10.5
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1698394891162-06.%20%C3%AC%C2%95%C2%A0%C3%AC%C2%89%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=154",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-156",
+  "name": "티크",
+  "series": "파켓 더 헤리티지",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   10.5
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1698396226780-08.%20%C3%AD%C2%8B%C2%B0%C3%AD%C2%81%C2%AC_%C3%AB%C2%A6%C2%AC%C3%AC%C2%82%C2%AC%C3%AC%C2%9D%C2%B4%C3%AC%C2%A6%C2%88.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=156",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-263",
+  "name": "오크 브러쉬 내츄럴",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   240.0,
+   2200.0,
+   14.4
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796970888806/product_263_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=263",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-264",
+  "name": "오크 브러쉬 라이트",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   240.0,
+   2200.0,
+   14.4
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796970851816/product_264_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=264",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-265",
+  "name": "애쉬 브러쉬 내츄럴",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   14.3
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796971045598/product_265_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=265",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-266",
+  "name": "소프트 애쉬",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   14.3
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796971034878/product_266_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=266",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-267",
+  "name": "앤티크 오크 UV",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   240.0,
+   2200.0,
+   14.4
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796971021604/product_267_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=267",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-268",
+  "name": "리얼 블랙 오크",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   190.0,
+   1900.0,
+   14.3
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796971008671/product_268_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=268",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-271",
+  "name": "헤링본 오크",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   90.0,
+   600.0,
+   10.3
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796970995131/product_271_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=271",
+  "cases": []
+ },
+ {
+  "id": "hw-kujung-294",
+  "name": "샌디 오크",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   240.0,
+   2200.0,
+   14.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796970980910/product_294_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=294",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
+  "id": "hw-kujung-295",
+  "name": "화이트 오크",
+  "series": "노블레스 디 앤티크",
+  "brand": "구정",
+  "size": [
+   240.0,
+   2200.0,
+   14.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1796970967596/product_295_thumbnail_url.webp",
+  "url": "https://www.kujungmaru.com/product/detail?id=295",
+  "cases": [],
+  "veneer": 4.0
  }
 ];

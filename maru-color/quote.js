@@ -6,9 +6,9 @@ window.MaruQuote=(()=>{
  const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  for(const p of inventory){
   const [brand,series,w,l,,t=7.5]=lines[p.line];
-  catalog.set(String(p.id),{brand,series,name:p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,''),size:[w,p.length||l,t],image:p.room||p.pattern});
+  catalog.set(String(p.id),{brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],image:p.room||p.pattern});
  }
- function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,image:p.image||p.cases?.[0]?.src});}
+ function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.[0]?.src});}
  addTiles(window.MaruHardwood||[]);
  addTiles(window.MaruTileCatalog||[]);
  addTiles(window.MaruPortfolio?.tiles()||[]);

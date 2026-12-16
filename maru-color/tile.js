@@ -15,6 +15,10 @@ $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
 $('veneerFilter').hidden=!isHard;
 if(isHard){
+ const colorsPanel=document.createElement('section');
+ colorsPanel.className='hw-colors';
+ const title=document.createElement('h2');title.textContent='색상으로 보기';
+ colorsPanel.append(title,$('tileColors'));$('tileBands').before(colorsPanel);
  const details=document.createElement('details'),summary=document.createElement('summary');
  summary.textContent='세부 규격 보기';details.className='hw-size-details';
  $('tileSizes').before(details);details.append(summary,$('tileSizes'));
@@ -57,7 +61,7 @@ function tone(p){if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차
 const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'기타·색상 미확인';
 const toneOrder=p=>colors.findIndex(c=>c[0]===tone(p));
 if(isHard&&/^hw\d+$/.test(params.get('band')||''))params.set('band','hw'+widthBand(Number(params.get('band').slice(2))));
-let current=[], historical=[], selected=new Set(quote.ids), mode='product', band=groups.some(g=>g[0]===params.get('band'))?params.get('band'):(isHard?'hw150':isDry?'dry190':'sq600'), exact='', color='all', target=params.get('product');
+let current=[], historical=[], selected=new Set(quote.ids), mode='product', band=groups.some(g=>g[0]===params.get('band'))?params.get('band'):(isHard?'all':isDry?'dry190':'sq600'), exact='', color='all', target=params.get('product');
 const photoCache=window.MaruPhotoCache||{}, unavailable=new Set(), cards=new Map();let bandsRendered='';
 const imagePath=(src,kind)=>photoCache[src]?.[kind]||src;
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
@@ -65,7 +69,7 @@ const button=(label,fn,pressed)=>{const b=el('button',label);b.type='button';if(
 const opts=(id,values,title)=>{const node=$(id),old=node.value;node.replaceChildren(new Option(title,''),...values.map(v=>new Option(v,v)));if(values.includes(old))node.value=old;};
 const sorted=a=>a.sort((x,y)=>x.size[0]-y.size[0]||x.size[1]-y.size[1]||x.brand.localeCompare(y.brand,'ko')||x.series.localeCompare(y.series,'ko'));
 const pool=()=>mode==='product'?current:[...current.filter(p=>p.cases.length),...historical];
-const groupPool=()=>pool().filter(p=>group(p)===band);
+const groupPool=()=>isHard&&band==='all'?pool():pool().filter(p=>group(p)===band);
 function sync(){
  current=catalog.map(p=>({...p,cases:[...(p.cases||[])],oldIds:[]}));
  historical=[];
@@ -84,13 +88,13 @@ function sync(){
  if(target){const p=[...current,...historical].find(p=>p.id===target||p.oldIds.includes(target));if(p){target=null;mode=p.historical?'case':'product';band=group(p);exact=dimensions(p);$('tileBrand').value='';$('tileSeries').value='';$('tileQuery').value='';color='all';render();show([p],p.cases.length?'case':'product');return;}}
  render();
 }
-function setBand(b){$('tileVeneer').value='';band=b;exact='';color='all';$('tileBase').value='';$('tileBrand').value='';$('tileSeries').value='';render();}
+function setBand(b){$('tileVeneer').value='';band=b;exact='';if(!isHard)color='all';$('tileBase').value='';$('tileBrand').value='';$('tileSeries').value='';render();}
 function render(){
- const all=pool();if(!all.some(p=>group(p)===band))band=groups.find(g=>all.some(p=>group(p)===g[0]))?.[0]||'sq600';
+ const all=pool();if(!(isHard&&band==='all')&&!all.some(p=>group(p)===band))band=isHard?'all':groups.find(g=>all.some(p=>group(p)===g[0]))?.[0]||'sq600';
  const visibleGroups=groups.filter(g=>all.some(p=>group(p)===g[0]));
  const sections=isHard?[['원목마루 폭',()=>true]]:isDry?[['우드형 강화마루',g=>['dry89','dry100','dry163','dry190'].includes(g[0])],['스톤형 강화마루',g=>['dry325','dry390'].includes(g[0])],['기타 규격',g=>g[0]==='other']]:[['정사각 마루',g=>g[0].startsWith('sq')],['직사각 마루',g=>!g[0].startsWith('sq')&&g[0]!=='other'],['기타 규격',g=>g[0]==='other']];
  const bandSignature=mode+'|'+visibleGroups.map(g=>g[0]+':'+all.filter(p=>group(p)===g[0]).length).join('|');
- if(bandSignature!==bandsRendered){bandsRendered=bandSignature;$('tileBands').replaceChildren(...sections.map(([label,predicate])=>{const subset=visibleGroups.filter(predicate);if(!subset.length)return null;const row=el('section','','tile-band-section'),heading=el('h2',label,'tile-band-heading'),grid=el('div','','tile-band-grid');grid.append(...subset.map(([id,name])=>{const n=all.filter(p=>group(p)===id),b=button(name,()=>setBand(id),band===id);b.dataset.band=id;b.setAttribute('aria-label',label+' '+name);const strip=el('span','','tile-band-preview');const samples=n.filter(p=>p.image&&!unavailable.has(p.image)).sort((a,b)=>Number(!!photoCache[b.image])-Number(!!photoCache[a.image])).slice(0,3);for(const p of samples){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();};img.src=imagePath(p.image,'preview');strip.append(img);}if(samples.length)b.prepend(strip);b.append(el('small',n.length+'종'));return b;}));row.append(heading,grid);return row;}).filter(Boolean));}
+ if(bandSignature!==bandsRendered){bandsRendered=bandSignature;$('tileBands').replaceChildren(...sections.map(([label,predicate])=>{const subset=visibleGroups.filter(predicate);if(!subset.length)return null;const row=el('section','','tile-band-section'),heading=el('h2',label,'tile-band-heading'),grid=el('div','','tile-band-grid');if(isHard){const every=button('전체 폭',()=>setBand('all'),band==='all');every.dataset.band='all';grid.append(every);}grid.append(...subset.map(([id,name])=>{const n=all.filter(p=>group(p)===id),b=button(name,()=>setBand(id),band===id);b.dataset.band=id;b.setAttribute('aria-label',label+' '+name);if(isHard)return b;const strip=el('span','','tile-band-preview');const samples=n.filter(p=>p.image&&!unavailable.has(p.image)).sort((a,b)=>Number(!!photoCache[b.image])-Number(!!photoCache[a.image])).slice(0,3);for(const p of samples){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();};img.src=imagePath(p.image,'preview');strip.append(img);}if(samples.length)b.prepend(strip);b.append(el('small',n.length+'종'));return b;}));row.append(heading,grid);return row;}).filter(Boolean));}
  $('tileBands').querySelectorAll('button[data-band]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.band===band)));
  const grouped=groupPool(), dims=[...new Set(grouped.map(dimensions))];if(!dims.includes(exact))exact='';
  $('tileSizes').replaceChildren(button('전체 규격',()=>{exact='';render()},exact===''),...dims.map(d=>button(d+' mm',()=>{exact=d;render()},exact===d)));
@@ -104,7 +108,7 @@ function render(){
  if(isHard)opts('tileVeneer',[...new Set(candidates.map(veneerLabel).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})),'전체 단판');
  const veneer=$('tileVeneer').value;
  const matching=isHard&&veneer?candidates.filter(p=>veneerLabel(p)===veneer):candidates;
- $('tileColors').replaceChildren(...colors.map(([id,label,swatch])=>{const b=button(label,()=>{color=id;render()},color===id);if(swatch){const dot=el('i','','tile-color-dot');dot.style.background=swatch;dot.setAttribute('aria-hidden','true');b.prepend(dot);}const count=matching.filter(p=>id==='all'||tone(p)===id).length;b.append(el('small',String(count),'tile-color-count'));return b;}));
+ $('tileColors').replaceChildren(...colors.map(([id,label,swatch])=>{const b=button(isHard&&id==='all'?'전체 색상':label,()=>{color=id;render()},color===id);if(swatch){const dot=el('i','','tile-color-dot');dot.style.background=swatch;dot.setAttribute('aria-hidden','true');b.prepend(dot);}const count=matching.filter(p=>id==='all'||tone(p)===id).length;b.append(el('small',String(count),'tile-color-count'));return b;}));
  $('tileModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  const list=matching.filter(p=>color==='all'||tone(p)===color).sort((a,b)=>toneOrder(a)-toneOrder(b));
  source.sortCases(list,$('tileOrder').value);
@@ -175,7 +179,7 @@ function show(items,kind='product'){
 $('tileOrder').onchange=render;
 $('tileModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;exact='';$('tileBrand').value='';$('tileSeries').value='';render()});
 ['tileBase','tileBrand','tileSeries','tileQuery','tileVeneer'].forEach(id=>$(id).addEventListener(id==='tileQuery'?'input':'change',render));
-$('clearTile').onclick=()=>{exact='';color='all';['tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render()};
+$('clearTile').onclick=()=>{if(isHard){band='all';$('tileVeneer').value='';$('tileBase').value='';}exact='';color='all';['tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render()};
 function compareSelection(){
  const items=quote.ids.map(id=>[...current,...historical].find(p=>p.id===id)).filter(Boolean);
  if(items.length>=2&&items.length===quote.ids.length)show(items,mode);else quote.open();

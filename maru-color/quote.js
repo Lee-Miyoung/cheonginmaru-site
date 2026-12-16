@@ -15,7 +15,7 @@ window.MaruQuote=(()=>{
  function clean(values){return Array.isArray(values)?[...new Set(values.map(String))].filter(id=>catalog.has(id)).slice(0,3):[];}
  let ids=[];try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}
  const name=p=>[p.brand,p.series,p.name].join(' ');
- const dims=p=>p.size.join(' × ')+' mm';
+ const dims=p=>p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':'')+(p.availability?' · '+p.availability:'');
  function set(values){
   ids=clean(values);try{sessionStorage.setItem(key,JSON.stringify(ids));}catch{}
   tray();window.dispatchEvent(new Event('maru-quote-change'));if($('quoteDialog').open&&!editingShared)open(ids);

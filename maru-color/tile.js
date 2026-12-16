@@ -13,9 +13,9 @@ for(const id of ['woodForm','tileForm','dryForm','hardForm'])$(id).removeAttribu
 $(isHard?'hardForm':isDry?'dryForm':isTile?'tileForm':'woodForm').setAttribute('aria-current','page');
 $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
-if(isHard)$('tileRefs').hidden=true;
+
 $('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
-$('tileHeroDesc').textContent=isHard?'시공 현장에서 확인한 규격과 사진':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
+$('tileHeroDesc').textContent=isHard?'폭 · 길이 · 전체 두께 · 단판 두께':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
 $('tileHeroBrands').textContent=isHard?'노바 · 성원 NASS':isDry?'동화자연마루 · 한솔홈데코':'다양한 제조사 · 합판 및 보드 베이스';
 $('tileBaseLabel').hidden=isDry||isHard;
 const quote=window.MaruQuote;
@@ -27,7 +27,7 @@ const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-
 const bn=b=>norm(b).replace(/자연마루|홈데코|마루$|하우시스$/,'');
 const sn=s=>norm(s).replace(/^마뷸러스/,'').replace(/^grin/,'그린');
 const dimensions=p=>p.size.slice(0,2).join(' × ');
-const spec=p=>p.size.join(' × ')+' mm';
+const spec=p=>p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':'')+(p.availability?' · '+p.availability:'');
 const baseLabel=p=>({원목:'원목마루',합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
 const baseTag=p=>el('span',baseLabel(p),'tile-base-label '+(p.base==='합판'?'tile-base-ply':p.base==='보드'?'tile-base-board':'tile-base-other'));
 const groups=isHard?[...new Set(catalog.map(p=>p.size[0]))].sort((a,b)=>a-b).map(w=>['hw'+w,'폭 '+w+' mm',p=>p.size[0]===w]):isDry?[
@@ -138,7 +138,7 @@ function compareSelection(){
 $('compareTile').onclick=compareSelection;
 $('closeTile').onclick=()=>$('tileDialog').close();
 $('tileRefs').onclick=()=>{const body=el('div','','tile-reference-list');for(const b of [...new Set(catalog.map(p=>p.brand))]){const items=catalog.filter(p=>p.brand===b&&p.url);if(!items.length)continue;const heading=el('h3',b);body.append(heading);for(const s of [...new Set(items.map(p=>p.series))]){const a=items.find(p=>p.series===s);body.append(link(s+' 공식 제품 자료',a.url));}}$('tileDialogTitle').textContent='제조사 제품 자료';$('tileDialogBody').replaceChildren(body);$('tileDialog').showModal();};
-const heroSlides=isHard?catalog.map(p=>({src:p.image,name:p.brand+' '+p.series+' · '+p.name,link:'https://blog.naver.com/chonginmaru/'+p.cases[0].post})):isDry?[
+const heroSlides=isHard?[{"src": "nova/room-255.webp", "name": "노바 아크로K · 세렌티아", "link": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=30"}, {"src": "nova/room-266.webp", "name": "노바 ST-B · 엘리아", "link": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=18"}, {"src": "nova/room-254.webp", "name": "노바 아크로K · 오벨리아", "link": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=30"}, {"src": "nova/room-268.webp", "name": "노바 ST-B · 제라닉", "link": "https://www.nova-design.co.kr/ko/nova/product/list.php?cate=0&sr_id=18"}]:isDry?[
  {src:'/images/portfolio/portfolio_22.jpg',name:'동화 클릭 · 오크 스트립',link:'https://blog.naver.com/chonginmaru/224221195609'},
  ...catalog.filter(p=>p.brand==='동화'&&p.base==='강화'&&p.series==='강화마루 스톤').map(p=>({src:p.image,name:p.brand+' '+p.series+' · '+p.name+' · 제조사 사진',link:p.url}))
 ]:[

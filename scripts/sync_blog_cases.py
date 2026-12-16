@@ -49,7 +49,19 @@ def match(title, desc, products):
     clean = re.sub(r"(?<=\d)\s*[WL](?=\s*[x×*])|(?<=[x×*])\s*[WL](?=\d)", "", clean, flags=re.I)
     dims.update(tuple(map(float,m)) for m in re.findall(r"(\d{2,4})\s*[x×*]\s*(\d{2,4})\s*[x×*]\s*(\d+(?:\.\d+)?)",clean,re.I))
     if dims:
-        found=[p for p in found if tuple(p["size"]) in dims]
+        def compatible(p, size):
+            w,l,t = size
+            width,length,thickness = p["size"]
+            if tuple(p["size"]) == size:
+                return True
+            if thickness != t:
+                return False
+            if p["brand"] == "노바" and p["series"] == "플로":
+                return w == width and {l,length} == {1600,1900}
+            return (p["brand"] == "동화" and norm(p["series"]) == "진그란데스퀘어"
+                    and w == 650 and width == 675
+                    and ((l == 650 and length == 675) or (l in (1210,1220) and length == 1210)))
+        found=[p for p in found if any(compatible(p, size) for size in dims)]
     if place and len(found)==1 and len(dims)<=1:
         return {"product":str(found[0]["id"])}
     return {"reason":"현장·제품·규격 확인 필요"}

@@ -78,7 +78,7 @@ function woodIds(r){
    return brand.includes('네스트')&&series.includes('미네랄마루')&&name.includes(norm(p.name));
   }
   if(/미네랄/.test(r.category))return false;
-  const sameSize=p.size[0]===w&&p.size[2]===t&&(p.size[1]===l||(p.brand==='노바'&&p.series==='플로'&&l===1600));
+  const sameSize=p.size[0]===w&&p.size[2]===t&&(p.size[1]===l||(p.brand==='노바'&&p.series==='플로'&&[1600,1900].includes(l)&&[1600,1900].includes(p.size[1])));
   if(!sameSize)return false;
   if(r.brand||r.series||r.model&&r.spec) return norm(r.brand)===norm(p.brand)&&seriesAliases(p.series).includes(norm(r.series))&&norm(r.model)===norm(p.name);
   return d.includes(norm(p.brand))&&seriesAliases(p.series).some(s=>d.includes(s))&&d.includes(norm(p.name));
@@ -96,6 +96,19 @@ for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
  const archived=blogRecords[post];
  if(!archived||row.title!==archived.title)blogRecords[post]=row;
  else blogRecords[post]={...row,...archived,product:archived.product,photo:archived.photo||row.photo};
+}
+function previousSize(p,old){
+ const [w,l,t]=old,[width,length,thickness]=p.size;
+ if(t!==thickness)return false;
+ if(p.brand==='노바'&&p.series==='플로')return w===width&&[1600,1900].includes(l)&&[1600,1900].includes(length);
+ return p.brand==='동화'&&norm(p.series)==='진그란데스퀘어'&&w===650&&width===675&&
+   ((l===650&&length===675)||([1210,1220].includes(l)&&length===1210));
+}
+const changedProducts=[...wood,...(window.MaruTileCatalog||[])].filter(p=>p.series==='플로'||norm(p.series)==='진그란데스퀘어');
+for(const row of Object.values(blogRecords)){
+ const material=norm(row.material||row.title),specs=sizes(row.size||row.sourceSpec);
+ const matches=changedProducts.filter(p=>material.includes(norm(p.brand))&&material.includes(norm(p.series))&&material.includes(norm(p.name))&&specs.some(size=>previousSize(p,size)));
+ if(matches.length===1&&(!row.product||String(row.product).startsWith('t-')))row.product=String(matches[0].id);
 }
 const blogsByProduct=new Map();
 for(const entry of Object.entries(blogRecords).sort(([a],[b])=>Number(b)-Number(a))){
@@ -180,14 +193,29 @@ function load(){if(!request)request=new Promise(resolve=>{
  });return request}
 rebuild(fallback);
 legacy.forCard=lookup;
-function appendBlogLinks(parent,cases,productId){
+function casePosts(cases,productId){
  const posts=new Map();
  for(const site of [...(cases||[]),...blogCases(productId,cases||[])]){
   for(const post of [site.post,site.extraPost]){
    if(/^\d+$/.test(String(post||''))&&!posts.has(post))posts.set(post,site);
   }
  }
- if(!posts.size)return;
+ return posts;
+}
+function sortCases(list,order){
+ if(order!=='cases')return list;
+ const counts=new Map(list.map(p=>[p,casePosts(p.cases,p.id).size]));
+ return list.sort((a,b)=>counts.get(b)-counts.get(a));
+}
+function appendBlogLinks(parent,cases,productId,openProduct){
+ const posts=casePosts(cases,productId);
+ if(!posts.size){
+  if(openProduct){
+   const button=document.createElement('button');button.type='button';button.className='patternDetail';
+   button.textContent='제품 사진 보기';button.onclick=openProduct;parent.append(button);
+  }
+  return;
+ }
  const label='시공사례 '+posts.size+'건';
  function photo(post,site){
   const cached=window.MaruCaseThumbs?.[post];
@@ -225,9 +253,13 @@ function appendBlogLinks(parent,cases,productId){
    const count=document.createElement('strong');count.textContent=label;copy.append(count);
   }
   const name=document.createElement('span');name.textContent=site.title||'시공 현장';copy.append(name);
+  const installed=site.size||blogRecords[post]?.size;
+  if(installed&&/1600|1,600|650/.test(installed)){
+   const spec=document.createElement('small');spec.textContent='시공 당시 · '+installed;copy.append(spec);
+  }
   a.append(photo(post,site),copy);group.append(a);
  }
  parent.append(group);
 }
-return {blogRecords,blogCases,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+return {previousSize,sortCases,blogRecords,blogCases,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

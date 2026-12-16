@@ -64,6 +64,7 @@ let casesOnly=params.get('cases')==='1' && !!window.MaruCases;
 const featuredCase=new Map();
 const caseFor=p=>featuredCase.get(p.id)||p.cases[0];
 $('caseFilter').hidden=!window.MaruCases;
+$('woodOrder').onchange=renderGallery;
 $('caseFilter').onclick=()=>{casesOnly=!casesOnly;updateAddress();renderGallery();};
 const basePass=p=>base==='all'||p.base===base;
 $('bases').onclick=e=>{
@@ -195,7 +196,7 @@ function renderGallery(){
     btn.setAttribute('aria-pressed',key===base);
     if(key!=='all')btn.querySelector('span').textContent=byColor.filter(p=>p.base===key).length;
   }
-  const list=byColor.filter(basePass);
+  const list=window.MaruPortfolio.sortCases(byColor.filter(basePass),$('woodOrder').value);
   setMode($('modes'),mode);
   $('total').textContent=subset.filter(basePass).length;
   $('result').textContent='총 '+list.length+'종';
@@ -214,7 +215,7 @@ function renderGallery(){
     if(preview.getAttribute('src')!==src)preview.onerror=()=>{preview.onerror=null;preview.src=src;};
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
-    appendCaseButton(item,p);
+    window.MaruPortfolio.appendBlogLinks(item,p.cases,p.id,()=>openPhoto(p,src,list));
     return item;
   }));
   updateSelection();

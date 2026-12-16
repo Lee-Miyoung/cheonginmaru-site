@@ -21,18 +21,18 @@
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=nest-wood-20261215">
   <link rel="stylesheet" href="tile.css?v=20261215-speed">
-  <link rel="stylesheet" href="case-panel.css?v=1">
+  <link rel="stylesheet" href="case-panel.css?v=2">
   <script defer src="case-thumbs.js?v=1"></script>
   <script defer src="products.js?v=nest-wood-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script async src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" onload="maruParserDone()" onerror="maruParserDone()"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
-  <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=case-panel-20261216"></script>
-  <script defer src="app.js?v=case-panel-20261216"></script>
+  <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=case-order-20261216"></script>
+  <script defer src="app.js?v=case-order-20261216"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=case-panel-20261216"></script>
+  <script defer src="tile.js?v=case-order-20261216"></script>
 </head>
 <body>
 <header>
@@ -85,7 +85,7 @@
     </div>
     <div class="caseBar">
       <button id="caseFilter" aria-pressed="false" hidden><i><span data-icon="check"></span></i>시공사례 있는 제품만 <span id="caseCount"></span></button>
-      <span id="result" aria-live="polite"></span>
+      <select class="caseOrder" id="woodOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><span id="result" aria-live="polite"></span>
       <button id="clearFilters" hidden>필터 초기화</button>
     </div>
     <div id="empty" hidden>선택한 조건에 맞는 패턴이 없습니다. <button class="quiet">전체 보기</button></div>
@@ -99,7 +99,7 @@
  <div class="tile-heading"><button id="tileRefs" class="quiet">공식 자료</button></div>
  <div id="tileBands" role="group" aria-label="타일형 마루 규격 분류"></div>
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
- <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
+ <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><select class="caseOrder" id="tileOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
  <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
  <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
  <div id="tileList" class="tile-list"></div>

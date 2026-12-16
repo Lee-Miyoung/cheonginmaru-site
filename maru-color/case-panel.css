@@ -25,3 +25,6 @@
 .casePanel[open] summary::after{transform:rotate(-90deg)}
 @media(max-width:480px){.tile-list .tile-info{grid-template-columns:minmax(0,1fr)}.tile-list .tile-card-actions{grid-column:1;grid-row:auto;justify-self:start}}
 .casePanel .caseSprite{background-image:url(case-thumbnails.webp?v=1);background-size:672px 840px;background-repeat:no-repeat}
+
+.caseOrder,.patternDetail{border:1px solid #d9d5ce;border-radius:8px;background:white;color:#413c36;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+.patternDetail{margin-top:8px;justify-self:start}.casePanel .caseEntry small{display:block;color:#596451;font-size:11px}

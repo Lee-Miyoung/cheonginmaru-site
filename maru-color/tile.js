@@ -5,20 +5,22 @@ const hiddenSeries=Array.isArray(window.MaruTileVisibility?.hiddenSeries)?window
 const visibilityKey=(b,s)=>String(b||'').normalize('NFKC').replace(/\s/g,'').toLowerCase()+'|'+String(s||'').normalize('NFKC').replace(/\s/g,'').toLowerCase();
 const hiddenKeys=new Set(hiddenSeries.filter(x=>Array.isArray(x)&&x.length===2).map(x=>visibilityKey(...x)));
 const hiddenProduct=p=>hiddenKeys.has(visibilityKey(p.brand,p.series));
-const params=new URLSearchParams(location.search), isDry=params.get('shape')==='dry', isTile=params.get('shape')==='tile', isCatalog=isDry||isTile;
-const catalog=fullCatalog.filter(p=>!hiddenProduct(p)&&(isDry?p.base==='강화'&&['동화','한솔'].includes(p.brand):!p.dryOnly));
+const params=new URLSearchParams(location.search), isDry=params.get('shape')==='dry', isTile=params.get('shape')==='tile', isHard=params.get('shape')==='hardwood', isCatalog=isDry||isTile||isHard;
+const catalog=isHard?window.MaruHardwood:fullCatalog.filter(p=>!hiddenProduct(p)&&(isDry?p.base==='강화'&&['동화','한솔'].includes(p.brand):!p.dryOnly));
 if(!$('tilePanel'))return;
 $('tilePanel').hidden=!isCatalog;$('main').hidden=isCatalog;
-for(const id of ['woodForm','tileForm','dryForm'])$(id).removeAttribute('aria-current');
-$(isDry?'dryForm':isTile?'tileForm':'woodForm').setAttribute('aria-current','page');
+for(const id of ['woodForm','tileForm','dryForm','hardForm'])$(id).removeAttribute('aria-current');
+$(isHard?'hardForm':isDry?'dryForm':isTile?'tileForm':'woodForm').setAttribute('aria-current','page');
 $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
-$('tileHeroTitle').textContent=isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
-$('tileHeroDesc').textContent=isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
-$('tileHeroBrands').textContent=isDry?'동화자연마루 · 한솔홈데코':'다양한 제조사 · 합판 및 보드 베이스';
-$('tileBaseLabel').hidden=isDry;
+if(isHard)$('tileRefs').hidden=true;
+$('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
+$('tileHeroDesc').textContent=isHard?'시공 현장에서 확인한 규격과 사진':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
+$('tileHeroBrands').textContent=isHard?'노바 · 성원 NASS':isDry?'동화자연마루 · 한솔홈데코':'다양한 제조사 · 합판 및 보드 베이스';
+$('tileBaseLabel').hidden=isDry||isHard;
 const quote=window.MaruQuote;
-$('openTray').onclick=$('compareNow').onclick=()=>compareSelection();
+$('openTray').onclick=()=>quote.open();
+$('compareNow').onclick=()=>compareSelection();
 $('reset').onclick=()=>quote.set([]);
 window.addEventListener('maru-quote-change',()=>updateSelection());
 const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
@@ -26,9 +28,9 @@ const bn=b=>norm(b).replace(/자연마루|홈데코|마루$|하우시스$/,'');
 const sn=s=>norm(s).replace(/^마뷸러스/,'').replace(/^grin/,'그린');
 const dimensions=p=>p.size.slice(0,2).join(' × ');
 const spec=p=>p.size.join(' × ')+' mm';
-const baseLabel=p=>({합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
+const baseLabel=p=>({원목:'원목마루',합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
 const baseTag=p=>el('span',baseLabel(p),'tile-base-label '+(p.base==='합판'?'tile-base-ply':p.base==='보드'?'tile-base-board':'tile-base-other'));
-const groups=isDry?[
+const groups=isHard?[...new Set(catalog.map(p=>p.size[0]))].sort((a,b)=>a-b).map(w=>['hw'+w,'폭 '+w+' mm',p=>p.size[0]===w]):isDry?[
  ['dry89','89 × 801 mm',p=>p.size[0]===89],['dry100','100 × 800 mm',p=>p.size[0]===100],['dry163','163 × 1207 mm',p=>p.size[0]===163],['dry190','190 × 1200 mm',p=>p.size[0]===190],['dry325','325 × 800 mm',p=>p.size[0]===325],['dry390','390 × 1200 mm',p=>p.size[0]===390],['other','기타 규격',()=>true]
 ]:[
  ['sq600','600각',p=>p.size[0]===p.size[1]&&p.size[0]>=590&&p.size[0]<=610],
@@ -56,9 +58,9 @@ const sorted=a=>a.sort((x,y)=>x.size[0]-y.size[0]||x.size[1]-y.size[1]||x.brand.
 const pool=()=>mode==='product'?current:[...current.filter(p=>p.cases.length),...historical];
 const groupPool=()=>pool().filter(p=>group(p)===band);
 function sync(){
- current=catalog.map(p=>({...p,cases:[],oldIds:[]}));
+ current=catalog.map(p=>({...p,cases:[...(p.cases||[])],oldIds:[]}));
  historical=[];
- for(const old of source.tiles()){
+ for(const old of isHard?[]:source.tiles()){
   if(hiddenProduct(old))continue;
   const dryMatch=fullCatalog.some(p=>p.base==='강화'&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series));
   if(isDry&&!dryMatch||!isDry&&dryMatch&&fullCatalog.some(p=>p.dryOnly&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)))continue;
@@ -76,7 +78,7 @@ function setBand(b){band=b;exact='';color='all';$('tileBase').value='';$('tileBr
 function render(){
  const all=pool();if(!all.some(p=>group(p)===band))band=groups.find(g=>all.some(p=>group(p)===g[0]))?.[0]||'sq600';
  const visibleGroups=groups.filter(g=>all.some(p=>group(p)===g[0]));
- const sections=isDry?[['우드형 강화마루',g=>['dry89','dry100','dry163','dry190'].includes(g[0])],['스톤형 강화마루',g=>['dry325','dry390'].includes(g[0])],['기타 규격',g=>g[0]==='other']]:[['정사각 마루',g=>g[0].startsWith('sq')],['직사각 마루',g=>!g[0].startsWith('sq')&&g[0]!=='other'],['기타 규격',g=>g[0]==='other']];
+ const sections=isHard?[['원목마루 폭',()=>true]]:isDry?[['우드형 강화마루',g=>['dry89','dry100','dry163','dry190'].includes(g[0])],['스톤형 강화마루',g=>['dry325','dry390'].includes(g[0])],['기타 규격',g=>g[0]==='other']]:[['정사각 마루',g=>g[0].startsWith('sq')],['직사각 마루',g=>!g[0].startsWith('sq')&&g[0]!=='other'],['기타 규격',g=>g[0]==='other']];
  const bandSignature=mode+'|'+visibleGroups.map(g=>g[0]+':'+all.filter(p=>group(p)===g[0]).length).join('|');
  if(bandSignature!==bandsRendered){bandsRendered=bandSignature;$('tileBands').replaceChildren(...sections.map(([label,predicate])=>{const subset=visibleGroups.filter(predicate);if(!subset.length)return null;const row=el('section','','tile-band-section'),heading=el('h2',label,'tile-band-heading'),grid=el('div','','tile-band-grid');grid.append(...subset.map(([id,name])=>{const n=all.filter(p=>group(p)===id),b=button(name,()=>setBand(id),band===id);b.dataset.band=id;b.setAttribute('aria-label',label+' '+name);const strip=el('span','','tile-band-preview');const samples=n.filter(p=>p.image&&!unavailable.has(p.image)).sort((a,b)=>Number(!!photoCache[b.image])-Number(!!photoCache[a.image])).slice(0,3);for(const p of samples){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();};img.src=imagePath(p.image,'preview');strip.append(img);}if(samples.length)b.prepend(strip);b.append(el('small',n.length+'종'));return b;}));row.append(heading,grid);return row;}).filter(Boolean));}
  $('tileBands').querySelectorAll('button[data-band]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.band===band)));
@@ -102,19 +104,19 @@ function render(){
 function updateSelection(){
  selected=new Set(quote.ids);quote.tray();
  $('compareTile').textContent='비교하기 ('+selected.size+'/3)';$('compareTile').disabled=!selected.size;
- for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'✓ 선택됨':'＋ 비교';b.setAttribute('aria-pressed',String(on));}
+ for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'선택 해제':'＋ 선택';b.setAttribute('aria-pressed',String(on));}
 }
 function photo(p,kind,chosen=0,detail=false,index=99){const box=el('div','','tile-photo-frame'),src=kind==='case'?p.cases[chosen]?.src:p.image;const fallback=()=>box.replaceChildren(el('span',kind==='case'?'':'사진 준비 중','tile-placeholder'));if(src&&(!unavailable.has(src)||detail)){const img=el('img');img.alt=p.name+(kind==='case'?' 실제 시공 사진':' 제품 사진');img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';img.referrerPolicy='no-referrer';let path=imagePath(src,detail?'large':'card');img.onerror=()=>{if(path!==src){path=src;img.src=src;}else{unavailable.add(src);fallback();}};img.src=path;box.append(img);}else fallback();return box;}
 function card(p,index){const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),el('span',spec(p)),baseTag(p));
  if(p.historical)info.append(el('small','시공 당시 규격'));
- const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'비교에 추가',()=>{quote.toggle(p.id);},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
+ const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'선택',()=>{quote.toggle(p.id);},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
  if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));
  info.append(foot);source.appendBlogLinks(info,p.cases,p.id,()=>show([p],'product'));article.append(pic,info);return article;}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function show(items,kind='product'){
  let active=kind;
  function draw(){
- $('tileDialogTitle').textContent=items.length>1?(isDry?'강화마루 색상 비교':'타일형 마루 색상 비교'):items[0].name+' · '+items[0].series;
+ $('tileDialogTitle').textContent=items.length>1?(isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교'):items[0].name+' · '+items[0].series;
  const tabs=el('div','','tile-dialog-modes');tabs.append(button('제품 사진',()=>{active='product';draw()},active==='product'));if(items.some(p=>p.cases.length))tabs.append(button('시공사례',()=>{active='case';draw()},active==='case'));
  if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
@@ -136,7 +138,7 @@ function compareSelection(){
 $('compareTile').onclick=compareSelection;
 $('closeTile').onclick=()=>$('tileDialog').close();
 $('tileRefs').onclick=()=>{const body=el('div','','tile-reference-list');for(const b of [...new Set(catalog.map(p=>p.brand))]){const items=catalog.filter(p=>p.brand===b&&p.url);if(!items.length)continue;const heading=el('h3',b);body.append(heading);for(const s of [...new Set(items.map(p=>p.series))]){const a=items.find(p=>p.series===s);body.append(link(s+' 공식 제품 자료',a.url));}}$('tileDialogTitle').textContent='제조사 제품 자료';$('tileDialogBody').replaceChildren(body);$('tileDialog').showModal();};
-const heroSlides=isDry?[
+const heroSlides=isHard?catalog.map(p=>({src:p.image,name:p.brand+' '+p.series+' · '+p.name,link:'https://blog.naver.com/chonginmaru/'+p.cases[0].post})):isDry?[
  {src:'/images/portfolio/portfolio_22.jpg',name:'동화 클릭 · 오크 스트립',link:'https://blog.naver.com/chonginmaru/224221195609'},
  ...catalog.filter(p=>p.brand==='동화'&&p.base==='강화'&&p.series==='강화마루 스톤').map(p=>({src:p.image,name:p.brand+' '+p.series+' · '+p.name+' · 제조사 사진',link:p.url}))
 ]:[

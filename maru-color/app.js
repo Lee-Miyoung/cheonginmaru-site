@@ -1,5 +1,5 @@
 'use strict';
-if(!['tile','dry'].includes(new URLSearchParams(location.search).get('shape'))){
+if(!['tile','dry','hardwood'].includes(new URLSearchParams(location.search).get('shape'))){
 const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
 const bands={
   '165':{title:'161~168mm',scenes:[711,5017,2119,11091,10742,1187]},
@@ -180,8 +180,8 @@ function makeFilters(){
 function labelButton(b,p){
   const on=selected.includes(p);
   b.setAttribute('aria-pressed',on);
-  b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 비교에서 빼기':' 비교에 추가'));
-  b.innerHTML=icon(on?'check':'plus')+(on?'선택됨':'비교');
+  b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 선택 해제':' 선택'));
+  b.innerHTML=icon(on?'check':'plus')+(on?'선택 해제':'선택');
 }
 function appendCaseButton(parent,p){
   window.MaruPortfolio.appendBlogLinks(parent,p.cases,p.id);
@@ -285,14 +285,15 @@ $('pickerReset').onclick=()=>{draft=[];$('pickQuery').value='';$('pickColor').va
 $('pickerDone').onclick=()=>{
   if(!mixed(draft))return;
   const other=window.MaruQuote.ids.filter(id=>!allProducts.some(p=>String(p.id)===id));
-  if(other.length+draft.length>3){notice('비교함에는 최대 3개까지 담을 수 있습니다.');return;}
+  if(other.length+draft.length>3){notice('선택함에는 최대 3개까지 담을 수 있습니다.');return;}
   window.MaruQuote.set([...other,...draft.map(p=>p.id)]);$('picker').close();if(other.length)window.MaruQuote.open();else openCompare();
 };
 $('editSet').onclick=()=>openPicker();
-$('openTray').onclick=$('compareNow').onclick=()=>selected.length===window.MaruQuote.ids.length&&mixed(selected)&&selected.every(p=>bandOf(p.line)===band)?openCompare():window.MaruQuote.open();
+$('openTray').onclick=()=>window.MaruQuote.open();
+$('compareNow').onclick=()=>selected.length===window.MaruQuote.ids.length&&mixed(selected)&&selected.every(p=>bandOf(p.line)===band)?openCompare():window.MaruQuote.open();
 $('related').onclick=()=>{
   const p=current;
-  if(selected.length>=3 && !selected.includes(p)){notice('비교함에서 패턴을 하나 빼 주세요.');return;}
+  if(selected.length>=3 && !selected.includes(p)){notice('선택함에서 패턴을 하나 빼 주세요.');return;}
   if(window.MaruQuote.ids.length!==selected.length){if(!window.MaruQuote.ids.includes(String(p.id)))toggle(p);window.MaruQuote.open();return;}
   const next=[p,...selected.filter(v=>v!==p)];
   if(next.length===3 && !mixed(next)){notice('합판과 보드를 함께 비교할 수 있도록 선택한 패턴을 하나 빼 주세요.');return;}

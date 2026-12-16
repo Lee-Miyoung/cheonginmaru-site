@@ -14,7 +14,7 @@
   <title>마루 색상 비교 | 청인마루</title>
   <meta name="description" content="우드형·타일형·강화마루의 사진, 색상과 규격을 비교하세요. 실물 시공사례를 확인할 수 있습니다.">
   <script>
-  (function(){var q=new URLSearchParams(location.search), s=q.get('shape');if(s==='tile'||s==='dry'){document.documentElement.dataset.catalog=s;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=s==='dry'?'/images/portfolio/portfolio_22.jpg':'/images/portfolio/portfolio_66.jpg';l.fetchPriority='high';document.head.appendChild(l);}window.maruParserReady=new Promise(function(resolve){window.maruParserDone=resolve;setTimeout(resolve,5000);});})();
+  (function(){var q=new URLSearchParams(location.search), s=q.get('shape');if(s==='tile'||s==='dry'||s==='hardwood'){document.documentElement.dataset.catalog=s;var l=document.createElement('link');l.rel='preload';l.as='image';l.href=s==='hardwood'?'/images/portfolio/portfolio_73.jpg':s==='dry'?'/images/portfolio/portfolio_22.jpg':'/images/portfolio/portfolio_66.jpg';l.fetchPriority='high';document.head.appendChild(l);}window.maruParserReady=new Promise(function(resolve){window.maruParserDone=resolve;setTimeout(resolve,5000);});})();
   </script>
   <style>html[data-catalog] #main{display:none!important}</style>
   <link rel="preload" href="GallerySans.woff2?v=821eaff6b87b" as="font" type="font/woff2" crossorigin>
@@ -29,25 +29,26 @@
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
   <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=quote-20261216"></script>
-  <script defer src="quote.js?v=estimate2"></script><script defer src="app.js?v=wood-dialog-fix"></script>
+  <script defer src="hardwood.js?v=1"></script><script defer src="quote.js?v=hardwood1"></script><script defer src="app.js?v=hardwood1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=estimate2"></script>
+  <script defer src="tile.js?v=hardwood1"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
 header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
 @media(max-width:1020px){header .nav{grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding-block:3px}header .nav .brand{grid-column:1;grid-row:1}header .nav nav{grid-column:2;grid-row:1}header .maru-form-tabs{grid-column:1/-1;grid-row:2;width:100%;justify-content:center;gap:6px;padding:4px 0}header .maru-form-tabs a{flex:1;max-width:190px;min-height:36px;display:grid;place-items:center;padding:5px 2px}}
 @media(max-width:520px){header .nav .catalog{font-size:11px;padding:3px}header .brand img{max-width:68px}header .nav nav{gap:4px}header .nav .kakaoQuote,header .nav .compare-nav{padding:5px 8px;font-size:12px}}
+.removeQuoteItem{margin-top:6px!important;background:white;border:1px solid #adaca1;border-radius:7px;min-height:36px;padding:5px 12px;cursor:pointer} @media(max-width:600px){header .maru-form-tabs a{min-width:0;font-size:12px}}
 </style></head>
 <body>
 <header>
   <div class="wrap nav">
     <a href="/" aria-label="청인마루 홈페이지로" class="brand"><img src="images/cheongin.webp" alt="청인마루 공간의 위로가 되다"></a>
-    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형 마루</a><a id="tileForm" href="/maru-color/?shape=tile">타일형 마루</a><a id="dryForm" href="/maru-color/?shape=dry">강화마루/건식시공</a></div>
+    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형 마루</a><a id="tileForm" href="/maru-color/?shape=tile">타일형 마루</a><a id="dryForm" href="/maru-color/?shape=dry">강화마루/건식시공</a><a id="hardForm" href="/maru-color/?shape=hardwood">원목마루</a></div>
     <nav aria-label="상담 도구">
       <button class="catalog" id="sources" aria-haspopup="dialog"><span data-icon="book"></span>공식 자료</button>
-      <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>비교함<span id="count">0</span></button>
+      <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
     </nav>
   </div>
 </header>
@@ -104,7 +105,7 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
  <section class="hero tile-hero" aria-label="마루 대표 사진"><img class="scene" id="tileHeroImage" alt="" fetchpriority="high"><div class="wrap heroContent"><div class="intro"><div class="eyebrow">청인마루 자재 상담</div><div class="headline"><h1 id="tileHeroTitle">타일형 마루 색상 비교</h1><div class="spec"><span id="tileHeroDesc">정사각 · 직사각 · 석재 패턴</span></div></div><div class="spec" id="tileHeroBrands"></div></div><div class="heroNav"><button id="tileHeroOpen" aria-haspopup="dialog"><span id="tileHeroName"></span> ↗</button><button class="circle" id="tileHeroPrev" aria-label="이전 공간">‹</button><button class="circle" id="tileHeroNext" aria-label="다음 공간">›</button></div></div></section>
  <div class="wrap tile-body">
  <div class="tile-heading"><button id="tileRefs" class="quiet">공식 자료</button></div>
- <div id="tileBands" role="group" aria-label="타일형 마루 규격 분류"></div>
+ <div id="tileBands" role="group" aria-label="마루 규격 분류"></div>
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><select class="caseOrder" id="tileOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
  <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
@@ -131,7 +132,7 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
   </div>
 </aside>
 <dialog id="quoteDialog" aria-labelledby="quoteHeading">
- <div class="dialogTop"><h2 id="quoteHeading">제품 비교 견적</h2><button type="button" id="quoteClose" aria-label="닫기">닫기</button></div>
+ <div class="dialogTop"><h2 id="quoteHeading">제품 선택 견적</h2><button type="button" id="quoteClose" aria-label="닫기">닫기</button></div>
  <div id="quoteItems"></div>
  <section id="quoteFields" aria-label="현장 정보">
   <p>아는 항목만 적어 주세요. 현장 위치와 평형을 알려주시면 출장비와 자재 수량을 함께 안내해 드릴 수 있어요.</p>

@@ -9,6 +9,7 @@ window.MaruQuote=(()=>{
   catalog.set(String(p.id),{brand,series,name:p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,''),size:[w,p.length||l,t],image:p.room||p.pattern});
  }
  function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,image:p.image||p.cases?.[0]?.src});}
+ addTiles(window.MaruHardwood||[]);
  addTiles(window.MaruTileCatalog||[]);
  addTiles(window.MaruPortfolio?.tiles()||[]);
  function clean(values){return Array.isArray(values)?[...new Set(values.map(String))].filter(id=>catalog.has(id)).slice(0,3):[];}
@@ -23,7 +24,7 @@ window.MaruQuote=(()=>{
   id=String(id);
   if(ids.includes(id))set(ids.filter(k=>k!==id));
   else if(ids.length<3)set([...ids,id]);
-  else alert('최대 3개까지 담을 수 있습니다. 비교함에서 제품 하나를 빼 주세요.');
+  else alert('최대 3개까지 담을 수 있습니다. 선택함에서 제품 하나를 빼 주세요.');
  }
  function tray(){
   $('count').textContent=ids.length;
@@ -47,12 +48,15 @@ window.MaruQuote=(()=>{
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
   const dialog=$('quoteDialog'),list=$('quoteItems'),actions=$('quoteActions'),status=$('quoteStatus'),message=$('quoteMessage');
-  $('quoteHeading').textContent='제품 비교 견적 · '+active.length+'종';
+  $('quoteHeading').textContent='제품 선택 견적 · '+active.length+'종';
   list.replaceChildren();actions.replaceChildren();status.textContent='';
   for(const [i,id] of active.entries()){
    const p=catalog.get(id),card=node('article');
    if(p.image){const img=node('img');img.src=p.image;img.alt=name(p);img.referrerPolicy='no-referrer';card.append(img);}
-   card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),node('span',dims(p)));list.append(card);
+   card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),node('span',dims(p)));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
+   remove.setAttribute('aria-label',name(p)+' 선택 해제');
+   remove.onclick=()=>{if(editingShared)open(active.filter(key=>key!==id),false,true);else set(ids.filter(key=>key!==id));};
+   card.append(remove);list.append(card);
   }
   $('quoteFields').hidden=!active.length;$('quoteSteps').hidden=true;message.hidden=true;
   const chat=node('a','② 카카오톡 채팅 열기');chat.href=channel;chat.target='_blank';chat.rel='noopener noreferrer';chat.className='kakaoQuote';chat.hidden=!!active.length;
@@ -73,7 +77,7 @@ window.MaruQuote=(()=>{
     if(copied)chat.focus();else{message.focus();message.select();}
    };
    actions.append(copy);
-  }else{status.textContent='제품에서 ＋ 비교를 누르면 한 번에 세 가지까지 견적을 문의할 수 있어요.';chat.textContent='카카오톡으로 바로 문의하기';}
+  }else{status.textContent='제품에서 ＋ 선택을 누르면 한 번에 세 가지까지 견적을 문의할 수 있어요.';chat.textContent='카카오톡으로 바로 문의하기';}
   actions.append(chat);if(!dialog.open)dialog.showModal();
  }
  $('quoteClose').onclick=()=>$('quoteDialog').close();

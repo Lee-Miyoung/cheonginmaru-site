@@ -15,7 +15,7 @@ $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
 
 $('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
-$('tileHeroDesc').textContent=isHard?'폭 · 길이 · 전체 두께 · 단판 두께':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
+$('tileHeroDesc').textContent=isHard?'폭×길이×두께 · 단판 (mm)':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
 $('tileHeroBrands').textContent=isHard?'노바 · 성원 NASS · 구정':isDry?'동화자연마루 · 한솔홈데코':'다양한 제조사 · 합판 및 보드 베이스';
 $('tileBaseLabel').hidden=isDry||isHard;
 const quote=window.MaruQuote;
@@ -45,7 +45,7 @@ const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b
  ['other','기타 규격',()=>true]
 ];
 const group=p=>groups.find(g=>g[2](p))[0];
-const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],['beige','베이지·크림','#d5bfa2'],['gray','그레이·그레이지','#aaa49f'],...(isDry?[['natural','내추럴·오크','#c7a77d'],['brown','브라운','#8a6041']]:[]),['dark','차콜·블랙','#4a4644'],['other','기타·색상 미확인','']];
+const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],['beige','베이지·크림','#d5bfa2'],['gray','그레이·그레이지','#aaa49f'],...(isDry||isHard?[['natural','내추럴·오크','#c7a77d'],['brown','브라운','#8a6041']]:[]),['dark','차콜·블랙','#4a4644'],['other','기타·색상 미확인','']];
 function tone(p){if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차콜|다크|black|charcoal|dark/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑|스노우|흰여울|카라라/.test(n)?'white':/그레이|그레이지|gray|grey|실버|스틸|steel|애쉬|스모크|쉐도우|그리지오/.test(n)?'gray':/베이지|크림|beige|cream|샌드|크레마|브륄레|듄/.test(n)?'beige':'other';}
 const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'기타·색상 미확인';
 const toneOrder=p=>colors.findIndex(c=>c[0]===tone(p));
@@ -109,7 +109,15 @@ function updateSelection(){
  for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'선택 해제':'＋ 선택';b.setAttribute('aria-pressed',String(on));}
 }
 function photo(p,kind,chosen=0,detail=false,index=99){const box=el('div','','tile-photo-frame'),src=kind==='case'?p.cases[chosen]?.src:p.image;const fallback=()=>box.replaceChildren(el('span',kind==='case'?'':'사진 준비 중','tile-placeholder'));if(src&&(!unavailable.has(src)||detail)){const img=el('img');img.alt=p.name+(kind==='case'?' 실제 시공 사진':' 제품 사진');img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';img.referrerPolicy='no-referrer';let path=imagePath(src,detail?'large':'card');img.onerror=()=>{if(path!==src){path=src;img.src=src;}else{unavailable.add(src);fallback();}};img.src=path;box.append(img);}else fallback();return box;}
-function card(p,index){const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),el('span',spec(p)),baseTag(p));
+function productSpec(p){
+ if(!isHard)return el('span',spec(p));
+ const row=el('span','','hw-spec');
+ row.append(el('span',p.size.join('×')));
+ if(p.veneer||p.veneerRange)row.append(el('span','단판 '+(p.veneer||p.veneerRange),'hw-veneer'));
+ row.title='폭×길이×전체 두께 (mm)'+(p.veneerRange?' · 제품군 단판 3 또는 4 mm, 개별 확인':'');
+ return row;
+}
+function card(p,index){const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),productSpec(p),baseTag(p));if(isHard&&p.availability)info.append(el('small',p.availability));
  if(p.historical)info.append(el('small','시공 당시 규격'));
  const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'선택',()=>{quote.toggle(p.id);},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
  if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));
@@ -122,8 +130,8 @@ function show(items,kind='product'){
  const tabs=el('div','','tile-dialog-modes');tabs.append(button('제품 사진',()=>{active='product';draw()},active==='product'));if(items.some(p=>p.cases.length))tabs.append(button('시공사례',()=>{active='case';draw()},active==='case'));
  if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
- for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,el('p',spec(p)),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,0,true));a.append(stage);
- if(active==='product'){if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(p.url)a.append(link('제품 자료',p.url));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
+ for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,productSpec(p),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,0,true));a.append(stage);
+ if(active==='product'){if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(p.url)a.append(link('제품 자료',p.url));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
  else if(p.cases.length){const select=el('select'),caption=el('p'),post=link('블로그 시공사례 보기','https://blog.naver.com/chonginmaru/');select.setAttribute('aria-label',p.name+' 시공사례 선택');p.cases.forEach((c,i)=>select.append(new Option(c.title,i)));const change=()=>{const i=Number(select.value)||0,c=p.cases[i];stage.replaceChildren(photo(p,'case',i,true));caption.textContent=c.title+(c.size?' · '+c.size:'')+(isDry&&!c.size?' · 시공 당시 규격 미기재':'');post.href='https://blog.naver.com/chonginmaru/'+c.post;};change();select.onchange=change;a.append(select,caption,post);}
  grid.append(a);}
  $('tileDialogBody').replaceChildren(tabs,grid);}

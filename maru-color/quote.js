@@ -15,7 +15,15 @@ window.MaruQuote=(()=>{
  function clean(values){return Array.isArray(values)?[...new Set(values.map(String))].filter(id=>catalog.has(id)).slice(0,3):[];}
  let ids=[];try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}
  const name=p=>[p.brand,p.series,p.name].join(' ');
- const dims=p=>p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':'')+(p.availability?' · '+p.availability:'');
+ const dims=p=>p.size.join(' × ')+' mm'+(p.veneer||p.veneerRange?' · 단판 '+(p.veneer||p.veneerRange)+' mm':'')+(p.availability?' · '+p.availability:'');
+ function quoteSpec(p){
+  if(p.base!=='원목')return node('span',dims(p));
+  const box=node('div'), row=node('span');row.className='hw-spec';
+  row.append(node('span',p.size.join('×')));
+  if(p.veneer||p.veneerRange){const badge=node('span','단판 '+(p.veneer||p.veneerRange));badge.className='hw-veneer';row.append(badge);}
+  box.append(row);box.title='폭×길이×두께 · 단판 (mm)';
+  if(p.availability)box.append(node('small',p.availability));return box;
+ }
  function set(values){
   ids=clean(values);try{sessionStorage.setItem(key,JSON.stringify(ids));}catch{}
   tray();window.dispatchEvent(new Event('maru-quote-change'));if($('quoteDialog').open&&!editingShared)open(ids);
@@ -53,7 +61,7 @@ window.MaruQuote=(()=>{
   for(const [i,id] of active.entries()){
    const p=catalog.get(id),card=node('article');
    if(p.image){const img=node('img');img.src=p.image;img.alt=name(p);img.referrerPolicy='no-referrer';card.append(img);}
-   card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),node('span',dims(p)));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
+   card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),quoteSpec(p));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
    remove.setAttribute('aria-label',name(p)+' 선택 해제');
    remove.onclick=()=>{if(editingShared)open(active.filter(key=>key!==id),false,true);else set(ids.filter(key=>key!==id));};
    card.append(remove);list.append(card);

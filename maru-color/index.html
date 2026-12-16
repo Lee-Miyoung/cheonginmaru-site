@@ -32,7 +32,7 @@
   <script defer src="hardwood.js?v=bands2"></script><script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=nass3"></script><script defer src="app.js?v=grado1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=bands2"></script>
+  <script defer src="tile.js?v=clean5"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -45,7 +45,20 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
 .hw-spec .hw-veneer{color:#245a46;background:#edf5ef;border-radius:4px;padding:0 .3em;font:inherit;font-weight:650}
 #quoteItems .hw-spec{display:flex!important}#quoteItems .hw-spec span{font:inherit}
 @media(max-width:600px){#quoteItems:has(.hw-spec){grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important}}
-</style><style>#veneerFilter[hidden]{display:none}.hw-size-details{margin:.6rem 0}.hw-size-details summary{cursor:pointer;font-size:.9rem;color:#435248}</style></head>
+</style><style>#veneerFilter[hidden]{display:none}.hw-size-details{margin:.6rem 0}.hw-size-details summary{cursor:pointer;font-size:.9rem;color:#435248}</style><style>
+#tileList .hw-card{display:flex;flex-direction:column;align-self:start;min-width:0;overflow:hidden;background:#fff;border:1px solid #dedfd9;border-radius:14px;padding:0}
+#tileList .hw-card:has(.hw-pick[aria-pressed=true]){border-color:#335d46;box-shadow:0 0 0 1px #335d46}
+#tileList .hw-card .tile-picture{border:0;border-radius:0;overflow:hidden}
+.hw-card .tile-photo-frame{aspect-ratio:4/3;background:#f4f2ed}
+.hw-card .hw-sample .tile-photo-frame img{object-fit:cover;object-position:center 30%;transform:scale(1.17);transform-origin:center 24%}
+.hw-body{min-width:0;padding:13px 14px 11px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.hw-body>small{font-size:12px;color:#64665e}.hw-body h2{margin:0;font-size:clamp(16px,1.7vw,21px);line-height:1.3;color:#252b26;overflow-wrap:anywhere}
+.hw-body .hw-spec{margin-top:3px}.hw-body .hw-stock{color:#815b27}
+#tileList .hw-pick{margin:0 14px 14px;min-height:40px;background:#f4f6f2;color:#314b3b;border:1px solid #c9d3c9;border-radius:8px;font:650 14px/1.25 system-ui}
+#tileList .hw-pick[aria-pressed=true]{background:#345440;color:white;border-color:#345440}
+.hw-card .casePanel{margin:0 12px 12px}
+@media(max-width:480px){.hw-body{padding:10px 9px}.hw-body>small{font-size:11px}#tileList .hw-pick{margin:0 9px 10px;min-height:42px}}
+</style></head>
 <body>
 <header>
   <div class="wrap nav">

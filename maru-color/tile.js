@@ -129,7 +129,30 @@ function productSpec(p){
  row.title='폭×길이×전체 두께 (mm)'+(p.veneerRange?' · 제품군 단판 3 또는 4 mm, 개별 확인':'');
  return row;
 }
-function card(p,index){const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),productSpec(p),baseTag(p));if(isHard&&p.availability)info.append(el('small',p.availability));
+const nassColorNames={
+ 'LT WHITE':'LT 화이트','LT GRAY':'LT 그레이','LT OAK':'LT 오크','LT SMOKE':'LT 스모크',
+ 'OAK BRUSH':'오크 브러쉬','ASH WHITE':'애쉬 화이트','WARM WHITE':'웜 화이트','SMOKE BROWN':'스모크 브라운',
+ 'SILVER BIRCH':'실버 버치','DESERT PALM':'데저트 팜','TEAK BRUSH':'티크 브러쉬','WALNUT BRUSH':'월넛 브러쉬'
+};
+function hardwoodCard(p,index){
+ const article=el('article','','tile-card hw-card');
+ const photoButton=button('',()=>show([p],mode));
+ photoButton.className='tile-picture';photoButton.setAttribute('aria-label',p.name+' 상세 보기');
+ if(mode==='product'&&p.brand==='성원'&&p.image?.includes('imweb.me'))photoButton.classList.add('hw-sample');
+ photoButton.append(photo(p,mode,0,false,index));
+ const body=el('div','','hw-body');
+ const parts=p.brand==='성원'&&p.name.match(/^([A-Z]+[0-9]*-[A-Z0-9]+)\s+(?:PREMIUM\s+)?(.+)$/);
+ const title=parts?(nassColorNames[parts[2]]||parts[2]):p.name;
+ body.append(el('small',p.brand+' · '+p.series),el('h2',title),productSpec(p));
+ if(p.availability)body.append(el('small',p.availability,'hw-stock'));
+ const add=button('선택',()=>quote.toggle(p.id),selected.has(p.id));
+ add.className='hw-pick';add.dataset.pick=p.id;
+ add.setAttribute('aria-label',title+' 견적 제품 선택');
+ article.append(photoButton,body,add);
+ source.appendBlogLinks(article,p.cases,p.id);
+ return article;
+}
+function card(p,index){if(isHard)return hardwoodCard(p,index);const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),productSpec(p),baseTag(p));if(isHard&&p.availability)info.append(el('small',p.availability));
  if(p.historical)info.append(el('small','시공 당시 규격'));
  const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'선택',()=>{quote.toggle(p.id);},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
  if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));

@@ -1221,6 +1221,86 @@ window.MaruHardwood=[
   "cases": []
  },
  {
+  "id": "hw-kujung-285",
+  "name": "포스티에라",
+  "series": "피안테 델 아르보",
+  "brand": "구정",
+  "size": [
+   242.0,
+   2350.0,
+   15.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1753407274564--.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=285",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
+  "id": "hw-kujung-286",
+  "name": "티에네",
+  "series": "피안테 델 아르보",
+  "brand": "구정",
+  "size": [
+   242.0,
+   2350.0,
+   15.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1753407592017--.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=286",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
+  "id": "hw-kujung-287",
+  "name": "볼로네티",
+  "series": "피안테 델 아르보",
+  "brand": "구정",
+  "size": [
+   242.0,
+   2350.0,
+   15.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1753403593579--.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=287",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
+  "id": "hw-kujung-288",
+  "name": "베키오",
+  "series": "피안테 델 아르보",
+  "brand": "구정",
+  "size": [
+   242.0,
+   2350.0,
+   15.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1753403702075--.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=288",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
+  "id": "hw-kujung-289",
+  "name": "카멜로",
+  "series": "피안테 델 아르보",
+  "brand": "구정",
+  "size": [
+   242.0,
+   2350.0,
+   15.0
+  ],
+  "base": "원목",
+  "image": "https://r2-kujung.kujungmaru.com/product/1753403797971--.jpg",
+  "url": "https://www.kujungmaru.com/product/detail?id=289",
+  "cases": [],
+  "veneer": 4.0
+ },
+ {
   "id": "hw-kujung-294",
   "name": "샌디 오크",
   "series": "노블레스 디 앤티크",

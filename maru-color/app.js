@@ -180,17 +180,7 @@ function labelButton(b,p){
   b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 비교에서 빼기':' 비교에 추가'));
   b.innerHTML=icon(on?'check':'plus')+(on?'선택됨':'비교');
 }
-function appendCaseButton(parent,p,compact=false){
-  const site=caseFor(p);
-  if(!site){window.MaruPortfolio.appendBlogLinks(parent,[],p.id);return;}
-  const b=document.createElement('button');
-  b.className='caseButton';
-  b.setAttribute('aria-label',p.label+' '+p.short+' 시공사례 '+p.cases.length+'건 보기');
-  b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML=(compact?'':'<img alt="" loading="lazy" decoding="async" src="'+site.src+'">')+
-    '<span>시공사례 '+p.cases.length+'건</span>'+icon('right');
-  b.onclick=()=>openCase(p,caseFor(p));
-  parent.append(b);
+function appendCaseButton(parent,p){
   window.MaruPortfolio.appendBlogLinks(parent,p.cases,p.id);
 }
 function renderGallery(){
@@ -219,6 +209,9 @@ function renderGallery(){
     const tag='<span class="photoLabels">'+badge(p.line)+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
     item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'loading="eager" fetchpriority="auto"')+' decoding="async" src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'||p.base==='mineral'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
+    const preview=item.querySelector('.picture img');
+    preview.referrerPolicy='no-referrer';
+    if(preview.getAttribute('src')!==src)preview.onerror=()=>{preview.onerror=null;preview.src=src;};
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
     appendCaseButton(item,p);

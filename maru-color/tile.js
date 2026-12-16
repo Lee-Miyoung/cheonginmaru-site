@@ -96,13 +96,13 @@ function render(){
 }
 function updateSelection(){
  $('compareTile').textContent='비교하기 ('+selected.size+'/3)';$('compareTile').disabled=selected.size<2;
- for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'선택 해제':'비교에 추가';b.setAttribute('aria-pressed',String(on));}
+ for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'✓ 선택됨':'＋ 비교';b.setAttribute('aria-pressed',String(on));}
 }
 function photo(p,kind,chosen=0,detail=false,index=99){const box=el('div','','tile-photo-frame'),src=kind==='case'?p.cases[chosen]?.src:p.image;const fallback=()=>box.replaceChildren(el('span',kind==='case'?'':'사진 준비 중','tile-placeholder'));if(src&&(!unavailable.has(src)||detail)){const img=el('img');img.alt=p.name+(kind==='case'?' 실제 시공 사진':' 제품 사진');img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';img.referrerPolicy='no-referrer';let path=imagePath(src,detail?'large':'card');img.onerror=()=>{if(path!==src){path=src;img.src=src;}else{unavailable.add(src);fallback();}};img.src=path;box.append(img);}else fallback();return box;}
 function card(p,index){const article=el('article','','tile-card'),pic=button('',()=>show([p],mode));pic.className='tile-picture';pic.setAttribute('aria-label',p.name+' 상세 사진 보기');pic.append(photo(p,mode,0,false,index));const info=el('div','','tile-info');info.append(el('small',p.brand+' · '+p.series+(p.brand==='네스트'&&p.series==='미네랄마루'?' 스톤형':p.brand==='LX하우시스'&&p.series==='에디톤'?' 스톤':'')),el('h2',p.name),el('span',spec(p)),baseTag(p));
  if(p.historical)info.append(el('small','시공 당시 규격'));
  const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'비교에 추가',()=>{if(selected.has(p.id))selected.delete(p.id);else if(selected.size<3)selected.add(p.id);else{$('tileStatus').textContent='최대 3개까지 비교할 수 있습니다.';return;}$('tileStatus').textContent='';updateSelection();},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
- if(p.specNote?.includes('재확인 필요'))info.append(el('small','규격 확인 필요'));if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));if(p.cases.length)foot.append(button('시공사례 '+p.cases.length,()=>show([p],'case')));
+ if(p.specNote?.includes('재확인 필요'))info.append(el('small','규격 확인 필요'));if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));
  info.append(foot);source.appendBlogLinks(info,p.cases,p.id);article.append(pic,info);return article;}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function show(items,kind='product'){

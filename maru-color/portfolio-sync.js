@@ -188,29 +188,44 @@ function appendBlogLinks(parent,cases,productId){
   }
  }
  if(!posts.size)return;
+ const label='시공사례 '+posts.size+'건';
+ function photo(post,site){
+  const cached=window.MaruCaseThumbs?.[post];
+  if(Number.isInteger(cached)){
+   const thumb=document.createElement('span');
+   thumb.className='caseMini caseSprite';
+   thumb.style.backgroundPosition=(-56*(cached%12))+'px '+(-40*Math.floor(cached/12))+'px';
+   thumb.setAttribute('aria-hidden','true');
+   return thumb;
+  }
+  const img=document.createElement('img');
+  img.className='caseMini';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  const sources=[...new Set([site.src,blogRecords[post]?.photo].filter(Boolean))];
+  if(sources.length){
+   img.onerror=()=>{if(sources.length)img.src=sources.shift();else img.remove();};
+   img.src=sources.shift();
+   return img;
+  }
+  return document.createTextNode('');
+ }
  const multiple=posts.size>1;
  const group=document.createElement(multiple?'details':'div');
+ group.className='casePanel';
  if(multiple){
   const summary=document.createElement('summary');
-  summary.textContent='현장 사진과 블로그 '+posts.size+'건';
+  summary.textContent=label;
   group.append(summary);
  }
  for(const [post,site] of posts){
-  const title=site.title;
   const a=document.createElement('a');
-  a.href='https://blog.naver.com/chonginmaru/'+post;
+  a.className='caseEntry';a.href='https://blog.naver.com/chonginmaru/'+post;
   a.target='_blank';a.rel='noopener noreferrer';
-  if(site.src){
-   const img=document.createElement('img');
-   img.src=site.src;img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-   img.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px';
-   img.onerror=()=>img.remove();
-   a.append(img);
+  const copy=document.createElement('span');
+  if(!multiple){
+   const count=document.createElement('strong');count.textContent=label;copy.append(count);
   }
-  a.append(document.createTextNode(title||'현장 블로그 보기'));
-  a.setAttribute('aria-label',(title||'청인마루')+' 블로그 시공글 보기');
-  a.style.display='block';
-  group.append(a);
+  const name=document.createElement('span');name.textContent=site.title||'시공 현장';copy.append(name);
+  a.append(photo(post,site),copy);group.append(a);
  }
  parent.append(group);
 }

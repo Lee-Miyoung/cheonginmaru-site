@@ -69,7 +69,47 @@ html[data-catalog="hardwood"] #tileBands .tile-band-grid button{display:inline-f
 #quoteItems article{padding:9px;border:1px solid #e0e4dc;border-radius:10px}
 #quoteItems article img{height:clamp(65px,12vw,112px);object-fit:cover}
 #quoteItems .removeQuoteItem{margin-top:6px}
-</style></head>
+</style><style id="catalog-card-layout">
+#gallery,#tileList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+:is(#gallery,#tileList)>article.catalogCard{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;min-width:0;align-self:stretch;align-content:start;padding:0;overflow:hidden;border:1px solid #deded7;border-radius:14px;background:white;box-shadow:none;contain:none;content-visibility:visible}
+:is(#gallery,#tileList)>article.catalogCard:has([aria-pressed=true]){border-color:#41634b;box-shadow:inset 0 0 0 1px #41634b}
+.catalogCard>.picture,#tileList .catalogCard>.tile-picture{grid-row:1;width:100%;height:auto;aspect-ratio:1.78;border:0;border-radius:0;overflow:hidden;margin:0;padding:0}
+#tileList .catalogCard .tile-photo-frame{width:100%;height:100%;aspect-ratio:auto}
+:is(#gallery,#tileList) .catalogMeta{grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:0;gap:4px;margin:0;padding:13px 14px 10px}
+.catalogMeta>.caption{width:100%;text-align:left}.catalogMeta h2,.catalogMeta .caption b{font-size:clamp(16px,1.6vw,21px);line-height:1.3;margin:0;overflow-wrap:anywhere}
+:is(#tileList,#gallery) .catalogPick{grid-row:3;position:static;display:flex;align-items:center;justify-content:center;align-self:end;justify-self:stretch;width:calc(100% - 28px);min-height:42px;margin:0 14px 12px;padding:7px;border:1px solid #b9c6bb;border-radius:8px;background:#fff;color:#324e3c;font:600 14px/1.25 system-ui}
+:is(#tileList,#gallery) .catalogPick[aria-pressed=true]{background:#334f3e;color:#fff;border-color:#334f3e}
+.catalogCard>.catalogFoot{grid-row:4;min-height:44px;margin:0 14px 10px}.catalogFoot>.casePanel{margin:0!important}.catalogFoot .caseEntry,.catalogFoot summary{min-height:42px}.catalogFoot .patternDetail{margin:0}
+@media(max-width:720px){#gallery,#tileList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.catalogCard>.picture,#tileList .catalogCard>.tile-picture{aspect-ratio:1.35}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  function formatCard(card){
+    if(!card.matches('article')||card.classList.contains('catalogCard'))return;
+    const meta=card.querySelector('.details,.tile-info,.hw-body');
+    const pick=card.querySelector('.pickButton,[data-pick]');
+    if(!meta||!pick)return;
+    const foot=document.createElement('div');
+    foot.className='catalogFoot';
+    const extra=card.querySelector('.casePanel,.patternDetail');
+    if(extra)foot.append(extra);
+    const actions=pick.closest('.tile-card-actions');
+    card.append(pick,foot);
+    if(actions)actions.remove();
+    meta.classList.add('catalogMeta');
+    pick.classList.add('catalogPick');
+    card.classList.add('catalogCard');
+  }
+  for(const grid of document.querySelectorAll('#gallery,#tileList')){
+    Array.from(grid.children).forEach(formatCard);
+    new MutationObserver(records=>{
+      for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)formatCard(node);
+    }).observe(grid,{childList:true});
+  }
+});
+</script>
+
+</head>
 <body>
 <header>
   <div class="wrap nav">

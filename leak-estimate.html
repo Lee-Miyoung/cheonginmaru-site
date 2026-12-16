@@ -3924,7 +3924,6 @@ var tradeEstimateId = null;
 var tradeItems = [];
 var tradeComparisonMode = 1;
 var tradeComparisonActive = 1;
-var tradeOpenedOptions = '';
 var tradeOptionLabels = ['A안','B안','C안'];
 function tradeOptionNumber(value){
   return Number(value) === 3 ? 3 : Number(value) === 2 ? 2 : 1;
@@ -3956,17 +3955,13 @@ function changeTradeComparisonMode(value){
 }
 function selectTradeComparisonOption(value){
   tradeComparisonActive = Math.min(tradeOptionNumber(value),tradeComparisonMode);
-  if(tradeComparisonActive > 1 && !tradeOpenedOptions.includes(String(tradeComparisonActive))){
-    var option = tradeComparisonActive;
-    var existing = tradeRowsForOption(option);
-    if(existing.every(isTradeRowBlank)){
-      var baseRows = tradeRowsForOption(1).filter(function(row){ return !isTradeRowBlank(row); });
-      if(baseRows.length){
-        tradeItems = tradeItems.filter(function(row){ return tradeOptionNumber(row.option) !== option; });
-        baseRows.forEach(function(row){ tradeItems.push(Object.assign({},row,{option:option})); });
-      }
+  var option = tradeComparisonActive;
+  if(option > 1 && tradeRowsForOption(option).every(isTradeRowBlank)){
+    var baseRows = tradeRowsForOption(1).filter(function(row){ return !isTradeRowBlank(row); });
+    if(baseRows.length){
+      tradeItems = tradeItems.filter(function(row){ return tradeOptionNumber(row.option) !== option; });
+      baseRows.forEach(function(row){ tradeItems.push(Object.assign({},row,{option:option})); });
     }
-    tradeOpenedOptions += String(option);
   }
   renderTradeItems();
   saveTradeLocal();
@@ -4064,13 +4059,11 @@ function collectTradeDocData(){
   var data = {};
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
   if(tradeComparisonMode > 1) data.__tradeComparison = String(tradeComparisonMode);
-  if(tradeOpenedOptions) data.__tradeOpenedOptions = tradeOpenedOptions;
   return data;
 }
 function applyTradeDocData(data){
   tradeComparisonMode = tradeOptionNumber(data.__tradeComparison);
   tradeComparisonActive = 1;
-  tradeOpenedOptions = /^[23]{1,2}$/.test(data.__tradeOpenedOptions || '') ? data.__tradeOpenedOptions : '';
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){
     var k = el.getAttribute('data-k');
     if(Object.prototype.hasOwnProperty.call(data, k)) setFieldValue(el, data[k]);
@@ -4717,7 +4710,6 @@ function readEstimateBackup(file){
     requireValue(typeof value === 'string');
     doc[key] = el.classList.contains('rich-text') ? safeBackupNote(value) : value;
   });
-  if(trade && /^[23]{1,2}$/.test(data.docData.__tradeOpenedOptions || '')) doc.__tradeOpenedOptions = data.docData.__tradeOpenedOptions;
   if(trade && ['2','3'].includes(data.docData.__tradeComparison)){
     doc.__tradeComparison = data.docData.__tradeComparison;
   }
@@ -5841,7 +5833,6 @@ function startLeakEstimateApp(){
       if(forceNew){ try{ localStorage.removeItem('wd-doc-v4-trade-draft'); }catch(e){} }
       if(!hadTradeDraft){
         tradeComparisonMode = tradeComparisonActive = 1;
-        tradeOpenedOptions = '';
         tradeItems = [makeEmptyTradeRow(), makeEmptyTradeRow(), makeEmptyTradeRow()];
         renderTradeItems();
       }

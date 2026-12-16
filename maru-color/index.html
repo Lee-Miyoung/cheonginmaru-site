@@ -21,18 +21,18 @@
   <link rel="preload" href="GallerySerif.woff2?v=ff832642cf18" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=nest-wood-20261215">
   <link rel="stylesheet" href="tile.css?v=20261215-speed">
-  <link rel="stylesheet" href="case-panel.css?v=2">
+  <link rel="stylesheet" href="case-panel.css?v=3">
   <script defer src="case-thumbs.js?v=1"></script>
   <script defer src="products.js?v=nest-wood-20261215"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script async src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" onload="maruParserDone()" onerror="maruParserDone()"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
-  <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=case-order-20261216"></script>
-  <script defer src="app.js?v=case-order-20261216"></script>
+  <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=quote-20261216"></script>
+  <script defer src="quote.js?v=1"></script><script defer src="app.js?v=quote-20261216"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=case-order-20261216"></script>
+  <script defer src="tile.js?v=quote-20261216"></script>
 </head>
 <body>
 <header>
@@ -40,7 +40,7 @@
     <a href="/" aria-label="청인마루 홈페이지로" class="brand"><img src="images/cheongin.webp" alt="청인마루 공간의 위로가 되다"></a>
     <nav aria-label="상담 도구">
       <button class="catalog" id="sources" aria-haspopup="dialog"><span data-icon="book"></span>공식 자료</button>
-      <button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>비교함<span id="count">0</span></button>
+      <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>비교함<span id="count">0</span></button>
     </nav>
   </div>
 </header>
@@ -101,7 +101,7 @@
  <div id="tileSizes" role="group" aria-label="정확한 규격 선택"></div>
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><select class="caseOrder" id="tileOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
  <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
- <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
+ <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="kakaoQuote" type="button" data-quote-consult>카카오채널 견적</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
  <div id="tileList" class="tile-list"></div>
  <p class="note">실제 색상은 실물 샘플로 확인해 주세요.</p>
  <p id="tileStatus" role="status"></p>
@@ -119,10 +119,14 @@
   <div class="wrap trayContent">
     <div id="picks"></div><div class="trayAction">
       <button id="reset" class="quiet"><span data-icon="reset"></span>초기화</button>
-      <button id="compareNow" class="solid"><span data-icon="compare"></span><span id="compareLabel">비교하기</span></button>
+      <button class="kakaoQuote" type="button" data-quote-consult>카카오채널 견적</button><button id="compareNow" class="solid"><span data-icon="compare"></span><span id="compareLabel">비교하기</span></button>
     </div>
   </div>
 </aside>
+<dialog id="quoteDialog" aria-labelledby="quoteHeading">
+ <div class="dialogTop"><h2 id="quoteHeading">제품 비교 견적</h2><button type="button" id="quoteClose" aria-label="닫기">닫기</button></div>
+ <div id="quoteItems"></div><p id="quoteStatus" role="status"></p><textarea id="quoteMessage" readonly hidden rows="6" aria-label="견적 문의 내용"></textarea><div id="quoteActions"></div>
+</dialog>
 <dialog id="lineSelect" aria-labelledby="lineHead">
   <div class="dialogTop"><h2 id="lineHead">제품군 선택</h2><button data-close aria-label="제품군 닫기" class="iconButton"><span data-icon="close"></span></button></div>
   <p class="explain">함께 보고 싶은 제품군을 여러 개 선택할 수 있습니다.</p>
@@ -149,7 +153,7 @@
   <div class="dialogTop">
     <h2 id="comparisonTitle">합판 · 보드 비교</h2>
     <button id="editSet" class="textButton"><span data-icon="edit"></span>선택 변경</button>
-    <div class="compare-share">
+    <div class="compare-share"><button class="kakaoQuote" type="button" data-quote-consult>카카오채널 견적</button>
       <button id="shareCompare" type="button" title="공유창에서 카카오톡을 선택하세요">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>카카오톡 공유
       </button>

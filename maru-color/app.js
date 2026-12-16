@@ -229,26 +229,18 @@ function changeSet(arr,p){
   else {notice('최대 3개까지 비교할 수 있습니다. 선택한 패턴을 하나 빼 주세요.');return false;}
   return true;
 }
-function toggle(p){if(changeSet(selected,p))updateSelection();}
+function toggle(p){window.MaruQuote.toggle(p.id);}
+window.addEventListener('maru-quote-change',updateSelection);
 function updateSelection(){
+  selected=window.MaruQuote.ids.map(id=>allProducts.find(p=>String(p.id)===id)).filter(Boolean);
   document.querySelectorAll('article[data-id]').forEach(item=>{
     const p=find(Number(item.dataset.id));
     item.classList.toggle('selected',selected.includes(p));labelButton(item.querySelector('.pickButton'),p);
   });
   if($('viewer').open)labelButton($('detailAdd'),current);
-  $('count').textContent=selected.length;
-  $('tray').hidden=!selected.length;
-  document.body.classList.toggle('withTray',!!selected.length);
-  $('picks').replaceChildren(...selected.map(p=>{
-    const b=document.createElement('button');
-    b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+' 선택 해제');
-    b.innerHTML='<img src="'+p.mini('pattern')+'" alt=""><span>'+(byWidth()?p.width+' · ':'')+p.short+'</span>'+icon('close');
-    b.onclick=()=>toggle(p);return b;
-  }));
-  const need=missingBase(selected);
-  $('compareLabel').textContent=need ? (band==='165'?'다른 소재 색 찾기':baseNames[need]+' 색 찾기') : (selected.length===1?'하나 더 선택':selected.length+'종 비교하기');
+  window.MaruQuote.tray();
 }
-$('reset').onclick=()=>{selected=[];updateSelection();};
+$('reset').onclick=()=>window.MaruQuote.set([]);
 function openPicker(initial){
   draft=Array.isArray(initial)?initial.slice():selected.slice();
   $('pickQuery').value='';$('pickColor').value='0';
@@ -290,13 +282,16 @@ $('pickQuery').oninput=$('pickColor').onchange=()=>{renderPicker();$('pickList')
 $('pickerReset').onclick=()=>{draft=[];$('pickQuery').value='';$('pickColor').value='0';renderPicker();$('pickList').scrollTop=0;};
 $('pickerDone').onclick=()=>{
   if(!mixed(draft))return;
-  selected=draft.slice();$('picker').close();updateSelection();openCompare();
+  const other=window.MaruQuote.ids.filter(id=>!allProducts.some(p=>String(p.id)===id));
+  if(other.length+draft.length>3){notice('비교함에는 최대 3개까지 담을 수 있습니다.');return;}
+  window.MaruQuote.set([...other,...draft.map(p=>p.id)]);$('picker').close();if(other.length)window.MaruQuote.open();else openCompare();
 };
 $('editSet').onclick=()=>openPicker();
-$('openTray').onclick=$('compareNow').onclick=()=>mixed(selected)?openCompare():openPicker();
+$('openTray').onclick=$('compareNow').onclick=()=>selected.length===window.MaruQuote.ids.length&&mixed(selected)&&selected.every(p=>bandOf(p.line)===band)?openCompare():window.MaruQuote.open();
 $('related').onclick=()=>{
   const p=current;
   if(selected.length>=3 && !selected.includes(p)){notice('비교함에서 패턴을 하나 빼 주세요.');return;}
+  if(window.MaruQuote.ids.length!==selected.length){if(!window.MaruQuote.ids.includes(String(p.id)))toggle(p);window.MaruQuote.open();return;}
   const next=[p,...selected.filter(v=>v!==p)];
   if(next.length===3 && !mixed(next)){notice('합판과 보드를 함께 비교할 수 있도록 선택한 패턴을 하나 빼 주세요.');return;}
   $('viewer').close();openPicker(next);
@@ -740,7 +735,7 @@ if(linkedProduct){
 }
 if(sharedSet){
   band=sharedSet.width;
-  selected=sharedSet.items;
+  selected=sharedSet.items;window.MaruQuote.set(selected.map(p=>p.id));
   color=requestedColor=0;casesOnly=false;
   if(params.get('view')==='sites'){
     const posts=(params.get('posts')||'').split('-');

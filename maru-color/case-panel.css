@@ -28,3 +28,10 @@
 
 .caseOrder,.patternDetail{border:1px solid #d9d5ce;border-radius:8px;background:white;color:#413c36;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
 .patternDetail{margin-top:8px;justify-self:start}.casePanel .caseEntry small{display:block;color:#596451;font-size:11px}
+
+.kakaoQuote{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 13px;border:0;border-radius:20px;background:#fee500;color:#281f12;font:600 13px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#quoteDialog{width:min(90vw,760px);max-height:85dvh;overflow:auto;padding:18px;color:#292622}
+#quoteItems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;margin:14px 0}
+#quoteItems article>*{display:block;margin:3px 0}#quoteItems img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+#quoteItems span,#quoteStatus{font-size:13px}#quoteMessage{width:100%;box-sizing:border-box;font-size:14px}#quoteActions{margin-top:12px}
+.trayAction{flex-wrap:wrap}#quoteDialog::backdrop{background:#0006}

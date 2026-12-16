@@ -2573,19 +2573,28 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 #tradeComparisonPreview{ margin:14px 0; overflow-x:auto; }
 .trade-option-grid{ display:grid; gap:10px; }
 .trade-option-card{ display:flex; flex-direction:column; min-width:0; border:1px solid #c9d6e7; border-radius:8px; overflow:hidden; color:#203750; background:#fff; font-size:12px; }
-.trade-option-title{ margin:0; padding:8px 10px; background:#17345f; color:#fff; font-size:13px; font-weight:800; }
+.trade-option-card{ --option-color:#17345f; --option-tint:#e8eff8; }
+.trade-option-card:nth-child(2){ --option-color:#146257; --option-tint:#e2f2ee; }
+.trade-option-card:nth-child(3){ --option-color:#713965; --option-tint:#f4e8f1; }
+.trade-option-title{ margin:0; padding:8px 10px; background:var(--option-color); color:#fff; font-size:13px; font-weight:800; }
 .trade-option-toggle{ display:block; width:100%; padding:0; border:0; background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer; }
 .trade-option-toggle:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-.trade-option-card.is-active .trade-option-title{ background:#315b91; }
-.image-export .trade-option-card.is-active .trade-option-title{ background:#17345f; }
+.trade-option-card.is-active{ border-color:var(--option-color); }
+.trade-option-card.is-active .trade-option-title{ box-shadow:inset 0 -3px 0 rgba(255,255,255,.65); }
+.image-export .trade-option-card.is-active{ border-color:#c9d6e7; }
+.image-export .trade-option-card.is-active .trade-option-title{ box-shadow:none; }
 .trade-common-apply{ padding:3px 5px; border:1px solid #c9d6e7; border-radius:5px; background:#f4f7fb; color:#17345f; font:inherit; font-size:10px; white-space:nowrap; cursor:pointer; }
 .has-trade-comparison #tradeItemEditor col:last-child{ width:9%; }
 .has-trade-comparison #tradeItemEditor .row-actions{ flex-wrap:wrap; }
 .trade-option-lines{ padding:0 10px; flex:1; }
 .trade-option-line{ padding:7px 0; border-bottom:1px solid #e8edf3; overflow-wrap:anywhere; }
-.trade-option-detail{ margin-top:3px; color:#52647a; font-size:11px; }
+.trade-option-detail{ margin-top:4px; color:#52647a; font-size:11px; }
+.trade-option-specs{ display:grid; grid-template-columns:max-content minmax(0,1fr); gap:3px 8px; margin:5px 0 0; font-size:11px; line-height:1.4; }
+.trade-option-specs dt{ color:#52647a; }
+.trade-option-specs dd{ margin:0; color:#263e59; overflow-wrap:anywhere; }
+.trade-option-specs .trade-option-price{ font-weight:800; color:var(--option-color); }
 .trade-option-subtotal{ padding:7px 10px; background:#f4f7fb; color:#425975; font-size:11px; overflow-wrap:anywhere; }
-.trade-option-total{ padding:8px 10px; background:#e8eff8; color:#17345f; font-size:13px; font-weight:900; overflow-wrap:anywhere; }
+.trade-option-total{ padding:8px 10px; background:var(--option-tint); color:var(--option-color); font-size:13px; font-weight:900; overflow-wrap:anywhere; }
 @media screen and (max-width:600px){
   #tradeComparisonPreview .trade-option-grid{ min-width:510px; }
 }
@@ -2599,6 +2608,24 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   .trade-comparison-tools,#tradeComparisonPreview{ overflow:visible; }
   .trade-comparison-tools,.has-trade-comparison #tradeItemEditor,.has-trade-comparison #tradeItemSummary{ display:none!important; }
 }
+
+.trade-row-search{ padding:2px 5px; margin-top:2px; border:1px solid #c9d6e7; border-radius:4px; background:#f4f7fb; color:#17345f; font:inherit; font-size:10px; cursor:pointer; }
+.trade-row-blank .trade-row-search{ display:none; }
+.trade-row-search-dialog{ width:min(560px,calc(100% - 24px)); max-height:80vh; border:1px solid #c9d6e7; border-radius:10px; padding:16px; color:#203750; background:#fff; }
+.trade-row-search-dialog::backdrop{ background:rgba(16,30,50,.45); }
+.trade-row-search-heading,.trade-row-search-form{ display:flex; align-items:center; gap:8px; }
+.trade-row-search-heading{ justify-content:space-between; margin-bottom:10px; }
+.trade-row-search-heading h3{ margin:0; font-size:16px; }
+.trade-row-search-form input{ flex:1; min-width:0; padding:8px; border:1px solid #c9d6e7; border-radius:5px; font:inherit; }
+.trade-row-search-dialog button{ padding:6px 9px; border:1px solid #c9d6e7; border-radius:5px; background:#f4f7fb; color:#17345f; font:inherit; cursor:pointer; }
+#tradeRowSearchResults{ display:grid; gap:5px; max-height:44vh; overflow:auto; }
+#tradeSearchResults .trade-suggest{ display:grid; justify-items:start; gap:3px; border-radius:7px; text-align:left; }
+#tradeRowSearchResults button{ display:grid; justify-items:start; gap:4px; text-align:left; overflow-wrap:anywhere; }
+.trade-catalog-spec{ color:#52647a; font-size:12px; }
+.trade-catalog-price{ color:#17345f; font-weight:800; }
+#tradeRowSearchStatus{ margin:8px 0; font-size:12px; }
+.image-export .trade-row-search,.image-export .trade-row-search-dialog{ display:none!important; }
+@media print{ .trade-row-search,.trade-row-search-dialog{ display:none!important; } }
 </style>
 </head>
 <body>
@@ -3032,6 +3059,18 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <tr><th>품명</th><th>규격</th><th>단위</th><th>수량</th><th>단가</th><th>공급가</th><th>세액</th><th>금액</th><th>비고</th><th></th></tr>
     <tbody id="tradeItemsBody"></tbody>
   </table>
+  <dialog id="tradeRowSearchDialog" class="trade-row-search-dialog" aria-labelledby="tradeRowSearchTitle">
+    <div class="trade-row-search-heading">
+      <h3 id="tradeRowSearchTitle">이 행의 자재 교체</h3>
+      <button type="button" onclick="document.getElementById('tradeRowSearchDialog').close()">닫기</button>
+    </div>
+    <form class="trade-row-search-form" id="tradeRowSearchForm">
+      <input id="tradeRowSearchInput" type="search" aria-label="교체할 자재명" placeholder="자재명 또는 규격 입력" required>
+      <button type="submit">검색</button>
+    </form>
+    <p id="tradeRowSearchStatus" role="status"></p>
+    <div id="tradeRowSearchResults"></div>
+  </dialog>
 
   <div class="quote-summary" id="tradeItemSummary">
     <div class="summary-item"><span class="summary-label">공급가액</span><strong class="summary-value"><span id="tradeSupplySum">0</span>원</strong></div>
@@ -3993,11 +4032,13 @@ function renderTradeComparison(){
     var rows=tradeRowsForOption(index+1).filter(function(it){return !isTradeRowBlank(it);});
     var amounts=tradeOptionTotals(rows);
     var lines=rows.map(function(it){
-      var details=[it.spec,num(it.qty).toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit||''),fmt(it.price)+'원/단위'].filter(Boolean).map(esc).join(' · ');
+      var quantity=num(it.qty).toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit?' '+it.unit:'');
       var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
       var note=it.note && !isDiscountNote ? '<div class="trade-option-detail">'+esc(it.note)+'</div>' : '';
       return '<div class="trade-option-line"><strong>'+esc(it.name||'품목')+'</strong>'+
-        '<div class="trade-option-detail">'+details+'</div>'+note+'</div>';
+        '<dl class="trade-option-specs">'+(it.spec?'<dt>규격</dt><dd>'+esc(it.spec)+'</dd>':'')+
+        '<dt>수량</dt><dd>'+esc(quantity)+'</dd>'+
+        '<dt>단가</dt><dd class="trade-option-price">'+fmt(it.price)+'원</dd></dl>'+note+'</div>';
     }).join('');
     var selected=index+1===tradeComparisonActive;
     return '<section class="trade-option-card'+(selected?' is-active':'')+'"><h3 class="trade-option-title">'+
@@ -4192,7 +4233,9 @@ function renderTradeItems(){
     var negCls = amt < 0 ? ' neg' : '';
     var blank = isTradeRowBlank(it);
     return '<tr class="'+(isDiscount?'special-discount':'')+(blank?' trade-row-blank':'')+'" data-row="'+idx+'">' +
-      '<td><div class="ti-wrap" contenteditable="true" data-f="name" data-idx="'+idx+'" data-placeholder="품명">'+esc(it.name)+'</div></td>' +
+      '<td><div class="ti-wrap" contenteditable="true" data-f="name" data-idx="'+idx+'" data-placeholder="품명">'+esc(it.name)+'</div>' +
+        (isDiscount ? '' : '<button type="button" class="trade-row-search" onclick="openTradeRowSearch('+idx+')">자재 검색</button>') +
+      '</td>' +
       '<td><div class="ti-wrap" contenteditable="true" data-f="spec" data-idx="'+idx+'" data-placeholder="규격">'+esc(it.spec)+'</div></td>' +
       '<td><input class="ti-input ti-small" data-f="unit" data-idx="'+idx+'" value="'+escAttr(it.unit)+'"></td>' +
       '<td><input type="text" inputmode="decimal" pattern="[0-9.]*" class="ti-input ti-small qty-input" data-f="qty" data-idx="'+idx+'" value="'+(blank?'':(it.qty||0))+'"></td>' +
@@ -4376,17 +4419,100 @@ async function searchTradePrice(){
     var priceText = recipientType==='소비자'
       ? ('거래처 '+fmt(base)+'원 → 소비자 '+fmt(applied)+'원')
       : (fmt(base)+'원');
-    return '<button type="button" class="trade-suggest" onclick="pickTradePrice('+i+')">'+esc(p.name)+' · '+esc(p.spec||'')+' · '+priceText+'</button>';
+    return '<button type="button" class="trade-suggest" onclick="pickTradePrice('+i+')"><strong>'+esc(p.name)+'</strong>'+
+      (p.spec?'<span class="trade-catalog-spec">규격 '+esc(p.spec)+'</span>':'')+
+      '<span class="trade-catalog-price">단가 '+esc(priceText)+'</span></button>';
   }).join('');
+}
+function tradeCatalogFields(product){
+  var base = num(product.tradePrice != null ? product.tradePrice : product.price);
+  return {
+    name:product.name, spec:product.spec||'', unit:product.unit||'', qty:1,
+    price:priceForRecipient(base,currentTradeRecipientType()), baseTradePrice:base,
+    source:'sheet', note:product.note||''
+  };
 }
 function pickTradePrice(i){
   var p = window.__tradeMatches[i];
-  var base = num(p.tradePrice != null ? p.tradePrice : p.price);
-  addTradeRow({ name:p.name, spec:p.spec||'', unit:p.unit||'', qty:1, price:priceForRecipient(base, currentTradeRecipientType()), baseTradePrice:base, source:'sheet', note:p.note||'' });
+  addTradeRow(tradeCatalogFields(p));
   document.getElementById('tradeSearchResults').innerHTML = '';
   document.getElementById('tradeSearchInput').value = '';
 }
 
+
+var tradeRowSearchTarget = null;
+var tradeRowSearchRevision = 0;
+function openTradeRowSearch(index){
+  var row = tradeItems[index];
+  if(!row || tradeOptionNumber(row.option)!==tradeComparisonActive) return;
+  tradeRowSearchTarget = row;
+  tradeRowSearchRevision++;
+  var dialog = document.getElementById('tradeRowSearchDialog');
+  var input = document.getElementById('tradeRowSearchInput');
+  input.value = '';
+  document.getElementById('tradeRowSearchResults').replaceChildren();
+  document.getElementById('tradeRowSearchStatus').textContent = '';
+  if(!dialog.open) dialog.showModal();
+  input.focus();
+}
+function replaceTradeRowMaterial(row, product){
+  var index = tradeItems.indexOf(row);
+  if(index<0 || tradeOptionNumber(row.option)!==tradeComparisonActive) return false;
+  var catalog = tradeCatalogFields(product);
+  var generatedNote = row.source==='sheet' && /^1BOX = .+㎡$/.test(row.note||'');
+  Object.assign(row,{
+    name:catalog.name, spec:catalog.spec, price:catalog.price,
+    source:catalog.source, baseTradePrice:catalog.baseTradePrice
+  });
+  if(!row.unit) row.unit = catalog.unit;
+  if(!row.note || generatedNote) row.note = catalog.note;
+  renderTradeItems();
+  saveTradeLocal();
+  return true;
+}
+document.getElementById('tradeRowSearchDialog').addEventListener('close',function(){
+  tradeRowSearchTarget = null;
+  tradeRowSearchRevision++;
+});
+document.getElementById('tradeRowSearchForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  var input = document.getElementById('tradeRowSearchInput');
+  var query = input.value.trim();
+  if(!query) return;
+  var dialog = document.getElementById('tradeRowSearchDialog');
+  var status = document.getElementById('tradeRowSearchStatus');
+  var results = document.getElementById('tradeRowSearchResults');
+  var revision = ++tradeRowSearchRevision;
+  var row = tradeRowSearchTarget;
+  results.replaceChildren();
+  status.textContent = '검색 중…';
+  var result = await ensureTradePriceList();
+  if(revision!==tradeRowSearchRevision || !dialog.open) return;
+  if(!result.rows){ status.textContent = '단가 목록을 불러오지 못했습니다. '+result.error; return; }
+  var matches = result.rows.filter(function(product){
+    return matchesQuery(product.name+' '+(product.spec||''),query);
+  });
+  status.textContent = matches.length>50 ? matches.length+'건 중 50건 표시. 검색어를 더 입력해 주세요.' : matches.length+'건 검색됨';
+  matches.slice(0,50).forEach(function(product){
+    var button = document.createElement('button');
+    button.type = 'button';
+    var material = tradeCatalogFields(product);
+    button.innerHTML = '<strong>'+esc(material.name)+'</strong>'+
+      (material.spec?'<span class="trade-catalog-spec">규격 '+esc(material.spec)+'</span>':'')+
+      '<span class="trade-catalog-price">단가 '+fmt(material.price)+'원</span>';
+    button.addEventListener('click',function(){
+      if(!replaceTradeRowMaterial(row,product)){
+        status.textContent = '편집 중인 행이 바뀌었습니다. 해당 행에서 다시 검색해 주세요.';
+        return;
+      }
+      var index = tradeItems.indexOf(row);
+      dialog.close();
+      var trigger = document.querySelector('#tradeItemsBody tr[data-row="'+index+'"] .trade-row-search');
+      if(trigger) trigger.focus();
+    });
+    results.appendChild(button);
+  });
+});
 
 function _cleanCompare(v){
   if(v===null || v===undefined) return '';

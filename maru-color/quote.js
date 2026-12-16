@@ -42,16 +42,33 @@ window.MaruQuote=(()=>{
    const p=catalog.get(id),b=node('button',p.name+' ×');b.type='button';b.setAttribute('aria-label',name(p)+' 선택 해제');b.onclick=()=>toggle(id);return b;
   }));
  }
- function linkFor(values){
-  const url=new URL('./',new URL('/maru-color/',location.origin));url.searchParams.set('quote',values.join(','));return url.href;
+ function shareCode(id){
+  let hash=2166136261;
+  for(const char of String(id))hash=Math.imul(hash^char.charCodeAt(0),16777619);
+  return (hash>>>0).toString(36);
  }
- const fields=[['estimatePlace','현장 위치'],['estimateArea','평형·시공 면적'],['estimateFloor','기존 바닥재'],['estimateRemoval','기존 바닥 철거'],['estimateSkirting','걸레받이 시공'],['estimateDate','희망 시공 시기']];
+ function shareMap(){
+  const map=new Map();
+  for(const id of catalog.keys()){
+   const code=shareCode(id);
+   map.set(code,map.has(code)?null:id);
+  }
+  return map;
+ }
+ function linkFor(values){
+  const url=new URL('./',new URL('/maru-color/',location.origin));const codes=values.map(shareCode),map=shareMap();
+  if(codes.every((code,i)=>map.get(code)===String(values[i])))url.searchParams.set('q',codes.join('.'));
+  else url.searchParams.set('quote',values.join(','));return url.href;
+ }
+ const fields=[['estimatePlace','현장 위치'],['estimateArea','공급평형'],['estimateFloor','기존 바닥재'],['estimateRemoval','기존 바닥 철거'],['estimateExpansion','발코니 확장'],['estimateSkirting','걸레받이 시공'],['estimateDate','희망 시공 시기']];
  let active=[],editingShared=false;
  function textFor(values){
-  return ['마루 견적을 문의합니다.','선택 제품 '+values.length+'종',
-   ...values.map((id,i)=>{const p=catalog.get(id);return (i+1)+'. '+name(p)+' · '+dims(p);}),
-   ...fields.map(([id,label])=>$(id).value?.trim()?label+' · '+$(id).value.trim():'').filter(Boolean),
-   '사진 비교표 '+linkFor(values)].join('\n');
+  const products=values.map((id,i)=>{
+   const p=catalog.get(id);
+   return [(i+1)+'. '+p.brand+' '+p.series,p.name,dims(p)].join('\n');
+  });
+  const site=fields.flatMap(([id,label])=>{const value=$(id).value.trim();return value?[label+'  '+value+(id==='estimateArea'?'평':'')]:[];});
+  return ['마루 비교 견적 요청 · '+values.length+'종',...products,site.length?'[현장 정보]\n'+site.join('\n'):'','[선택 제품 사진]\n'+linkFor(values)].filter(Boolean).join('\n\n');
  }
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
@@ -75,6 +92,7 @@ window.MaruQuote=(()=>{
    const reset=()=>{revision++;message.value=textFor(active);message.hidden=true;chat.hidden=true;$('quoteSteps').hidden=true;copy.textContent='① 견적 내용 복사하기';status.textContent='';};
    $('quoteFields').oninput=reset;
    copy.onclick=async()=>{
+    if(!$('estimateArea').reportValidity())return;
     const currentRevision=++revision;message.value=textFor(active);message.hidden=false;message.focus();message.select();
     let copied=false;try{copied=document.execCommand('copy');}catch{}
     if(!copied){try{await navigator.clipboard.writeText(message.value);copied=true;}catch{}}
@@ -91,6 +109,6 @@ window.MaruQuote=(()=>{
  $('quoteClose').onclick=()=>$('quoteDialog').close();
  for(const b of document.querySelectorAll('[data-quote-consult]'))b.onclick=()=>open(ids,true);
  window.addEventListener('pageshow',()=>{try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}tray();window.dispatchEvent(new Event('maru-quote-change'));});
- document.addEventListener('DOMContentLoaded',()=>{tray();if(initialLink)open(initialLink.split(','),false,true);});
+ document.addEventListener('DOMContentLoaded',()=>{tray();if(initialLink)open(initialLink.split(','),false,true);else{const q=new URLSearchParams(location.search).get('q');if(q){const map=shareMap(),ids=q.split('.').map(code=>map.get(code));if(ids.length<=3&&ids.every(Boolean))open(ids,false,true);}}});
  return {get ids(){return ids.slice()},set,toggle,open,tray,addTiles};
 })();

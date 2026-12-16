@@ -29,10 +29,10 @@
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
   <script defer src="blog-archive.js"></script><script defer src="blog-feed.js"></script><script defer src="portfolio-sync.js?v=quote-20261216"></script>
-  <script defer src="hardwood.js?v=bands2"></script><script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=nass3"></script><script defer src="app.js?v=grado1"></script>
+  <script defer src="hardwood.js?v=bands2"></script><script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=shapes1"></script><script defer src="app.js?v=shapes1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="tile.js?v=allwidth1"></script>
+  <script defer src="tile.js?v=shapes1"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -63,6 +63,12 @@ header .maru-form-tabs{justify-self:center;padding:5px 0;white-space:nowrap}
 .hw-colors #tileColors{display:flex;flex-wrap:wrap;gap:6px}
 html[data-catalog="hardwood"] #tileBands .tile-band-grid{display:flex;flex-wrap:wrap;gap:6px}
 html[data-catalog="hardwood"] #tileBands .tile-band-grid button{display:inline-flex;align-items:center;width:auto;min-height:39px;padding:7px 13px;border-radius:22px;font-size:.9rem}
+</style><style>#widths{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){#widths button{font-size:.82rem}#widths button i{display:none}}</style><style>
+#quoteFields{margin:18px 0 8px;padding-top:12px;border-top:1px solid #d6ded6}
+#quoteFields>p{margin:0 0 12px;color:#555f56}#quoteFields>p strong{color:#263c2d}
+#quoteItems article{padding:9px;border:1px solid #e0e4dc;border-radius:10px}
+#quoteItems article img{height:clamp(65px,12vw,112px);object-fit:cover}
+#quoteItems .removeQuoteItem{margin-top:6px}
 </style></head>
 <body>
 <header>
@@ -96,6 +102,7 @@ html[data-catalog="hardwood"] #tileBands .tile-band-grid button{display:inline-f
     </div>
   </section>
   <div class="wrap" id="widths" role="group" aria-label="마루 폭 선택">
+    <button data-width="all">전체 폭</button>
     <button data-width="165"><i aria-hidden="true"></i>161~168mm<small>87종</small></button>
     <button data-width="190"><i aria-hidden="true"></i>190mm대<small>35종</small></button>
     <button data-width="200"><i aria-hidden="true"></i>200mm 이상<small>27종</small></button>
@@ -158,15 +165,17 @@ html[data-catalog="hardwood"] #tileBands .tile-band-grid button{display:inline-f
  <div class="dialogTop"><h2 id="quoteHeading">제품 선택 견적</h2><button type="button" id="quoteClose" aria-label="닫기">닫기</button></div>
  <div id="quoteItems"></div>
  <section id="quoteFields" aria-label="현장 정보">
-  <p>아는 항목만 적어 주세요. 현장 위치와 평형을 알려주시면 출장비와 자재 수량을 함께 안내해 드릴 수 있어요.</p>
+  <p><strong>현장 정보</strong>　아는 항목만 입력해 주세요.</p>
   <div class="estimateFields">
    <label>현장 위치<input id="estimatePlace" maxlength="120" placeholder="예: 인천 연수구 송도동" autocomplete="off"></label>
-   <label>평형 또는 시공 면적<input id="estimateArea" maxlength="50" placeholder="예: 32평 아파트, 거실만" autocomplete="off"></label>
+   <label>공급평형 (평)<input id="estimateArea" type="number" inputmode="decimal" min="0.1" step="any" placeholder="예: 34" autocomplete="off"></label>
+   <label>기존 바닥 철거<select id="estimateRemoval"><option value="">상담 후 결정</option><option>철거 필요</option><option>철거 불필요</option><option>이미 철거함</option></select></label>
+   <label>발코니 확장 여부<select id="estimateExpansion"><option value="">선택해 주세요</option><option>전체 확장</option><option>일부 확장</option><option>미확장</option><option>잘 모르겠어요</option></select></label>
   </div>
-  <details id="estimateMore"><summary>바닥·철거·걸레받이·희망 일정 추가하기 (선택)</summary>
+  <details id="estimateMore"><summary>기존 바닥재 · 걸레받이 · 희망 일정 (선택)</summary>
    <div class="estimateFields">
     <label>기존 바닥재<select id="estimateFloor"><option value="">잘 모르겠어요</option><option>마루</option><option>장판</option><option>타일</option><option>바닥재 없음</option><option>기타</option></select></label>
-    <label>기존 바닥 철거<select id="estimateRemoval"><option value="">상담 후 결정</option><option>철거 필요</option><option>철거 불필요</option><option>이미 철거함</option></select></label>
+
     <label>걸레받이 시공<select id="estimateSkirting"><option value="">상담 후 결정</option><option>새로 시공</option><option>기존 걸레받이 유지</option><option>걸레받이 없이 시공 희망</option></select></label>
     <label>희망 시공 시기<input id="estimateDate" maxlength="50" placeholder="예: 1월 중순, 입주 전"></label>
    </div>

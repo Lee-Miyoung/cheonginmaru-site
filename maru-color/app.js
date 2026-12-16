@@ -2,14 +2,15 @@
 if(!['tile','dry','hardwood'].includes(new URLSearchParams(location.search).get('shape'))){
 const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
 const bands={
+  all:{title:'전체 폭',scenes:[711,33030,30305,1271]},
   '165':{title:'161~168mm',scenes:[711,5017,2119,11091,10742,1187]},
   '190':{title:'190mm대',scenes:[33030,1276,36004,33034,36002,1277]},
   '200':{title:'200mm 이상',scenes:[30305,1271,2323,2127,2324,30304]}
 };
 const bandOf=i=>lines[i][2]>=200?'200':lines[i][2]>=190?'190':'165';
 const initialWidth=new URLSearchParams(location.search).get('width');
-let band=Object.keys(bands).includes(initialWidth)?initialWidth:'165';
-const byWidth=()=>band==='200';
+let band=Object.keys(bands).includes(initialWidth)?initialWidth:'all';
+const byWidth=()=>band==='200'||band==='all';
 const baseNames={ply:'합판',board:'보드',mineral:'미네랄 코어'};
 const lineBase=i=>lines[i][0]==='네스트'&&lines[i][1]==='미네랄마루 우드형'?'mineral':bandOf(i)==='200'?lines[i][0]:[2,4,7,8].includes(i)?'board':'ply';
 const opposite=base=>base==='ply'?'board':'ply';
@@ -66,7 +67,7 @@ const caseFor=p=>featuredCase.get(p.id)||p.cases[0];
 $('caseFilter').hidden=!window.MaruCases;
 $('woodOrder').onchange=renderGallery;
 $('caseFilter').onclick=()=>{casesOnly=!casesOnly;updateAddress();renderGallery();};
-const basePass=p=>base==='all'||p.base===base;
+const basePass=p=>base==='all'||(band==='all'?p.brand:p.base)===base;
 $('bases').onclick=e=>{
   const button=e.target.closest('[data-base]');if(!button)return;
   base=button.dataset.base;renderGallery();
@@ -159,7 +160,7 @@ $('applyLines').onclick=()=>{
 };
 $('query').oninput=()=>renderGallery();
 $('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
-  casesOnly=false;setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
+  casesOnly=false;chooseBand('all');setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
 };
 function setColor(value){
   requestedColor=0;color=value;updateAddress();
@@ -167,8 +168,8 @@ function setColor(value){
 function makeFilters(){
   $('filters').innerHTML=colors.map(i=>{
     const g=groups[i], preferred=band==='165'&&find([0,5024,11091,712,714,715,710][i]);
-    const sample=preferred?.group===i?preferred:products.find(p=>p.group===i);
-    return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i?'<img alt="" src="'+sample.mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
+    const sample=preferred?.group===i?preferred:products.find(p=>p.group===i)||allProducts.find(p=>p.group===i);
+    return '<button aria-pressed="'+(color===i)+'" data-color="'+i+'">'+(i&&sample?'<img alt="" src="'+sample.mini('pattern')+'">':'')+g+(i?'':'<span id="total"></span>')+'</button>';
   }).join('');
   $('filters').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -196,7 +197,7 @@ function renderGallery(){
   for(const btn of $('bases').children){
     const key=btn.dataset.base;
     btn.setAttribute('aria-pressed',key===base);
-    if(key!=='all')btn.querySelector('span').textContent=byColor.filter(p=>p.base===key).length;
+    if(key!=='all')btn.querySelector('span').textContent=byColor.filter(p=>(band==='all'?p.brand:p.base)===key).length;
   }
   const list=window.MaruPortfolio.sortCases(byColor.filter(basePass),$('woodOrder').value);
   setMode($('modes'),mode);
@@ -611,7 +612,7 @@ function updateAddress(){
   const url=new URL(location.href);
   for(const name of ['compare','view','posts'])url.searchParams.delete(name);
   if(casesOnly)url.searchParams.set('cases','1');else url.searchParams.delete('cases');
-  if(band==='165')url.searchParams.delete('width');else url.searchParams.set('width',band);
+  if(band==='all')url.searchParams.delete('width');else url.searchParams.set('width',band);
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
   if($('comparison').open)url.search=comparisonQuery().toString();
   if(url.href!==location.href)history.replaceState(null,'',url);
@@ -642,7 +643,7 @@ function sortProducts(){
   const rank=new Map(orders[band]?.ids.map((id,i)=>[id,i]));
   products=allProducts.filter(p=>activeSeries.includes(p.line));
   for(const p of products){
-    p.group=orders[band]?.assignments[p.id]??p.originalGroup;
+    p.group=orders[bandOf(p.line)]?.assignments[p.id]??p.originalGroup;
     p.tone=p.group===p.originalGroup?(p.originalTone||groups[p.group]+' 계열'):groups[p.group]+' 계열';
   }
   products.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));
@@ -665,13 +666,13 @@ async function loadOrder(){
     if(!response.ok)return;
     const next=validatedOrders(await response.json());
     for(const key in orders)if((next[key]?.rev||0)<orders[key].rev)next[key]=orders[key];
-    const changed=JSON.stringify(orders[band])!==JSON.stringify(next[band]);
+    const changed=band==='all'?JSON.stringify(orders)!==JSON.stringify(next):JSON.stringify(orders[band])!==JSON.stringify(next[band]);
     orders=next;
     try{localStorage.setItem(cacheKey,JSON.stringify({bands:orders}));}catch{}
     if(changed){
       sortProducts();
       if(requestedColor&&colors.includes(requestedColor))color=requestedColor;
-      if(!colors.includes(color))color=0;
+      if(color&&!colors.includes(color))colors.push(color);
       updateAddress();makeFilters();pickColors();renderGallery();
       if($('viewer').open&&current&&!activeCase)showTone(current);
       if($('comparison').open)for(const col of $('columns').children){
@@ -693,7 +694,7 @@ function chooseBand(next,initial=false){
   $('manageColors').search='?width='+band;
   const config=bands[band];
   document.body.dataset.width=band;
-  activeSeries=lines.map((_,i)=>i).filter(i=>bandOf(i)===band);
+  activeSeries=lines.map((_,i)=>i).filter(i=>band==='all'||bandOf(i)===band);
   sortProducts();
   const brands=[...new Set(products.map(p=>p.brand))];
   if(!initial){
@@ -701,10 +702,10 @@ function chooseBand(next,initial=false){
     selected=state?.selected||[];
     activeLines=state?.activeLines||[];
     base=state?.base||'all';
-    color=state?.color??0;
+
     $('query').value=state?.query||'';
   }
-  if(!colors.includes(color))color=0;
+  if(color&&!colors.includes(color))colors.push(color);
   updateAddress();
   for(const b of $('widths').children)b.setAttribute('aria-pressed',b.dataset.width===band);
   const range=(field,format)=>{const v=products.map(p=>p[field]);return format(Math.min(...v))+'~'+format(Math.max(...v))+'mm';};
@@ -715,7 +716,7 @@ function chooseBand(next,initial=false){
   $('comparisonTitle').textContent=byWidth()||band==='165'?'마루 색상 비교':'합판 · 보드 비교';
   $('pickerHint').textContent=byWidth()?'폭 200mm 이상에서 비교할 패턴을 2~3개 골라 주세요.':band==='165'?'합판·보드 또는 미네랄 코어 제품을 2~3개 비교하세요.':'합판과 보드에서 하나씩 골라 주세요. 한 가지 더 추가할 수 있습니다.';
   $('bases').setAttribute('aria-label',byWidth()?'제조사':'마루 베이스');
-  const categories=byWidth()?['노바','구정','성원','동화']:band==='165'?['ply','board','mineral']:['ply','board'];
+  const categories=band==='all'?brands:byWidth()?['노바','구정','성원','동화']:band==='165'?['ply','board','mineral']:['ply','board'];
   $('bases').innerHTML='<button data-base="all">전체</button>'+categories.map(key=>'<button data-base="'+key+'">'+(byWidth()?key:baseTitle(key))+' <span></span></button>').join('');
   pickColors();
   $('photoNote').textContent=band==='200'?'성원 오르보는 공간 사진 대신 제조사 패턴 전체와 나뭇결 확대 사진을 보여 드립니다. ':band==='190'?'공간 사진이 없는 제품에는 제조사의 패턴 사진을 표시합니다. ':band==='165'?'네스트 우드형은 제조사의 공식 패턴 전체 사진을 표시합니다. ':'';

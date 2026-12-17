@@ -10,6 +10,7 @@ window.MaruBlogFeed={
   "product": "2124",
   "siteTitle": "인천시 연수구 송도 글로벌캠퍼스푸르지오",
   "size": "165 × 1200 × 7.5 mm",
+  "sourceSpec": "165 x 1200 x 7.5T",
   "title": "인천 송도 글로벌캠퍼스푸르지오 55평 광폭 강마루 구정마루 그랜드텍스쳐165 본오크 시공",
   "verification": "정확한 규격",
   "verifiedMaterial": "구정마루_그랜드텍스쳐165 ‘본오크’",
@@ -30,6 +31,7 @@ window.MaruBlogFeed={
   "bodyReviewReason": "본문 규격과 동일 제품의 등록 규격을 확인할 수 없음",
   "bodyReviewStatus": "검토 필요 · 규격 불일치",
   "bodyReviewedAt": "2026-12-17",
+  "candidateProduct": "c-네스트-미네랄마루-멜나이트-400-800-82",
   "candidates": [
    "c-네스트-미네랄마루-멜나이트-400-800-82"
   ],
@@ -37,6 +39,7 @@ window.MaruBlogFeed={
   "material": "네스트_미네랄마루 '멜나이트'",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MjZfMjEx/MDAxNzg1MDM4MTI5OTIy.lpj5GCH-82bPHE0XNm7gBYNnZT1JflBjnyFzX797x2gg.tFDicOeCENs0ZVJyboUi3y82R-wxIyLweOe3MmdwNK8g.JPEG/IMG＿4213.JPG?type=s3",
   "reason": "현장·제품·규격 확인 필요",
+  "reviewReason": "본문 검토 보류 · RSS 후보는 관리자 확인 필요",
   "siteTitle": "경기도 남양주시 다산동 플루리움",
   "size": "405 × 510 × 8.2 mm",
   "sourceSpec": "405(W) x510(L) x 8.2(T)mm",
@@ -55,6 +58,7 @@ window.MaruBlogFeed={
   "product": "c-한솔-sb스퀘어-마테라베이지-600-600-75",
   "siteTitle": "경기 의왕시 갈미로 8 내손동 대원칸타빌",
   "size": "600 × 600 × 7.5 mm",
+  "sourceSpec": "600 x 600 x 7.5T",
   "title": "한솔홈데코 SB스톤600 스퀘어 마테라베이지 정사각 타일 강마루 시공 의왕 내손동 대원칸타필 아파트 35평",
   "verification": "정확한 규격",
   "verifiedMaterial": "한솔_SB스퀘어 마테라베이지",
@@ -62,6 +66,7 @@ window.MaruBlogFeed={
  },
  "224362748135": {
   "category": "마루 시공",
+  "material": "동화_강텍스처_ 리네아내추럴",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MzBfOTAg/MDAxNzg1Mzg3MzI4NzU3.VazEKR_V9CW4-2mBcyTfUdry7R1UzsHqq8G2R8eIWrwg.NYNnli_vUymkUzDpJOSc-Lyllx5D4KyHknRHkoNYORIg.JPEG/KakaoTalk_20260730_113549520.jpg?type=s3",
   "product": "713",
   "siteTitle": "송도 더샵그린스퀘어 모델｜동화_강텍스처_ 리네아내추럴",
@@ -113,6 +118,7 @@ window.MaruBlogFeed={
   "product": "c-한솔-sb스퀘어-마테라베이지-600-600-75",
   "siteTitle": "경기도 시흥시 조남동 목감가온수플 아파트",
   "size": "600 × 600 × 7.5 mm",
+  "sourceSpec": "600 x 600 x 7.5T",
   "title": "한솔홈데코 sb스톤 스퀘어 600 마테라베이지 타일형 대리석 강마루 시공 시흥 목감가온수플아파트",
   "verification": "정확한 규격",
   "verifiedMaterial": "한솔_SB스퀘어 ‘마테라베이지’",
@@ -188,10 +194,12 @@ window.MaruBlogFeed={
   "title": "인천 영종도 운남동 단독주택 시공 동화마루 진 그란데 스퀘어 805 타일 강마루 포틀랜드스틸"
  },
  "224391730490": {
+  "candidateProduct": "1143",
   "category": "마루 시공",
   "material": "노바마루_플로 ‘애프터눈오크’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MjdfNzkg/MDAxNzg3Nzg1NjczMDk1.a02g7JCnuF8uKgz8XeSmo-RvalvY4MzGW0BDi6JQvuMg.ID4XTBUYsIO2kIw2Bkt3BuImKioVdD84UqyKNqCZoBUg.JPEG/IMG%A3%DF5669.JPG?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "reason": "제품·규격 확인 필요",
+  "reviewReason": "제품·규격 확인 필요",
   "siteTitle": "경기 고양시 일산동구 일산위시티자이",
   "size": "190 × 1600 × 7.5 mm",
   "title": "일산위시티자이 2단지 57평형 인테리어 노바마루 플로 애프터눈오크 강마루 시공"
@@ -226,6 +234,7 @@ window.MaruBlogFeed={
   "material": "노바마루_블랙라벨 ‘나잇포그’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA5MDNfMTI1/MDAxNzg4MzkyMDEwNjM2.8_uPU25rsFALXhr8bn7qKcLR7DYCnFdfs9LKWYyDFEYg.Gcskh5zxR6lIEo5erTwTBE5QtZk31sCihO5mgJUCQ-kg.JPEG/IMG＿5742.JPG?type=s3",
   "product": "1251",
+  "reviewReason": "RSS 재매칭 실패 · 기존 연결 유지",
   "siteTitle": "인천 검단구 검단로501번안길 5 미래지향",
   "size": "165 × 1200 × 7.5 mm",
   "sourceSpec": "165 x 1200 x 7.5Tmm",
@@ -446,7 +455,12 @@ window.MaruBlogFeed={
   "title": "동탄 장지동 단독주택 광폭 강마루 시공｜노바마루 블랙라벨 포근 유세이지"
  },
  "224520367981": {
-  "reason": "현장·제품·규격 확인 필요",
+  "category": "마루 시공",
+  "material": "한솔마루_울트라165 '인피니티오크'",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMjkx/MDAxNzk3NDkxNzQ1ODI0.0hDbcMDwciOBHJ0VkAgsItetRg6S_U9Qz3mmEPX4rqYg.oMw3HsfMKiZdLMIt-j92BXayhqXFhH4qDlsFzkXMk2Yg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%283%29.png?type=s3",
+  "siteTitle": "부천시 소사구 소삼로60 SK뷰 아파트",
+  "size": "165 × 1205 × 7.5 mm",
+  "sourceSpec": "165(W) x 1205(L) x 7.5(T)",
   "title": "한솔마루 울트라 165 인피니티오크 강마루 시공 후기｜부천 마루 시공 업체"
  }
 };

@@ -64,6 +64,23 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(data["15"]["product"], "100")
         self.assertNotIn("reason", data["11"])
 
+    def test_body_review_hold_is_not_replaced_by_rss(self):
+        self.archive_data["11"].update(bodyReviewStatus="검토 필요 · 규격 불일치", bodyChecked=True,
+                                       bodyReviewReason="본문 규격 불일치")
+        self.archive.write_text("window.MaruBlogArchive=" + json.dumps(self.archive_data) + ";", encoding="utf-8")
+        result = self.run_feed([("11", "인천 아파트 노바 블랙라벨 유세이지 시공", "165 x 1200 x 7.5")])["11"]
+        self.assertNotIn("product", result)
+        self.assertEqual(result["candidateProduct"], "100")
+        self.assertEqual(result["bodyReviewReason"], "본문 규격 불일치")
+
+    def test_confirmed_body_link_survives_truncated_unchanged_rss(self):
+        self.archive_data["10"]["bodyReviewStatus"] = "본문 확인 · 제품 연결"
+        self.archive_data["10"]["bodyChecked"] = True
+        self.archive.write_text("window.MaruBlogArchive=" + json.dumps(self.archive_data) + ";", encoding="utf-8")
+        result = self.run_feed([("10", "원래 제목", "")])["10"]
+        self.assertEqual(result["product"], "100")
+        self.assertNotIn("reviewReason", result)
+
     def test_invalid_rss_does_not_write(self):
         old = self.output.read_bytes()
         with self.assertRaises(ValueError):

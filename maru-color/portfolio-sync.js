@@ -101,13 +101,28 @@ for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
  for(const field of ['photo','siteTitle','material','size','sourceSpec','category']){
   if(archived[field])merged[field]=archived[field];
  }
+ // Full-post review is authoritative; never let an RSS-only candidate bypass a reviewed hold.
+ if(archived.bodyReviewStatus){
+  for(const field of ['bodyReviewStatus','bodyChecked','bodyReviewedAt','bodyReviewReason','verifiedMaterial','verifiedSpec','verification','method','candidates','existingSiteIds']){
+   if(field in archived)merged[field]=archived[field];
+  }
+  if(!prior){
+   delete merged.product;
+   if(candidate){
+    merged.reviewReason='본문 검토 보류 · RSS 후보는 관리자 확인 필요';
+    merged.candidateProduct=String(candidate);
+   }
+   blogRecords[post]=merged;
+   continue;
+  }
+ }
  if(prior||candidate){
   merged.product=String(prior||candidate);
   delete merged.reason;
   if(prior&&candidate&&String(prior)!==String(candidate)){
    merged.reviewReason='기존 제품과 신규 자동 매칭 불일치 · 기존 연결 유지';
    merged.candidateProduct=String(candidate);
-  }else if(prior&&!candidate&&(row.reason||row.title!==archived.title)){
+  }else if(prior&&!candidate&&(row.reason||row.title!==archived.title)&&!(archived.bodyChecked&&row.title===archived.title)){
    merged.reviewReason='RSS 재매칭 실패 · 기존 연결 유지';
   }
  }
@@ -122,6 +137,7 @@ function previousSize(p,old){
 }
 const changedProducts=[...wood,...(window.MaruTileCatalog||[])].filter(p=>p.series==='플로'||norm(p.series)==='진그란데스퀘어');
 for(const row of Object.values(blogRecords)){
+ if(row.bodyReviewStatus&&!row.product)continue;
  const material=norm(row.material||row.title),specs=sizes(row.size||row.sourceSpec);
  const matches=changedProducts.filter(p=>material.includes(norm(p.brand))&&material.includes(norm(p.series))&&material.includes(norm(p.name))&&specs.some(size=>previousSize(p,size)));
  if(matches.length===1&&(!row.product||String(row.product).startsWith('t-')))row.product=String(matches[0].id);

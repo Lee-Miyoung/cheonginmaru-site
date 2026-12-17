@@ -107,6 +107,19 @@ def merge_record(archived, current, entry):
     merged.update({k: v for k, v in entry.items() if v and k not in
                    {"product", "reason", "reviewReason", "candidateProduct"}
                    and (safe_fields is None or k in safe_fields)})
+    if archived.get("bodyReviewStatus"):
+        for field in ("bodyReviewStatus", "bodyChecked", "bodyReviewedAt", "bodyReviewReason",
+                      "verifiedMaterial", "verifiedSpec", "verification", "method", "candidates", "existingSiteIds"):
+            if field in archived:
+                merged[field] = archived[field]
+        if not previous:
+            merged.pop("product", None)
+            merged.pop("reviewReason", None)
+            merged.pop("candidateProduct", None)
+            if candidate:
+                merged["reviewReason"] = "본문 검토 보류 · RSS 후보는 관리자 확인 필요"
+                merged["candidateProduct"] = str(candidate)
+            return merged
     if previous:
         merged["product"] = str(previous)
         merged.pop("reason", None)
@@ -115,7 +128,8 @@ def merge_record(archived, current, entry):
         if candidate and str(candidate) != str(previous):
             merged["reviewReason"] = "기존 제품과 신규 자동 매칭 불일치 · 기존 연결 유지"
             merged["candidateProduct"] = str(candidate)
-        elif not candidate:
+        elif not candidate and not (archived.get("bodyChecked") and
+                                   archived.get("product") and entry.get("title") == archived.get("title")):
             merged["reviewReason"] = "RSS 재매칭 실패 · 기존 연결 유지"
     elif candidate:
         merged["product"] = str(candidate)

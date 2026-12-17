@@ -1,12 +1,19 @@
 window.MaruBlogFeed={
  "224355095311": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "구정마루_그랜드텍스쳐165 ‘본오크’",
+  "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MjFfMjY0/MDAxNzg0NjI1NDgzMTA3.ScKxwx60YnX286GiqLZEn4aus4M1RuMO8TooDuog8Mgg.8ZAqmitzhe6o72mc954HG_kYr6u1NKC9vgRaoWNm9Rog.JPEG/IMG%A3%DF4137.jpg?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "product": "2124",
   "siteTitle": "인천시 연수구 송도 글로벌캠퍼스푸르지오",
   "size": "165 × 1200 × 7.5 mm",
-  "title": "인천 송도 글로벌캠퍼스푸르지오 55평 광폭 강마루 구정마루 그랜드텍스쳐165 본오크 시공"
+  "title": "인천 송도 글로벌캠퍼스푸르지오 55평 광폭 강마루 구정마루 그랜드텍스쳐165 본오크 시공",
+  "verification": "정확한 규격",
+  "verifiedMaterial": "구정마루_그랜드텍스쳐165 ‘본오크’",
+  "verifiedSpec": "165 × 1200 × 7.5 mm"
  },
  "224357339481": {
   "category": "마루 시공",
@@ -19,6 +26,13 @@ window.MaruBlogFeed={
   "title": "인천 영종도 운남동 단독주택 타일 강마루 한솔마루 sb스톤 마테라베이지 직사각 대리석 마루"
  },
  "224358279579": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 규격과 동일 제품의 등록 규격을 확인할 수 없음",
+  "bodyReviewStatus": "검토 필요 · 규격 불일치",
+  "bodyReviewedAt": "2026-12-17",
+  "candidates": [
+   "c-네스트-미네랄마루-멜나이트-400-800-82"
+  ],
   "category": "마루 시공",
   "material": "네스트_미네랄마루 '멜나이트'",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MjZfMjEx/MDAxNzg1MDM4MTI5OTIy.lpj5GCH-82bPHE0XNm7gBYNnZT1JflBjnyFzX797x2gg.tFDicOeCENs0ZVJyboUi3y82R-wxIyLweOe3MmdwNK8g.JPEG/IMG＿4213.JPG?type=s3",
@@ -26,16 +40,25 @@ window.MaruBlogFeed={
   "siteTitle": "경기도 남양주시 다산동 플루리움",
   "size": "405 × 510 × 8.2 mm",
   "sourceSpec": "405(W) x510(L) x 8.2(T)mm",
-  "title": "네스트 미네랄마루 멜나이트 내구성 좋은 타일 대리석 마루 시공 남양주 다산동 플루리움"
+  "title": "네스트 미네랄마루 멜나이트 내구성 좋은 타일 대리석 마루 시공 남양주 다산동 플루리움",
+  "verifiedMaterial": "네스트_미네랄마루 '멜나이트'",
+  "verifiedSpec": "405 × 510 × 8.2 mm"
  },
  "224361958424": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "한솔_SB스퀘어 마테라베이지",
+  "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MzBfODAg/MDAxNzg1MzgyNjQxNTI2.JRMYeZMpz5ivgYhyg6ZFKFcwQO1ui6M5x7FgxIv3ZbUg.pWsc8FtaY2aU2lsyKmmVbT96i-STvFBtl01JoRvcva4g.JPEG/IMG%A3%DF9378.JPG?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "product": "c-한솔-sb스퀘어-마테라베이지-600-600-75",
   "siteTitle": "경기 의왕시 갈미로 8 내손동 대원칸타빌",
   "size": "600 × 600 × 7.5 mm",
-  "title": "한솔홈데코 SB스톤600 스퀘어 마테라베이지 정사각 타일 강마루 시공 의왕 내손동 대원칸타필 아파트 35평"
+  "title": "한솔홈데코 SB스톤600 스퀘어 마테라베이지 정사각 타일 강마루 시공 의왕 내손동 대원칸타필 아파트 35평",
+  "verification": "정확한 규격",
+  "verifiedMaterial": "한솔_SB스퀘어 마테라베이지",
+  "verifiedSpec": "600 × 600 × 7.5 mm"
  },
  "224362748135": {
   "category": "마루 시공",
@@ -47,65 +70,112 @@ window.MaruBlogFeed={
   "title": "동화강텍스처 리네아내추럴 시공 송도더샵그린스퀘어 38평형 아파트"
  },
  "224365117562": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "한솔_SB스톤 스퀘어 '무이네화이트'",
+  "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MDFfMTMw/MDAxNzg1NTg1ODk0MDIx.8HNxOeM4M9qv7VCKy_l9NWSPDU4hpbaNqxnezptWvHsg.XTl4fvFlr62s11nLoV7vROWfM09htsIaxRywqkXHlMQg.JPEG/IMG%A3%DF4296.JPG?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "product": "c-한솔-sb스퀘어-무이네화이트-600-600-75",
   "siteTitle": "전북 정읍시 고부면 장문리 단독주택",
   "size": "600 × 600 × 7.5 mm",
-  "title": "한솔마루 SB스톤 600 스퀘어 무이네화이트 정읍 단독주택 바닥 시공 후기"
+  "title": "한솔마루 SB스톤 600 스퀘어 무이네화이트 정읍 단독주택 바닥 시공 후기",
+  "verification": "정확한 규격",
+  "verifiedMaterial": "한솔_SB스톤 스퀘어 '무이네화이트'",
+  "verifiedSpec": "600 × 600 × 7.5 mm"
  },
  "224370159883": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 규격과 동일 제품의 등록 규격을 확인할 수 없음",
+  "bodyReviewStatus": "검토 필요 · 규격 불일치",
+  "bodyReviewedAt": "2026-12-17",
+  "candidates": [
+   "c-lx하우시스-에디톤-솔티애쉬-450-900-5"
+  ],
   "category": "마루 시공",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MDZfODAg/MDAxNzg2MDAzMjQ0NDI0._jmNHvXGzPrGSVeIYifUmKrGkn4S64PKYqXVPioo0fsg.6Agdywch2N2l4vltLzVFHHCdL2sHSCZNbTgK30quN0kg.JPEG/KakaoTalk_20260806_114646796_06.jpg?type=s3",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "송도 더프라우 3단지 52평형 모델｜lx하우시스_ 에디톤_ 솔티애쉬",
   "size": "420 × 900 × 5 mm",
-  "title": "타일이야 마루야? 고급스러움 끝판왕 LX 에디톤 솔티 애쉬 시공"
+  "title": "타일이야 마루야? 고급스러움 끝판왕 LX 에디톤 솔티 애쉬 시공",
+  "verifiedMaterial": "lx하우시스_ 에디톤_ 솔티애쉬",
+  "verifiedSpec": "420 × 900 × 5 mm"
  },
  "224370743871": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "한솔_SB스퀘어 ‘마테라베이지’",
+  "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MDdfMjQ0/MDAxNzg2MDkxNDk5NDY3.RQjS10Fk-PRtZj_HDJq3HZjiaUqL9LvFBv8fXNzSonYg.s_Qae7oJC_buSXIeTuzrcWeyqw7CU-mJOKbzVEsEMt0g.JPEG/IMG%A3%DF4579.jpg?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "product": "c-한솔-sb스퀘어-마테라베이지-600-600-75",
   "siteTitle": "경기도 시흥시 조남동 목감가온수플 아파트",
   "size": "600 × 600 × 7.5 mm",
-  "title": "한솔홈데코 sb스톤 스퀘어 600 마테라베이지 타일형 대리석 강마루 시공 시흥 목감가온수플아파트"
+  "title": "한솔홈데코 sb스톤 스퀘어 600 마테라베이지 타일형 대리석 강마루 시공 시흥 목감가온수플아파트",
+  "verification": "정확한 규격",
+  "verifiedMaterial": "한솔_SB스퀘어 ‘마테라베이지’",
+  "verifiedSpec": "600 × 600 × 7.5 mm"
  },
  "224371127883": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문에서 벽장재 시공 확인",
+  "bodyReviewStatus": "비교 대상 외 · 벽장재",
+  "bodyReviewedAt": "2026-12-17",
   "category": "벽장재",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MDdfMTUx/MDAxNzg2MDgxNzk5ODgx.oZxR-IihXFGO1WkBKM8zMuv5RRPFMCNJbQiSO75OWhMg.BgKGXjI55kY7boTplgvw-Mc-jB3GcqQE_Lxqc6HcACMg.JPEG/KakaoTalk_20260806_161337152_05.jpg?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "송도베르디움 더 퍼스트 34평형 '아트월(TV월)' 시공",
   "size": "590 × 1200 × 9 mm",
-  "title": "[거주세대 아트월 시공]동화 디자인월 그란데 '사하라라이트'로 완성한 아트월 (가로 3800mm/천고 2400mm)송도베르디움더퍼스트"
+  "title": "[거주세대 아트월 시공]동화 디자인월 그란데 '사하라라이트'로 완성한 아트월 (가로 3800mm/천고 2400mm)송도베르디움더퍼스트",
+  "verifiedMaterial": "동화 디자인월 그란데 사하라라이트"
  },
  "224374442312": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 제품명 확인, 현재 및 기존 시공 제품 목록에 같은 모델 없음",
+  "bodyReviewStatus": "제품명 확인 · 비교 목록 미등록",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "구정마루_노블레스앤티크 ‘헤링본오크’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MTBfMjgg/MDAxNzg2MzY1MjAzOTg3.R1nd2lXdrIG-bsKe59PYwJ29qRptfuuGAazmesqJLuMg.JIxv9ZhXLjgAGisYA1nLBSeiEub61ytDukK_-kEcMn8g.JPEG/IMG%A3%DF4527.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "충남 아산시 둔포면 2층 단독주택",
   "size": "90 × 600 × 10.3 mm",
-  "title": "고급스러운 원목마루 구정마루 노블레스 디 앤티크 헤링본오크 아산 80평 단독주택 시공 인테리어"
+  "title": "고급스러운 원목마루 구정마루 노블레스 디 앤티크 헤링본오크 아산 80평 단독주택 시공 인테리어",
+  "verifiedMaterial": "구정마루_노블레스앤티크 ‘헤링본오크’",
+  "verifiedSpec": "90 × 600 × 10.3 mm"
  },
  "224378295424": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "성원 Nass 원목마루 SGW954애쉬브러쉬",
+  "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MTRfMTQy/MDAxNzg2NjYyMjU3MDY5.17HX68j3HrmDf_Hrs3WLcDXup4pNNoUg2L-KrWdLiWEg.7VTPecJsjDPpx-8g4ww0dtHJLkE5_Y-EflgCOIkSOB4g.JPEG/IMG%A3%DF4516.JPG?type=w2",
-  "reason": "현장·제품·규격 확인 필요",
+  "product": "hw-성원-NASS-애쉬브러쉬",
   "siteTitle": "충남 아산시 둔포면 전원주택",
   "size": "165 × 1200 × 10 mm",
-  "title": "충남 아산 전원주택 단독주택 마루 시공 성원 Nass SGW954 애쉬브러쉬 원목마루"
+  "title": "충남 아산 전원주택 단독주택 마루 시공 성원 Nass SGW954 애쉬브러쉬 원목마루",
+  "verification": "정확한 규격",
+  "verifiedMaterial": "성원 Nass 원목마루 SGW954애쉬브러쉬",
+  "verifiedSpec": "165 × 1200 × 10 mm"
  },
  "224384150724": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 제품명 확인, 현재 및 기존 시공 제품 목록에 같은 모델 없음",
+  "bodyReviewStatus": "제품명 확인 · 비교 목록 미등록",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "성원 원목마루 산들오크",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MTlfMjI1/MDAxNzg3MDk1MDkyMjEz.8czV9y6HmxM-HOfNdNr-KqVuWmATBu0U158RTwgdIekg.WA16blGznnK3YphKOxbyf19ofyYfqPHphijmnzdIkawg.JPEG/IMG%A3%DF4771.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "경기도 시흥시 조남동 목감역 호반써밋",
   "size": "190 × 1900 × 12 mm",
-  "title": "시흥 목감역 호반써밋 성원 nass 원목마루 추천 시공 산들오크"
+  "title": "시흥 목감역 호반써밋 성원 nass 원목마루 추천 시공 산들오크",
+  "verifiedMaterial": "성원 원목마루 산들오크",
+  "verifiedSpec": "190 × 1900 × 12 mm"
  },
  "224387797426": {
   "category": "마루 시공",
@@ -137,13 +207,19 @@ window.MaruBlogFeed={
   "title": "청주 상당구 방서동 단독주택 동화마루 강스퀘어 브리즈펄 타일 대리석 강마루 바닥 시공"
  },
  "224395807256": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 제품명 확인, 현재 및 기존 시공 제품 목록에 같은 모델 없음",
+  "bodyReviewStatus": "제품명 확인 · 비교 목록 미등록",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "성원원목마루 오크브러쉬 SGW12-601",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MjlfMTA0/MDAxNzg4MDE0NTgwNTY0.D4MyUtCmktKsiN-phAk1UafxSxHuVtKPe9hLWevQtlUg.8gOwCiLAN42vTeMQ68hVV-CjgUtkHOb7vSH9Ia75nrMg.JPEG/IMG%A3%DF5698.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "서울 서초구 우면동 단독주택",
   "size": "165 × 1200 × 12 mm",
-  "title": "서울 서초구 우면동 단독주택 성원 Nass 원목마루 오크브러쉬 마루시공"
+  "title": "서울 서초구 우면동 단독주택 성원 Nass 원목마루 오크브러쉬 마루시공",
+  "verifiedMaterial": "성원원목마루 오크브러쉬 SGW12-601",
+  "verifiedSpec": "165 × 1200 × 12 mm"
  },
  "224400948210": {
   "category": "마루 시공",
@@ -166,6 +242,13 @@ window.MaruBlogFeed={
   "title": "노바마루 블랙라벨 뮤트브라운 시공 충북 제천 단독주택 광폭 강마루 인테리어"
  },
  "224407984310": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문에 여러 바닥재 항목이 있어 제품별 사진 확인 필요",
+  "bodyReviewStatus": "검토 필요 · 복합 시공",
+  "bodyReviewedAt": "2026-12-17",
+  "candidates": [
+   "t-마루온-루나스톤-모나코베이지-597-597-75"
+  ],
   "category": "마루 시공",
   "material": "마루온_루나스톤 ‘모나코베이지’ / 디앤메종_그레이스와이드 ‘애쉬화이트’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA5MDlfNDIg/MDAxNzg4OTE1NDY0Nzk4.i7VCYp1-xrppcV2mCAUEc6bAepFLBmqYH9yIgmzs-Gog.LbSTZNRc0OtWCO1yMyaKK_nN6ORmvaQQxuVwTtUjzEsg.JPEG/IMG＿5837.JPG?type=s3",
@@ -173,9 +256,19 @@ window.MaruBlogFeed={
   "siteTitle": "경기도 양평군 단월면 향소리",
   "size": "165 × 1203 × 7.5 mm / 597 × 597 × 7.5 mm",
   "sourceSpec": "597 x 597 x 7.5T 마루｜디앤메종_그레이스와이드 ‘애쉬화이트’ 규격｜165* 1203* 7.5T",
-  "title": "마루온 루나스톤 모나코베이지, 디앤메종 그레이스와이드 애쉬화이트 | 양평 단월면 더존하우징 단독주택 마루시공"
+  "title": "마루온 루나스톤 모나코베이지, 디앤메종 그레이스와이드 애쉬화이트 | 양평 단월면 더존하우징 단독주택 마루시공",
+  "verifiedMaterial": "마루온_루나스톤 ‘모나코베이지’ / 디앤메종_그레이스와이드 ‘애쉬화이트’",
+  "verifiedSpec": "165 × 1203 × 7.5 mm / 597 × 597 × 7.5 mm"
  },
  "224412202078": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문에 복수 제품·규격 후보",
+  "bodyReviewStatus": "검토 필요 · 복합 시공",
+  "bodyReviewedAt": "2026-12-17",
+  "candidates": [
+   "hw-노바-아크로K-라델리온",
+   "hw-노바-STB-카밀로"
+  ],
   "category": "마루 시공",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA5MTVfMjMw/MDAxNzg5NDI4NjAwOTUz.z9LMSZhQ9er-1q6PfbkI0AXgOxzkrxGwtWvm8FEKlPEg.X7LWV3jFmlIN5zW24ilO8DcahW7XDy9ESbRnt9zzHecg.JPEG/IMG%A3%DF6058.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
@@ -184,20 +277,30 @@ window.MaruBlogFeed={
   "title": "노바 원목마루 아크로K 라델리온, STB 카밀로｜화순 단독주택 인테리어 오크 마루시공"
  },
  "224425706556": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문에서 벽장재 시공 확인",
+  "bodyReviewStatus": "비교 대상 외 · 벽장재",
+  "bodyReviewedAt": "2026-12-17",
   "category": "벽장재",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA5MjhfMjgx/MDAxNzkwNjAwNTE5MTgx.2UF2A-_jOWKEZ5zGiuunsWV1k8WLGsEkWO0Wk66V3cgg.sb4OVFW_4MuCrZAXSul5MZ5AJPP53bfecaVbRD8tOSIg.JPEG/IMG%A3%DF6504.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "인천 검단구 왕길역 로열파크시티푸르지오",
   "size": "1010 × 2460 × 9 mm",
-  "title": "동화마루 시그니월 플로쏘 벽 시공 인천 검단 왕길역로열파크시티푸르지오 인테리어"
+  "title": "동화마루 시그니월 플로쏘 벽 시공 인천 검단 왕길역로열파크시티푸르지오 인테리어",
+  "verifiedMaterial": "동화마루_시그니월 ‘플로쏘’"
  },
  "224435164912": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문에서 벽장재 시공 확인",
+  "bodyReviewStatus": "비교 대상 외 · 벽장재",
+  "bodyReviewedAt": "2026-12-17",
   "category": "벽장재",
   "photo": "https://blogthumb.pstatic.net/MjAyNjEwMDhfNDAg/MDAxNzkxNDE0ODE1Mjgz.kVDf24Lvr0Dn4ultNey4l6jmqWXZKABGx27J70LG7ZYg.787WBEvOisyGBmYoSRMTCghLJ98CZhNmts6-MKwtUtYg.JPEG/IMG%A3%DF6843.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "인천 계양구 라온킥복싱",
   "size": "600 × 2400 × 8 mm",
-  "title": "네스트 N보드 웜베이지 | 인천 계양구 킥복싱 체육관 벽 시공 아트월 상업공간 학원 인테리어"
+  "title": "네스트 N보드 웜베이지 | 인천 계양구 킥복싱 체육관 벽 시공 아트월 상업공간 학원 인테리어",
+  "verifiedMaterial": "네스트_N보드 ‘웜베이지’"
  },
  "224446334137": {
   "category": "마루 시공",
@@ -220,22 +323,37 @@ window.MaruBlogFeed={
   "title": "양양 모듈형 주택 바닥 시공 네스트 미네랄마루 아크로 대리석마루 타일마루 인테리어"
  },
  "224453923259": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 제품명 확인, 현재 및 기존 시공 제품 목록에 같은 모델 없음",
+  "bodyReviewStatus": "제품명 확인 · 비교 목록 미등록",
+  "bodyReviewedAt": "2026-12-17",
   "category": "마루 시공",
   "material": "이건마루_그린165 ‘마일드오크’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjEwMjNfMjI3/MDAxNzkyNzExODQyMDg5.y5KwZryDpyfsuoUWcAJBdotixEdcP38ieY10D9LnTI0g.cd7xMuDo8E-OuHliH-BNCgWGlbT_T0_SFRtzu1YSVSwg.JPEG/IMG%A3%DF7055.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "인천 연수구 송도 웰카운티 2단지 32평형",
   "size": "165 × 1200 × 10.5 mm",
-  "title": "인천 송도 웰카운티 2단지 32평 이건마루 그린165 마일드오크 강마루 시공"
+  "title": "인천 송도 웰카운티 2단지 32평 이건마루 그린165 마일드오크 강마루 시공",
+  "verifiedMaterial": "이건마루_그린165 ‘마일드오크’",
+  "verifiedSpec": "165 × 1200 × 10.5 mm"
  },
  "224463770822": {
+  "bodyChecked": true,
+  "bodyReviewReason": "본문 규격과 동일 제품의 등록 규격을 확인할 수 없음",
+  "bodyReviewStatus": "검토 필요 · 규격 불일치",
+  "bodyReviewedAt": "2026-12-17",
+  "candidates": [
+   "1144"
+  ],
   "category": "마루 시공",
   "material": "노바바루_플로 ‘멜로우오크’",
   "photo": "https://blogthumb.pstatic.net/MjAyNjExMDNfMTIg/MDAxNzkzNjk1MzEzOTEx.oLcxDjSGqzdYkuRSkLT1OxYdNyV6RUtppCJAwf3ZvR8g.V_oAwvEMe-PDLWyBBBc60_12aKHDgtsKfdDX8as0SLMg.JPEG/IMG%A3%DF7111.JPG?type=w2",
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "전북 김제시 공덕면 제말리",
   "size": "160 × 1900 × 7.5 mm",
-  "title": "김제 신축 주택 단독주택 강마루 추천 시공 노바마루 플로 멜로우오크 인테리어"
+  "title": "김제 신축 주택 단독주택 강마루 추천 시공 노바마루 플로 멜로우오크 인테리어",
+  "verifiedMaterial": "노바바루_플로 ‘멜로우오크’",
+  "verifiedSpec": "160 × 1900 × 7.5 mm"
  },
  "224469876596": {
   "category": "마루 시공",

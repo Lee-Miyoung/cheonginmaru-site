@@ -9,20 +9,24 @@ const w=context.window;
 const [a,b]=vm.runInContext('inventory.slice(0,2).map(p=>String(p.id))',context);
 const baseArchive=structuredClone(w.MaruBlogArchive);
 const baseFeed=structuredClone(w.MaruBlogFeed);
-const keys=Array.from({length:5},(_,i)=>String(999999990000+i));
-const [changed, conflict, unlinked, rssOnly, excluded]=keys;
+const keys=Array.from({length:7},(_,i)=>String(999999990000+i));
+const [changed, conflict, unlinked, rssOnly, excluded, hold, verified]=keys;
 Object.assign(w.MaruBlogArchive,{
  [changed]:{title:'이전 제목',product:a,photo:'https://blogthumb.pstatic.net/photo.jpg',size:'165 × 1200 × 7.5 mm'},
  [conflict]:{title:'기존 글',product:a,siteTitle:'기존 현장'},
  [unlinked]:{title:'동일 제목',photo:'https://blogthumb.pstatic.net/photo.jpg'},
- [excluded]:{title:'수동 제외 글',product:a}
+ [excluded]:{title:'수동 제외 글',product:a},
+ [hold]:{title:'본문 보류',bodyReviewStatus:'검토 필요 · 규격 불일치',bodyChecked:true},
+ [verified]:{title:'본문 확인',product:a,bodyReviewStatus:'본문 확인 · 제품 연결',bodyChecked:true}
 });
 Object.assign(w.MaruBlogFeed,{
  [changed]:{title:'수정된 제목',reason:'확인 필요'},
  [conflict]:{title:'다른 제품으로 매칭',product:b,siteTitle:'새 현장'},
  [unlinked]:{title:'동일 제목',product:b},
  [rssOnly]:{title:'신규 글',product:a},
- [excluded]:{title:'수동 제외 글 수정',product:a}
+ [excluded]:{title:'수동 제외 글 수정',product:a},
+ [hold]:{title:'본문 보류',product:b},
+ [verified]:{title:'본문 확인',reason:'RSS 확인 필요'}
 });
 w.MaruCaseOverrides[excluded]={exclude:true};
 vm.runInContext(fs.readFileSync(path.join(root,'portfolio-sync.js'),'utf8'),context,{filename:'portfolio-sync.js'});
@@ -37,6 +41,10 @@ assert.equal(r[conflict].candidateProduct,b);
 assert.equal(r[conflict].siteTitle,'기존 현장');
 assert.equal(r[unlinked].product,b);
 assert.equal(r[rssOnly].product,a);
+assert.equal(r[hold].product,undefined);
+assert.equal(r[hold].candidateProduct,b);
+assert.equal(r[verified].product,a);
+assert.equal(r[verified].reviewReason,undefined);
 assert.ok(!p.blogCases(a,[]).some(c=>c.post===excluded));
 assert.equal(p.blogCases(a,[]).filter(c=>c.post===changed).length,1);
 assert.equal(p.blogCases(a,[{post:changed}]).filter(c=>c.post===changed).length,0);

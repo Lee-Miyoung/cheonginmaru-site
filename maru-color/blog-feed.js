@@ -18,7 +18,7 @@ window.MaruBlogFeed={
  "224357339481": {
   "category": "마루 시공",
   "material": "한솔홈데코_SB스톤 '마테라베이지'",
-  "photo": "https://blogthumb.pstatic.net/MjAyNjA3MjVfMTE5/MDAxNzg0OTQ0NTk0MTUw.4J9l1SVzJ_n3vO4XRwt_MYtSjaIRb0ZtGnD9Dogf7f0g.x7g2L60R5bFRZ3_Suv5XS6LTfE7UBtQPNZ1qFXnG5Fwg.JPEG/IMG＿4159.JPG?type=s3",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfOTQg/MDAxNzk3NDkzNzI1ODMy.X90dH559_LRWhCT65EfSzDGR_nCF9a2QRUOlHC14YBIg.IxfS4VwDVRreAH19r7VxI142HAiEHlx4PaYub__VpN0g.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%282%29.png?type=s3",
   "product": "c-한솔-sb스톤-마테라베이지-395-795-75",
   "siteTitle": "인천 영종구 운남동 단독주택",
   "size": "395 × 795 × 7.5 mm",
@@ -408,7 +408,7 @@ window.MaruBlogFeed={
  "224494524212": {
   "category": "마루 시공",
   "material": "한솔마루_SB 스퀘어 ‘마테라베이지’",
-  "photo": "https://blogthumb.pstatic.net/MjAyNjExMjdfMTQ0/MDAxNzk1NzUyNTk3NTg5.8KwrbehH6caSYTcgQY6ADN96N8ZCIj8IHnXr1dPKfuAg.UsgiOFYeyPwVWaLPnRhQQg5-ulUqnJ2lAqFxir7mo8wg.JPEG/IMG＿7644.JPG?type=s3",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMjI5/MDAxNzk3NDkzMzA0OTY1.lasE4660luFWEPMPnRt0qu9i09pZYlQp5CWYNSw3h78g.7S_kTFN_IH15ltIVQSH3Ny9KzclNVoL4eYmutijeDhcg.PNG/3.png?type=s3",
   "product": "c-한솔-sb스퀘어-마테라베이지-800-800-75",
   "siteTitle": "경기도 광주시 역동 상가주택",
   "size": "800 × 800 × 7.5 mm",
@@ -418,7 +418,7 @@ window.MaruBlogFeed={
  "224498432414": {
   "category": "마루 시공",
   "material": "한솔_SB강 '폴리아오크'",
-  "photo": "https://blogthumb.pstatic.net/MjAyNjExMzBfOTAg/MDAxNzk2MDIzMDM5OTQ1.8tFwZUygMok_nxYLg_8EDJzhgNkRtMPUt6eD5lDycXEg.n-JD6ok2mzSCN3djr5-lnGAHGItLfBVCcMdnHl4deOog.JPEG/IMG＿7629.JPG?type=s3",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfNzEg/MDAxNzk3NDkyNjg3NTEz.CnNCiA81MOS-Q1h1h_29z_oeZ9T0Zobn3TreAm6Yeosg.0j7UVyk2ePWtXBETyWjagVoNA7hoRRUDgZCWfLrqZegg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%286%29.png?type=s3",
   "product": "10534",
   "siteTitle": "경기도 광주시 역동 상가주택",
   "size": "165 × 1205 × 7.5 mm",
@@ -428,7 +428,7 @@ window.MaruBlogFeed={
  "224511181270": {
   "category": "마루 시공",
   "material": "노바마루_플로 '헤리티지오크'",
-  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTBfNDgg/MDAxNzk2ODc5NDg0Mzc3.qjoVZIxIvA4lb8T9ytojG8g4_OCQrvfK1B-reVXPC0cg.RwMx-Y7qNVkFvBBlJjI4egv216MjL42J_JO21hT8BTkg.JPEG/IMG＿7719.JPG?type=s3",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfOTUg/MDAxNzk3NDkyNDAxNjI4.jZ9TzkDd4qIFQCGkuPmaeMUCj3D4eX8IlA_1fkBn89og.1YQzoHhLYvKcIaltNKSkRJeOqQV1F9hZJSM3cGyxoFUg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%285%29.png?type=s3",
   "product": "1277",
   "siteTitle": "인천시 검단구 서곶로 818 당하스빌",
   "size": "190 × 1900 × 7.5 mm",
@@ -438,7 +438,7 @@ window.MaruBlogFeed={
  "224516948833": {
   "category": "마루 시공",
   "material": "노바마루_블랙라벨 '유세이지'",
-  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMjQ4/MDAxNzk3MzA2ODQxMDIy.hwHRhtUmSuif_rQ3bcMyhHpuKm08wHkQhkHCqwpjH1cg.rTQBK3NoJYs-EBCx1-_IfEjHGOmUP51zjfEA4djwd-Qg.JPEG/3E6AAE45%A3%AD4DF4%A3%AD422B%A3%AD8D6F%A3%ADFB6FF99B2CD5.jpg?type=s3",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMTIy/MDAxNzk3NDkyMDUyNjY5.1UF_l6gVhIvX9kLCGjuxODGAM1vScEBteYGuR5e26BAg.wGVM1Myv77nzyqsQFf86QGdE11s3RPhA9ELpVdPeDVsg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%284%29.png?type=s3",
   "product": "1250",
   "siteTitle": "경기도 화성시 동탄구 장지동 단독주택",
   "size": "165 × 1200 × 7.5 mm",

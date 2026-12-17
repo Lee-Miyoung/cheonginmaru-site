@@ -222,6 +222,10 @@ function approvedCard(image,post){
  else{site.tileId=id;site.tileShape=hardwood().some(x=>String(x.id)===id)?'hardwood':p.base==='강화'?'dry':'tile';}
  return site;
 }
+// 네이버 글 번호가 누락 날짜를 포함한 전체 보관 목록의 게시 순서 기준입니다.
+const newestPost=(a,b)=>Number(b||0)-Number(a||0);
+const latestCase=site=>Math.max(Number(site.post)||0,Number(site.extraPost)||0);
+function newestCases(cases){return [...(cases||[])].sort((a,b)=>latestCase(b)-latestCase(a));}
 function blogCases(productId, cases){
  const used=new Set(cases.flatMap(site=>[site.post,site.extraPost]).filter(Boolean).map(String));
  const additions=[];
@@ -248,7 +252,7 @@ function blogCases(productId, cases){
   const src=item.usePhoto&&imageOf(image)?'/images/portfolio/'+image:'';
   additions.push({post,title:site?.title||row?.siteTitle||row?.title||entry.title||'시공사례',src,image:src,size:item.size,manualBlog:true});
  }
- return additions;
+ return newestCases(additions);
 }
 function rebuild(input){
  links.clear();tiles.clear();statuses.length=0;
@@ -295,7 +299,7 @@ function rebuild(input){
   if(connected){links.set(r.image+'/'+r.post,site);if(counts.get(r.post)===1)links.set('post:'+r.post,site);}
   statuses.push({title:r.title,status:connected?'연결':/^벽장재(?:_|$)/.test(r.category)?'벽장재 시공':r.category==='원목마루'?'미연결 · 원목마루':'미연결',post:r.post,image:r.image,category:r.category,desc:r.desc,spec:r.spec,ids,tileId:site.tileId});
  }
- for(const [id,list] of buckets)legacy.setProduct(id,[...list,...blogCases(id,list).filter(site=>site.src)]);
+ for(const [id,list] of buckets)legacy.setProduct(id,newestCases([...list,...blogCases(id,list).filter(site=>site.src)]));
  ready=true;
 }
 const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);const approved=approvedCard(imageOf(image),p);if(approved)return approved;const prior=legacyCards(image,href);
@@ -324,8 +328,9 @@ function casePosts(cases,productId){
    if(/^\d+$/.test(String(post||''))&&!posts.has(post))posts.set(post,site);
   }
  }
- return posts;
+ return new Map([...posts].sort(([a],[b])=>newestPost(a,b)));
 }
+function caseCount(cases,productId){return casePosts(cases,productId).size;}
 function sortCases(list,order){
  if(order!=='cases')return list;
  const counts=new Map(list.map(p=>[p,casePosts(p.cases,p.id).size]));
@@ -385,5 +390,5 @@ function appendBlogLinks(parent,cases,productId,openProduct){
  }
  parent.append(group);
 }
-return {previousSize,sortCases,blogRecords,blogCases,connectedBlogPosts,catalogProducts,manualProducts,approvedItems,linkedProductIds,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+return {previousSize,sortCases,blogRecords,blogCases,connectedBlogPosts,catalogProducts,manualProducts,approvedItems,linkedProductIds,newestCases,caseCount,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

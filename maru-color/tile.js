@@ -81,7 +81,7 @@ function sync(){
   if(hit.length===1){hit[0].oldIds.push(old.id);for(const c of old.cases)if(!hit[0].cases.some(q=>q.post===c.post&&q.image===c.image))hit[0].cases.push(c);}
   else {const bases=[...new Set(current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)).map(p=>p.base).filter(Boolean))];historical.push({...old,historical:true,oldIds:[old.id],image:'',url:'',base:bases.length===1?bases[0]:'',baseInferred:bases.length===1});}
  }
- for(const p of [...current,...historical])p.cases.push(...source.blogCases(p.id,p.cases).filter(site=>site.src));
+ for(const p of [...current,...historical])p.cases=source.newestCases([...p.cases,...source.blogCases(p.id,p.cases)]);
  for(const p of [...current,...historical])p.name=window.maruDisplayName(p.id,p.name);
  quote.addTiles(historical);
  sorted(current);sorted(historical);
@@ -124,7 +124,7 @@ function updateSelection(){
  $('compareTile').textContent='비교하기 ('+selected.size+'/3)';$('compareTile').disabled=!selected.size;
  for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'선택 해제':'＋ 선택';b.setAttribute('aria-pressed',String(on));}
 }
-function photo(p,kind,chosen=0,detail=false,index=99){const box=el('div','','tile-photo-frame'),src=kind==='case'?p.cases[chosen]?.src:p.image;const fallback=()=>box.replaceChildren(el('span',kind==='case'?'':'사진 준비 중','tile-placeholder'));if(src&&(!unavailable.has(src)||detail)){const img=el('img');img.alt=p.name+(kind==='case'?' 실제 시공 사진':' 제품 사진');img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';img.referrerPolicy='no-referrer';let path=imagePath(src,detail?'large':'card');img.onerror=()=>{if(path!==src){path=src;img.src=src;}else{unavailable.add(src);fallback();}};img.src=path;box.append(img);}else fallback();return box;}
+function photo(p,kind,chosen=0,detail=false,index=99){const box=el('div','','tile-photo-frame'),src=kind==='case'?p.cases[chosen]?.src:p.image;const fallback=()=>box.replaceChildren(el('span',kind==='case'?'블로그에서 시공 사진 확인':'사진 준비 중','tile-placeholder'));if(src&&(!unavailable.has(src)||detail)){const img=el('img');img.alt=p.name+(kind==='case'?' 실제 시공 사진':' 제품 사진');img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';img.referrerPolicy='no-referrer';let path=imagePath(src,detail?'large':'card');img.onerror=()=>{if(path!==src){path=src;img.src=src;}else{unavailable.add(src);fallback();}};img.src=path;box.append(img);}else fallback();return box;}
 function productSpec(p){
  if(!isHard)return el('span',spec(p));
  const row=el('span','','hw-spec');

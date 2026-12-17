@@ -69,11 +69,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   let rows=items.filter(r=>{
    const s=rowState(r);
    if(mode==='pending')return Boolean(s.pending.length);
+   if(mode==='done')return Boolean(s.accepted.length||s.saved.length);
    if(mode==='sheet'&&(!r.image||s.linked||s.excluded))return false;
    if(mode==='blog'&&(r.image||s.linked||s.excluded))return false;
    if(mode==='all'&&!r.image)return false;
    return true;
   });
+  if(mode==='done')for(const [key,e] of Object.entries(base))if(!rows.some(r=>r.key===key)&&effective(key).length){const [post,image]=key.split('/');rows.push({key,post,image,title:e.title||post,description:'관리자 승인 연결',status:'승인 완료',ids:[]});}
   if(mode==='pending')for(const [key,e] of Object.entries(draft))if(!rows.some(r=>r.key===key)){const [post,image]=key.split('/');rows.push({key,post,image,title:e.title||post,description:'승인 대기 · 제품 검토 완료',status:'승인 대기',ids:[]});}
   return rows.map(r=>({...r,cs:candidates(r)})).filter(r=>{
    if(q&&!norm([r.title,r.description,r.category,r.post,...r.cs.map(c=>label(products.get(c.id)))].join(' ')).includes(q))return false;
@@ -82,7 +84,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(f==='check'&&!r.cs.some(c=>!exact(c)))return false;
    if(f==='none'&&r.cs.length)return false;
    return true;
-  }).sort((a,b)=>((b.cs.length?1:0)-(a.cs.length?1:0))||Number(b.post)-Number(a.post));
+  }).sort((a,b)=>(mode==='pending'||mode==='done'||mode==='all'?0:(b.cs.length?1:0)-(a.cs.length?1:0))||Number(b.post)-Number(a.post));
  }
  function stage(r,item){
   if(busy||!validKey(r.key)||!products.has(String(item.id))||r.status==='제외'||r.status==='벽장재 시공')return;
@@ -103,7 +105,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const all=collect(),size=20;page=Math.min(page,Math.max(0,Math.ceil(all.length/size)-1));
   const sheetPending=items.filter(r=>r.image&&!rowState(r).linked&&!rowState(r).excluded),blogs=items.filter(r=>!r.image&&!rowState(r).linked&&!rowState(r).excluded);
   const candidateCount=mode==='sheet'?sheetPending.filter(r=>candidates(r).length).length:mode==='blog'?blogs.filter(r=>candidates(r).length).length:all.filter(r=>r.cs.length).length;
-  const total=mode==='sheet'?sheetPending.length:mode==='blog'?blogs.length:mode==='pending'?Object.keys(draft).length:items.filter(r=>r.image).length;
+  const total=mode==='sheet'?sheetPending.length:mode==='blog'?blogs.length:mode==='pending'?Object.keys(draft).length:mode==='done'?all.length:items.filter(r=>r.image).length;
   get('approvalSummary').textContent=(busy?'최신 사례 확인 중 · ':'')+'전체 '+total+'건 · 제품 후보 '+candidateCount+'건 · 검색 결과 '+all.length+'건';
   for(const b of document.querySelectorAll('[data-approval-tab]'))b.setAttribute('aria-pressed',String(b.dataset.approvalTab===mode));
   const frag=document.createDocumentFragment();

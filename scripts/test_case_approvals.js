@@ -33,4 +33,6 @@ for(const [k,e] of Object.entries(fixtures)){
 assert.ok(after.linkedProductIds('223790696336').includes('c-네스트-미네랄마루-아크로-400-800-82'),'existing other material must remain');
 const p=after,site=p.blogCases(fixtures['222798228271'].products[0].id,[]).find(s=>s.post==='222798228271');
 assert.ok(site.manualBlog);assert.equal(site.src,'');assert.equal(site.size,'325 × 800 × 7 mm');
+assert.deepEqual(Array.from(after.newestCases([{post:'222000000000'},{post:'224000000000'},{post:'221000000000',extraPost:'225000000000'}]),x=>x.post),['221000000000','224000000000','222000000000']);
+for(const product of after.catalogProducts()){const cases=after.blogCases(product.id,[]);assert.ok(cases.every((c,i)=>!i||Number(cases[i-1].post)>=Number(c.post)),'case ordering '+product.id);}
 console.log('PASS: additive approval, existing product/post pairs retained, specific photo mappings, unknown ID rejected');

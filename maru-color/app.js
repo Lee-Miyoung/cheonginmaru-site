@@ -189,7 +189,7 @@ function appendCaseButton(parent,p){
 }
 function renderGallery(){
   const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
-  const installed=matching.filter(p=>p.cases.length);
+  const installed=matching.filter(p=>window.MaruPortfolio.caseCount(p.cases,p.id)>0);
   $('caseFilter').setAttribute('aria-pressed',casesOnly);
   $('caseCount').textContent=installed.filter(p=>basePass(p)&&(!color||p.group===color)).length+'종';
   const subset=casesOnly?installed:matching;

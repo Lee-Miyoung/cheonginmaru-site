@@ -92,6 +92,7 @@ let ready=false;
 const key=r=>r.caseId?'id:'+r.caseId:r.post?'post:'+r.post:'';
 const cardKeys=r=>[r.image+'/'+r.post,'post:'+r.post];
 // 블로그 글 번호가 연결의 기준이다. 제목/RSS 조회 실패는 검증된 제품의 삭제 사유가 아니다.
+const manualBlog=window.MaruBlogCaseOverrides||{};
 const blogRecords=Object.fromEntries(Object.entries(window.MaruBlogArchive||{}).map(([post,row])=>[post,{...row}]));
 for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
  const archived=blogRecords[post]||{};
@@ -100,6 +101,12 @@ for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
  // 보관 목록의 검증된 현장명/사진/시공 당시 규격은 RSS 요약보다 우선한다.
  for(const field of ['photo','siteTitle','material','size','sourceSpec','category']){
   if(archived[field])merged[field]=archived[field];
+ }
+ // A published manual mapping takes precedence over a later RSS-only candidate.
+ if(!prior&&Array.isArray(manualBlog[post]?.products)&&manualBlog[post].products.length){
+  delete merged.product;
+  if(candidate){merged.reviewReason='수동 연결 유지 · RSS 후보 별도 검토';merged.candidateProduct=String(candidate);}
+  blogRecords[post]=merged;continue;
  }
  // Full-post review is authoritative; never let an RSS-only candidate bypass a reviewed hold.
  if(archived.bodyReviewStatus){
@@ -136,8 +143,8 @@ function previousSize(p,old){
    ((l===650&&length===675)||([1210,1220].includes(l)&&length===1210));
 }
 const changedProducts=[...wood,...(window.MaruTileCatalog||[])].filter(p=>p.series==='플로'||norm(p.series)==='진그란데스퀘어');
-for(const row of Object.values(blogRecords)){
- if(row.bodyReviewStatus&&!row.product)continue;
+for(const [post,row] of Object.entries(blogRecords)){
+ if(!row.product&&(row.bodyReviewStatus||manualBlog[post]?.products?.length))continue;
  const material=norm(row.material||row.title),specs=sizes(row.size||row.sourceSpec);
  const matches=changedProducts.filter(p=>material.includes(norm(p.brand))&&material.includes(norm(p.series))&&material.includes(norm(p.name))&&specs.some(size=>previousSize(p,size)));
  if(matches.length===1&&(!row.product||String(row.product).startsWith('t-')))row.product=String(matches[0].id);
@@ -150,6 +157,38 @@ for(const entry of Object.entries(blogRecords).sort(([a],[b])=>Number(b)-Number(
  if(!blogsByProduct.has(id))blogsByProduct.set(id,[]);
  blogsByProduct.get(id).push(entry);
 }
+// 별도 수동 연결: RSS와 자동 보관 목록은 수정하지 않는다.
+const manualByProduct=new Map();
+const hardwood=()=>window.MaruHardwood||[];
+const originalPosts=new Set([...originals.values()].flat().flatMap(x=>[x.post,x.extraPost]).filter(Boolean).map(String));
+function alreadyLinked(post){
+ return Boolean(blogRecords[post]?.product)||originalPosts.has(post)||statuses.some(s=>s.post===post&&(s.status==='연결'||s.status==='제외'))||
+  hardwood().some(p=>(p.cases||[]).some(c=>String(c.post)===post||String(c.extraPost)===post))||
+  Object.keys(overrides).some(k=>k===post||k.startsWith(post+'/'));
+}
+function catalogProducts(){
+ const list=[...wood,...(window.MaruTileCatalog||[]),...hardwood(),...tiles.values()];
+ return [...new Map(list.map(p=>[String(p.id),p])).values()];
+}
+function validBlogPhoto(value){return /^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(value||'')?value:'';}
+function manualProducts(post){
+ if(!/^\d+$/.test(post)||!blogRecords[post]||blogRecords[post].product||statuses.some(s=>s.post===post&&s.status==='제외')||Object.keys(overrides).some(k=>k===post||k.startsWith(post+'/')))return [];
+ const entries=manualBlog[post]?.products;
+ if(!Array.isArray(entries))return [];
+ const known=new Set(catalogProducts().map(p=>String(p.id)));
+ return [...new Map(entries.filter(p=>p&&known.has(String(p.id))).map(p=>[String(p.id),{id:String(p.id),size:String(p.size||''),photo:validBlogPhoto(p.photo)}])).values()];
+}
+for(const [post,entry] of Object.entries(manualBlog)){
+ if(!Array.isArray(entry?.products))continue;
+ for(const product of entry.products){
+  const id=String(product?.id||'');
+  if(!manualByProduct.has(id))manualByProduct.set(id,new Set());
+  manualByProduct.get(id).add(post);
+ }
+}
+function connectedBlogPosts(){
+ return new Set(Object.keys(blogRecords).filter(post=>alreadyLinked(post)||manualProducts(post).length));
+}
 function blogCases(productId, cases){
  const used=new Set(cases.flatMap(site=>[site.post,site.extraPost]).filter(Boolean).map(String));
  const additions=[];
@@ -159,6 +198,13 @@ function blogCases(productId, cases){
   if(statuses.some(s=>s.post===post&&(s.status==='연결'||s.status==='제외')))continue;
   const src=/^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(row.photo||'')?row.photo:'';
   additions.push({post,title:row.siteTitle||row.title,src,image:src,size:row.size||row.sourceSpec||''});
+ }
+ for(const post of [...(manualByProduct.get(String(productId))||[])].sort((a,b)=>Number(b)-Number(a))){
+  if(used.has(post)||additions.some(s=>s.post===post)||statuses.some(s=>s.post===post&&s.status==='연결'&&[...(s.ids||[]),s.tileId].map(String).includes(String(productId))))continue;
+  const item=manualProducts(post).find(p=>p.id===String(productId));
+  if(!item)continue;
+  const row=blogRecords[post];
+  additions.push({post,title:row.siteTitle||row.title,src:item.photo,image:item.photo,size:item.size,manualBlog:true});
  }
  return additions;
 }
@@ -213,10 +259,13 @@ function rebuild(input){
 const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);const prior=legacyCards(image,href);
  if(prior)return prior;
  const row=blogRecords[p];
- if(!row?.product||Object.keys(overrides).some(k=>k===p||k.startsWith(p+'/'))||statuses.some(s=>s.post===p&&(s.status==='연결'||s.status==='제외')))return;
- const id=String(row.product), tile=(window.MaruTileCatalog||[]).find(x=>x.id===id);
- if(tile||id.startsWith('t-'))return {ids:[],post:p,tileId:id,tileShape:tile?.base==='강화'?'dry':'tile',size:row.size};
- if(legacy.patterns[id])return {ids:[Number(id)],post:p,size:row.size};
+ if(!row||Object.keys(overrides).some(k=>k===p||k.startsWith(p+'/'))||statuses.some(s=>s.post===p&&(s.status==='연결'||s.status==='제외')))return;
+ const manual=manualProducts(p);
+ if(!row.product&&manual.length!==1)return;
+ const id=String(row.product||manual[0].id), tile=(window.MaruTileCatalog||[]).find(x=>x.id===id), size=row.product?row.size:manual[0].size;
+ if(hardwood().some(x=>String(x.id)===id))return {ids:[],post:p,tileId:id,tileShape:'hardwood',size};
+ if(tile||id.startsWith('t-'))return {ids:[],post:p,tileId:id,tileShape:tile?.base==='강화'?'dry':'tile',size};
+ if(legacy.patterns[id]||wood.some(x=>String(x.id)===id))return {ids:[Number(id)],post:p,size};
 };
 let request;
 function load(){if(!request)request=new Promise(resolve=>{
@@ -250,7 +299,7 @@ function appendBlogLinks(parent,cases,productId,openProduct){
  }
  const label='시공사례 '+posts.size+'건';
  function photo(post,site){
-  const cached=window.MaruCaseThumbs?.[post];
+  const cached=site.manualBlog?undefined:window.MaruCaseThumbs?.[post];
   if(Number.isInteger(cached)){
    const thumb=document.createElement('span');
    thumb.className='caseMini caseSprite';
@@ -260,7 +309,7 @@ function appendBlogLinks(parent,cases,productId,openProduct){
   }
   const img=document.createElement('img');
   img.className='caseMini';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-  const sources=[...new Set([site.src,blogRecords[post]?.photo].filter(Boolean))];
+  const sources=[...new Set([site.src,site.manualBlog?'':blogRecords[post]?.photo].filter(Boolean))];
   if(sources.length){
    img.onerror=()=>{if(sources.length)img.src=sources.shift();else img.remove();};
    img.src=sources.shift();
@@ -285,7 +334,7 @@ function appendBlogLinks(parent,cases,productId,openProduct){
    const count=document.createElement('strong');count.textContent=label;copy.append(count);
   }
   const name=document.createElement('span');name.textContent=site.title||'시공 현장';copy.append(name);
-  const installed=site.size||blogRecords[post]?.size;
+  const installed=site.manualBlog?site.size:site.size||blogRecords[post]?.size;
   if(installed&&/1600|1,600|650/.test(installed)){
    const spec=document.createElement('small');spec.textContent='시공 당시 · '+installed;copy.append(spec);
   }
@@ -293,5 +342,5 @@ function appendBlogLinks(parent,cases,productId,openProduct){
  }
  parent.append(group);
 }
-return {previousSize,sortCases,blogRecords,blogCases,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+return {previousSize,sortCases,blogRecords,blogCases,connectedBlogPosts,catalogProducts,manualProducts,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

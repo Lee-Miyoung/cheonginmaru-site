@@ -93,6 +93,11 @@ const key=r=>r.caseId?'id:'+r.caseId:r.post?'post:'+r.post:'';
 const cardKeys=r=>[r.image+'/'+r.post,'post:'+r.post];
 // 블로그 글 번호가 연결의 기준이다. 제목/RSS 조회 실패는 검증된 제품의 삭제 사유가 아니다.
 const manualBlog=window.MaruBlogCaseOverrides||{};
+const approvals=window.MaruCaseApprovals||{};
+const approvalEntries=Object.entries(approvals).filter(([k,e])=>/^\d+(?:\/[\w.-]+\.(?:jpe?g|png|webp))?$/i.test(k)&&Array.isArray(e?.products));
+const approvalByProduct=new Map(),approvalKeysByPost=new Map();
+for(const [k] of approvalEntries){const post=k.split("/")[0];if(!approvalKeysByPost.has(post))approvalKeysByPost.set(post,[]);approvalKeysByPost.get(post).push(k);}
+for(const [k,e] of approvalEntries)for(const item of e.products){const id=String(item?.id||"");if(!approvalByProduct.has(id))approvalByProduct.set(id,[]);approvalByProduct.get(id).push([k,e,item]);}
 const blogRecords=Object.fromEntries(Object.entries(window.MaruBlogArchive||{}).map(([post,row])=>[post,{...row}]));
 for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
  const archived=blogRecords[post]||{};
@@ -186,8 +191,36 @@ for(const [post,entry] of Object.entries(manualBlog)){
   manualByProduct.get(id).add(post);
  }
 }
+// Approved links are additive. Never replace an existing automatic or manual mapping.
+function approvedItems(key){
+ const e=approvals[key], [post,image]=key.split('/');
+ if(!e||!Array.isArray(e.products)||!/^\d+$/.test(post)||statuses.some(s=>s.post===post&&s.status==='제외'&&(!image||s.image===image))||overrides[post]?.exclude||overrides[key]?.exclude)return [];
+ const known=new Map(catalogProducts().map(p=>[String(p.id),p]));
+ return [...new Map(e.products.filter(item=>item&&known.has(String(item.id))).map(item=>[String(item.id),{id:String(item.id),size:String(item.size||''),usePhoto:item.usePhoto===true,p:known.get(String(item.id))}])).values()];
+}
+function approvalPostIds(post){
+ const ids=new Set();for(const k of approvalKeysByPost.get(post)||[])for(const a of approvedItems(k))ids.add(a.id);return [...ids];
+}
 function connectedBlogPosts(){
- return new Set(Object.keys(blogRecords).filter(post=>alreadyLinked(post)||manualProducts(post).length));
+ return new Set(Object.keys(blogRecords).filter(post=>alreadyLinked(post)||manualProducts(post).length||approvalPostIds(post).length));
+}
+function linkedProductIds(post){
+ const ids=new Set();
+ const row=blogRecords[post];if(row?.product)ids.add(String(row.product));
+ for(const s of statuses)if(s.post===post&&s.status==='연결'){for(const id of s.ids||[])ids.add(String(id));if(s.tileId){ids.add(String(s.tileId));const t=tiles.get(s.tileId);if(t){const p=(window.MaruTileCatalog||[]).find(p=>p.brand===t.brand&&p.series===t.series&&norm(p.name)===norm(t.name)&&p.size.join()===t.size.join());if(p)ids.add(String(p.id));}}}
+ for(const p of wood)if((originals.get(p.id)||[]).some(c=>String(c.post)===post||String(c.extraPost)===post))ids.add(String(p.id));
+ for(const p of hardwood())if((p.cases||[]).some(c=>String(c.post)===post||String(c.extraPost)===post))ids.add(String(p.id));
+ for(const p of manualProducts(post))ids.add(p.id);
+ for(const id of approvalPostIds(post))ids.add(id);
+ return [...ids];
+}
+function approvedCard(image,post){
+ const key=post+'/'+image,items=approvedItems(key);
+ if(items.length!==1)return;
+ const item=items[0],id=item.id,p=item.p,site={post,image,src:item.usePhoto&&imageOf(image)?'/images/portfolio/'+image:'',size:item.size,ids:[]};
+ if(wood.some(x=>String(x.id)===id))site.ids=[Number(id)];
+ else{site.tileId=id;site.tileShape=hardwood().some(x=>String(x.id)===id)?'hardwood':p.base==='강화'?'dry':'tile';}
+ return site;
 }
 function blogCases(productId, cases){
  const used=new Set(cases.flatMap(site=>[site.post,site.extraPost]).filter(Boolean).map(String));
@@ -205,6 +238,15 @@ function blogCases(productId, cases){
   if(!item)continue;
   const row=blogRecords[post];
   additions.push({post,title:row.siteTitle||row.title,src:item.photo,image:item.photo,size:item.size,manualBlog:true});
+ }
+ for(const [key,entry] of approvalByProduct.get(String(productId))||[]){
+  const [post,image]=key.split('/');
+  if(used.has(post)||additions.some(s=>s.post===post))continue;
+  const item=approvedItems(key).find(x=>x.id===String(productId));if(!item)continue;
+  if(statuses.some(s=>s.post===post&&s.status==='연결'&&[...(s.ids||[]),s.tileId].map(String).includes(String(productId))))continue;
+  const row=blogRecords[post],site=statuses.find(s=>s.post===post&&(!image||s.image===image));
+  const src=item.usePhoto&&imageOf(image)?'/images/portfolio/'+image:'';
+  additions.push({post,title:site?.title||row?.siteTitle||row?.title||entry.title||'시공사례',src,image:src,size:item.size,manualBlog:true});
  }
  return additions;
 }
@@ -229,7 +271,7 @@ function rebuild(input){
  const buckets=new Map(wood.map(p=>[p.id,(originals.get(p.id)||[]).filter(s=>!removed.has(s.post))]));
  for(const r of rows){
   const tile=tileIdentity(r);
-  if(r.excluded){links.set(r.image+'/'+r.post,null);if(counts.get(r.post)===1)links.set('post:'+r.post,null);statuses.push({title:r.title,status:'제외',post:r.post,image:r.image,category:r.category});continue;}
+  if(r.excluded){links.set(r.image+'/'+r.post,null);if(counts.get(r.post)===1)links.set('post:'+r.post,null);statuses.push({title:r.title,status:'제외',post:r.post,image:r.image,category:r.category,desc:r.desc});continue;}
   let ids=[], old;
   if(r.manual){ids=r.manual.split(/[,\s]+/).map(Number).filter(id=>wood.some(p=>p.id===id)); if(ids.length!==r.manual.split(/[,\s]+/).length)ids=[];}
   else if(!tile){
@@ -251,16 +293,17 @@ function rebuild(input){
   }
   const connected=ids.length||site.tileId;
   if(connected){links.set(r.image+'/'+r.post,site);if(counts.get(r.post)===1)links.set('post:'+r.post,site);}
-  statuses.push({title:r.title,status:connected?'연결':/^벽장재(?:_|$)/.test(r.category)?'벽장재 시공':r.category==='원목마루'?'미연결 · 원목마루':'미연결',post:r.post,image:r.image,category:r.category,ids,tileId:site.tileId});
+  statuses.push({title:r.title,status:connected?'연결':/^벽장재(?:_|$)/.test(r.category)?'벽장재 시공':r.category==='원목마루'?'미연결 · 원목마루':'미연결',post:r.post,image:r.image,category:r.category,desc:r.desc,spec:r.spec,ids,tileId:site.tileId});
  }
  for(const [id,list] of buckets)legacy.setProduct(id,[...list,...blogCases(id,list).filter(site=>site.src)]);
  ready=true;
 }
-const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);const prior=legacyCards(image,href);
+const lookup=(image,href)=>{const p=postOf(href),k=imageOf(image)+'/'+p;if(links.has(k))return links.get(k);if(links.has('post:'+p))return links.get('post:'+p);const approved=approvedCard(imageOf(image),p);if(approved)return approved;const prior=legacyCards(image,href);
  if(prior)return prior;
  const row=blogRecords[p];
  if(!row||Object.keys(overrides).some(k=>k===p||k.startsWith(p+'/'))||statuses.some(s=>s.post===p&&(s.status==='연결'||s.status==='제외')))return;
  const manual=manualProducts(p);
+ if(!row.product&&!manual.length)manual.push(...approvedItems(p).map(x=>({id:x.id,size:x.size})));
  if(!row.product&&manual.length!==1)return;
  const id=String(row.product||manual[0].id), tile=(window.MaruTileCatalog||[]).find(x=>x.id===id), size=row.product?row.size:manual[0].size;
  if(hardwood().some(x=>String(x.id)===id))return {ids:[],post:p,tileId:id,tileShape:'hardwood',size};
@@ -342,5 +385,5 @@ function appendBlogLinks(parent,cases,productId,openProduct){
  }
  parent.append(group);
 }
-return {previousSize,sortCases,blogRecords,blogCases,connectedBlogPosts,catalogProducts,manualProducts,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
+return {previousSize,sortCases,blogRecords,blogCases,connectedBlogPosts,catalogProducts,manualProducts,approvedItems,linkedProductIds,appendBlogLinks,sheet,csv,load,rebuild,fromSheet,lookup,tiles:()=>[...tiles.values()],statuses:()=>statuses.slice(),wood,ready:()=>ready};
 })();

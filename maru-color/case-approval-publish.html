@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>청인마루 · 승인한 연결 배포</title>
+<link rel="stylesheet" href="case-approval-publish.css"><script defer src="case-approval-publish.js"></script>
+</head>
+<body><main>
+<a href="case-admin.html#case-approval">← 시공사례 관리자</a>
+<h1>승인한 연결 배포</h1>
+<p id="publishSummary" role="status"></p><div id="publishList"></div>
+<section><h2>홈페이지에 적용</h2>
+<p>GitHub Pages는 공개 페이지에서 직접 저장할 권한이 없습니다. 저장소 편집 권한을 확인한 뒤 승인한 연결만 최신 파일에 추가합니다.</p>
+<label for="publishToken">GitHub 저장소 전용 토큰</label><input id="publishToken" type="password" autocomplete="off" spellcheck="false" placeholder="GitHub에서 발급한 fine-grained 토큰">
+<p class="hint">처음 한 번 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub에서 토큰 발급</a> · Lee-Miyoung/cheonginmaru-site 저장소만 선택, Repository permissions → Contents: Read and write. 짧은 만료기간을 권장합니다. 토큰은 저장하지 않고 GitHub API에만 사용합니다. 채팅에 올리지 마세요.</p>
+<button id="publishCommit" type="button" disabled>승인 연결 배포</button>
+<p id="publishStatus" role="status" aria-live="polite"></p><a id="publishCommitLink" target="_blank" rel="noopener noreferrer" hidden>GitHub 커밋 확인</a>
+</section>
+<section id="copy"><h2>기존 GitHub 로그인으로 저장</h2><p>토큰을 만들지 않아도 GitHub의 최신 연결 파일을 불러와 승인 내용을 복사 후 직접 저장할 수 있습니다.</p><button id="publishCopy" type="button" disabled>최신 파일에 승인 추가 후 복사</button> <a href="https://github.com/Lee-Miyoung/cheonginmaru-site/edit/main/maru-color/case-approvals.js" target="_blank" rel="noopener noreferrer">GitHub 편집 화면</a></section>
+</main></body></html>

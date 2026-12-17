@@ -91,11 +91,27 @@ const links=new Map(), tiles=new Map(), statuses=[];
 let ready=false;
 const key=r=>r.caseId?'id:'+r.caseId:r.post?'post:'+r.post:'';
 const cardKeys=r=>[r.image+'/'+r.post,'post:'+r.post];
-const blogRecords={...window.MaruBlogArchive};
+// 블로그 글 번호가 연결의 기준이다. 제목/RSS 조회 실패는 검증된 제품의 삭제 사유가 아니다.
+const blogRecords=Object.fromEntries(Object.entries(window.MaruBlogArchive||{}).map(([post,row])=>[post,{...row}]));
 for(const [post,row] of Object.entries(window.MaruBlogFeed||{})){
- const archived=blogRecords[post];
- if(!archived||row.title!==archived.title)blogRecords[post]=row;
- else blogRecords[post]={...row,...archived,product:archived.product,photo:archived.photo||row.photo};
+ const archived=blogRecords[post]||{};
+ const prior=archived.product, candidate=row.product;
+ const merged={...archived,...Object.fromEntries(Object.entries(row).filter(([,v])=>v!==undefined&&v!==null&&v!==''))};
+ // 보관 목록의 검증된 현장명/사진/시공 당시 규격은 RSS 요약보다 우선한다.
+ for(const field of ['photo','siteTitle','material','size','sourceSpec','category']){
+  if(archived[field])merged[field]=archived[field];
+ }
+ if(prior||candidate){
+  merged.product=String(prior||candidate);
+  delete merged.reason;
+  if(prior&&candidate&&String(prior)!==String(candidate)){
+   merged.reviewReason='기존 제품과 신규 자동 매칭 불일치 · 기존 연결 유지';
+   merged.candidateProduct=String(candidate);
+  }else if(prior&&!candidate&&(row.reason||row.title!==archived.title)){
+   merged.reviewReason='RSS 재매칭 실패 · 기존 연결 유지';
+  }
+ }
+ blogRecords[post]=merged;
 }
 function previousSize(p,old){
  const [w,l,t]=old,[width,length,thickness]=p.size;

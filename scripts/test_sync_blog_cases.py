@@ -1,0 +1,87 @@
+"""Run: python -m unittest discover -s scripts -p test_sync_blog_cases.py"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+
+import sync_blog_cases as sync
+
+class SyncTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.archive = self.root / "blog-archive.js"
+        self.output = self.root / "blog-feed.js"
+        self.rss = self.root / "rss.xml"
+        self.product = {"id": 100, "brand": "노바", "series": "블랙라벨", "name": "유세이지", "size": [165, 1200, 7.5]}
+        self.second = dict(self.product, id=101, name="테스트오크")
+        self.archive_data = {"10": {"title": "원래 제목", "product": "100", "photo": "https://blogthumb.pstatic.net/photo.jpg", "size": "165 × 1200 × 7.5 mm"},
+                             "11": {"title": "아직 미연결"}, "12": {"product": "100", "title": "RSS 범위 밖"}}
+        self.feed_data = {"13": {"title": "RSS 최초 연결", "product": "100"}, "14": {"title": "검토 필요", "reason": "검토 필요"}}
+        self.archive.write_text("window.MaruBlogArchive=" + json.dumps(self.archive_data) + ";", encoding="utf-8")
+        self.output.write_text(sync.PREFIX + json.dumps(self.feed_data) + ";", encoding="utf-8")
+
+    def run_feed(self, entries):
+        root = ET.Element("rss")
+        channel = ET.SubElement(root, "channel")
+        for post, title, desc in entries:
+            item = ET.SubElement(channel, "item")
+            for tag, value in (("link", f"https://blog.naver.com/chonginmaru/{post}"), ("title", title), ("description", desc)):
+                ET.SubElement(item, tag).text = value
+        self.rss.write_bytes(ET.tostring(root, encoding="utf-8"))
+        with patch.object(sync, "ARCHIVE", self.archive), patch.object(sync, "OUTPUT", self.output), \
+             patch.object(sync, "catalog", return_value=[self.product, self.second]), patch.object(sync.sys, "argv", ["sync", str(self.rss)]):
+            sync.main()
+        return sync.read_records(self.output, sync.PREFIX)
+
+    def test_partial_rss_title_change_preserves_prior_links(self):
+        data = self.run_feed([("10", "수정된 글", ""), ("13", "제목 변경", "")])
+        self.assertEqual(data["10"]["product"], "100")
+        self.assertEqual(data["10"]["photo"], self.archive_data["10"]["photo"])
+        self.assertEqual(data["10"]["size"], self.archive_data["10"]["size"])
+        self.assertEqual(data["13"]["product"], "100")
+        self.assertIn("reviewReason", data["10"])
+        self.assertIn("14", data)
+        self.assertEqual(sync.read_records(self.archive, "window.MaruBlogArchive="), self.archive_data)
+
+    def test_conflicting_match_requires_review_and_is_idempotent(self):
+        entries = [("10", "인천 아파트 노바 블랙라벨 테스트오크 시공", "165 x 1200 x 7.5")]
+        data = self.run_feed(entries)
+        self.assertEqual(data["10"]["product"], "100")
+        self.assertEqual(data["10"]["candidateProduct"], "101")
+        self.assertIn("reviewReason", data["10"])
+        first = self.output.read_bytes()
+        self.run_feed(entries)
+        self.assertEqual(first, self.output.read_bytes())
+
+    def test_new_match_and_new_post(self):
+        entries = [(post, "인천 아파트 노바 블랙라벨 유세이지 시공", "165 × 1200 × 7.5") for post in ("11", "15")]
+        data = self.run_feed(entries)
+        self.assertEqual(data["11"]["product"], "100")
+        self.assertEqual(data["15"]["product"], "100")
+        self.assertNotIn("reason", data["11"])
+
+    def test_invalid_rss_does_not_write(self):
+        old = self.output.read_bytes()
+        with self.assertRaises(ValueError):
+            self.run_feed([])
+        self.assertEqual(old, self.output.read_bytes())
+
+    def test_missing_archive_does_not_write(self):
+        self.archive.unlink()
+        old = self.output.read_bytes()
+        with self.assertRaises(FileNotFoundError):
+            self.run_feed([("10", "수정", "")])
+        self.assertEqual(old, self.output.read_bytes())
+
+    def test_output_guard_detects_loss(self):
+        with self.assertRaises(ValueError):
+            sync.assert_links_preserved(self.archive_data, self.feed_data, {"14": self.feed_data["14"]})
+        with self.assertRaises(ValueError):
+            sync.assert_links_preserved(self.archive_data, self.feed_data, {"13": {"product": "101"}, "14": self.feed_data["14"]})
+
+if __name__ == "__main__":
+    unittest.main()

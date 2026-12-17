@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 CAT = ROOT / "maru-color"
 OUTPUT = CAT / "blog-feed.js"
+ARCHIVE = CAT / "blog-archive.js"
 PREFIX = "window.MaruBlogFeed="
 RSS = "https://rss.blog.naver.com/chonginmaru.xml"
 
@@ -80,12 +81,74 @@ class FeedPhoto(HTMLParser):
             self.src = src
 
 
+def read_records(path, prefix):
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith(prefix):
+        raise ValueError(f"잘못된 블로그 목록: {path}")
+    records = json.loads(text[len(prefix):].strip().removesuffix(";"))
+    if not isinstance(records, dict) or any(
+        not re.fullmatch(r"\d+", key) or not isinstance(row, dict)
+        for key, row in records.items()
+    ):
+        raise ValueError(f"잘못된 블로그 목록 데이터: {path}")
+    return records
+
+
+def merge_record(archived, current, entry):
+    """검증된 제품 연결은 RSS 재매칭으로 삭제하거나 다른 제품으로 바꾸지 않는다."""
+    previous = archived.get("product") or current.get("product")
+    candidate = entry.get("product")
+    merged = {**archived, **current}
+    if archived.get("product") and current.get("product") != archived["product"]:
+        # 다른 제품 매칭 결과가 기존 제품의 검증된 시공 사진/규격을 덮어쓰지 않는다.
+        merged.update({k: archived[k] for k in ("photo", "siteTitle", "material", "size", "category") if archived.get(k)})
+    # RSS는 전체 이력을 제공하지 않으므로 빈 값으로 기존 현장·사진·규격을 지우지 않는다.
+    safe_fields = {"title"} if previous and str(candidate) != str(previous) else None
+    merged.update({k: v for k, v in entry.items() if v and k not in
+                   {"product", "reason", "reviewReason", "candidateProduct"}
+                   and (safe_fields is None or k in safe_fields)})
+    if previous:
+        merged["product"] = str(previous)
+        merged.pop("reason", None)
+        merged.pop("reviewReason", None)
+        merged.pop("candidateProduct", None)
+        if candidate and str(candidate) != str(previous):
+            merged["reviewReason"] = "기존 제품과 신규 자동 매칭 불일치 · 기존 연결 유지"
+            merged["candidateProduct"] = str(candidate)
+        elif not candidate:
+            merged["reviewReason"] = "RSS 재매칭 실패 · 기존 연결 유지"
+    elif candidate:
+        merged["product"] = str(candidate)
+        for field in ("reason", "reviewReason", "candidateProduct"):
+            merged.pop(field, None)
+    elif entry.get("reason"):
+        merged["reason"] = entry["reason"]
+    return merged
+
+
+def assert_links_preserved(archive, before, after):
+    # 보관 목록을 우선하고, 이전 동기화에서 얻은 제품 링크도 유지한다.
+    # 수동 변경은 별도 관리자 자료에서 처리하며 RSS에서는 수행하지 않는다.
+    for post in before:
+        if post not in after:
+            raise ValueError(f"기존 블로그 글 누락: {post}")
+    for post in {*before, *archive}:
+        old_id = archive.get(post, {}).get("product") or before.get(post, {}).get("product")
+        new_id = archive.get(post, {}).get("product") or after.get(post, {}).get("product")
+        if old_id and str(old_id) != str(new_id):
+            raise ValueError(f"기존 제품 연결 변경: {post} ({old_id} -> {new_id})")
+
+
 def main():
     data = Path(sys.argv[1]).read_bytes() if len(sys.argv)>1 else urllib.request.urlopen(RSS,timeout=40).read()
     channel = ET.fromstring(data).find("channel")
     if channel is None or not channel.findall("item"):
         raise ValueError("블로그 RSS에 글이 없습니다")
-    records = json.loads(OUTPUT.read_text()[len(PREFIX):].strip().removesuffix(";")) if OUTPUT.exists() else {}
+    archive = read_records(ARCHIVE, "window.MaruBlogArchive=")
+    if not archive:
+        raise ValueError("블로그 보관 목록이 비어 있습니다")
+    records = read_records(OUTPUT, PREFIX)
+    before = dict(records)
     products = catalog()
     validated = 0
     for item in channel.findall("item"):
@@ -96,6 +159,10 @@ def main():
         validated+=1
         key=post[1]
         title=html.unescape(item.findtext("title","")).strip()
+        archived = archive.get(key, {})
+        current = records.get(key, {})
+        if not title:
+            continue
         desc=html.unescape(re.sub("<[^>]+>"," ",item.findtext("description","")))
         result=match(title,desc,products)
         # 검토한 광주 800각 시공글. 제목 변경 또는 다른 규격 발견 시 기존 검토 절차를 따른다.
@@ -109,7 +176,7 @@ def main():
                     result = checked
         place = re.search(r"(?:^|\s)현장\s*[｜|:]\s*(.+?)(?=\s+(?:건축|인테리어|마루|제품|규격|시공)\s*[｜|:])", desc)
         site = place is not None and "시공사례" in item.findtext("category", "")
-        if result or site:
+        if result or site or current or archived.get("product"):
             entry = {"title": title, **(result or {"reason": "제품 확인 필요"})}
             if site or entry.get("product"):
                 photo = FeedPhoto()
@@ -121,11 +188,10 @@ def main():
                 entry["category"] = "벽장재" if re.search(r"벽장재|아트월|시그니월|디자인월", title) else "마루 시공"
                 if size := re.search(r"규격\s*[｜|:]\s*(.{3,85}?)(?=\s+시공\s*[｜|:])", desc):
                     entry["sourceSpec"] = size[1].strip()
-            records[key] = entry
-        else:
-            records.pop(key,None)
+            records[key] = merge_record(archived, current, entry)
     if not validated:
         raise ValueError("청인마루 글 주소를 확인할 수 없습니다")
+    assert_links_preserved(archive, before, records)
     content=PREFIX+json.dumps(records,ensure_ascii=False,sort_keys=True,indent=1)+";\n"
     temp=OUTPUT.with_suffix(".tmp")
     temp.write_text(content)

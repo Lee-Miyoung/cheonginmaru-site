@@ -2569,6 +2569,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 
 .trade-comparison-tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:14px 0 8px; color:var(--brand); font-size:13px; }
 .trade-comparison-tools label{ font-weight:700; }
+.trade-comparison-tools input{ width:min(220px,100%); padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; font:inherit; }
 .trade-comparison-tools select{ padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; background:white; font:inherit; }
 #tradeComparisonPreview{ margin:14px 0; overflow-x:auto; }
 .trade-option-grid{ display:grid; gap:10px; }
@@ -3040,6 +3041,8 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <select id="tradeComparisonActive" onchange="selectTradeComparisonOption(this.value)" hidden>
       <option value="1">A안</option><option value="2">B안</option><option value="3">C안</option>
     </select>
+    <label for="tradeOptionName" id="tradeOptionNameLabel" hidden>선택한 안 이름</label>
+    <input id="tradeOptionName" type="text" maxlength="40" placeholder="예: 오크 마루" oninput="renameTradeOption(this.value)" onblur="this.value=tradeOptionLabels[tradeComparisonActive-1]" hidden>
   </div>
   <div id="tradeComparisonPreview" hidden aria-label="제품별 견적 비교"></div>
   <div class="trade-search-bar">
@@ -3971,7 +3974,21 @@ var tradeEstimateId = null;
 var tradeItems = [];
 var tradeComparisonMode = 1;
 var tradeComparisonActive = 1;
-var tradeOptionLabels = ['A안','B안','C안'];
+var defaultTradeOptionLabels = ['A안','B안','C안'];
+var tradeOptionLabels = defaultTradeOptionLabels.slice();
+function readTradeOptionLabels(value){
+  return defaultTradeOptionLabels.map(function(label,index){
+    var name=value && value[index];
+    return typeof name==='string' && name.trim() ? name.trim().slice(0,40) : label;
+  });
+}
+function renameTradeOption(value){
+  if(tradeComparisonMode<2) return;
+  var index=tradeComparisonActive-1;
+  tradeOptionLabels[index]=value.trim().slice(0,40) || defaultTradeOptionLabels[index];
+  renderTradeComparison();
+  saveTradeLocal();
+}
 function tradeOptionNumber(value){
   return Number(value) === 3 ? 3 : Number(value) === 2 ? 2 : 1;
 }
@@ -4026,6 +4043,11 @@ function renderTradeComparison(){
   active.hidden = !comparing;
   active.options[2].hidden = tradeComparisonMode < 3;
   active.value = String(tradeComparisonActive);
+  tradeOptionLabels.forEach(function(label,index){ active.options[index].textContent=label; });
+  var nameInput=document.getElementById('tradeOptionName');
+  document.getElementById('tradeOptionNameLabel').hidden=!comparing;
+  nameInput.hidden=!comparing;
+  if(document.activeElement!==nameInput) nameInput.value=tradeOptionLabels[tradeComparisonActive-1];
   preview.hidden = !comparing;
   if(!comparing){ preview.replaceChildren(); return; }
 
@@ -4043,7 +4065,7 @@ function renderTradeComparison(){
     }).join('');
     var selected=index+1===tradeComparisonActive;
     return '<section class="trade-option-card'+(selected?' is-active':'')+'"><h3 class="trade-option-title">'+
-      '<button type="button" class="trade-option-toggle" data-option="'+(index+1)+'" aria-pressed="'+selected+'" onclick="selectTradeComparisonOption('+(index+1)+',true)">'+label+'</button></h3>'+
+      '<button type="button" class="trade-option-toggle" data-option="'+(index+1)+'" aria-pressed="'+selected+'" onclick="selectTradeComparisonOption('+(index+1)+',true)">'+esc(label)+'</button></h3>'+
       '<div class="trade-option-lines">'+lines+'</div>'+
       '<div class="trade-option-subtotal">공급가 '+fmt(amounts.supply)+'원 · 부가세 '+fmt(amounts.vat)+'원</div>'+
       '<div class="trade-option-total">최종 '+fmt(amounts.total)+'원</div></section>';
@@ -4113,11 +4135,15 @@ function collectTradeDocData(){
   var data = {};
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
   if(tradeComparisonMode > 1) data.__tradeComparison = String(tradeComparisonMode);
+  if(tradeOptionLabels.some(function(label,index){return label!==defaultTradeOptionLabels[index];})){
+    data.__tradeOptionNames=tradeOptionLabels.slice();
+  }
   return data;
 }
 function applyTradeDocData(data){
   tradeComparisonMode = tradeOptionNumber(data.__tradeComparison);
   tradeComparisonActive = 1;
+  tradeOptionLabels=readTradeOptionLabels(data.__tradeOptionNames);
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){
     var k = el.getAttribute('data-k');
     if(Object.prototype.hasOwnProperty.call(data, k)) setFieldValue(el, data[k]);
@@ -4528,7 +4554,7 @@ function buildTradeChangeSummary(oldPayload,newPayload){
   var out=[];
   var od=oldPayload.docData||{}, nd=newPayload.docData||{};
   var fields=[
-    ['__tradeComparison','비교 안 수'],['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
+    ['__tradeComparison','비교 안 수'],['__tradeOptionNames','비교안 이름'],['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
     ['tr-date','발행일'],['tr-start','실측일'],['tr-remove','철거일'],['tr-work','공사일']
   ];
   fields.forEach(function(x){
@@ -4881,6 +4907,7 @@ function readEstimateBackup(file){
     requireValue(typeof value === 'string');
     doc[key] = el.classList.contains('rich-text') ? safeBackupNote(value) : value;
   });
+  if(trade && data.docData.__tradeOptionNames) doc.__tradeOptionNames=readTradeOptionLabels(data.docData.__tradeOptionNames);
   if(trade && ['2','3'].includes(data.docData.__tradeComparison)){
     doc.__tradeComparison = data.docData.__tradeComparison;
   }
@@ -6017,6 +6044,7 @@ function startLeakEstimateApp(){
       if(forceNew){ try{ localStorage.removeItem('wd-doc-v4-trade-draft'); }catch(e){} }
       if(!hadTradeDraft){
         tradeComparisonMode = tradeComparisonActive = 1;
+        tradeOptionLabels=defaultTradeOptionLabels.slice();
         tradeItems = [makeEmptyTradeRow(), makeEmptyTradeRow(), makeEmptyTradeRow()];
         renderTradeItems();
       }

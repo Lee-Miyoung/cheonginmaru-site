@@ -392,7 +392,7 @@ window.MaruBlogFeed={
   "siteTitle": "충북 진천 광혜원면 단독주택",
   "size": "165 × 1200 × 7.5 mm",
   "sourceSpec": "165 × 1,200 × 7.5mm",
-  "title": "진천 광혜원 단독주택 강마루 시공 노바마루 블랙라벨 뮤트브라운"
+  "title": "충북 진천 광혜원 단독주택 강마루 시공 노바마루 블랙라벨 뮤트브라운"
  },
  "224484400022": {
   "category": "마루 시공",
@@ -462,5 +462,15 @@ window.MaruBlogFeed={
   "size": "165 × 1205 × 7.5 mm",
   "sourceSpec": "165(W) x 1205(L) x 7.5(T)",
   "title": "한솔마루 울트라 165 인피니티오크 강마루 시공 후기｜부천 마루 시공 업체"
+ },
+ "224521764033": {
+  "category": "마루 시공",
+  "material": "네스트_돌마루 흰여울 NFS02",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMThfNiAg/MDAxNzk3NTc2MDU3NDQ2.bO2Rz2Hv_JD_MQZi_b3FvQkRqu5vgafKPMdv48DQ6Lsg.UCASqobzhA9T6QtvFV6suiwd2xNA6CJYORIWePh084Ag.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE.png?type=s3",
+  "product": "c-네스트-돌마루spc-흰여울nfs02-310-620-6",
+  "siteTitle": "인천 서해구 루원시티 대성베르힐",
+  "size": "310 × 620 × 6 mm",
+  "sourceSpec": "310(W) x 620(L) x 6(T)mm",
+  "title": "네스트 타일형 돌마루 SPC마루 흰여울 시공｜인천 루원시티 대성베르힐 아파트 강화마루 누수"
  }
 };

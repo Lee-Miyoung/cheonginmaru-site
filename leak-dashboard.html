@@ -222,6 +222,8 @@
   @media(max-width:900px){ .client-layout{ grid-template-columns:1fr; } .client-list{ max-height:340px; } }
   @media(max-width:620px){ .client-info-grid,.client-form-grid{ grid-template-columns:1fr; } .client-info{ border-right:0; } .client-form-grid .wide{ grid-column:auto; } .client-est-row{ grid-template-columns:95px minmax(0,1fr) 80px; } .client-est-row .edate,.client-est-row .eamt{ display:none; } }
 
+.estimate-work-badge{ display:inline-block; margin:2px 0 0 4px; padding:2px 6px; border-radius:4px; background:#e8eff8; color:#17345f; font-size:11px; font-weight:700; white-space:nowrap; }
+.estimate-work-badge.is-wall{ background:#e2f2ee; color:#146257; }
 </style>
 </head>
 <body>
@@ -496,6 +498,7 @@ function toRow(id, rec, type){
     id: id,
     sourceType: type,
     docType: docType,
+    workType:type==='trade' ? ((docData.__tradeWorkType || meta.workType)==='벽장재' ? '벽장재' : '마루') : '',
     estimateNo: meta.estimateNo || (type==='trade' ? docData['tr-est-no'] : docData['est-no']) || id,
     customerName: (meta.customerName || (type==='trade' ? docData['tr-customer'] : docData['est-customer']) || '').replace(/\[.*?\]/g,'').replace(/귀하$/,'').trim() || '(미입력)',
     clientChannel: meta.clientChannel || '',
@@ -623,7 +626,7 @@ function render(){
     if(typeF && r.docType !== typeF) return false;
     if(statusF && r.status !== statusF) return false;
     if(!q) return true;
-    var hay = [r.customerName, r.clientChannel, r.address, r.estimateNo, r.phone, r.manager, r.itemSearch].join(' ');
+    var hay = [r.customerName, r.clientChannel, r.address, r.estimateNo, r.phone, r.manager, r.workType, r.itemSearch].join(' ');
     return matchesQuery(hay, q);
   });
 
@@ -656,7 +659,7 @@ function render(){
       var historyBtn = historyCount ? '<button class="historyBtn" onclick="openChangeHistory(\''+r.sourceType+'\',\''+r.id+'\')">변경 '+historyCount+'</button>' : '';
       var actionCell = '<div class="rowActions">'+historyBtn+'<a class="openLink" href="leak-estimate.html?tab='+(r.sourceType==='trade'?'trade':'leak')+'&id='+encodeURIComponent(r.id)+'">열기 →</a><button class="deleteBtn" onclick="moveToTrash(\''+r.sourceType+'\',\''+r.id+'\')">삭제</button></div>';
       return '<tr>' +
-        '<td>'+typeLabel+'</td>' +
+        '<td>'+typeLabel+(r.workType?'<span class="estimate-work-badge'+(r.workType==='벽장재'?' is-wall':'')+'">'+esc(r.workType)+'</span>':'')+'</td>' +
         '<td>'+esc(r.estimateNo)+'</td>' +
         '<td>'+esc(r.customerName)+(r.phone?(' <span style="color:#889099;font-size:11px;">'+esc(r.phone)+'</span>'):'')+'</td>' +
         '<td class="addr" title="'+esc(r.address)+'">'+esc(r.address)+'</td>' +

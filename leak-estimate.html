@@ -2630,6 +2630,47 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 #tradeRowSearchStatus{ margin:8px 0; font-size:12px; }
 .image-export .trade-row-search,.image-export .trade-row-search-dialog{ display:none!important; }
 @media print{ .trade-row-search,.trade-row-search-dialog{ display:none!important; } }
+/* 출력용 글자는 키우되 표의 너비와 여백은 그대로 둔다. */
+#tabTrade .trade-sheet.image-export .doc-title{
+  font-size:34px!important;
+  line-height:38px!important;
+  font-weight:900!important;
+}
+#tabTrade .trade-sheet.image-export #tradeItemEditor th{
+  font-size:12.5px!important;
+  line-height:16px!important;
+}
+#tabTrade .trade-sheet.image-export #tradeItemEditor td,
+#tabTrade .trade-sheet.image-export #tradeItemEditor .ti-wrap,
+#tabTrade .trade-sheet.image-export #tradeItemEditor .capture-value{
+  font-size:13px!important;
+  line-height:16px!important;
+}
+#tabTrade .trade-sheet.image-export #tradeItemEditor .capture-value{ min-height:16px; }
+#tabTrade .trade-sheet.image-export #tradeItemEditor [data-f="name"],
+#tabTrade .trade-sheet.image-export #tradeItemEditor td.amt{ font-weight:800; }
+#tabTrade .trade-sheet.image-export .trade-option-title{ font-size:15px; line-height:18px; }
+#tabTrade .trade-sheet.image-export .trade-option-line > strong{ font-size:14px; line-height:16px; }
+#tabTrade .trade-sheet.image-export .trade-option-specs,
+#tabTrade .trade-sheet.image-export .trade-option-detail,
+#tabTrade .trade-sheet.image-export .trade-option-subtotal{ font-size:12px; line-height:14px; }
+#tabTrade .trade-sheet.image-export .trade-option-specs{ column-gap:7px; }
+#tabTrade .trade-sheet.image-export .trade-option-total{ font-size:15px; line-height:18px; }
+#tabTrade .trade-sheet.image-export #tradeItemSummary .summary-item.grand .summary-value{
+  font-size:21px!important;
+  line-height:23px;
+}
+@media print{
+  #tabTrade .trade-sheet .doc-title{ font-size:27px!important; line-height:29px!important; }
+  #tabTrade .trade-sheet #tradeItemEditor th{ font-size:10.5px!important; line-height:12px!important; }
+  #tabTrade .trade-sheet #tradeItemEditor td,
+  #tabTrade .trade-sheet #tradeItemEditor .ti-wrap,
+  #tabTrade .trade-sheet #tradeItemEditor .print-mirror{ font-size:11px!important; line-height:13px!important; }
+  #tabTrade .trade-sheet .trade-option-line > strong{ font-size:13.5px; line-height:16px; }
+  #tabTrade .trade-sheet .trade-option-specs,
+  #tabTrade .trade-sheet .trade-option-detail{ font-size:11.5px; line-height:14px; }
+  #tabTrade .trade-sheet .trade-option-total{ font-size:14px; line-height:17px; }
+}
 </style>
 </head>
 <body>

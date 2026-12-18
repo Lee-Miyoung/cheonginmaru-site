@@ -2572,7 +2572,14 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-comparison-tools input{ width:min(220px,100%); padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; font:inherit; }
 .trade-comparison-tools select{ padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; background:white; font:inherit; }
 #tradeComparisonPreview{ margin:14px 0; overflow-x:auto; }
-.trade-option-grid{ display:grid; gap:10px; }
+.trade-option-grid{ display:grid; gap:0 10px; }
+.trade-option-gap{ min-height:100%; background:#f7f9fc; }
+@supports (grid-template-rows:subgrid){
+  .trade-option-grid .trade-option-card{ display:grid; grid-row:1 / span var(--trade-compare-rows); grid-template-rows:subgrid; }
+  .trade-option-grid .trade-option-lines{ display:contents; }
+  .trade-option-grid .trade-option-line{ margin-inline:7px; padding-inline:4px; }
+  .trade-option-grid .trade-option-empty{ margin:0; padding:7px; }
+}
 .trade-common-costs{ margin-bottom:9px; padding:6px 10px; border:1px solid #d6e1ec; border-radius:8px; background:#f7f9fc; color:#203750; font-size:12px; }
 .trade-common-heading{ display:flex; justify-content:space-between; align-items:baseline; gap:4px 10px; flex-wrap:wrap; }
 .trade-common-heading h3{ margin:0; color:#17345f; font-size:13px; }
@@ -4154,6 +4161,38 @@ function tradeComparisonChanges(row,index,optionRows,rowCounts,key,occurrence){
   });
   return changed;
 }
+function alignTradeComparisonRows(entries){
+  var aligned=[];
+  entries.forEach(function(option,index){
+    var remaining=option.map(function(entry,position){
+      return {entry:entry,position:position,values:tradeComparisonFields(entry.row)};
+    }).filter(function(item){return !item.entry.common;});
+    var matchingRules=[
+      function(a,b){return a.entry.row.commonId && a.entry.row.commonId===b.entry.row.commonId;},
+      function(a,b){return a.entry.key===b.entry.key;},
+      function(a,b){return a.values.name && a.values.name===b.values.name && a.values.spec===b.values.spec;},
+      function(a,b){return a.values.name && a.values.name===b.values.name;},
+      function(a,b){return a.entry.row.source==='sheet' && b.entry.row.source==='sheet';},
+      function(a,b){return a.position===b.position;}
+    ];
+    matchingRules.forEach(function(matches){
+      remaining=remaining.filter(function(item){
+        var row=aligned.find(function(cells){
+          return !cells[index] && cells.some(function(peer){return peer && matches(item,peer);});
+        });
+        if(!row) return true;
+        row[index]=item;
+        return false;
+      });
+    });
+    remaining.forEach(function(item){
+      var row=Array(entries.length).fill(null);
+      row[index]=item;
+      aligned.push(row);
+    });
+  });
+  return aligned;
+}
 function renderTradeComparison(){
   var comparing = tradeComparisonMode > 1;
   var preview = document.getElementById('tradeComparisonPreview');
@@ -4225,8 +4264,12 @@ function renderTradeComparison(){
       commonItems.map(function(row){return lineMarkup(row,new Set(),false);}).join('')+'</div></section>';
   }
   var amounts=optionRows.map(tradeOptionTotals);
+  var alignedRows=alignTradeComparisonRows(entries);
   var cards=labels.map(function(label,index){
-    var lines=entries[index].filter(function(entry){return !entry.common;}).map(function(entry){
+    var lines=alignedRows.map(function(row){
+      var item=row[index];
+      if(!item) return '<div class="trade-option-line trade-option-gap" aria-label="해당 항목 없음"></div>';
+      var entry=item.entry;
       var changed=tradeComparisonChanges(entry.row,index,optionRows,rowCounts,entry.key,entry.occurrence);
       return lineMarkup(entry.row,changed,true);
     }).join('');
@@ -4244,7 +4287,9 @@ function renderTradeComparison(){
       '<div class="trade-option-total">최종 '+fmt(amounts[index].supply)+'원 <small>(부가세 별도)</small></div>'+
       '<div class="trade-option-subtotal">부가세 '+fmt(amounts[index].vat)+'원'+differenceText+'</div></section>';
   });
-  preview.innerHTML=sharedMarkup+'<div class="trade-option-grid" style="grid-template-columns:repeat('+tradeComparisonMode+',minmax(0,1fr))">'+cards.join('')+'</div>';
+  var gridRows=Math.max(1,alignedRows.length)+3;
+  preview.innerHTML=sharedMarkup+'<div class="trade-option-grid" style="--trade-compare-rows:'+gridRows+
+    ';grid-template-columns:repeat('+tradeComparisonMode+',minmax(0,1fr))">'+cards.join('')+'</div>';
 }
 var tradePriceCache = null;
 var CONSUMER_UNIT_MARKUP = 10000;

@@ -2596,6 +2596,8 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-option-specs dt{ flex:none; color:#52647a; }
 .trade-option-specs dd{ min-width:0; margin:0; color:#263e59; overflow-wrap:anywhere; }
 .trade-option-specs .trade-option-price{ font-weight:800; color:var(--option-color); }
+.trade-option-specs .trade-option-line-total{ font-weight:900; color:#203750; }
+.trade-option-line .trade-value-changed{ color:#a51d2d; font-weight:800; }
 .trade-option-subtotal{ padding:7px 10px; background:#f4f7fb; color:#425975; font-size:11px; overflow-wrap:anywhere; }
 .trade-option-total{ padding:8px 10px; background:var(--option-tint); color:var(--option-color); font-size:13px; font-weight:900; overflow-wrap:anywhere; }
 @media screen and (max-width:600px){
@@ -4108,11 +4110,41 @@ function selectTradeComparisonOption(value, focusTab){
   }
   saveTradeLocal();
 }
-function tradeComparisonRowKey(row){
-  var textFields=['name','spec','unit','note'].map(function(field){
-    return String(row[field]||'').trim().replace(/\s+/g,' ');
+function tradeComparisonFields(row){
+  var values={qty:num(row.qty),price:num(row.price)};
+  ['name','spec','unit','note'].forEach(function(field){
+    values[field]=String(row[field]||'').trim().replace(/\s+/g,' ');
   });
-  return JSON.stringify(textFields.concat(num(row.qty),num(row.price)));
+  return values;
+}
+function tradeComparisonRowKey(row){
+  return JSON.stringify(tradeComparisonFields(row));
+}
+function tradeComparisonAmount(fields){
+  var supply=fields.qty*fields.price;
+  return supply+Math.round(supply*0.1);
+}
+function tradeComparisonChanges(row,index,optionRows,rowCounts,key,occurrence){
+  var changed=new Set();
+  var values=tradeComparisonFields(row);
+  optionRows.forEach(function(rows,other){
+    if(other===index || (rowCounts[other].get(key)||0)>=occurrence) return;
+    var peer=row.commonId && rows.find(function(candidate){return candidate.commonId===row.commonId;});
+    if(!peer && values.name){
+      var sameName=rows.filter(function(candidate){return tradeComparisonFields(candidate).name===values.name;});
+      peer=sameName.find(function(candidate){
+        var fields=tradeComparisonFields(candidate);
+        return fields.spec===values.spec && fields.unit===values.unit;
+      }) || sameName[0];
+    }
+    if(!peer){ changed.add('name'); return; }
+    var peerValues=tradeComparisonFields(peer);
+    Object.keys(values).forEach(function(field){
+      if(values[field]!==peerValues[field]) changed.add(field);
+    });
+    if(tradeComparisonAmount(values)!==tradeComparisonAmount(peerValues)) changed.add('total');
+  });
+  return changed;
 }
 function renderTradeComparison(){
   var comparing = tradeComparisonMode > 1;
@@ -4153,13 +4185,17 @@ function renderTradeComparison(){
       var occurrence=(seen.get(key)||0)+1;
       seen.set(key,occurrence);
       var differs=rowCounts.some(function(counts){return (counts.get(key)||0)<occurrence;});
+      var changed=differs ? tradeComparisonChanges(it,index,optionRows,rowCounts,key,occurrence) : new Set();
       var quantity=num(it.qty).toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit?' '+it.unit:'');
+      var lineTotal=tradeComparisonAmount(tradeComparisonFields(it));
+      var quantityChanged=changed.has('qty') || changed.has('unit');
       var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
-      var note=it.note && !isDiscountNote ? '<div class="trade-option-detail">'+esc(it.note)+'</div>' : '';
-      return '<div class="trade-option-line'+(differs?' is-different':'')+'"><strong>'+esc(it.name||'품목')+'</strong>'+
-        '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd>'+esc(it.spec)+'</dd></div>':'')+
-        '<div><dt>수량</dt><dd>'+esc(quantity)+'</dd></div>'+
-        '<div><dt>단가</dt><dd class="trade-option-price">'+fmt(it.price)+'원</dd></div></dl>'+note+'</div>';
+      var note=it.note && !isDiscountNote ? '<div class="trade-option-detail'+(changed.has('note')?' trade-value-changed':'')+'">'+esc(it.note)+'</div>' : '';
+      return '<div class="trade-option-line'+(differs?' is-different':'')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
+        '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd'+(changed.has('spec')?' class="trade-value-changed"':'')+'>'+esc(it.spec)+'</dd></div>':'')+
+        '<div><dt>수량</dt><dd'+(quantityChanged?' class="trade-value-changed"':'')+'>'+esc(quantity)+'</dd></div>'+
+        '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(it.price)+'원</dd></div>'+
+        '<div><dt title="부가세 포함 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원</dd></div></dl>'+note+'</div>';
     }).join('');
     var selected=index+1===tradeComparisonActive;
     return '<section class="trade-option-card'+(selected?' is-active':'')+'"><h3 class="trade-option-title">'+

@@ -2671,6 +2671,17 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   #tabTrade .trade-sheet .trade-option-detail{ font-size:11.5px; line-height:14px; }
   #tabTrade .trade-sheet .trade-option-total{ font-size:14px; line-height:17px; }
 }
+
+.trade-work-type-controls{ display:flex; gap:5px; align-items:center; margin:13px 0 3px; }
+.trade-work-type-controls button{ padding:6px 13px; border:1px solid #c9d6e7; border-radius:6px; color:#17345f; background:#fff; font:inherit; font-size:13px; cursor:pointer; }
+.trade-work-type-controls button[aria-pressed="true"]{ color:#fff; background:#17345f; border-color:#17345f; font-weight:700; }
+.trade-wall-notes h4{ margin:6px 0 3px; color:#17345f; font-size:inherit; }
+.trade-wall-notes ul{ margin-top:0; }
+.trade-work-badge{ display:inline-block; margin-left:5px; padding:1px 6px; border-radius:4px; background:#e8eff8; color:#17345f; font-size:11px; white-space:nowrap; }
+.trade-work-badge.is-wall{ background:#e2f2ee; color:#146257; }
+.image-export .trade-work-type-controls{ display:none!important; }
+@media print{ .trade-work-type-controls{ display:none!important; } }
+#tradeFloorNotes[hidden],#tradeWallNotes[hidden],#tabTrade [data-k="tr-contract-clause"][hidden]{ display:none!important; }
 </style>
 </head>
 <body>
@@ -3013,7 +3024,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
     <div class="doc-tag">견적번호 <span contenteditable="true" data-k="tr-est-no">TR-2026-0929-01</span><br>발행일 <input type="date" class="doc-date" data-k="tr-date" value="2026-09-29"></div>
   </div>
 
-  <div class="doc-title" style="font-size:22px;">견적서</div>
+  <div class="doc-title" id="tradeWorkTitle" style="font-size:22px;">마루 견적서</div>
   <div class="doc-sub">현장 조건과 선택 자재를 기준으로 산출한 견적입니다.</div>
 
   <table class="infogrid">
@@ -3073,6 +3084,10 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   </div>
 
 
+  <div class="trade-work-type-controls" role="group" aria-label="시공 종류">
+    <button id="tradeWorkFloor" type="button" aria-pressed="true" onclick="changeTradeWorkType('마루')">마루</button>
+    <button id="tradeWorkWall" type="button" aria-pressed="false" onclick="changeTradeWorkType('벽장재')">벽장재</button>
+  </div>
   <div class="trade-comparison-tools">
     <label for="tradeComparisonMode">견적 방식</label>
     <select id="tradeComparisonMode" onchange="changeTradeComparisonMode(this.value)">
@@ -3137,7 +3152,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   <div class="notes">
     <div class="h">특이사항</div>
     <div class="contract-clause rich-text" contenteditable="true" data-k="tr-contract-clause"><b>가격 및 공사 범위에 변동이 없고 양 당사자가 동의하는 경우, 본 견적서를 계약서로 갈음할 수 있습니다.</b></div>
-    <ul>
+    <ul id="tradeFloorNotes">
       <li class="rich-text" contenteditable="true" data-k="tr-note-1">상기 견적은 예상 소요량이며 실제 시공 시 소요된 수량으로 정산합니다. 현장 바닥 상태에 따라 <b>추가 시공비가 발생할 수 있습니다.</b></li>
       <li class="rich-text" contenteditable="true" data-k="tr-note-2">시공일은 협의 후 진행합니다. <b>신설 단독주택의 경우</b> <b>보일러(난방) 가동 후 최소 5일 이상</b> 건조 기간을 확보한 뒤 시공해야 하며, 바닥 함수율 및 습기 상태에 따라 공사 일정이 조정될 수 있습니다.</li>
       <li class="rich-text" contenteditable="true" data-k="tr-note-3">본 견적의 유효기간은 <b>발행일로부터 15일</b>이며, 자재 수급 상황에 따라 변경될 수 있습니다.</li>
@@ -3147,6 +3162,23 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
       <li class="rich-text" contenteditable="true" data-k="tr-note-7">세금계산서 및 현금영수증은 <b>잔금 완납 후 한꺼번에 발급합니다.</b></li>
       <li class="rich-text" contenteditable="true" data-k="tr-note-8">현장 실측 결과 및 여건(바닥 평활도, 단차, 기존 마감재 상태 등)에 따라 <b>수량·금액이 조정될 수 있습니다.</b></li>
     </ul>
+    <section id="tradeWallNotes" class="trade-wall-notes" hidden>
+      <h4>1. 자재 특성 및 비용 안내</h4>
+      <ul>
+        <li class="rich-text" contenteditable="true" data-wall-note><b>벽장재 시공 안내:</b> 공간의 품격을 높여주는 대형 빅슬랩(Big Slab) 자재의 특성상, 파손 없는 안전한 이동을 위해 전용 화물 배송비 및 전문 양중(운반) 비용이 별도로 책정됩니다.</li>
+        <li class="rich-text" contenteditable="true" data-wall-note><b>철거 및 폐기물 안내:</b> 기존 벽지를 깔끔하게 제거하고 완벽한 시공 면을 만들기 위한 철거 및 폐기물 처리 비용이 책정됩니다.</li>
+      </ul>
+      <h4>2. 시공 일정 및 진행</h4>
+      <ul>
+        <li class="rich-text" contenteditable="true" data-wall-note><b>시공 착수금:</b> 총 금액의 30% (자재 구매 확보와 시공팀 우선 배정을 위해 선입금 확인 후 공정이 진행됩니다.)</li>
+        <li class="rich-text" contenteditable="true" data-wall-note><b>실측비(5만원) 규정:</b> 계약 체결 시 계약금액에서 전액 차감(또는 환불)해 드립니다. 정식 계약 시 실측은 무상으로 진행됩니다.</li>
+      </ul>
+      <h4>3. 견적의 유효성</h4>
+      <ul>
+        <li class="rich-text" contenteditable="true" data-wall-note>본 견적은 고객이 제공한 정보를 바탕으로 산출된 가견적이며, 현장 실측 시 벽면 상태나 구조에 따라 금액이 변동될 수 있습니다.</li>
+        <li class="rich-text" contenteditable="true" data-wall-note>본 견적서는 계약(선금 또는 완납) 시 공사 계약서를 대체하며 동일한 효력을 가집니다. 시공 범위 및 자재 변경이 없는 한, 본 견적 금액이 최종 확정 금액입니다.</li>
+      </ul>
+    </section>
   </div>
 
   <div class="stamp-business-box" aria-label="공급자 사업자 정보 및 직인">
@@ -4197,9 +4229,40 @@ function syncTradeItemPricesForRecipient(recipientType, previousType){
   return changed;
 }
 
+var tradeWorkType='마루';
+var tradeWallNoteFields=Array.from(document.querySelectorAll('#tradeWallNotes [data-wall-note]'));
+var defaultTradeWallNotes=tradeWallNoteFields.map(getFieldValue);
+function normalizeTradeWorkType(value){
+  return value==='벽장재' ? '벽장재' : '마루';
+}
+function renderTradeWorkType(){
+  var isWall=tradeWorkType==='벽장재';
+  document.getElementById('tradeWorkFloor').setAttribute('aria-pressed',String(!isWall));
+  document.getElementById('tradeWorkWall').setAttribute('aria-pressed',String(isWall));
+  document.getElementById('tradeWorkTitle').textContent=tradeWorkType+' 견적서';
+  document.getElementById('tradeFloorNotes').hidden=isWall;
+  document.getElementById('tradeWallNotes').hidden=!isWall;
+  document.querySelector('#tabTrade [data-k="tr-contract-clause"]').hidden=isWall;
+}
+function applyTradeWorkType(data){
+  tradeWorkType=normalizeTradeWorkType(data.__tradeWorkType);
+  var notes=data.__wallNotes || [];
+  tradeWallNoteFields.forEach(function(el,index){
+    var value=notes[index];
+    setFieldValue(el,typeof value==='string' ? safeBackupNote(value) : defaultTradeWallNotes[index]);
+  });
+  renderTradeWorkType();
+}
+function changeTradeWorkType(value){
+  tradeWorkType=normalizeTradeWorkType(value);
+  renderTradeWorkType();
+  saveTradeLocal();
+}
 function collectTradeDocData(){
   var data = {};
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
+  data.__tradeWorkType=tradeWorkType;
+  data.__wallNotes=tradeWallNoteFields.map(getFieldValue);
   if(tradeComparisonMode > 1) data.__tradeComparison = String(tradeComparisonMode);
   if(tradeOptionLabels.some(function(label,index){return label!==defaultTradeOptionLabels[index];})){
     data.__tradeOptionNames=tradeOptionLabels.slice();
@@ -4207,6 +4270,7 @@ function collectTradeDocData(){
   return data;
 }
 function applyTradeDocData(data){
+  applyTradeWorkType(data);
   tradeComparisonMode = tradeOptionNumber(data.__tradeComparison);
   tradeComparisonActive = 1;
   tradeOptionLabels=readTradeOptionLabels(data.__tradeOptionNames);
@@ -4327,7 +4391,7 @@ function renderTradeItems(){
     var blank = isTradeRowBlank(it);
     return '<tr class="'+(isDiscount?'special-discount':'')+(blank?' trade-row-blank':'')+'" data-row="'+idx+'">' +
       '<td><div class="ti-wrap" contenteditable="true" data-f="name" data-idx="'+idx+'" data-placeholder="품명">'+esc(it.name)+'</div>' +
-        (isDiscount ? '' : '<button type="button" class="trade-row-search" onclick="openTradeRowSearch('+idx+')">자재 검색</button>') +
+        (isDiscount || position>=2 ? '' : '<button type="button" class="trade-row-search" onclick="openTradeRowSearch('+idx+')">자재 검색</button>') +
       '</td>' +
       '<td><div class="ti-wrap" contenteditable="true" data-f="spec" data-idx="'+idx+'" data-placeholder="규격">'+esc(it.spec)+'</div></td>' +
       '<td><input class="ti-input ti-small" data-f="unit" data-idx="'+idx+'" value="'+escAttr(it.unit)+'"></td>' +
@@ -4395,7 +4459,7 @@ document.addEventListener('input', function(e){
     tradeItems[idx2][f2] = e.target.textContent;
     updateTradeRowCalc(idx2);
     saveTradeLocal();
-  } else if(e.target.closest && e.target.closest('#tabTrade') && e.target.hasAttribute && e.target.hasAttribute('data-k')){
+  } else if(e.target.closest && e.target.closest('#tabTrade') && e.target.hasAttribute && (e.target.hasAttribute('data-k') || e.target.hasAttribute('data-wall-note'))){
     if(e.target.getAttribute('data-k') === 'tr-date') ensureEstimateNo('trade', false);
     saveTradeLocal();
   }
@@ -4620,7 +4684,7 @@ function buildTradeChangeSummary(oldPayload,newPayload){
   var out=[];
   var od=oldPayload.docData||{}, nd=newPayload.docData||{};
   var fields=[
-    ['__tradeComparison','비교 안 수'],['__tradeOptionNames','비교안 이름'],['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
+    ['__tradeWorkType','시공 종류'],['__tradeComparison','비교 안 수'],['__tradeOptionNames','비교안 이름'],['tr-recipient-type','수신 구분'],['tr-customer','고객명/거래처'],['tr-ref-name','담당자/참고'],['tr-ref-phone','연락처'],['tr-site','현장 주소'],
     ['tr-date','발행일'],['tr-start','실측일'],['tr-remove','철거일'],['tr-work','공사일']
   ];
   fields.forEach(function(x){
@@ -4696,6 +4760,7 @@ function getTradeMeta(){
     estimateNo: docData['tr-est-no'] || '',
     customerName: (docData['tr-customer']||'').replace(/\[.*?\]/g,'').trim(),
     recipientType: docData['tr-recipient-type'] || '거래처',
+    workType:docData.__tradeWorkType,
     phone: docData['tr-ref-phone'] || '',
     refName: docData['tr-ref-name'] || '',
     address: (docData['tr-site']||'').replace(/\[.*?\]/g,'').trim(),
@@ -4973,6 +5038,13 @@ function readEstimateBackup(file){
     requireValue(typeof value === 'string');
     doc[key] = el.classList.contains('rich-text') ? safeBackupNote(value) : value;
   });
+  if(trade && data.docData.__tradeWorkType) doc.__tradeWorkType=normalizeTradeWorkType(data.docData.__tradeWorkType);
+  if(trade && data.docData.__wallNotes){
+    doc.__wallNotes=defaultTradeWallNotes.map(function(fallback,index){
+      var value=data.docData.__wallNotes[index];
+      return typeof value==='string' ? safeBackupNote(value) : fallback;
+    });
+  }
   if(trade && data.docData.__tradeOptionNames) doc.__tradeOptionNames=readTradeOptionLabels(data.docData.__tradeOptionNames);
   if(trade && ['2','3'].includes(data.docData.__tradeComparison)){
     doc.__tradeComparison = data.docData.__tradeComparison;
@@ -5578,6 +5650,7 @@ function tradeRecordFields(id, rec){
   var itemSearch=items.map(function(it){ return [it&&it.name,it&&it.spec,it&&it.note].filter(Boolean).join(' '); }).join(' ');
   return {
     id:id, source:'trade', recipientTypeRaw:rawType, type:(rawType==='소비자'?'소비자용':'거래처용'),
+    workType:normalizeTradeWorkType(d.__tradeWorkType || m.workType),
     name:(d['tr-customer'] || m.customerName || '').replace(/\[.*?\]/g,'').trim(),
     phone:(d['tr-ref-phone'] || m.phone || '').trim(),
     refName:(d['tr-ref-name'] || m.refName || '').trim(),
@@ -5739,7 +5812,7 @@ function renderTradeArchive(){
     if(r.deletedAt) return false;
     if(type!=='all' && r.type!==type) return false;
     if(!q) return true;
-    var hay=[r.name,r.phone,r.refName,r.site,r.estimateNo,r.date,r.itemSearch].join(' ');
+    var hay=[r.name,r.phone,r.refName,r.site,r.estimateNo,r.date,r.workType,r.itemSearch].join(' ');
     return archiveSearchKey(hay).indexOf(q)>=0;
   });
   if(!rows.length){ box.innerHTML='<div class="estimate-browser-empty">검색 결과가 없습니다.</div>'; return; }
@@ -5766,7 +5839,7 @@ function renderTradeArchive(){
       if((r.itemNames||[]).length>3) products+=' 외 '+((r.itemNames||[]).length-3)+'건';
       html+='<div class="estimate-result-wrap">'+
         '<button type="button" class="estimate-result-row" onclick="openArchiveEstimate(\''+escAttr(r.source)+'\',\''+escAttr(r.id).replace(/'/g,"\'")+'\')">'+
-          '<span class="estimate-result-no">'+esc(r.estimateNo||r.id)+'</span>'+ 
+          '<span class="estimate-result-no">'+esc(r.estimateNo||r.id)+(r.workType?'<span class="trade-work-badge'+(r.workType==='벽장재'?' is-wall':'')+'">'+esc(r.workType)+'</span>':'')+'</span>'+ 
           '<span class="estimate-result-main"><div class="estimate-result-site">'+esc(r.site||'현장주소 없음')+'</div><div class="estimate-result-sub">'+esc(sub||'-')+'</div></span>'+ 
           '<span class="estimate-result-products"><b>품목</b> '+esc(products||'품목 없음')+'</span>'+ 
           '<span class="estimate-result-amt">'+fmt(r.amount||0)+'원</span></button>'+ 
@@ -6109,6 +6182,7 @@ function startLeakEstimateApp(){
       var hadTradeDraft = forceNew ? false : loadTradeLocal();
       if(forceNew){ try{ localStorage.removeItem('wd-doc-v4-trade-draft'); }catch(e){} }
       if(!hadTradeDraft){
+        applyTradeWorkType({});
         tradeComparisonMode = tradeComparisonActive = 1;
         tradeOptionLabels=defaultTradeOptionLabels.slice();
         tradeItems = [makeEmptyTradeRow(), makeEmptyTradeRow(), makeEmptyTradeRow()];

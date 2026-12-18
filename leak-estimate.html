@@ -2573,6 +2573,15 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-comparison-tools select{ padding:6px 9px; border:1px solid #c9d6e7; border-radius:6px; color:inherit; background:white; font:inherit; }
 #tradeComparisonPreview{ margin:14px 0; overflow-x:auto; }
 .trade-option-grid{ display:grid; gap:10px; }
+.trade-common-costs{ margin-bottom:9px; padding:6px 10px; border:1px solid #d6e1ec; border-radius:8px; background:#f7f9fc; color:#203750; font-size:12px; }
+.trade-common-heading{ display:flex; justify-content:space-between; align-items:baseline; gap:4px 10px; flex-wrap:wrap; }
+.trade-common-heading h3{ margin:0; color:#17345f; font-size:13px; }
+.trade-common-heading strong{ color:#17345f; font-size:12px; }
+.trade-common-lines{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:14px; }
+.trade-common-lines .trade-option-line:last-child{ border-bottom:0; }
+.trade-option-empty{ padding:7px 0; color:#52647a; font-size:11px; }
+.trade-option-difference{ font-weight:800; color:var(--option-color); }
+.trade-sheet.image-export.trade-image-detail #tradeItemSummary{ display:none!important; }
 .trade-option-card{ display:flex; flex-direction:column; min-width:0; border:1px solid #c9d6e7; border-radius:8px; overflow:hidden; color:#203750; background:#fff; font-size:12px; }
 .trade-option-card{ --option-color:#17345f; --option-tint:#e8eff8; }
 .trade-option-card:nth-child(2){ --option-color:#146257; --option-tint:#e2f2ee; }
@@ -4121,8 +4130,7 @@ function tradeComparisonRowKey(row){
   return JSON.stringify(tradeComparisonFields(row));
 }
 function tradeComparisonAmount(fields){
-  var supply=fields.qty*fields.price;
-  return supply+Math.round(supply*0.1);
+  return fields.qty*fields.price;
 }
 function tradeComparisonChanges(row,index,optionRows,rowCounts,key,occurrence){
   var changed=new Set();
@@ -4176,35 +4184,67 @@ function renderTradeComparison(){
     });
     return counts;
   });
-  var cards = labels.map(function(label,index){
-    var rows=optionRows[index];
-    var amounts=tradeOptionTotals(rows);
+  var entries=optionRows.map(function(rows){
     var seen=new Map();
-    var lines=rows.map(function(it){
-      var key=tradeComparisonRowKey(it);
+    return rows.map(function(row){
+      var key=tradeComparisonRowKey(row);
       var occurrence=(seen.get(key)||0)+1;
       seen.set(key,occurrence);
-      var differs=rowCounts.some(function(counts){return (counts.get(key)||0)<occurrence;});
-      var changed=differs ? tradeComparisonChanges(it,index,optionRows,rowCounts,key,occurrence) : new Set();
-      var quantity=num(it.qty).toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit?' '+it.unit:'');
-      var lineTotal=tradeComparisonAmount(tradeComparisonFields(it));
-      var quantityChanged=changed.has('qty') || changed.has('unit');
-      var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
-      var note=it.note && !isDiscountNote ? '<div class="trade-option-detail'+(changed.has('note')?' trade-value-changed':'')+'">'+esc(it.note)+'</div>' : '';
-      return '<div class="trade-option-line'+(differs?' is-different':'')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
-        '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd'+(changed.has('spec')?' class="trade-value-changed"':'')+'>'+esc(it.spec)+'</dd></div>':'')+
-        '<div><dt>수량</dt><dd'+(quantityChanged?' class="trade-value-changed"':'')+'>'+esc(quantity)+'</dd></div>'+
-        '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(it.price)+'원</dd></div>'+
-        '<div><dt title="부가세 포함 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원</dd></div></dl>'+note+'</div>';
+      var common=rowCounts.every(function(counts){return (counts.get(key)||0)>=occurrence;});
+      return {row:row,key:key,occurrence:occurrence,common:common};
+    });
+  });
+  var commonRows=entries[0].filter(function(entry){return entry.common;});
+  var activeCommonRows=new Set(entries[tradeComparisonActive-1].filter(function(entry){
+    return entry.common;
+  }).map(function(entry){return entry.row;}));
+  document.querySelectorAll('#tradeItemsBody tr[data-row]').forEach(function(tr){
+    tr.classList.toggle('trade-comparison-shared-row',activeCommonRows.has(tradeItems[Number(tr.dataset.row)]));
+  });
+
+  function lineMarkup(it,changed,highlight){
+    var values=tradeComparisonFields(it);
+    var quantity=values.qty.toLocaleString('ko-KR',{maximumFractionDigits:10})+(it.unit?' '+it.unit:'');
+    var lineTotal=tradeComparisonAmount(values);
+    var quantityChanged=changed.has('qty') || changed.has('unit');
+    var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
+    var note=it.note && !isDiscountNote ? '<div class="trade-option-detail'+(changed.has('note')?' trade-value-changed':'')+'">'+esc(it.note)+'</div>' : '';
+    return '<div class="trade-option-line'+(highlight?' is-different':'')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
+      '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd'+(changed.has('spec')?' class="trade-value-changed"':'')+'>'+esc(it.spec)+'</dd></div>':'')+
+      '<div><dt>수량</dt><dd'+(quantityChanged?' class="trade-value-changed"':'')+'>'+esc(quantity)+'</dd></div>'+
+      '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(it.price)+'원</dd></div>'+
+      '<div><dt title="부가세 별도 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원</dd></div></dl>'+note+'</div>';
+  }
+
+  var sharedMarkup='';
+  if(commonRows.length){
+    var commonItems=commonRows.map(function(entry){return entry.row;});
+    var sharedSupply=tradeOptionTotals(commonItems).supply;
+    sharedMarkup='<section class="trade-common-costs"><div class="trade-common-heading"><h3>공통 비용</h3>'+
+      '<strong>공통 소계 '+fmt(sharedSupply)+'원</strong></div><div class="trade-common-lines">'+
+      commonItems.map(function(row){return lineMarkup(row,new Set(),false);}).join('')+'</div></section>';
+  }
+  var amounts=optionRows.map(tradeOptionTotals);
+  var cards=labels.map(function(label,index){
+    var lines=entries[index].filter(function(entry){return !entry.common;}).map(function(entry){
+      var changed=tradeComparisonChanges(entry.row,index,optionRows,rowCounts,entry.key,entry.occurrence);
+      return lineMarkup(entry.row,changed,true);
     }).join('');
+    if(!lines) lines='<p class="trade-option-empty">'+(optionRows[index].length?'공통 비용과 동일':'입력한 품목 없음')+'</p>';
     var selected=index+1===tradeComparisonActive;
+    var difference=Math.round(amounts[index].supply)-Math.round(amounts[0].supply);
+    var differenceText='';
+    if(index>0 && optionRows[index].length && optionRows[0].length){
+      var relative=difference>0?'+' : difference<0?'−' : '';
+      differenceText=' · <span class="trade-option-difference">'+esc(labels[0])+' 대비 '+relative+fmt(Math.abs(difference))+'원</span>';
+    }
     return '<section class="trade-option-card'+(selected?' is-active':'')+'"><h3 class="trade-option-title">'+
       '<button type="button" class="trade-option-toggle" data-option="'+(index+1)+'" aria-pressed="'+selected+'" onclick="selectTradeComparisonOption('+(index+1)+',true)">'+esc(label)+'</button></h3>'+
       '<div class="trade-option-lines">'+lines+'</div>'+
-      '<div class="trade-option-subtotal">공급가 '+fmt(amounts.supply)+'원 · 부가세 '+fmt(amounts.vat)+'원</div>'+
-      '<div class="trade-option-total">최종 '+fmt(amounts.total)+'원</div></section>';
+      '<div class="trade-option-total">최종 '+fmt(amounts[index].supply)+'원 <small>(부가세 별도)</small></div>'+
+      '<div class="trade-option-subtotal">부가세 '+fmt(amounts[index].vat)+'원'+differenceText+'</div></section>';
   });
-  preview.innerHTML='<div class="trade-option-grid" style="grid-template-columns:repeat('+tradeComparisonMode+',minmax(0,1fr))">'+cards.join('')+'</div>';
+  preview.innerHTML=sharedMarkup+'<div class="trade-option-grid" style="grid-template-columns:repeat('+tradeComparisonMode+',minmax(0,1fr))">'+cards.join('')+'</div>';
 }
 var tradePriceCache = null;
 var CONSUMER_UNIT_MARKUP = 10000;
@@ -5558,9 +5598,19 @@ async function saveAsImage(){
             if(details && label){
               var heading=clonedDoc.createElement('h3');
               heading.className='trade-image-detail-title';
-              heading.textContent=label.textContent+' 품목 상세';
-              details.before(heading);
-              details.querySelectorAll('.trade-row-blank').forEach(function(row){ row.remove(); });
+              var hasShared=!!details.querySelector('.trade-comparison-shared-row');
+              heading.textContent=label.textContent+' 품목 상세'+(hasShared?' (공통 비용 제외)':'');
+              details.querySelectorAll('.trade-row-blank,.trade-comparison-shared-row').forEach(function(row){ row.remove(); });
+              if(details.querySelector('#tradeItemsBody tr')){
+                details.before(heading);
+                details.querySelectorAll('tr').forEach(function(row){
+                  [7,6].forEach(function(index){ if(row.cells[index]) row.deleteCell(index); });
+                });
+                var cols=details.querySelectorAll('col');
+                [7,6].forEach(function(index){ if(cols[index]) cols[index].remove(); });
+              }else{
+                details.remove();
+              }
             }
           }
           if(shouldIncludeSeal()) target.classList.add('with-seal');

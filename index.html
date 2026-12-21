@@ -1400,6 +1400,7 @@
     transition:transform .5s var(--ease), filter .5s var(--ease);
   }
   .portfolio-card:hover .portfolio-thumb img{transform:scale(1.06);filter:saturate(1.08) brightness(1.03);}
+  .portfolio-thumb img.homepage-clean-cover,.portfolio-card:hover .portfolio-thumb img.homepage-clean-cover{filter:none;transform:none;}
   .portfolio-view{
     position:absolute;left:20px;bottom:20px;z-index:2;
     background:rgba(13,22,18,0.82);color:#fff;
@@ -5964,6 +5965,9 @@
 <script src="/maru-color/tile-catalog.js?v=blog-cases-20261215-2130"></script>
 <script src="/maru-color/blog-archive.js?v=body-review-20261217"></script>
 <script src="/maru-color/blog-feed.js"></script>
+<script src="/maru-color/home-cover-candidates.js"></script>
+<script src="/maru-color/home-cover-overrides.js"></script>
+<script src="/maru-color/home-cover.js?v=20261221"></script>
 <script src="/maru-color/hardwood.js?v=bands2"></script><script src="/maru-color/blog-case-overrides.js?v=20261217b"></script><script src="/maru-color/case-approvals.js"></script><script src="/maru-color/portfolio-sync.js?v=case-newest-20261217"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
@@ -6208,9 +6212,11 @@
       if(!/^\d+$/.test(post)||seen.has(post)||blocked[post]?.exclude||Object.entries(blocked).some(([k,v])=>k.startsWith(post+'/')&&v.exclude))continue;
       if(!row.category&&!row.product)continue;
       const photo=/^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(row.photo||'')?row.photo:'';
+      const cover=window.MaruHomeCover?.resolve(post,row)||{};
+      if(cover.hidden)continue;
       extras.push({category:escape(row.category||'마루 시공'),title:escape(row.siteTitle||row.title),
         desc:escape((row.material||row.title)+(row.size?' (규격: '+row.size+')':'')),
-        blogPhoto:escape(photo),link:'https://blog.naver.com/chonginmaru/'+post});
+        blogPhoto:escape(cover.photo||photo),originalBlogPhoto:escape(photo),hasHomeCover:!!cover.photo,link:'https://blog.naver.com/chonginmaru/'+post});
     }
     // 신규 블로그 시공사례와 시트 사례를 글 번호 최신순으로 함께 표시한다.
     // 대표사례는 카테고리 필터 및 동일 글 안에서의 우선순위에만 사용한다.
@@ -6267,7 +6273,7 @@
   }
 
   function matchedProject(card){
-    const src = card.querySelector('.portfolio-thumb img')?.getAttribute('src');
+    const src = card.hasAttribute('data-original-case-photo') ? card.dataset.originalCasePhoto : card.querySelector('.portfolio-thumb img')?.getAttribute('src');
     return window.MaruCases?.forCard(src, card.getAttribute('href'));
   }
   function colorLinks(site, detailed){
@@ -6481,6 +6487,14 @@
   }
 
   window.onPortfolioThumbError = function(imgEl, color){
+    // A temporarily unavailable body photo must not remove the existing card image.
+    const card = imgEl.closest('.portfolio-card');
+    const original = card?.dataset.originalCasePhoto;
+    if(imgEl.classList.contains('homepage-clean-cover') && original && imgEl.getAttribute('src')!==original){
+      imgEl.classList.remove('homepage-clean-cover');
+      imgEl.src=original;
+      return;
+    }
     imgEl.onerror = null;
     const thumb = imgEl.closest('.portfolio-thumb');
     if(!thumb) return;
@@ -6545,9 +6559,9 @@
         .map(s => `<span class="portfolio-spec">${s}</span>`)
         .join('');
       return `
-      <${tag} class="portfolio-card"${attrs}>
+      <${tag} class="portfolio-card"${attrs}${i.hasHomeCover?` data-original-case-photo="${i.originalBlogPhoto}"`:""}>
         <div class="portfolio-thumb" ${imageSrc ? '' : `style="background-color:${color}"`}>
-          ${imageSrc ? `<img src="${imageSrc}" referrerpolicy="no-referrer" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
+          ${imageSrc ? `<img src="${imageSrc}" ${i.hasHomeCover?'class="homepage-clean-cover"':""} referrerpolicy="no-referrer" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
           <span class="pill">${i.category}</span>
           ${i.link ? `<span class="portfolio-view">전체 사진 보기 →</span>` : ''}
         </div>

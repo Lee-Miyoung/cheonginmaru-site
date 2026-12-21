@@ -472,5 +472,15 @@ window.MaruBlogFeed={
   "size": "310 × 620 × 6 mm",
   "sourceSpec": "310(W) x 620(L) x 6(T)mm",
   "title": "네스트 타일형 돌마루 SPC마루 흰여울 시공｜인천 루원시티 대성베르힐 아파트 강화마루 누수"
+ },
+ "224525027015": {
+  "category": "마루 시공",
+  "material": "구정마루_마뷸러스 젠 '리저브스톤'",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMjFfMjc5/MDAxNzk3ODI3MzcwNjIy.lV9j6I_xoFHCvoNQbd8FZauk_fH3EmFTTBtYBDUjM6og.qmV-XkEJHRba_4CSBb6n7RQU9s5L_RsylLR8x75OgIYg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%283%29.png?type=s3",
+  "product": "c-구정-마뷸러스젠-리저브스톤-597-597-87",
+  "siteTitle": "세종 도담동 단독주택",
+  "size": "597 × 597 × 8.7 mm",
+  "sourceSpec": "597(W) x 597(L) x 8.7(T)mm",
+  "title": "구정마루 마뷸러스젠 리저브스톤 597각 타일형 강마루 시공 후기｜세종 도담동 신축 단독주택"
  }
 };

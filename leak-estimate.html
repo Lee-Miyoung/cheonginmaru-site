@@ -4396,12 +4396,73 @@ function applyTradeDocData(data){
   ensureEstimateNo('trade', false);
 }
 function tradeLocalKey(){ return 'wd-doc-v4-trade-' + (tradeEstimateId || restoredDraftId('trade') || 'draft'); }
-function saveTradeLocal(){ try{ localStorage.setItem(tradeLocalKey(), JSON.stringify(estimateDraft('trade'))); }catch(e){} }
+var tradeAutosaveReady=false;
+var tradeAutosaveLoading=false;
+var tradeSyncBase=0;
+var tradeSavedSnapshot=null;
+var tradeLocalPending=false;
+var tradeAutosaveBlocked=false;
+var tradeAutosaveTimer=null;
+
+function tradeDraftSnapshot(draft){
+  return JSON.stringify({docData:draft.docData,items:draft.items.filter(function(row){
+    return !isTradeRowBlank(row);
+  }),meta:draft.meta});
+}
+function tradeHasPendingChanges(){
+  return tradeAutosaveReady && tradeDraftSnapshot(estimateDraft('trade'))!==tradeSavedSnapshot;
+}
+function scheduleTradeAutosave(delay){
+  clearTimeout(tradeAutosaveTimer);
+  if(!tradeAutosaveLoading && !tradeAutosaveBlocked && !savingEstimates.trade && tradeHasPendingChanges()){
+    tradeAutosaveTimer=setTimeout(function(){saveTradeAutomatically();},delay);
+  }
+}
+function saveTradeLocal(schedule){
+  var draft=estimateDraft('trade');
+  if(tradeAutosaveReady) tradeLocalPending=tradeDraftSnapshot(draft)!==tradeSavedSnapshot;
+  draft.syncPending=tradeLocalPending;
+  draft.syncBase=tradeSyncBase;
+  var localSaved=true;
+  try{ localStorage.setItem(tradeLocalKey(),JSON.stringify(draft)); }
+  catch(error){ localSaved=false; }
+  if(schedule!==false && tradeLocalPending){
+    if(!savingEstimates.trade && !tradeAutosaveBlocked){
+      setTradeStatus(localSaved?'기기에 임시 저장됨 · 서버 동기화 대기 중…':'서버 동기화 대기 중 · 기기 저장 공간 부족','');
+    }
+    scheduleTradeAutosave(1200);
+  }
+}
+function readyTradeAutosave(){
+  tradeAutosaveReady=true;
+  tradeSavedSnapshot=tradeLocalPending ? null : tradeDraftSnapshot(estimateDraft('trade'));
+  if(tradeLocalPending) scheduleTradeAutosave(1200);
+}
+function flushTradeAutosave(){
+  if(!tradeHasPendingChanges() || tradeAutosaveLoading || tradeAutosaveBlocked || savingEstimates.trade) return;
+  clearTimeout(tradeAutosaveTimer);
+  saveTradeAutomatically();
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden') flushTradeAutosave();
+});
+window.addEventListener('online',flushTradeAutosave);
+window.addEventListener('beforeunload',function(event){
+  if(!tradeHasPendingChanges()) return;
+  saveTradeLocal(false);
+  flushTradeAutosave();
+  event.preventDefault();
+  event.returnValue='';
+});
+document.getElementById('metaManagerTrade').addEventListener('input',function(){saveTradeLocal();});
+document.getElementById('metaStatusTrade').addEventListener('change',function(){saveTradeLocal();});
 function loadTradeLocal(){
   try{
     var raw = localStorage.getItem(tradeLocalKey());
     if(!raw) return false;
     var parsed = JSON.parse(raw);
+    tradeLocalPending=parsed.syncPending===true;
+    tradeSyncBase=Number(parsed.syncBase)||0;
     applyDraftMeta('trade', parsed.meta);
     tradeItems = parsed.items || [];
     applyTradeDocData(parsed.docData || {});
@@ -4473,7 +4534,7 @@ function applyCommonTradeRow(index){
   }
   renderTradeItems();
   saveTradeLocal();
-  setTradeStatus('공통 항목을 A·B·C안에 적용했습니다. 견적 저장을 눌러 반영하세요.','');
+  setTradeStatus('공통 항목을 A·B·C안에 적용했습니다. 자동 저장 대기 중…','');
 }
 function removeTradeRow(idx){ tradeItems.splice(idx,1); ensureMinTradeRows(); renderTradeItems(); saveTradeLocal(); }
 function moveTradeRow(idx, dir){
@@ -4553,6 +4614,7 @@ function recalcTradeTotals(){
   renderTradeComparison();
 }
 document.addEventListener('input', function(e){
+  if(!e.target.closest || !e.target.closest('#tabTrade')) return;
   if(e.target.classList && e.target.classList.contains('ti-input')){
     var idx = +e.target.getAttribute('data-idx'), f = e.target.getAttribute('data-f'), val = e.target.value;
     if(!tradeItems[idx]) return;
@@ -4884,15 +4946,18 @@ function getTradeMeta(){
 }
 function saveTrade(){
   if(savingEstimates.trade) return;
+  clearTimeout(tradeAutosaveTimer);
   savingEstimates.trade = true;
   ensureEstimateNo('trade', false);
+  var saved=false;
   var wasNew = !tradeEstimateId;
   var targetId = tradeEstimateId || genId('TR');
   var prepareNo = wasNew ? allocateNextEstimateNo('trade') : Promise.resolve();
   setTradeStatus(wasNew ? '견적번호 확인 중...' : '변경사항 확인 중...', '');
   prepareNo.then(function(){
     var meta = getTradeMeta(); meta.estimateId = targetId;
-    var payload = { meta: meta, docData: collectTradeDocData(), items: tradeItems };
+    var draft=JSON.parse(JSON.stringify(estimateDraft('trade')));
+    var payload = { meta: meta, docData: draft.docData, items: draft.items };
     var ref=db.ref('b2b_estimates/' + targetId);
     return ref.once('value').then(function(snap){
       var oldPayload=snap.val();
@@ -4916,6 +4981,11 @@ function saveTrade(){
         setTradeStatus('저장 중...', '');
         return saveEstimateWithBackup(ref, payload).then(function(){
           if(wasNew) finishNewEstimate('trade', targetId);
+          tradeSyncBase=payload.meta.updatedAt;
+          tradeSavedSnapshot=tradeDraftSnapshot(draft);
+          tradeAutosaveReady=true;
+          tradeAutosaveBlocked=false;
+          saved=true;
           return autoRegisterTradeClientFromPayload(payload).catch(function(e){ console.warn('거래처 자동등록 실패',e); return {created:false,error:true}; });
         });
       });
@@ -4930,15 +5000,94 @@ function saveTrade(){
     console.error(err);
     setTradeStatus('⚠ 저장 실패', 'err');
     showError('견적 저장 실패: ' + (err && err.message ? err.message : '권한/네트워크 오류') + ' — b2b_estimates 규칙이 Firebase에 등록되어 있는지 확인하세요.');
-  }).finally(function(){ savingEstimates.trade = false; });
+  }).finally(function(){
+    savingEstimates.trade=false;
+    if(saved){
+      saveTradeLocal(false);
+      scheduleTradeAutosave(1200);
+    }
+  });
+}
+
+async function saveTradeAutomatically(){
+  if(!firebaseReady || !db || savingEstimates.trade || tradeAutosaveLoading ||
+     tradeAutosaveBlocked || !tradeHasPendingChanges()) return;
+  clearTimeout(tradeAutosaveTimer);
+  savingEstimates.trade=true;
+  var wasNew=!tradeEstimateId;
+  var oldKey=tradeLocalKey();
+  var targetId=tradeEstimateId || genId('TR');
+  var synced=false;
+  try{
+    if(wasNew) await allocateNextEstimateNo('trade');
+    var draft=JSON.parse(JSON.stringify(estimateDraft('trade')));
+    var snapshot=tradeDraftSnapshot(draft);
+    var meta=getTradeMeta();
+    meta.estimateId=targetId;
+    var payload={meta:meta,docData:draft.docData,items:draft.items};
+    var ref=db.ref('b2b_estimates/'+targetId);
+    var oldPayload=(await ref.once('value')).val();
+    var expectedVersion=wasNew ? null : tradeSyncBase;
+    var serverVersion=oldPayload ? Number((oldPayload.meta||{}).updatedAt)||0 : null;
+    if(serverVersion!==expectedVersion){
+      tradeAutosaveBlocked=true;
+      setTradeStatus('서버에 다른 변경이 있습니다. 기기 초안은 보관했습니다. 견적 저장에서 확인해 주세요.','err');
+      return;
+    }
+    var savedAt=Math.max(Date.now(),(serverVersion||0)+1);
+    var oldMeta=oldPayload && oldPayload.meta || {};
+    meta.updatedAt=savedAt;
+    meta.lastChanges=oldMeta.lastChanges || [];
+    meta.changeHistory=oldMeta.changeHistory || {};
+    setTradeStatus('서버에 자동 저장 중…','');
+    await saveEstimateWithBackup(ref,payload,async function(){
+      var result=await ref.transaction(function(current){
+        var version=current ? Number((current.meta||{}).updatedAt)||0 : null;
+        if(version!==expectedVersion) return;
+        return payload;
+      },undefined,false);
+      if(!result.committed){
+        tradeAutosaveBlocked=true;
+        throw new Error('저장 중 서버 견적이 변경되었습니다.');
+      }
+    });
+    if(wasNew){
+      finishNewEstimate('trade',targetId);
+      if(oldKey!==tradeLocalKey()){try{localStorage.removeItem(oldKey);}catch(error){}}
+    }
+    tradeSyncBase=savedAt;
+    tradeSavedSnapshot=snapshot;
+    synced=true;
+    setTradeStatus('✔ 자동 저장 · 서버 동기화 완료 ('+nowStr()+')','ok');
+    loadTradeArchive();
+  }catch(error){
+    console.error(error);
+    setTradeStatus(tradeAutosaveBlocked?'서버에 다른 변경이 있습니다. 기기 초안을 보관했습니다.':'⚠ 서버 동기화 실패 · 기기 초안에 저장을 시도했습니다.','err');
+  }finally{
+    savingEstimates.trade=false;
+    saveTradeLocal(false);
+    if(synced) scheduleTradeAutosave(1200);
+  }
 }
 
 function loadTradeFromFirebase(id){
+  tradeAutosaveLoading=true;
+  readyTradeAutosave();
   setTradeStatus('불러오는 중...', '');
   authReadyPromise.then(function(){ return db.ref('b2b_estimates/' + id).once('value'); })
     .then(function(snap){
       var val = snap.val();
-      if(!val){ setTradeStatus('해당 견적을 찾을 수 없음', 'err'); return; }
+      tradeAutosaveLoading=false;
+      var serverVersion=val ? Number((val.meta||{}).updatedAt)||0 : null;
+      if(tradeLocalPending){
+        tradeAutosaveBlocked=serverVersion===null || serverVersion!==tradeSyncBase;
+        readyTradeAutosave();
+        setTradeStatus(tradeAutosaveBlocked?'서버에 다른 변경이 있습니다. 기기 초안은 보관되었습니다.':'기기 초안 복원 · 서버 동기화 대기 중…',tradeAutosaveBlocked?'err':'');
+        return;
+      }
+      if(!val){ setTradeStatus('해당 견적을 찾을 수 없음','err'); return; }
+      tradeSyncBase=serverVersion;
+      tradeAutosaveBlocked=false;
       tradeItems = val.items || [];
       applyTradeDocData(val.docData || {});
       ensureMinTradeRows();
@@ -4949,9 +5098,11 @@ function loadTradeFromFirebase(id){
         document.getElementById('metaStatusTrade').value = val.meta.status || '작성중';
       }
       onTradeRecipientTypeChange(false);
+      readyTradeAutosave();
       setTradeStatus('불러옴 · 마지막 수정: ' + (val.meta && val.meta.updatedAt ? new Date(val.meta.updatedAt).toLocaleString('ko-KR') : '-'), 'ok');
     }).catch(function(err){
       console.error(err);
+      tradeAutosaveLoading=false;
       setTradeStatus('⚠ 불러오기 실패', 'err');
       showError('불러오기 실패: b2b_estimates 읽기 권한 또는 로그인 설정을 확인하세요.');
     });
@@ -5070,7 +5221,7 @@ async function refreshEstimateBackupFiles(){
     if(revision === backupListRevision) list.textContent = '이 브라우저에서 백업 목록을 열 수 없습니다. 다운로드한 파일을 확인해 주세요.';
   }
 }
-async function saveEstimateWithBackup(ref, payload){
+async function saveEstimateWithBackup(ref,payload,write){
   var meta = payload.meta;
   var draftMeta = {manager:meta.manager, status:meta.status};
   if(meta.docType === 'leak') draftMeta.clientChannel = meta.clientChannel;
@@ -5078,7 +5229,8 @@ async function saveEstimateWithBackup(ref, payload){
   var file;
   try{ file = makeEstimateBackupFile(meta.docType, draft, true); }
   catch(error){ console.warn('자동 백업 파일 생성 실패',error); }
-  await ref.set(payload);
+  if(write) await write();
+  else await ref.set(payload);
   var status = document.getElementById('automaticBackupStatus');
   if(!file){ status.textContent = '자동 백업 파일 생성에 실패했습니다. 견적 백업을 눌러 주세요.'; return; }
   file.id = meta.docType + '/' + meta.estimateId;
@@ -5283,7 +5435,8 @@ async function saveAsNewEstimate(){
     var id = genId(leak ? 'EST' : 'TR');
     var meta = leak ? getLeakMeta() : getTradeMeta();
     meta.estimateId = id;
-    var payload = {meta:meta, docData:leak ? collectLeakDocData() : collectTradeDocData(), items:leak ? leakGroups : tradeItems};
+    var duplicateDraft=leak ? null : JSON.parse(JSON.stringify(estimateDraft('trade')));
+    var payload = {meta:meta, docData:leak ? collectLeakDocData() : duplicateDraft.docData, items:leak ? leakGroups : duplicateDraft.items};
     await saveEstimateWithBackup(db.ref((leak ? 'leak_estimates/' : 'b2b_estimates/') + id), payload);
     finishNewEstimate(type, id);
     if(leak){
@@ -5291,6 +5444,10 @@ async function saveAsNewEstimate(){
       setLeakStatus('✔ 다른 이름으로 저장됨 ('+nowStr()+')', 'ok');
       if(leakPhotos.before.length || leakPhotos.after.length) leakPhotoStatus('첨부 사진까지 견적에 저장되었습니다.');
     }else{
+      tradeSyncBase=Number(meta.updatedAt)||0;
+      tradeSavedSnapshot=tradeDraftSnapshot(duplicateDraft);
+      tradeAutosaveBlocked=false;
+      tradeAutosaveReady=true;
       var reg = await autoRegisterTradeClientFromPayload(payload).catch(function(e){ console.warn('거래처 자동등록 실패', e); return {created:false}; });
       saveTradeLocal();
       clearRecipientPriceAlert();
@@ -5300,7 +5457,10 @@ async function saveAsNewEstimate(){
   }catch(err){
     console.error(err);
     showError('다른 이름으로 저장 실패: '+(err&&err.message?err.message:'권한/네트워크 오류'));
-  }finally{ savingEstimates[type] = false; }
+  }finally{
+    savingEstimates[type]=false;
+    if(!leak) scheduleTradeAutosave(1200);
+  }
 }
 window.saveAsNewEstimate=saveAsNewEstimate;
 
@@ -6316,6 +6476,7 @@ function startLeakEstimateApp(){
   onTradeRecipientTypeChange(false);
   applyDefaultManager(false);
   initTradeSitePlaceholder();
+  if(urlTab!=='trade' || !urlId) readyTradeAutosave();
 }
 </script>
 

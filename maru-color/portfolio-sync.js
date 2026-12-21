@@ -250,7 +250,7 @@ function blogCases(productId, cases){
   if(statuses.some(s=>s.post===post&&s.status==='연결'&&[...(s.ids||[]),s.tileId].map(String).includes(String(productId))))continue;
   const row=blogRecords[post],site=statuses.find(s=>s.post===post&&(!image||s.image===image));
   const src=item.usePhoto&&imageOf(image)?'/images/portfolio/'+image:'';
-  additions.push({post,title:site?.title||row?.siteTitle||row?.title||entry.title||'시공사례',src,image:src,size:item.size,manualBlog:true});
+  additions.push({post,title:site?.title||row?.siteTitle||row?.title||entry.title||'시공사례',src,image:src,size:item.size,manualBlog:true,approvedBlog:true});
  }
  return newestCases(additions);
 }
@@ -383,7 +383,7 @@ function appendBlogLinks(parent,cases,productId,openProduct){
   }
   const name=document.createElement('span');name.textContent=site.title||'시공 현장';copy.append(name);
   const installed=site.manualBlog?site.size:site.size||blogRecords[post]?.size;
-  if(installed&&/1600|1,600|650/.test(installed)){
+  if(installed&&(site.approvedBlog||/1600|1,600|650/.test(installed))){
    const spec=document.createElement('small');spec.textContent='시공 당시 · '+installed;copy.append(spec);
   }
   a.append(photo(post,site),copy);group.append(a);

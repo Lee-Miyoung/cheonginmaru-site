@@ -1,14 +1,14 @@
 'use strict';
 window.MaruQuote=(()=>{
  const $=id=>document.getElementById(id), catalog=new Map(), key='maru-quote-ids-v1';
- const channel='https://pf.kakao.com/_xkcwEn/chat';
+ const channel='https://pf.kakao.com/_xkcwEn/chat', photos=window.MaruPhotoDisplay;
  const initialLink=new URLSearchParams(location.search).get('quote');
  const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  for(const p of inventory){
   const [brand,series,w,l,,t=7.5]=lines[p.line];
-  catalog.set(String(p.id),{brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],image:p.room||p.pattern});
+  catalog.set(String(p.id),{id:p.id,brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],image:p.room||p.pattern});
  }
- function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.[0]?.src});}
+ function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.find(c=>c.src)?.src});}
  addTiles(window.MaruHardwood||[]);
  addTiles(window.MaruTileCatalog||[]);
  addTiles(window.MaruPortfolio?.tiles()||[]);
@@ -77,7 +77,7 @@ window.MaruQuote=(()=>{
   list.replaceChildren();actions.replaceChildren();status.textContent='';
   for(const [i,id] of active.entries()){
    const p=catalog.get(id),card=node('article');
-   if(p.image){const img=node('img');img.src=p.image;img.alt=name(p);img.referrerPolicy='no-referrer';card.append(img);}
+   {const img=node('img'),photo=photos.product(p);img.alt=name(p);card.append(img);photos.load(img,photo.sources,'사진 미등록 또는 원문 확인 필요');if(photo.note)card.append(node('small',photo.note));}
    card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),quoteSpec(p));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
    remove.setAttribute('aria-label',name(p)+' 선택 해제');
    remove.onclick=()=>{if(editingShared)open(active.filter(key=>key!==id),false,true);else set(ids.filter(key=>key!==id));};

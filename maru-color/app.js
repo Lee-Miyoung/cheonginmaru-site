@@ -63,7 +63,8 @@ let requestedColor=color;
 const params=new URLSearchParams(location.search);
 let casesOnly=params.get('cases')==='1' && !!window.MaruCases;
 const featuredCase=new Map();
-const caseFor=p=>featuredCase.get(p.id)||p.cases[0];
+const photos=window.MaruPhotoDisplay;
+const caseFor=p=>p.cases.find(c=>c.post===featuredCase.get(p.id)?.post&&c.src===featuredCase.get(p.id)?.src)||p.cases[photos.caseIndex(p)];
 $('caseFilter').hidden=!window.MaruCases;
 $('woodOrder').onchange=renderGallery;
 $('caseFilter').onclick=()=>{casesOnly=!casesOnly;updateAddress();renderGallery();};
@@ -214,8 +215,7 @@ function renderGallery(){
     item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'loading="eager" fetchpriority="auto"')+' decoding="async" src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'||p.base==='mineral'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
     const preview=item.querySelector('.picture img');
-    preview.referrerPolicy='no-referrer';
-    if(preview.getAttribute('src')!==src)preview.onerror=()=>{preview.onerror=null;preview.src=src;};
+    photos.load(preview,[preview.getAttribute('src'),src]);
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
     window.MaruPortfolio.appendBlogLinks(item,p.cases,p.id,()=>openPhoto(p,src,list));
@@ -391,9 +391,11 @@ function openCompare(view){
 function comparisonImage(target,p,kind){
   const thumb=target.querySelector('img');
   const full=new Image();
-  full.alt=thumb.alt;
+  photos.load(thumb,[p.mini(kind),p[kind]]);
+  if(p.mini(kind)===p[kind])return;
+  full.alt=thumb.alt;full.referrerPolicy='no-referrer';
   full.decoding='async';
-  const upgrade=()=>{if(thumb.parentElement===target && full.naturalWidth)thumb.replaceWith(full);};
+  const upgrade=()=>{if(thumb.parentElement===target && full.naturalWidth){if(thumb.nextElementSibling?.classList.contains('photoMissing'))thumb.nextElementSibling.remove();thumb.replaceWith(full);}};
   full.onload=()=>{
     if(full.decode)full.decode().then(upgrade,upgrade);
     else upgrade();
@@ -420,10 +422,11 @@ function drawComparison(){
     const alt=compareMode==='pattern'?'room':'pattern';
     const title=site?'시공사례 · '+site.title.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'):photoName(p,compareMode);
     item.innerHTML='<div class="colName">'+badge(p.line,true)+'<span class="series">'+p.label+'</span><h3>'+p.short+'</h3></div>'+
-      '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+title+' 크게 보기"><img alt="'+p.name+' '+title+'" src="'+(site?site.src:p.mini(compareMode))+'"><span class="magnify">'+icon('expand')+'</span></button>'+
-      '<button class="strip" aria-label="'+p.name+' '+photoName(p,alt)+' 확대"><img alt="" src="'+p.mini(alt)+'"></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag,p.kind?photoName(p,'room'):''].filter(Boolean).join(' · ')+'</small>';
+      '<button class="comparePhoto" aria-label="'+(byWidth()?p.series+' ':'')+p.name+' '+title+' 크게 보기"><img alt="'+p.name+' '+title+'"><span class="magnify">'+icon('expand')+'</span></button>'+
+      '<button class="strip" aria-label="'+p.name+' '+photoName(p,alt)+' 확대"><img alt="" ></button><b>'+p.tone+'</b><p class="dimensions">'+p.dimensions+'</p><small class="compareTag">'+[p.code,p.tag,p.kind?photoName(p,'room'):''].filter(Boolean).join(' · ')+'</small>';
     const tag=item.querySelector('.compareTag');
     if(site){
+      photos.load(item.querySelector('.comparePhoto img'),photos.imageSources(site.src,'large'),'시공 사진은 블로그 원문에서 확인해 주세요.');
       tag.classList.add('projectCaption');
       tag.textContent=[site.title,site.area,site.size||(p.line===6?'시공 규격은 원문 참고':'')].filter(Boolean).join(' · ');
       if(p.line===6)item.querySelector('.dimensions').insertAdjacentText('afterbegin','상품 규격 ');
@@ -461,7 +464,7 @@ function openCase(p,site){
   current=p;activeCase=site;
   featuredCase.set(p.id,site);
   const thumb=document.querySelector('article[data-id="'+p.id+'"] .caseButton img');
-  if(thumb)thumb.src=site.src;
+  if(thumb)photos.load(thumb,[site.src],'원문 링크');
   const pos=p.cases.indexOf(site);
   $('viewer').classList.add('onSite');
   $('detailName').textContent=p.short;
@@ -535,7 +538,9 @@ function chooseImage(src){
   scale=1;tx=ty=0;pointers.clear();drag=null;lastTap=0;
   family=src===p.pattern?'pattern':'room';
   big.alt=p.name+' '+(p.line===13 && p.extras.includes(src)?'제품 샘플':photoName(p,family));
-  big.style.width="auto";big.src=src;if(big.complete)fitPhoto();
+  big.style.width="auto";
+  photos.load(big,photos.imageSources(src,'large'),activeCase?'시공 사진은 블로그 원문에서 확인해 주세요.':'제품 사진을 불러올 수 없습니다. 공식 제품 정보를 확인해 주세요.');
+  if(big.complete&&big.naturalWidth)fitPhoto();
   [...$('variants').children].forEach(b=>b.setAttribute('aria-pressed',b.firstChild.getAttribute('src')===src));
   moveImage();
 }
@@ -557,7 +562,7 @@ function fitPhoto(){
   }
   moveImage();
 }
-big.onload=fitPhoto;
+big.addEventListener('load',fitPhoto);
 function point(e){
   const r=stage.getBoundingClientRect();
   return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};

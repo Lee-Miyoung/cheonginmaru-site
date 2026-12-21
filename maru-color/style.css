@@ -878,3 +878,9 @@ dialog::backdrop{background:#181410a3;backdrop-filter:blur(4px);-webkit-backdrop
 }
 
 #bases button[data-base=mineral][aria-pressed=true],.baseBadge.mineral{background:#48664e;color:white}
+
+/* A missing or link-only photo must never show a broken image icon. */
+img[hidden]{display:none!important}
+.photoMissing{display:block;color:#706b63;font-size:.86rem;text-align:center;padding:12px;line-height:1.45}
+.picture .photoMissing,.comparePhoto .photoMissing,.strip .photoMissing{position:absolute;inset:0;display:grid;place-items:center}
+#pan .photoMissing{color:#fff;max-width:80%}

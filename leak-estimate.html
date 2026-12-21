@@ -3491,6 +3491,15 @@ function toChosung(str){
   return out;
 }
 function normalizeForSearch(str){ return String(str||'').replace(/\s+/g,'').toLowerCase(); }
+function matchesTradeMaterial(haystack, query){
+  var text=normalizeForSearch(String(haystack||'').normalize('NFC'));
+  var input=String(query||'').normalize('NFC').trim();
+  if(text.includes(normalizeForSearch(input))) return true;
+  var terms=input.split(/\s+/);
+  return terms.length>1 && terms.every(function(term){
+    return term.length>1 && text.includes(normalizeForSearch(term));
+  });
+}
 function matchesQuery(haystack, query){
   var hNorm = normalizeForSearch(haystack), qNorm = normalizeForSearch(query);
   if(!qNorm) return true;
@@ -4185,7 +4194,10 @@ function alignTradeComparisonRows(entries){
       aligned.push(row);
     });
   });
-  return aligned;
+  function hasFirstMaterial(cells){
+    return cells.some(function(cell){return cell && cell.position===0 && cell.entry.row.source==='sheet';});
+  }
+  return aligned.filter(hasFirstMaterial).concat(aligned.filter(function(cells){return !hasFirstMaterial(cells);}));
 }
 function renderTradeComparison(){
   var comparing = tradeComparisonMode > 1;
@@ -4451,10 +4463,9 @@ function applyCommonTradeRow(index){
           String(row.spec||'').trim()===String(source.spec||'').trim();
       });
     }
-    if(position<0){
-      position=tradeItems.findIndex(function(row){
-        return tradeOptionNumber(row.option)===targetOption && isTradeRowBlank(row);
-      });
+    // 아직 비어 있는 안에는 자재를 입력할 첫 칸을 남겨 둔다.
+    if(position<0 && !tradeItems.some(function(row){return tradeOptionNumber(row.option)===targetOption;})){
+      tradeItems.push(Object.assign(makeEmptyTradeRow(),{option:targetOption}));
     }
     var copy=Object.assign({},source,{option:targetOption});
     if(position<0) tradeItems.push(copy);
@@ -4462,7 +4473,7 @@ function applyCommonTradeRow(index){
   }
   renderTradeItems();
   saveTradeLocal();
-  setTradeStatus('공통 항목을 A·B·C안에 적용했습니다. 견적 저장을 눌러 반영하세요.','ok');
+  setTradeStatus('공통 항목을 A·B·C안에 적용했습니다. 견적 저장을 눌러 반영하세요.','');
 }
 function removeTradeRow(idx){ tradeItems.splice(idx,1); ensureMinTradeRows(); renderTradeItems(); saveTradeLocal(); }
 function moveTradeRow(idx, dir){
@@ -4665,7 +4676,7 @@ async function searchTradePrice(){
     hint.className='sheet-note error'; hint.textContent = '⚠ 단가 목록을 불러오지 못했습니다 — ' + result.error;
     return;
   }
-  var matches = result.rows.filter(function(p){ return matchesQuery(p.name+' '+(p.spec||''), q); });
+  var matches = result.rows.filter(function(p){ return matchesTradeMaterial(p.name+' '+(p.spec||''), q); });
   var recipientType = currentTradeRecipientType();
   hint.className='sheet-note'; hint.innerHTML = '<span style="color:#1f3864;font-weight:800">'+matches.length+'건 검색됨</span><span style="color:#9a6b36">· 표시 단가는 거래처용 · 소비자 선택 시 <b style="color:#b35a24">마루시트 자재만 품목당 +10,000원</b> 자동 적용</span>';
   window.__tradeMatches = matches;
@@ -4746,7 +4757,7 @@ document.getElementById('tradeRowSearchForm').addEventListener('submit',async fu
   if(revision!==tradeRowSearchRevision || !dialog.open) return;
   if(!result.rows){ status.textContent = '단가 목록을 불러오지 못했습니다. '+result.error; return; }
   var matches = result.rows.filter(function(product){
-    return matchesQuery(product.name+' '+(product.spec||''),query);
+    return matchesTradeMaterial(product.name+' '+(product.spec||''),query);
   });
   status.textContent = matches.length>50 ? matches.length+'건 중 50건 표시. 검색어를 더 입력해 주세요.' : matches.length+'건 검색됨';
   matches.slice(0,50).forEach(function(product){

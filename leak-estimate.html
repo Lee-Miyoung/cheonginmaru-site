@@ -2704,6 +2704,12 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-area-summary{ margin:5px 0; color:#17345f; font-size:12px; font-weight:700; overflow-wrap:anywhere; }
 .image-export .trade-area-tools{ display:none!important; }
 @media print{ .trade-area-tools{ display:none!important; } }
+
+#tradeSearchResults,#tradeRowSearchResults{ display:block; }
+.trade-catalog-group{ margin:4px 0; border:1px solid #d6e1ec; border-radius:6px; background:#f7f9fc; }
+.trade-catalog-group summary{ padding:7px 9px; color:#17345f; font-weight:800; font-size:12px; cursor:pointer; }
+.trade-catalog-group .trade-catalog-items{ display:grid; gap:4px; padding:0 6px 6px; }
+#tradeSearchResults .trade-suggest,#tradeRowSearchResults .trade-suggest{ width:100%; background:#fff; }
 </style>
 </head>
 <body>
@@ -3129,6 +3135,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
       <strong>시공 면적</strong>
       <label for="tradeAreaSqm">헤베(㎡)</label><input id="tradeAreaSqm" type="number" min="0" step="any" inputmode="decimal" oninput="changeTradeArea('sqm')">
       <label for="tradeAreaPyeong">평</label><input id="tradeAreaPyeong" type="number" min="0" step="any" inputmode="decimal" oninput="changeTradeArea('pyeong')">
+      <label for="tradeAreaLoss">로스율(%)</label><input id="tradeAreaLoss" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0" oninput="changeTradeAreaLoss()">
       <span class="trade-area-hint">마루 견적 기준 1평 = 3.2㎡</span>
     </div>
     <div id="tradeAreaResults"></div>
@@ -3138,6 +3145,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
   <div class="trade-search-bar">
     <input id="tradeSearchInput" placeholder="🔍 자재명 검색 (업체용 단가 구글시트 연동)" onkeydown="if(event.key==='Enter')searchTradePrice()">
     <button onclick="searchTradePrice()">검색</button>
+    <button type="button" class="alt" onclick="searchTradePrice('')">자재 목록</button>
     <button class="alt" onclick="addTradeRow()">＋ 직접 입력으로 행 추가</button>
     <button class="alt discount-btn" onclick="addTradeDiscountRow()">－ 특별할인 행 추가</button>
   </div>
@@ -3159,7 +3167,7 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
       <button type="button" onclick="document.getElementById('tradeRowSearchDialog').close()">닫기</button>
     </div>
     <form class="trade-row-search-form" id="tradeRowSearchForm">
-      <input id="tradeRowSearchInput" type="search" aria-label="교체할 자재명" placeholder="자재명 또는 규격 입력" required>
+      <input id="tradeRowSearchInput" type="search" aria-label="교체할 자재명" placeholder="자재명 또는 규격 입력">
       <button type="submit">검색</button>
     </form>
     <p id="tradeRowSearchStatus" role="status"></p>
@@ -3533,6 +3541,7 @@ function matchesQuery(haystack, query){
 var currentTab = 'leak';
 function switchTab(tab){
   currentTab = tab;
+  if(tab==='trade') ensureTradePriceList();
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab')===tab); });
   document.getElementById('tabLeak').style.display = tab==='leak' ? 'block' : 'none';
   document.getElementById('tabTrade').style.display = tab==='trade' ? 'block' : 'none';
@@ -4362,6 +4371,7 @@ function syncTradeItemPricesForRecipient(recipientType, previousType){
 }
 
 var tradeAreaSqm=0;
+var tradeAreaLoss=0;
 var TRADE_AREA_PER_PYEONG=3.2;
 function tradeAreaValue(value){
   var n=Number(value);
@@ -4373,9 +4383,13 @@ function tradeBoxCoverage(row){
   var factor=Number(row.boxCoverage || (match && match[1]));
   return Number.isFinite(factor) && factor>0 ? factor : 0;
 }
-function tradeRequiredBoxes(sqm,coverage){
+function tradeLossValue(value){
+  var n=Number(value);
+  return Number.isFinite(n) && n>=0 && n<=100 ? n : 0;
+}
+function tradeRequiredBoxes(sqm,coverage,loss){
   if(!sqm || !coverage) return 0;
-  var exact=sqm/coverage;
+  var exact=sqm*(1+tradeLossValue(loss)/100)/coverage;
   return Math.max(1,Math.ceil(exact-Number.EPSILON*Math.max(1,exact)*4));
 }
 function tradeAreaFormat(value){
@@ -4392,14 +4406,25 @@ function changeTradeArea(source){
   renderTradeArea();
   saveTradeLocal();
 }
+function setTradeAreaLossInput(){
+  document.getElementById('tradeAreaLoss').value=tradeAreaLoss || '';
+}
+function changeTradeAreaLoss(){
+  var input=document.getElementById('tradeAreaLoss');
+  if(input.validity.valid) tradeAreaLoss=tradeLossValue(input.value);
+  renderTradeArea();
+  if(input.validity.valid) saveTradeLocal();
+}
 function applyTradeAreaQuantity(index){
   var row=tradeItems[index];
   if(!row || tradeOptionNumber(row.option)>tradeComparisonMode) return;
-  var boxes=tradeRequiredBoxes(tradeAreaSqm,tradeBoxCoverage(row));
+  if(!document.getElementById('tradeAreaLoss').validity.valid) return;
+  var boxes=tradeRequiredBoxes(tradeAreaSqm,tradeBoxCoverage(row),tradeAreaLoss);
   if(!boxes) return;
   row.qty=boxes;
   row.unit='박스';
   row.areaAppliedSqm=tradeAreaSqm;
+  row.areaAppliedLoss=tradeAreaLoss;
   renderTradeItems();
   saveTradeLocal();
 }
@@ -4408,16 +4433,21 @@ function renderTradeArea(){
   var summary=document.getElementById('tradeAreaSummary');
   var applied=[];
   var options=[];
+  var lossValid=document.getElementById('tradeAreaLoss').validity.valid;
   for(var option=1;option<=tradeComparisonMode;option++){
     var rows=tradeRowsForOption(option);
     var label=tradeComparisonMode>1 ? tradeOptionLabels[option-1] : '';
     var candidates=rows.filter(function(row){return row.name && tradeBoxCoverage(row)>0;});
     candidates.forEach(function(row){
       var coverage=tradeBoxCoverage(row);
-      var boxes=tradeRequiredBoxes(tradeAreaSqm,coverage);
+      var boxes=lossValid ? tradeRequiredBoxes(tradeAreaSqm,coverage,tradeAreaLoss) : 0;
       var appliedArea=tradeAreaValue(row.areaAppliedSqm);
-      if(appliedArea && tradeRequiredBoxes(appliedArea,coverage)===num(row.qty)){
-        var areaText=appliedArea!==tradeAreaSqm?' ('+tradeAreaFormat(appliedArea)+'㎡ 기준)':'';
+      var appliedLoss=tradeLossValue(row.areaAppliedLoss);
+      if(appliedArea && tradeRequiredBoxes(appliedArea,coverage,appliedLoss)===num(row.qty)){
+        var basis=[];
+        if(appliedArea!==tradeAreaSqm) basis.push(tradeAreaFormat(appliedArea)+'㎡ 기준');
+        if(appliedLoss) basis.push('로스 '+tradeAreaFormat(appliedLoss)+'%');
+        var areaText=basis.length?' ('+basis.join(' · ')+')':'';
         applied.push([label,candidates.length>1?row.name:'',fmt(row.qty)+'박스'+areaText].filter(Boolean).join(' '));
       }
       if(boxes){
@@ -4430,7 +4460,7 @@ function renderTradeArea(){
       options.push('<div class="trade-area-option trade-area-hint">'+esc(label)+' 박스당 면적이 있는 자재를 선택해 주세요.</div>');
     }
   }
-  results.innerHTML=options.join('');
+  results.innerHTML=lossValid ? options.join('') : '<div class="trade-area-hint">로스율은 0~100% 사이로 입력해 주세요.</div>';
   var parts=[];
   if(tradeAreaSqm) parts.push('시공 면적 '+tradeAreaFormat(tradeAreaSqm)+'㎡ ('+tradeAreaFormat(tradeAreaSqm/TRADE_AREA_PER_PYEONG)+'평)');
   if(applied.length) parts.push('적용 수량 '+applied.join(' / '));
@@ -4470,6 +4500,7 @@ function collectTradeDocData(){
   var data = {};
   document.querySelectorAll('#tabTrade [data-k]').forEach(function(el){ data[el.getAttribute('data-k')] = getFieldValue(el); });
   if(tradeAreaSqm) data.__tradeAreaSqm=tradeAreaSqm;
+  if(tradeAreaLoss) data.__tradeAreaLoss=tradeAreaLoss;
   data.__tradeWorkType=tradeWorkType;
   data.__wallNotes=tradeWallNoteFields.map(getFieldValue);
   if(tradeComparisonMode > 1) data.__tradeComparison = String(tradeComparisonMode);
@@ -4480,7 +4511,9 @@ function collectTradeDocData(){
 }
 function applyTradeDocData(data){
   tradeAreaSqm=tradeAreaValue(data.__tradeAreaSqm);
+  tradeAreaLoss=tradeLossValue(data.__tradeAreaLoss);
   setTradeAreaInputs();
+  setTradeAreaLossInput();
   applyTradeWorkType(data);
   tradeComparisonMode = tradeOptionNumber(data.__tradeComparison);
   tradeComparisonActive = 1;
@@ -4720,7 +4753,10 @@ document.addEventListener('input', function(e){
     var idx = +e.target.getAttribute('data-idx'), f = e.target.getAttribute('data-f'), val = e.target.value;
     if(!tradeItems[idx]) return;
     tradeItems[idx][f] = (f==='qty'||f==='price') ? num(val) : val;
-    if(f==='qty' || f==='unit') delete tradeItems[idx].areaAppliedSqm;
+    if(f==='qty' || f==='unit'){
+      delete tradeItems[idx].areaAppliedSqm;
+      delete tradeItems[idx].areaAppliedLoss;
+    }
     if(f==='price' && tradeItems[idx].source==='sheet'){
       var entered = num(val);
       tradeItems[idx].baseTradePrice = entered - (currentTradeRecipientType()==='소비자' ? CONSUMER_UNIT_MARKUP : 0);
@@ -4764,7 +4800,7 @@ function normalizeSheetRow(row){
   var displayName = [brand, name, model].filter(Boolean).join(' ');
   var note = factorTxt ? ('1BOX = ' + factorTxt + '㎡') : '';
   var tradePrice = num(firmPriceRaw);
-  return { name: displayName, spec: spec, unit: '', price: tradePrice, tradePrice: tradePrice, source:'sheet', note: note, boxCoverage:Number(factorRaw)||0 };
+  return { brand:brand, name: displayName, spec: spec, unit: '', price: tradePrice, tradePrice: tradePrice, source:'sheet', note: note, boxCoverage:Number(factorRaw)||0 };
 }
 
 /* 아주 단순한 CSV 파서 (따옴표로 감싼 셀의 콤마도 처리) */
@@ -4796,9 +4832,16 @@ function parseCSV(text){
   });
 }
 
-async function ensureTradePriceList(){
+var tradePriceRequest=null;
+function ensureTradePriceList(){
+  if(tradePriceCache && tradePriceCache.length) return Promise.resolve({rows:tradePriceCache,error:null});
+  if(!tradePriceRequest){
+    tradePriceRequest=fetchTradePriceList().finally(function(){tradePriceRequest=null;});
+  }
+  return tradePriceRequest;
+}
+async function fetchTradePriceList(){
   if(!TRADE_PRICE_SHEET_URL) return { rows:null, error:'URL_NOT_SET' };
-  if(tradePriceCache) return { rows: tradePriceCache, error:null };
   try{
     var res = await fetch(TRADE_PRICE_SHEET_URL + '?t=' + encodeURIComponent(TRADE_PRICE_TOKEN));
     if(!res.ok){
@@ -4827,34 +4870,63 @@ async function ensureTradePriceList(){
     return { rows:null, error: (e && e.message ? e.message : String(e)) + ' (CORS 차단 또는 네트워크 오류 가능성)' };
   }
 }
-async function searchTradePrice(){
-  var q = document.getElementById('tradeSearchInput').value.trim();
-  var hint = document.getElementById('tradeSearchHint');
-  var resultsWrap = document.getElementById('tradeSearchResults');
-  if(!TRADE_PRICE_SHEET_URL){
-    hint.className='sheet-note error'; hint.textContent = '⚠ 업체용 단가 구글시트 연동 URL이 아직 설정되지 않았습니다. "＋ 직접 입력으로 행 추가"를 사용하세요.';
-    return;
-  }
-  hint.className='sheet-note searching'; hint.textContent = '검색 중...';
-  var result = await ensureTradePriceList();
-  if(!result.rows){
-    hint.className='sheet-note error'; hint.textContent = '⚠ 단가 목록을 불러오지 못했습니다 — ' + result.error;
-    return;
-  }
-  var matches = result.rows.filter(function(p){ return matchesTradeMaterial(p.name+' '+(p.spec||''), q); });
-  var recipientType = currentTradeRecipientType();
-  hint.className='sheet-note'; hint.innerHTML = '<span style="color:#1f3864;font-weight:800">'+matches.length+'건 검색됨</span><span style="color:#9a6b36">· 표시 단가는 거래처용 · 소비자 선택 시 <b style="color:#b35a24">마루시트 자재만 품목당 +10,000원</b> 자동 적용</span>';
-  window.__tradeMatches = matches;
-  resultsWrap.innerHTML = matches.map(function(p,i){
-    var base = num(p.tradePrice != null ? p.tradePrice : p.price);
-    var applied = priceForRecipient(base, recipientType);
-    var priceText = recipientType==='소비자'
-      ? ('거래처 '+fmt(base)+'원 → 소비자 '+fmt(applied)+'원')
-      : (fmt(base)+'원');
-    return '<button type="button" class="trade-suggest" onclick="pickTradePrice('+i+')"><strong>'+esc(p.name)+'</strong>'+
-      (p.spec?'<span class="trade-catalog-spec">규격 '+esc(p.spec)+'</span>':'')+
-      '<span class="trade-catalog-price">단가 '+esc(priceText)+'</span></button>';
-  }).join('');
+function renderTradeCatalog(container,status,products,query,onPick){
+  container.replaceChildren();
+  status.textContent=products.length+'건 · 제조사별로 펼쳐서 선택';
+  if(!products.length){status.textContent='검색 결과가 없습니다.';return;}
+  var groups=new Map();
+  products.forEach(function(product,index){
+    var brand=product.brand || '기타 자재';
+    if(!groups.has(brand)) groups.set(brand,[]);
+    groups.get(brand).push({product:product,index:index});
+  });
+  groups.forEach(function(items,brand){
+    var group=document.createElement('details');
+    group.className='trade-catalog-group';
+    var heading=document.createElement('summary');
+    heading.textContent=brand+' · '+items.length+'건';
+    group.appendChild(heading);
+    function populate(){
+      if(!group.open || group.querySelector('.trade-catalog-items')) return;
+      var list=document.createElement('div');
+      list.className='trade-catalog-items';
+      items.forEach(function(item){
+        var material=tradeCatalogFields(item.product);
+        var button=document.createElement('button');
+        button.className='trade-suggest';
+        button.type='button';
+        button.innerHTML='<strong>'+esc(material.name)+'</strong>'+
+          (material.spec?'<span class="trade-catalog-spec">규격 '+esc(material.spec)+'</span>':'')+
+          '<span class="trade-catalog-price">단가 '+fmt(material.price)+'원</span>';
+        button.addEventListener('click',function(){onPick(item.product,item.index);});
+        list.appendChild(button);
+      });
+      group.appendChild(list);
+    }
+    group.addEventListener('toggle',populate);
+    if(query && groups.size===1) group.open=true;
+    container.appendChild(group);
+    populate();
+  });
+}
+var tradeCatalogSearchRevision=0;
+async function searchTradePrice(query){
+  var input=document.getElementById('tradeSearchInput');
+  var q=typeof query==='string' ? query : input.value.trim();
+  if(typeof query==='string') input.value=query;
+  var hint=document.getElementById('tradeSearchHint');
+  var resultsWrap=document.getElementById('tradeSearchResults');
+  var revision=++tradeCatalogSearchRevision;
+  resultsWrap.replaceChildren();
+  hint.className='sheet-note searching';
+  hint.textContent='자재 목록 불러오는 중…';
+  var result=await ensureTradePriceList();
+  if(revision!==tradeCatalogSearchRevision) return;
+  hint.className=result.rows?'sheet-note':'sheet-note error';
+  if(!result.rows){hint.textContent='단가 목록을 불러오지 못했습니다. '+result.error;return;}
+  var matches=result.rows.filter(function(product){return matchesTradeMaterial(product.name+' '+(product.spec||''),q);});
+  window.__tradeMatches=matches;
+  renderTradeCatalog(resultsWrap,hint,matches,q,function(product,index){pickTradePrice(index);});
 }
 function tradeCatalogFields(product){
   var base = num(product.tradePrice != null ? product.tradePrice : product.price);
@@ -4886,6 +4958,7 @@ function openTradeRowSearch(index){
   document.getElementById('tradeRowSearchStatus').textContent = '';
   if(!dialog.open) dialog.showModal();
   input.focus();
+  searchTradeRowCatalog();
 }
 function replaceTradeRowMaterial(row, product){
   var index = tradeItems.indexOf(row);
@@ -4897,6 +4970,7 @@ function replaceTradeRowMaterial(row, product){
     source:catalog.source, baseTradePrice:catalog.baseTradePrice, boxCoverage:catalog.boxCoverage
   });
   delete row.areaAppliedSqm;
+  delete row.areaAppliedLoss;
   if(!row.unit) row.unit = catalog.unit;
   if(!row.note || generatedNote) row.note = catalog.note;
   renderTradeItems();
@@ -4907,45 +4981,34 @@ document.getElementById('tradeRowSearchDialog').addEventListener('close',functio
   tradeRowSearchTarget = null;
   tradeRowSearchRevision++;
 });
-document.getElementById('tradeRowSearchForm').addEventListener('submit',async function(event){
+document.getElementById('tradeRowSearchForm').addEventListener('submit',function(event){
   event.preventDefault();
-  var input = document.getElementById('tradeRowSearchInput');
-  var query = input.value.trim();
-  if(!query) return;
-  var dialog = document.getElementById('tradeRowSearchDialog');
-  var status = document.getElementById('tradeRowSearchStatus');
-  var results = document.getElementById('tradeRowSearchResults');
-  var revision = ++tradeRowSearchRevision;
-  var row = tradeRowSearchTarget;
-  results.replaceChildren();
-  status.textContent = '검색 중…';
-  var result = await ensureTradePriceList();
-  if(revision!==tradeRowSearchRevision || !dialog.open) return;
-  if(!result.rows){ status.textContent = '단가 목록을 불러오지 못했습니다. '+result.error; return; }
-  var matches = result.rows.filter(function(product){
-    return matchesTradeMaterial(product.name+' '+(product.spec||''),query);
-  });
-  status.textContent = matches.length>50 ? matches.length+'건 중 50건 표시. 검색어를 더 입력해 주세요.' : matches.length+'건 검색됨';
-  matches.slice(0,50).forEach(function(product){
-    var button = document.createElement('button');
-    button.type = 'button';
-    var material = tradeCatalogFields(product);
-    button.innerHTML = '<strong>'+esc(material.name)+'</strong>'+
-      (material.spec?'<span class="trade-catalog-spec">규격 '+esc(material.spec)+'</span>':'')+
-      '<span class="trade-catalog-price">단가 '+fmt(material.price)+'원</span>';
-    button.addEventListener('click',function(){
-      if(!replaceTradeRowMaterial(row,product)){
-        status.textContent = '편집 중인 행이 바뀌었습니다. 해당 행에서 다시 검색해 주세요.';
-        return;
-      }
-      var index = tradeItems.indexOf(row);
-      dialog.close();
-      var trigger = document.querySelector('#tradeItemsBody tr[data-row="'+index+'"] .trade-row-search');
-      if(trigger) trigger.focus();
-    });
-    results.appendChild(button);
-  });
+  searchTradeRowCatalog();
 });
+async function searchTradeRowCatalog(){
+  var query=document.getElementById('tradeRowSearchInput').value.trim();
+  var dialog=document.getElementById('tradeRowSearchDialog');
+  var status=document.getElementById('tradeRowSearchStatus');
+  var results=document.getElementById('tradeRowSearchResults');
+  var revision=++tradeRowSearchRevision;
+  var row=tradeRowSearchTarget;
+  results.replaceChildren();
+  status.textContent='자재 목록 불러오는 중…';
+  var result=await ensureTradePriceList();
+  if(revision!==tradeRowSearchRevision || !dialog.open) return;
+  if(!result.rows){status.textContent='단가 목록을 불러오지 못했습니다. '+result.error;return;}
+  var matches=result.rows.filter(function(product){return matchesTradeMaterial(product.name+' '+(product.spec||''),query);});
+  renderTradeCatalog(results,status,matches,query,function(product){
+    if(!replaceTradeRowMaterial(row,product)){
+      status.textContent='편집 중인 행이 바뀌었습니다. 해당 행에서 다시 검색해 주세요.';
+      return;
+    }
+    var index=tradeItems.indexOf(row);
+    dialog.close();
+    var trigger=document.querySelector('#tradeItemsBody tr[data-row="'+index+'"] .trade-row-search');
+    if(trigger) trigger.focus();
+  });
+}
 
 function _cleanCompare(v){
   if(v===null || v===undefined) return '';
@@ -5404,6 +5467,7 @@ function readEstimateBackup(file){
     requireValue(typeof value === 'string');
     doc[key] = el.classList.contains('rich-text') ? safeBackupNote(value) : value;
   });
+  if(trade && tradeLossValue(data.docData.__tradeAreaLoss)) doc.__tradeAreaLoss=tradeLossValue(data.docData.__tradeAreaLoss);
   if(trade && tradeAreaValue(data.docData.__tradeAreaSqm)) doc.__tradeAreaSqm=tradeAreaValue(data.docData.__tradeAreaSqm);
   if(trade && data.docData.__tradeWorkType) doc.__tradeWorkType=normalizeTradeWorkType(data.docData.__tradeWorkType);
   if(trade && data.docData.__wallNotes){
@@ -5444,7 +5508,10 @@ function readEstimateBackup(file){
     if(trade){
       result.option = tradeOptionNumber(row.option);
       if(tradeAreaValue(row.boxCoverage)) result.boxCoverage=tradeAreaValue(row.boxCoverage);
-      if(tradeAreaValue(row.areaAppliedSqm)) result.areaAppliedSqm=tradeAreaValue(row.areaAppliedSqm);
+      if(tradeAreaValue(row.areaAppliedSqm)){
+        result.areaAppliedSqm=tradeAreaValue(row.areaAppliedSqm);
+        result.areaAppliedLoss=tradeLossValue(row.areaAppliedLoss);
+      }
       if(typeof row.commonId==='string' && /^COMMON[0-9]{8}-[A-Z0-9]{1,5}$/.test(row.commonId)) result.commonId=row.commonId;
       result.source = row.source === 'sheet' ? 'sheet' : 'manual';
       result.baseTradePrice = row.baseTradePrice == null || row.baseTradePrice === '' ? null : number(row.baseTradePrice);
@@ -6560,7 +6627,9 @@ function startLeakEstimateApp(){
       if(forceNew){ try{ localStorage.removeItem('wd-doc-v4-trade-draft'); }catch(e){} }
       if(!hadTradeDraft){
         tradeAreaSqm=0;
+        tradeAreaLoss=0;
         setTradeAreaInputs();
+        setTradeAreaLossInput();
         applyTradeWorkType({});
         tradeComparisonMode = tradeComparisonActive = 1;
         tradeOptionLabels=defaultTradeOptionLabels.slice();

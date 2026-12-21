@@ -43,7 +43,7 @@ window.MaruBlogFeed={
   "siteTitle": "경기도 남양주시 다산동 플루리움",
   "size": "405 × 510 × 8.2 mm",
   "sourceSpec": "405(W) x510(L) x 8.2(T)mm",
-  "title": "네스트 미네랄마루 멜나이트 내구성 좋은 타일 대리석 마루 시공 남양주 다산동 플루리움",
+  "title": "남양주 다산동 플루리움｜네스트 미네랄마루 멜나이트 내구성 좋은 타일 대리석 마루 시공",
   "verifiedMaterial": "네스트_미네랄마루 '멜나이트'",
   "verifiedSpec": "405 × 510 × 8.2 mm"
  },

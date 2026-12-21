@@ -4191,21 +4191,14 @@ function tradeComparisonRowKey(row){
 function tradeComparisonAmount(fields){
   return fields.qty*fields.price;
 }
-function tradeComparisonChanges(row,index,optionRows,rowCounts,key,occurrence){
+// Compare only the peers assigned to this displayed line, including duplicate items.
+function tradeComparisonChanges(cells,index){
   var changed=new Set();
-  var values=tradeComparisonFields(row);
-  optionRows.forEach(function(rows,other){
-    if(other===index || (rowCounts[other].get(key)||0)>=occurrence) return;
-    var peer=row.commonId && rows.find(function(candidate){return candidate.commonId===row.commonId;});
-    if(!peer && values.name){
-      var sameName=rows.filter(function(candidate){return tradeComparisonFields(candidate).name===values.name;});
-      peer=sameName.find(function(candidate){
-        var fields=tradeComparisonFields(candidate);
-        return fields.spec===values.spec && fields.unit===values.unit;
-      }) || sameName[0];
-    }
+  var values=cells[index].values;
+  cells.forEach(function(peer,other){
+    if(other===index) return;
     if(!peer){ changed.add('name'); return; }
-    var peerValues=tradeComparisonFields(peer);
+    var peerValues=peer.values;
     Object.keys(values).forEach(function(field){
       if(values[field]!==peerValues[field]) changed.add(field);
     });
@@ -4222,6 +4215,10 @@ function alignTradeComparisonRows(entries){
     var matchingRules=[
       function(a,b){return a.entry.row.commonId && a.entry.row.commonId===b.entry.row.commonId;},
       function(a,b){return a.entry.key===b.entry.key;},
+      function(a,b){return a.values.name && a.values.name===b.values.name && a.values.spec===b.values.spec &&
+        a.values.unit===b.values.unit && a.values.qty===b.values.qty;},
+      function(a,b){return a.values.name && a.values.name===b.values.name && a.values.spec===b.values.spec &&
+        a.values.unit===b.values.unit && a.values.price===b.values.price;},
       function(a,b){return a.values.name && a.values.name===b.values.name && a.values.spec===b.values.spec;},
       function(a,b){return a.values.name && a.values.name===b.values.name;},
       function(a,b){return a.entry.row.source==='sheet' && b.entry.row.source==='sheet';},
@@ -4270,22 +4267,9 @@ function renderTradeComparison(){
   var optionRows=labels.map(function(label,index){
     return tradeRowsForOption(index+1).filter(function(row){return !isTradeRowBlank(row);});
   });
-  var rowCounts=optionRows.map(function(rows){
-    var counts=new Map();
-    rows.forEach(function(row){
-      var key=tradeComparisonRowKey(row);
-      counts.set(key,(counts.get(key)||0)+1);
-    });
-    return counts;
-  });
   var entries=optionRows.map(function(rows){
-    var seen=new Map();
     return rows.map(function(row){
-      var key=tradeComparisonRowKey(row);
-      var occurrence=(seen.get(key)||0)+1;
-      seen.set(key,occurrence);
-      var common=rowCounts.every(function(counts){return (counts.get(key)||0)>=occurrence;});
-      return {row:row,key:key,occurrence:occurrence,common:common};
+      return {row:row,key:tradeComparisonRowKey(row)};
     });
   });
   function lineMarkup(it,changed,common){
@@ -4309,8 +4293,8 @@ function renderTradeComparison(){
       var item=row[index];
       if(!item) return '<div class="trade-option-line trade-option-gap" aria-label="해당 항목 없음"></div>';
       var entry=item.entry;
-      var changed=entry.common ? new Set() : tradeComparisonChanges(entry.row,index,optionRows,rowCounts,entry.key,entry.occurrence);
-      return lineMarkup(entry.row,changed,entry.common);
+      var changed=tradeComparisonChanges(row,index);
+      return lineMarkup(entry.row,changed,changed.size===0);
     }).join('');
     if(!lines) lines='<p class="trade-option-empty">입력한 품목 없음</p>';
     var selected=index+1===tradeComparisonActive;

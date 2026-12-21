@@ -1,5 +1,71 @@
 /* Homepage-only body photo candidates, no product associations. */
 window.MaruHomeCoverCandidates = {
+  "224435164912": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTk1/MDAxNzkxNDUwNDU1MzQx.PjRS0p25MiuwzGf7RnApm0mzrSmsQQGTmvNzgugGME4g.2jGlgxggLuODczaIY_MHPOpj-9ZKL6Y0b-Vd13hnIyEg.JPEG/SE-5A9D6FC5-6C12-4CBE-88B3-7F33AB2B6FCF.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTM5/MDAxNzkxNDE0ODE0NDAw.tatKsTwlTIM702ypa-LDx_ymLjuXPoGewxTNhN_YG8Ig.1lHLn3qdnMGyPAEQUu9kExZvyBvbjlJV6wKvyHdykfsg.JPEG/IMG%EF%BC%BF6829.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTI5/MDAxNzkxNDE0ODE0NDA5.z44mlYC1FqVu8QIXS5b173qmXjY-IzKCaIfMy9AKysgg.8sppCAz1kXsMF2QvDd0vcjec4OazM8R7X0Bn9g5aUYgg.JPEG/IMG%EF%BC%BF6830.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMjk3/MDAxNzkxNDE0ODE1MzEz.8X-5fCBLHZvxOwtdZNJWv_Ek9KNzXdx5AREUQ6RssnYg._SvSCnous5wUQh11t-u2dprp0A4JxKQRb7iQAQK9dOwg.JPEG/IMG%EF%BC%BF6831.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTUx/MDAxNzkxNDE0ODE0ODY4.zwiFRcTPKfk4VRrzPRbwgXi9j5a-YRjKg0eU8gw2l1Ig.ZcnBcbiozaAz3-kCAtQ4TMZM6ny1FdkXaktreDx26jwg.JPEG/IMG%EF%BC%BF6832.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTY3/MDAxNzkxNDE0ODE0OTc0.CkJtjxHr5M_VsCVC8B9ngwZL7HYN_YhfxY_MXWTaiGkg.-JLJmqSO8LIBFtjCUu3HW524-M3lmjFegvUgLtvkKwMg.JPEG/IMG%EF%BC%BF6835.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfNDAg/MDAxNzkxNDE0ODE1Mjgz.kVDf24Lvr0Dn4ultNey4l6jmqWXZKABGx27J70LG7ZYg.787WBEvOisyGBmYoSRMTCghLJ98CZhNmts6-MKwtUtYg.JPEG/IMG%EF%BC%BF6843.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMjQx/MDAxNzkxNDE0ODE0OTcz.uG7qNxfa6vPnB_FXmrRhjaEx7pmtaVjhVQzUGTFDzWog.pSbWuTcf_agsQJgp4jQRwtDwa0WIewdRFqsjKasFCpog.JPEG/IMG%EF%BC%BF6842.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfNDEg/MDAxNzkxNDE0ODE0NjY5.-uZoFP2H_UuxCbOvj8Kwf1IvRhn945ThNGty8pZes_Mg.xqKIiTbNJ8epJMkvLGSF29WSNPd_CEebD8LgRkD2ntcg.JPEG/IMG%EF%BC%BF6836.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTc3/MDAxNzkxNDE0ODE0ODU2.Vn80cJnbSIQ4vC1IjSF__19agu1FWcmOc2dA4p-xHMUg.x5Q1PamZ57NVM9EEfBBMXvckI9thjxhTYKjv70Ws8LEg.JPEG/IMG%EF%BC%BF6839.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMjg3/MDAxNzkxNDE0ODE0OTMz.9KXIAcZUYGrwXpHuGTOHXhqKLAUIeaaujsT_97y6jGsg.vr9t86gVj4jADEwvtUaU1Uc3WBr3JIqvxSrZ_19DHL8g.JPEG/IMG%EF%BC%BF6840.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfMTU4/MDAxNzkxNDE0ODE0Mzk2.gRLM5yN2wAAhYikFZ-a9bQ8DNkopaX-M3aXKQvCtIZ8g.157ygH547jQy2FXrzg8r5kDVNjATRftb5qh3lG2VgnIg.JPEG/IMG%EF%BC%BF6841.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfOTYg/MDAxNzkxNDE0Nzc3NTU5.o5uhM_o4e8bCRMVEo_eQYGRxBNVJAePf8ApHO2uLi6Yg.POIyKNu3qepDoEC3oA-MLjsPdzfNDlvt81fFsTIbiFIg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEwMDhfODUg/MDAxNzkxNDE0Nzc3OTg0.NQGkez8gMrsrrGzCnrcA_rJl5N_GF3zaJpLO2xUeSdcg.Fqe5enkRuoOdJE4F-X8fAS9es12wCNftj8cA3-0YLMwg.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "reason": "본문 후보에 레이저·사다리·보호테이프 등 시공 중 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEwMDhfNDAg/MDAxNzkxNDE0ODE1Mjgz.kVDf24Lvr0Dn4ultNey4l6jmqWXZKABGx27J70LG7ZYg.787WBEvOisyGBmYoSRMTCghLJ98CZhNmts6-MKwtUtYg.JPEG/IMG%A3%DF6843.JPG?type=w2",
+    "sourceTitle": "네스트 N보드 웜베이지 | 인천 계양구 킥복싱 체육관 벽 시공 아트월 상업공간 학원 인테리어",
+    "status": "review",
+    "title": "인천 계양구 라온킥복싱"
+  },
+  "224473970329": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMThfNzUg/MDAxNzk3NTgwMjU4OTE1.gFNGUov3v0VPRvlkemohaIM9Sd1y6BYEMmvVFCF9eJgg.Hb-eXjy4phICb6FeeBFI3C4DjFxo3-BP0435ofCsNnwg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(8).png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMzIg/MDAxNzk0NDM4MzU5MzE5.2U5QwfUiw01VzN4oHvseuYE-W7qCW_5jYSOLcjNy4G4g.vrGNaSmXR0BPRyzKkAHAIemxdhSrqpceu_rdjh6BqOIg.JPEG/output%EF%BC%BF3705607854.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMjg3/MDAxNzk0NDM4MzQ3MzE0.ubviG_HyCutc_UKc0svUN-F-OFdwW1NLPdM7GcFGsOAg.wT47MsP3TMcFwla_MDqNnwav-j6H8OTSuw4Bozs124gg.JPEG/output%EF%BC%BF1913147268.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfNTQg/MDAxNzk0NDM4MzM2ODA2.tr_uz9kwNBeOoOwzjuijc6bE2-sgs4VcZLZpR9PW2Xgg.3zDwsvhaD-ozix6J_BzUL-_Zu1Nhk1fUbIxzglD2Dcwg.JPEG/output%EF%BC%BF1508179666.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTcg/MDAxNzk0NDM4MzI5NTY1.5eUc6Xyu3LLbf2JukPkmfaB_VG2_0z1N6vgrwnk0dlgg.EpWYJHyH6HDUgn1m1hHNwhUUsidhDr61wxEujjUuuVog.JPEG/output%EF%BC%BF2127024028.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTI3/MDAxNzk0NDM4MzIxODgy.Z_uwT22vyCdB0yeVJ4Q2Cjk8bdHwanXJBoM8HDS2soYg.uDZlzNplI43lwAaQQyCELcpWxAS4rR8iKzPqH7Y0pDgg.JPEG/output%EF%BC%BF3222225059.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMjI5/MDAxNzk0NDM4MzEyODUx.QhDedMuCXDMoJBmOkfmT841VUfY2oZLGaSEsUzKIxBQg.R0l5L3TJLKLqIRn74yumq1hybZE5J7nmDJQ8-4b8Ttgg.JPEG/output%EF%BC%BF3745484936.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTY4/MDAxNzk0NDM4Mjk5MzIy.vrXB-eAop3Bi4CWZ2MNdWwmXHy3t4K9KHC0ij3xVL5gg.Evkue31sDK4suARs0omNgy1WeLKpcqCImpSy4X0GP4Mg.JPEG/output%EF%BC%BF3324027874.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMjc2/MDAxNzk0NDM4MjkwMzIy.bTvbAjU2Pw1EqBuoGHxUOKcbuWbffjAkF7XAOJwuRJkg.M6s6D4T5px1X0GIpkr_46z50l4qkf9dczRcc7BgJsGEg.JPEG/output%EF%BC%BF3288838172.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTcw/MDAxNzk0NDM4Mjc4Mjc0.G9zlkIirQhgFdzx8dAdghdD5z4bdj8LEGcX0XMrE5EAg.ZH1LHPsux9fhycaghXznnS2ohv9PiSCtRXirdCpSEVQg.JPEG/output%EF%BC%BF2109493717.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMjU1/MDAxNzk0NDM4MjU5MjA3.qQBNQyBNn8SX3H13F5u-zlqeJ556spoGSOojioQGtXEg.awc0qy-nRTV68dLPPdly-m9kYLAZqm9flS02rJZr_ssg.JPEG/IMG%EF%BC%BF7418.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTIy/MDAxNzk0NDM4MjM4MTA3.3xHkuEXMlrmP8VDd8XgIQQuPpYGnhOi_p1ZR5hg1iksg.zFU44St2cbV4ec_ar6-zADLs28Kp7YIeAI_YLD2IVecg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTJfMTIz/MDAxNzk0NDM4MjM4NTA2.DOZB5CWgSB4TM162FY_1CbsITcHKYvKVUrFK3ecnPF8g.P1Wz0VeAxwpvZ1OsgQwOhp7uOQ1fJgPmwvipi2PTpm8g.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "reason": "본문 후보 전반에 걸레받이 보호테이프와 미완성 주방 보호필름이 보여 시공완료 대표사진 고신뢰 선정 불가",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMTJfMTcw/MDAxNzk0NDM4Mjc4Mjc0.G9zlkIirQhgFdzx8dAdghdD5z4bdj8LEGcX0XMrE5EAg.ZH1LHPsux9fhycaghXznnS2ohv9PiSCtRXirdCpSEVQg.JPEG/output%A3%DF2109493717.jpg?type=w2",
+    "sourceTitle": "구정마루 마뷸러스젠 젠틀판타지 타일 대리석 강마루 송도 더샵퍼스트파크 아파트 인테리어",
+    "status": "review",
+    "title": "인천 연수구 송도 더샵퍼스트파크"
+  },
+  "224480072877": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMThfMjU3/MDAxNzk3NTc5Njk3OTI4.ABdDGU0IPwXPL7SzK1RfC9f9H4wk2e0KYXf0M3texd8g.DCuGBag0VPoSuhz07ocwERVahvAbh_O7YrAP9aEvSwUg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(4).png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfMjky/MDAxNzk0Nzg0NjQ0MDE1.PqgieEjT287L1f6Zx7IhcW4IMsTNPfysK0jaTVBd8awg.Qftz9pXuEArOuCkoAN7Ihj0Oi0g5TUinGS7dSMNPjPIg.JPEG/6218D4B5%EF%BC%8D5D6C%EF%BC%8D49E4%EF%BC%8D9C83%EF%BC%8D7C8B46ECFFDB.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfNTQg/MDAxNzk0Nzg0NjQzODg5.fetwJwHmKh_toABEUHWMm1MONw6ESwrINS9B6tA4UTkg.z7avtiqI7KGuKgHtD79G8YIV5iQ3TTpZNedO8sQkmccg.JPEG/6CCFB131%EF%BC%8DDC00%EF%BC%8D48B1%EF%BC%8DAD17%EF%BC%8DE0340ED252EB.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTdfMjAx/MDAxNzk0ODcxMDcwMjQ3.g3YT3CFeiNbYs6AlC_8QV9Yl066vS4c9-yPgm5QMVK0g.zOZtxMQBL8UGDuoShO-BYeeLbYnJ9YgGn5H3YMD-FIYg.JPEG/D77F3776%EF%BC%8DBB33%EF%BC%8D489C%EF%BC%8DA2B4%EF%BC%8DE70A58482CA1.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfNDgg/MDAxNzk0Nzg0NjQzODg0.UKavla7mClZ8C2Gxtu4uCeQ4ADhbHMvYd8JIfKVjXhkg.Rwm9P_3wRFv7uZ8ysJ3DWw-1FDngPQZGceOQxife_DMg.JPEG/39666040%EF%BC%8D36DC%EF%BC%8D42A2%EF%BC%8DA1D6%EF%BC%8D23E7D0377372.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfMjMy/MDAxNzk0Nzg0NjQzOTQ3.A3V9e4H0FycUSM3dx0eCjboAD2utsM0vUxtspSMExWwg.vsEU50t0BaTJNUzFYySH81PhjYJPZCX504kpyo7WT88g.JPEG/2E6CAEC3%EF%BC%8DDD98%EF%BC%8D4AFE%EF%BC%8DA338%EF%BC%8DC2DB0F6B2FDE.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfMyAg/MDAxNzk0Nzg0NjI3ODA1.bXri7WP5Lc6WsO-qrKlB0l_DkNHAl0c-7hZWw9UR9rog.w1w9jAL80lQH-zZlj0SF4sm6a9Y40kon20izDYQoLOsg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjExMTZfMTQy/MDAxNzk0Nzg0NjI4MDkz.vkBC_1HrDkhBI0S9f2oREr90oz7yf2e8PDfikfWSkgkg.yukHAt_7gEOcjCQzX8pLJ_mOxeItkAbaGMYfQyb1V2Ug.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "reason": "본문 실제 시공완료 바닥 확인 · 큰 홍보 문구·인물·공구 없음 · 마루 색·결·이음선이 넓게 보이는 복도 전경",
+    "selected": "https://postfiles.pstatic.net/MjAyNjExMTdfMjAx/MDAxNzk0ODcxMDcwMjQ3.g3YT3CFeiNbYs6AlC_8QV9Yl066vS4c9-yPgm5QMVK0g.zOZtxMQBL8UGDuoShO-BYeeLbYnJ9YgGn5H3YMD-FIYg.JPEG/D77F3776%EF%BC%8DBB33%EF%BC%8D489C%EF%BC%8DA2B4%EF%BC%8DE70A58482CA1.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMTdfMjAx/MDAxNzk0ODcxMDcwMjQ3.g3YT3CFeiNbYs6AlC_8QV9Yl066vS4c9-yPgm5QMVK0g.zOZtxMQBL8UGDuoShO-BYeeLbYnJ9YgGn5H3YMD-FIYg.JPEG/D77F3776%A3%ADBB33%A3%AD489C%A3%ADA2B4%A3%ADE70A58482CA1.jpg?type=w2",
+    "sourceTitle": "충북 진천 광혜원 단독주택 강마루 시공 노바마루 블랙라벨 뮤트브라운",
+    "status": "selected",
+    "title": "충북 진천 광혜원면 단독주택"
+  },
+
   "224484400022": {
     "photos": [
       "https://postfiles.pstatic.net/MjAyNjEyMThfNzYg/MDAxNzk3NTc5NjE3NTQ5.vutlr9GdPiCbz4qUSi6N-OFTOq_ndtssPpYRcXgeleEg.p3169_Zckqpl43cFNxMccw6EMQs-FZpbVxuBOrU3Qlcg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(3).png?type=w966",
@@ -21,7 +87,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMThfMjQy/MDAxNzk0OTY1Nzg3MTQ2.kP7H3yxbmH_VpJJ72rAExjpArXcKlu7RY5MzAOouY9kg.K1Kiynn0wGrPpMoi_zWPQ1o9X1WWFYD5c76sa3Rlw3sg.JPEG/IMG%EF%BC%BF7551.jpg?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMThfMTM0/MDAxNzk0OTY1Nzg3NjQ0.FNB0Y32QFOdmh2_ZcCQJUrtZ6oSy9yGKulaCcZ_62s4g.7kqlsYGSDre8GwCEYeUCDPrR28s0uJgkoNlw6FBXvPMg.JPEG/IMG＿7537.JPG?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMThfMTM0/MDAxNzk0OTY1Nzg3NjQ0.FNB0Y32QFOdmh2_ZcCQJUrtZ6oSy9yGKulaCcZ_62s4g.7kqlsYGSDre8GwCEYeUCDPrR28s0uJgkoNlw6FBXvPMg.JPEG/IMG%A3%DF7537.JPG?type=w2",
     "sourceTitle": "서초호반써밋 아파트 인테리어 강마루시공 노바마루 블랙라벨 블루밍오크 후기",
     "status": "selected",
     "title": "서울 서초구 우면동 서초호반써밋"
@@ -42,7 +108,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMjNfMjk1/MDAxNzk1NDIyMTE2NTkz.2Zys5s55lIYI03fpouDoZ8EMWvLU4oyzFvTA2Esmph0g.zlLdFmdH_9oD2QCizOiqC5hcF2GBqsHvR8V8Oh_YB9sg.JPEG/IMG%EF%BC%BF7590.jpg?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMjNfMjM0/MDAxNzk1NDIyMTE2NTQw.faKhqEjfxdnFn_6Pq2lH_MRRxX4uqngW8iLO7z1xE0gg.QhxedjVDYaB8AZBE_im0A_LB1dlruFfZpvnAJeee9Lwg.JPEG/IMG＿7591.jpg?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMjNfMjM0/MDAxNzk1NDIyMTE2NTQw.faKhqEjfxdnFn_6Pq2lH_MRRxX4uqngW8iLO7z1xE0gg.QhxedjVDYaB8AZBE_im0A_LB1dlruFfZpvnAJeee9Lwg.JPEG/IMG%A3%DF7591.jpg?type=w2",
     "sourceTitle": "강남 청담동 옷가게 의류매장 인테리어 바닥 강마루 시공 노바마루 블랙라벨 클래시월넛",
     "status": "selected",
     "title": "서울 강남구 청담동 금탁프라자"
@@ -69,7 +135,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMjdfMTQ0/MDAxNzk1NzUyNTk3NTg5.8KwrbehH6caSYTcgQY6ADN96N8ZCIj8IHnXr1dPKfuAg.UsgiOFYeyPwVWaLPnRhQQg5-ulUqnJ2lAqFxir7mo8wg.JPEG/IMG%EF%BC%BF7644.JPG?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMjI5/MDAxNzk3NDkzMzA0OTY1.lasE4660luFWEPMPnRt0qu9i09pZYlQp5CWYNSw3h78g.7S_kTFN_IH15ltIVQSH3Ny9KzclNVoL4eYmutijeDhcg.PNG/3.png?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMjdfMTQ0/MDAxNzk1NzUyNTk3NTg5.8KwrbehH6caSYTcgQY6ADN96N8ZCIj8IHnXr1dPKfuAg.UsgiOFYeyPwVWaLPnRhQQg5-ulUqnJ2lAqFxir7mo8wg.JPEG/IMG%A3%DF7644.JPG?type=w2",
     "sourceTitle": "경기도 광주 상가주택 단독주택 공간기록 한솔 SB스톤 스퀘어 800각 마테라베이지 대형 타일 마루 시공",
     "status": "selected",
     "title": "경기도 광주시 역동 상가주택"
@@ -99,7 +165,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMzBfMTE3/MDAxNzk2MDIzMDQ5NjY1.QhKORwPUgFAaWkA5fdkoKGgLEW4r2y_PN2BRr4RZ2Ogg.dGlzOdTpYnPqYcD5rLHLt-rIKFIOO997kWaCZMFk7Vwg.JPEG/SE-2ACB4EAF-F001-4A13-A4C6-295AC8FE7CE7.jpg?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTdfNzEg/MDAxNzk3NDkyNjg3NTEz.CnNCiA81MOS-Q1h1h_29z_oeZ9T0Zobn3TreAm6Yeosg.0j7UVyk2ePWtXBETyWjagVoNA7hoRRUDgZCWfLrqZegg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%286%29.png?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMzBfOTAg/MDAxNzk2MDIzMDM5OTQ1.8tFwZUygMok_nxYLg_8EDJzhgNkRtMPUt6eD5lDycXEg.n-JD6ok2mzSCN3djr5-lnGAHGItLfBVCcMdnHl4deOog.JPEG/IMG%A3%DF7629.JPG?type=w2",
     "sourceTitle": "경기 광주시 역동 다세대주택 한솔홈데코 SB강 165 폴리아오크 시공 후기 강마루 추천",
     "status": "selected",
     "title": "경기도 광주시 역동 상가주택"
@@ -133,7 +199,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjEyMTBfNDgg/MDAxNzk2ODc5NDg0Mzc3.qjoVZIxIvA4lb8T9ytojG8g4_OCQrvfK1B-reVXPC0cg.RwMx-Y7qNVkFvBBlJjI4egv216MjL42J_JO21hT8BTkg.JPEG/SE-DDC73CA6-332B-4BF3-AA6A-E7C1077F8686.jpg?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTdfOTUg/MDAxNzk3NDkyNDAxNjI4.jZ9TzkDd4qIFQCGkuPmaeMUCj3D4eX8IlA_1fkBn89og.1YQzoHhLYvKcIaltNKSkRJeOqQV1F9hZJSM3cGyxoFUg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%285%29.png?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTBfNDgg/MDAxNzk2ODc5NDg0Mzc3.qjoVZIxIvA4lb8T9ytojG8g4_OCQrvfK1B-reVXPC0cg.RwMx-Y7qNVkFvBBlJjI4egv216MjL42J_JO21hT8BTkg.JPEG/IMG%A3%DF7719.JPG?type=w2",
     "sourceTitle": "인천 당하하이빌 50평형 아파트 광폭 강마루 시공｜노바마루 플로 헤리티지오크",
     "status": "selected",
     "title": "인천시 검단구 서곶로 818 당하스빌"
@@ -168,7 +234,7 @@ window.MaruHomeCoverCandidates = {
     ],
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjEyMTVfNTcg/MDAxNzk3MzA2ODQ0NjAz.kOPL7vlGa97IegofaAddtdtquJjtXtg_kSAv34iGyj4g.xntE_JXJRsEv0x_2vKbM9LWefhvyIwWDHBoqdIDrzrEg.JPEG/SE-DDE1E0DC-EAB5-4ABB-A125-DCD81782CC16.jpg?type=w966",
-    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMTIy/MDAxNzk3NDkyMDUyNjY5.1UF_l6gVhIvX9kLCGjuxODGAM1vScEBteYGuR5e26BAg.wGVM1Myv77nzyqsQFf86QGdE11s3RPhA9ELpVdPeDVsg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%284%29.png?type=s3",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMjQ4/MDAxNzk3MzA2ODQxMDIy.hwHRhtUmSuif_rQ3bcMyhHpuKm08wHkQhkHCqwpjH1cg.rTQBK3NoJYs-EBCx1-_IfEjHGOmUP51zjfEA4djwd-Qg.JPEG/3E6AAE45%A3%AD4DF4%A3%AD422B%A3%AD8D6F%A3%ADFB6FF99B2CD5.jpg?type=w2",
     "sourceTitle": "동탄 장지동 단독주택 광폭 강마루 시공｜노바마루 블랙라벨 포근 유세이지",
     "status": "selected",
     "title": "경기도 화성시 동탄구 장지동 단독주택"

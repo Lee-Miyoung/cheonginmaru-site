@@ -39,7 +39,7 @@ window.MaruBlogFeed={
   "material": "네스트_미네랄마루 '멜나이트'",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA3MjZfMjEx/MDAxNzg1MDM4MTI5OTIy.lpj5GCH-82bPHE0XNm7gBYNnZT1JflBjnyFzX797x2gg.tFDicOeCENs0ZVJyboUi3y82R-wxIyLweOe3MmdwNK8g.JPEG/IMG＿4213.JPG?type=s3",
   "reason": "현장·제품·규격 확인 필요",
-  "reviewReason": "본문 검토 보류 · RSS 후보는 관리자 확인 필요",
+  "reviewReason": "제품·규격 확인 필요",
   "siteTitle": "경기도 남양주시 다산동 플루리움",
   "size": "405 × 510 × 8.2 mm",
   "sourceSpec": "405(W) x510(L) x 8.2(T)mm",

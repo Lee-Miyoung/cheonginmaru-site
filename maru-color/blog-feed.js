@@ -161,9 +161,10 @@ window.MaruBlogFeed={
   "method": "본문 제품·규격 항목",
   "photo": "https://blogthumb.pstatic.net/MjAyNjA4MTRfMTQy/MDAxNzg2NjYyMjU3MDY5.17HX68j3HrmDf_Hrs3WLcDXup4pNNoUg2L-KrWdLiWEg.7VTPecJsjDPpx-8g4ww0dtHJLkE5_Y-EflgCOIkSOB4g.JPEG/IMG%A3%DF4516.JPG?type=w2",
   "product": "hw-성원-NASS-애쉬브러쉬",
+  "reviewReason": "RSS 재매칭 실패 · 기존 연결 유지",
   "siteTitle": "충남 아산시 둔포면 전원주택",
   "size": "165 × 1200 × 10 mm",
-  "title": "충남 아산 전원주택 단독주택 마루 시공 성원 Nass SGW954 애쉬브러쉬 원목마루",
+  "title": "충남 아산 전원주택 단독주택 마루 시공 성원 Nass SGW954 애쉬브러쉬165 원목마루",
   "verification": "정확한 규격",
   "verifiedMaterial": "성원 Nass 원목마루 SGW954애쉬브러쉬",
   "verifiedSpec": "165 × 1200 × 10 mm"
@@ -179,7 +180,7 @@ window.MaruBlogFeed={
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "경기도 시흥시 조남동 목감역 호반써밋",
   "size": "190 × 1900 × 12 mm",
-  "title": "시흥 목감역 호반써밋 성원 nass 원목마루 추천 시공 산들오크",
+  "title": "시흥 목감역 호반써밋 성원 nass 원목마루 SN003 추천 시공",
   "verifiedMaterial": "성원 원목마루 산들오크",
   "verifiedSpec": "190 × 1900 × 12 mm"
  },

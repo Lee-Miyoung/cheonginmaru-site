@@ -1,5 +1,87 @@
 /* Homepage-only body photo candidates, no product associations. */
 window.MaruHomeCoverCandidates = {
+  "224174095329": {
+      "photos": [
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMSAg/MDAxNzY5NzM4Mjc5Mjkx.P7RdxJ833jgslrwMGx8VLo792fdl9YbXhLa0GenoBigg.peytz-4SvjmkScu7eKm8tUJ2AeCEG-gWEIGtgpDBK9Ug.PNG/KakaoTalk_20260122_124224544_09.png?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMDNfOSAg/MDAxNzcwMDk4NzMwNDE4.7P6VZRAqV8M2V9QjV6RBfQvmP0aSuJDnt0hIGE3N2rUg.RWyy80omPWB6HY-RriIFqh0mTn56faGndCTwRdsIqrcg.JPEG/1764295345230--.jpg?type=w466",
+        "https://postfiles.pstatic.net/MjAyNjAyMDNfMjY0/MDAxNzcwMDk4NzMwNDU5.ekpov1HDdCtCGvP-2uvB9pjrQI_qvuC-C2UV87UbmNYg.XdNp68svLEoMn7IrX9si-teyoi5qgJPWtfdmfdiFreMg.JPEG/1764295346123--.jpg?type=w466",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfNzEg/MDAxNzY5NzM4Mjk4Mjcx.jiykzEXAj3XXVJBrAjwCV8Y8m5VHkxFtgDIwH1-NLCMg.veKq983_X9MR67lM6v89IgzV95vFfQJAzMuiswSY0CIg.JPEG/IMG%EF%BC%BF7854.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjM2/MDAxNzY5NzM4Mjk4MTUw.JGK8Ry-QmYbpnh5HdrxL11Ei0lwzX3Umg1YDi-vRhY4g.pRg65I9YTBJbp_Y1srZkwZNUDfqqu3y-bC5Ooa4iv6cg.JPEG/IMG%EF%BC%BF7855.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTM5/MDAxNzY5NzM4Mjk4NjE5.7PevV01JJRU1pWE2nOHl_RVDsplarppR-JxhYCU4oB4g.ae0yOrJXkLSsYwz6FBZL6zpv3jKJI9piWxpa72IfWaQg.JPEG/IMG%EF%BC%BF7859.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTgx/MDAxNzY5NzM4Mjk4NjE3.skt3dgGKnrJFu7EcMo_Eoe-VEIahh-UpMP4bzu35zLMg.TUZfhsDJtw6Hw7v4V3WalmvBAWQgFNhKD_2NsnqyeSsg.JPEG/IMG%EF%BC%BF7860.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTUz/MDAxNzY5NzM4Mjk3OTU3.ol7VRfFq9VQhwE_GYEE5cGadFYrAR6LfcyyrN_wToQEg.lIj7mS3xVuuGAZADPUG78LcsT1HGFec7SR4ZXuSyE0kg.JPEG/IMG%EF%BC%BF7863.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%EF%BC%BF7864.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjEy/MDAxNzY5NzM4Mjk3OTU2.avcZdM6Or-jFqWEk5RJDbNBXMXfSPMyDM4wyb0GYab4g.VoS9DmA1zCDrL5e3Bl-8MshoFfCs-hFLXtiKcehdQFkg.JPEG/IMG%EF%BC%BF7861.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMiAg/MDAxNzY5NzM4Mjk3OTY4.o4kcC8FdcB1Gt1norxvDNWSnaJPhM-06Qk-wHVEyG3gg.rQNWtmT5HhWdiNItKTZlG8eJoFtDmPc5_jUrko1nsY4g.JPEG/IMG%EF%BC%BF7862.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTMz/MDAxNzY5NzM4Mjk4ODc3.42kibGidw_M4dE33e_s1ll_DfT1TspQCM6p2y6dlzR8g.vWX6XlZ8j_8ROWbYt7_4DO_txkWLHe2tDwFIEqEzmYUg.JPEG/IMG%EF%BC%BF7856.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjg2/MDAxNzY5NzM4Mjk4NTg0.hTwOv6_8693EuUXy9WozDUlhgFcb1mNkS6cXpIxAdbwg.LYT6iiEPcf_cPirWCtDseJ6md6ketzDZoP0QpARFaLIg.JPEG/IMG%EF%BC%BF7857.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfNTAg/MDAxNzY5NzM4Mjk4NzYw.VyD_7c01uQE60JLFlB52FA6yEh-D_BKodF_gdBozNt8g.k9pTGZ2rkIEPJhFPl1HaZcG-eUsGUd4lsGLJN1FRge0g.JPEG/IMG%EF%BC%BF7858.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfMzMg/MDAxNzY5NzM4MjgwMDg2.Ic988BorCjBfx8W3hwH7Q-6BrxtThzAmC6-qKcfioR0g._XNDE2T1gJQTE09ROq0ah0Q0OSvZajnkRpDs9l5fejEg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAxMzBfNCAg/MDAxNzY5NzM4MjgwNTYw.d7DyJ1bZjBWjRjfqDtGVrn-zO5LXvJmaFfjR1gbeGoog.SSaAREzKDrbJRRfEt92i55qfxmXY6AgTSXDHOa3k5eQg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+      ],
+      "reason": "본문 후보에 노출 배선·미마감 개구부·바닥 마감 전 흔적이 남아 있어 시공완료 대표사진 고신뢰 선정 불가",
+      "selected": "",
+      "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%A3%DF7864.JPG?type=w2",
+      "sourceTitle": "구정마루 쇼룸 모던강 115 모던오크 합판강마루 화성 장지동 단독주택 다락방 바닥 시공",
+      "status": "review",
+      "title": "경기도 화성시 장지동 단독주택"
+    },
+    "224178557119": {
+      "photos": [
+        "https://postfiles.pstatic.net/MjAyNDA4MDJfMjg2/MDAxNzIyNTY5MDE1Njk0.gQu9cAEv6JK2lOZxC2tVo0k68i_-4Ds2Uwx4XXV6QPMg.ZZWkpo531Is5zlOGKk0nZw_kVNbRdxi7dmkg_jJzieQg.PNG/%EB%85%B8%EB%B0%94%EB%B8%94%EB%9E%99%EB%9D%BC%EB%B2%A8%EB%AA%A8%EB%8D%B8.png?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTkw/MDAxNzcwNjkxOTkxNDQ3.8kTrtluZvwU216lyOZxRF3ZqLxkC2rNQLJS74tT8IRAg.hVhHLudTJ2956fqUdsxutjLmFLlBUDYaeXDK1vsLYVwg.JPEG/IMG%EF%BC%BF8198.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMjc5/MDAxNzcwNjkxOTkwODYx.4p23Vk0lOKJH9956hndY98OwrtaCH2c0vYFDLxFjYkcg.CRYkIVMg6xSEleqUF46_1jZzrukFFTHiYTBreUO40nsg.JPEG/IMG%EF%BC%BF8189.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfOTUg/MDAxNzcwNjkxOTkxNDg4.ycjlYUwZ9StMBxR80mKrFTM6ZQZI5bM-5idii7hqMskg.Cq_KHOEovcT29iBrDE4IGYjlnV-8ngqw_LtKDSpwj6kg.JPEG/IMG%EF%BC%BF8194.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTg2/MDAxNzcwNjkxOTkwODQx.QheX4WikNWmsn1J3FSKDzyRaexmi7sGEFuHPNj8ZweQg.obBKtqxLp6BCtlBVFWXXgCKZ9HpoitV6nFI1FQdimyIg.JPEG/IMG%EF%BC%BF8192.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTY0/MDAxNzcwNjkxOTkxMzQ0.WEdlFEHX_xCO24ERHN96FIKsWoAE8tV3Xbiu8jBcG1Mg.RgxkiZaIIewCqCDmXahCBt69wrKDV6LSOSGOulENAaIg.JPEG/IMG%EF%BC%BF8193.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTg4/MDAxNzcwNjkxOTkwODYw.1iJk4meMWZG4fFyaAEPiBlzBu9jFSnc-QbsPnJUvkn4g.5urzOyFSUz7iYRAPjHxAxjFLotDhMwM630TTna2BlWgg.JPEG/IMG%EF%BC%BF8190.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMjQw/MDAxNzcwNjkxOTkwODM5.WtJNA4FQTS_u3j7my4tJTu0ynd4bVELMqcwUFUIHTL4g.7awDDvfUk3MlpSqfeG_trR_8DsnWVZK6mVPeGhPTgkgg.JPEG/IMG%EF%BC%BF8200.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfNjIg/MDAxNzcwNjkxOTkwODUx.dU47revOYU1mXgQ2NDQQbxw6IcKv5frikewqsQbFr4Eg.A3pdUh1n4eaTCf2DmYxRWz2tH-aLAZhHfux7qZjvyPMg.JPEG/IMG%EF%BC%BF8201.JPG?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTQ2/MDAxNzcwNjkxOTYwNjI1.-9k99xLNn7W84oyOY6JdlNwfzHY3BEnrWAJUv2YIqnUg.WpYxP78hEVweWu2ZbEUzBe-K5SZsDjPb9Ifg3MSZ-IMg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMTBfMTk3/MDAxNzcwNjkxOTYxMjY4.LnS4siAnO-a2FGyA0rER-rURryUjjwqY0elJwoi8X1Ig.y1MwICBvelQ6wdRvtAaHYP2CkB32CwhiRPXsU-g6qfYg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+      ],
+      "reason": "본문 후보에 사다리·작업용 의자·미설치 전기부품 등 시공 중 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
+      "selected": "",
+      "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAyMTBfMTkw/MDAxNzcwNjkxOTkxNDQ3.8kTrtluZvwU216lyOZxRF3ZqLxkC2rNQLJS74tT8IRAg.hVhHLudTJ2956fqUdsxutjLmFLlBUDYaeXDK1vsLYVwg.JPEG/IMG%A3%DF8198.JPG?type=w2",
+      "sourceTitle": "노바마루 블랙라벨 벨라오크 오크강마루 인천 숭의동 마루시공 바닥 인테리어",
+      "status": "review",
+      "title": "인천 미추홀구 숭의4동"
+    },
+    "224192520506": {
+      "photos": [
+        "https://postfiles.pstatic.net/MjAyNjEyMTdfMjQ4/MDAxNzk3NDk1MzgyNDE5.ObqgRLk0NWBO3fnmTOUNLcpcBSMRiJ2kVJNGULD9bUsg.M1tddv3XkjYsKSuqmwcF8CfzPQ1aOn_6GkERxhYySyYg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(10).png?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMSAg/MDAxNzcyMDA4MTA5OTkw.h--xxC-rjF_G4ENF4wG8_5VPQXrmAZr_eMwjYPyjbKAg.r9HCqqe6vLQ3xfLQ2Qlw8jB0KT8lmUQ52vHdlCzgq6Ig.JPEG/SE-FD220ED4-10D9-4769-9589-F38A44545FAA.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTEg/MDAxNzcyMDA4MTEwNzA1.wgklG--dZmrna9V4a3x3a59KAsAY2DA-G9nGNWwejXcg.QWz1k01IS2dJlPLz8hbJauKGS-amIKhrzZ7Fa9eUqSIg.JPEG/SE-062E6AC8-A4DA-4D76-BBF9-373FACD84A4B.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjc3/MDAxNzcyMDA4MTExNDc2.0Km8FmFT9l6Ww1WqH74j5wFbE7v9R7dHjUsIyTHzrZUg.N59DmUVLpoMKX5DvsajYmaTV_YvCwOpahFB23Wo3mVYg.JPEG/SE-900680D5-1B0C-4E95-8E82-B908743E557C.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTE0/MDAxNzcyMDA4MTEyNDQz.ezp0TapnB-OTu8tHL1qiFfnlhLwRltoexgknFDReZ6kg.gEk8lqspJxQijrLUs7fNzENZlfqwPYtH88HMvMbE1PUg.JPEG/SE-69AC451C-2025-454A-AE97-7C3880E1E723.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTc3/MDAxNzcyMDA4MTEzNDEw.NipQG1VDV8duU81jwBehhl_UH67FO95EmkNsiFk2tuMg.DJHXQ01OFF6kuXyrTwZAsvr6tk_akK5KarISNV6YTzMg.JPEG/SE-1A52FD42-DA90-481D-BC38-406DEBD5143B.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjMz/MDAxNzcyMDA4MTE0MTY0.FC8mu5FZ2WfWKqsdJOaaXBavFCPfDtsE7KkGEfXL-gMg.ONBN3-zTAauOIEbukEB9Gst8rAkz6ThQqz6uqxvnvZ4g.JPEG/SE-CF758996-3E55-4BE5-848D-DD5BEE2D2BD7.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjUz/MDAxNzcyMDA4MTE0OTk3.BY2-qKfONcsCKywmmslMX_cKBjBJG9xwNFMShfejf3wg.29NWJbFMMP4dFSoexATwWn1bNGSUW3Pq3HN6fiMDP-8g.JPEG/SE-A8BD0CC4-9BA1-4DE0-912F-467E01257C6F.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMzUg/MDAxNzcyMDA4MTE1OTQy.nm783sgP6ndmHaGsHo_sZ4TLpEG3UGXVBWOA5MCCswog.ZPeLvMrm1GBRcBleAxpGD3u9qvZyqx9MiPihLH0vMasg.JPEG/SE-E48A405E-DCC5-4B87-B009-9DAA1873956C.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfNDcg/MDAxNzcyMDA4MTE2OTIx.GyBJ8zgy7SHPjd0CXibsayFdHk1AvB-0CmfBIMsL-sIg.8Lb3FbYkL1WaKJLTcTlBFV1z7x8UctBZdyArLCn4D9Qg.JPEG/SE-DE4EB4CF-1ACF-4F14-A1DF-80CD39E660B4.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTY3/MDAxNzcyMDA4MTE3ODMy.RozZuE6UjoxsCuzOe_5J27oW3I0MhE10OCEy7U6uFqEg.t9mFd5CWMwiZCwP9Zko2JuHgrCnHUBeufibdVkJCm74g.JPEG/SE-D7CB8300-7437-4340-8DB2-ACCCCD284148.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfNCAg/MDAxNzcyMDA4MTE4OTAz.TB1eiBj-xrhOuJeOsxhMNKjfg7HwkoQlpsoRjKEtj8Eg.__hZ2_xbcXPJhf2V2-VLAf5hV4uE0ObKgeCTIRaewYEg.JPEG/SE-44A72D90-23A6-44EA-AFFD-85D6FBF20F04.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjA4/MDAxNzcyMDA4MTIwNDg5.7_0AeVqQK4kx0HUXYgj4wz7G2EukYnVgUOhbropqhTkg.cleutkoLyOE_zjqQ65FrGZCnFJtOKnSqmgH8qwB3NzMg.JPEG/SE-47451FA4-05E6-4CC3-8191-EF0678052EB9.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTcx/MDAxNzcyMDA4MTIxNDM3.yo1dAjMMlEHTYQZMTTWbSkd-YRmvS_uFr9MYvvAX3M8g.KhTjN_HRzTSeKuAPrmIiFI-XLv--tg-NZOFaXeif1x8g.JPEG/SE-BC3B9105-F31E-41D1-B6AD-1DD1C1361457.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjI5/MDAxNzcyMDA4MTIyMzcx.W47FE8cIXsNEZzunvYV900g22BQvXkUvWxJQ_hWRFVUg.j9J3-GT0e-_TTUPumoWKJ5P-dkc6s5i3zw7ouz_859gg.JPEG/SE-AF0C86FC-D931-43C1-9055-04C327D9064D.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMzIg/MDAxNzcyMDA4MTIzMzUy.nNJUY3_YJXs_71Cb2vyvRFr8cnSBZAPQmAgbzUTQytMg.uvUtpLrlhh6MfI1W7KhXdj--jxBSO5TsFhq1Y6dUC2gg.JPEG/SE-AC295D0A-852E-4876-8B00-A63F8413CDDA.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjI0/MDAxNzcyMDA4MTI0Mjk0.NL9NJxJPiZq5YjAZw-_s_5Ganjww2VZPZGW8vJRrYUwg.U17fJ2p60AKB5U2NlxLNnVV3JBXtcOA9OudpbFrC8Zgg.JPEG/SE-69F395E0-2364-4421-AF89-8EFE256E2736.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjAx/MDAxNzcyMDA4MTI1NTE4.2hZrt5YdEv0jmN3koCht1uWKtZ3Y4sonSRcNuAUIRPkg.PSX9EhXjavbES9ckmT_gaPynV0DCkDkqNUMiYGHrR5Yg.JPEG/SE-759C8368-4B01-4020-8DD2-7A6EBA3B8411.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTcy/MDAxNzcyMDA4MTI2Mzg0.DRgA9LYGuofv9TZtxqBJQCEvhJzGd93bsIerGvsY3Ncg.XEhpUiwW-LoPgJeqfn_bOS2n4nd6iz_1-kRZR0SLmCUg.JPEG/SE-40CB2558-5A0F-4385-9C38-F7DC50262DC3.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTYg/MDAxNzcyMDA4MTI3NjQ2.IDgjdlKEsCs4SgXNs1lb3C0XQOl9uSw2p111CbR55Icg.MYFpXLRzSmS5MBtniLOtgWD5Lpstkcmm3CeGGFwUWbIg.JPEG/SE-0C197BCA-03A9-4790-9F6E-8DD3C870F433.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTgy/MDAxNzcyMDA4MTI4Njgy.MZ-xN-MKaERJn83uRGA82sK2NwOW0eYza8H-obZEfzEg.-045GZHZnvB_Tbp-OklVZUP6k17p7rCu5mjSOfdsqKkg.JPEG/SE-BD9E30DC-555A-465A-BDEF-9A90D137F516.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMjA5/MDAxNzcyMDA4MTI5NzQ3.JKWsVnFqL0A5r2vTNxfUZsEtEfPKIfFf0omelE_Uthwg.7dwpIWA0FIiUNLLnwNvRyqnFcxCpjvOrFlzB8yaJVLMg.JPEG/SE-B4B42AB7-1DA6-4B62-9DE9-11592DA1CFFD.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjAyMjVfMTMz/MDAxNzcyMDA4MTMwNzM4.f4eTRUiSkQ8St6o0iCVtI7JbDHLeD-LI0PX0tc-n4yQg.W4mMLMnbCYVUnTdqikakpr15P_Z37aozGC8JRYcQCoYg.JPEG/SE-70659F77-77B2-4AE9-93CD-ECE3C3F6113D.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjEyMTdfMjIw/MDAxNzk3NDk1NDM4NzA2.fEJoigegHYK9qvqdCdZHXTsOY36D-WkstJvkOgx3PkEg.Igc3975THECzrhcbREvTaoKE0EJg-LDaAJJaw7-3_1sg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+        "https://postfiles.pstatic.net/MjAyNjEyMTdfMTU4/MDAxNzk3NDk1NDM4NjA3.otiVEql3YhweNckD5MA1yP-98EmKoV02m62-eKV8QN8g.wQPWRuedIwG2pcVFBbgwsCnBd6v68ezMMkh3Ww-c1g8g.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+      ],
+      "reason": "본문 후보에 벽면 보수·노출 전기함·주방 보호필름 등 마감 전 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
+      "selected": "",
+      "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAyMjVfMjc3/MDAxNzcxOTk3OTk1ODgx.cmzE9uDOknWd6958mVgmOfQ-eUllRlOAglFY-SdlAGIg.Po0lsuydYjbX2dlUFPyckBzzH6yEenjw5vZ-qr2FpQ0g.JPEG/IMG%A3%DF8686.JPG?type=w2",
+      "sourceTitle": "송도 더샵그린워크 1차 32평 아파트 타일형 대리석 강마루 한솔마루 SB스톤 베일그레이 시공 인테리어",
+      "status": "review",
+      "title": "인천 연수구 송도 더샵그린워크 1차"
+    },
   "224210514708": {
     "photos": [
       "https://postfiles.pstatic.net/MjAyNjAzMDlfMTAx/MDAxNzczMDYwOTM2NzY1.1kMatPwsFKG5EEXJXspkLArq0t7_wN_-AKqhmlTwTSsg.c-xe7GTKjWZvvlOewQGSruKZGeZPL7U-YCvN-b_oxm8g.JPEG/SE-92fb4322-1e19-45dc-9f01-3381dbec622e.jpg?type=w966",

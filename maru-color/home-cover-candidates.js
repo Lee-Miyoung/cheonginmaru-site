@@ -1,5 +1,64 @@
 /* Homepage-only body photo candidates, no product associations. */
 window.MaruHomeCoverCandidates = {
+  "224210514708": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTAx/MDAxNzczMDYwOTM2NzY1.1kMatPwsFKG5EEXJXspkLArq0t7_wN_-AKqhmlTwTSsg.c-xe7GTKjWZvvlOewQGSruKZGeZPL7U-YCvN-b_oxm8g.JPEG/SE-92fb4322-1e19-45dc-9f01-3381dbec622e.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMjkw/MDAxNzczMDYxMDY0MzE4.xevM_rXMgfCaIm2QtGX5q-Yuq8k2W6t5opOY4y-dPNAg.43Rf9SBH_RP0MPmiqJTyGFQf1Sb37K4-_knC2_MVseEg.JPEG/SE-50636B04-0A0E-4B4B-A3BF-F9832F0A3378.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTE3/MDAxNzczMDYxMDY1MTY1.uItcNbY6A1OlPULO0UiuVxqWD8XT-AHcDt6G_f4RXM4g.4qNZYgNBMFgGaW_aK0a-vg_iXO6HafLZgCEn4DEix5Ug.JPEG/SE-048BCD31-2041-420E-BFF4-155E046435AA.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTE3/MDAxNzczMDYxMDY1ODg2.Je1rqTTTXheIl8VsxP0vg2xqVIAx_CkxyA279j49rycg.Y-3wKOxdDGNzCFFdUCvTj5qO5vMwpL5AIhEnjaLYf9og.JPEG/SE-8EDD99A6-27FD-4CA4-846F-42BDB47B2B91.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTUg/MDAxNzczMDYxMDYzNjU0.iGirxaUEBqU5r5MMBa5ID2AcU-sI9IvHequ5yxxe2lYg.JP9eDJj6y8xJGS-6b3mJKeTM5cBZIPE6uO_cHKii4ggg.JPEG/SE-BEAD83F0-BE62-40A9-9F07-380AE25786B8.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMjM0/MDAxNzczMDYxMDY3MjY5.ivrDyjAM26O3a67jFCFJf9t9mSl37RASdrsZmD218RIg.Fy9sB_uFcXLqvcM1sWaZRWdKV0g-rFImHnK8j5DKu9sg.JPEG/SE-3984B448-F804-4D7E-9EE2-B754954FE13E.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMjI4/MDAxNzczMDYxMDY4MTA2.VHumNnGMhKvnn1xnaJ-zcmS1A0nDoO8WkV4TRvkCSjsg.ncdzBb5e4jxpx_CtGN2N7RV53Wr-NFzDXdVYT8Zqc3Ug.JPEG/SE-2F0FBC8A-A170-471D-9214-D08EA39C9D23.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMjk3/MDAxNzczMDYxMDY4OTAy.MyL29deTH8MVzG_4GdU8Ya3qjxCcrhqksg7WFWtbE48g.pw2TOqhj9M5JJm3mzdMJwbs9sQFMMsZxGkuuhOH3pUYg.JPEG/SE-6318C3A7-4B12-459D-9CA7-28765D46E37C.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfOCAg/MDAxNzczMDYxMDY5NzUz.UVDiXiU6Y0ZEsH8iBVzpU-OT_MpLYDr_ZbYtxN2iMyog.bMtem63z79IQ1ycyFHjm91ouraJEDlnxjxZ3uC8UGlsg.JPEG/SE-4838AD77-1F3C-4D61-B55E-A852CD20A66C.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTgy/MDAxNzczMDYwMzQyMjI2.uGvbbb0tN7BCL0ZSSgnrBk4-L_U0eIr4sp3fYL-O-Hkg.oCnQ5hDvLH-4RAwwAQI1rzUbDc21uZrXuJcDcli-la8g.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMDlfMTkw/MDAxNzczMDYwMzQyNjk2.zJuFyJY4Z4pozV_qKfVHJ-Hi58qhstmE3wmJT_gahNwg.tCM6i2F0l2feBRACrmjIupU3wEYXPd8H0jCxQosr42Qg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+    ],
+    "reason": "본문 실제 시공완료 벽면 확인 · 큰 홍보 문구·인물·공구 없음 · 콜렉트월 색·질감과 완성 공간이 보이는 가로 구도 전경",
+    "selected": "https://postfiles.pstatic.net/MjAyNjAzMDlfMjkw/MDAxNzczMDYxMDY0MzE4.xevM_rXMgfCaIm2QtGX5q-Yuq8k2W6t5opOY4y-dPNAg.43Rf9SBH_RP0MPmiqJTyGFQf1Sb37K4-_knC2_MVseEg.JPEG/SE-50636B04-0A0E-4B4B-A3BF-F9832F0A3378.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAzMDlfMTAx/MDAxNzczMDYwOTM2NzY1.1kMatPwsFKG5EEXJXspkLArq0t7_wN_-AKqhmlTwTSsg.c-xe7GTKjWZvvlOewQGSruKZGeZPL7U-YCvN-b_oxm8g.JPEG/IMG%A3%DF9166.JPG?type=w2",
+    "sourceTitle": "한솔홈데코 콜렉트월 루이스화이트 화성 동탄 금강펜테리움6차센트럴파크 아파트 시공 벽재 아트월",
+    "status": "selected",
+    "title": "경기도 화성시 동탄 금강펜테리움6차센트럴파크"
+  },
+  "224214021824": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfNjMg/MDAxNzczMjg3NDY1NTE1.DMXIC_OJ8DLQCEmT6x4TorY3fh3gzJwEe43OQXIBEIsg.UR_zTDCDgsCBx6S_zL-dk6jnpUb19mZFXzazcKjhj5gg.JPEG/SE-6d8a004e-86f5-4f2d-b554-4f9fe6888f95.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMTAx/MDAxNzczMjg3NTI0NTg2.cI1Q_y7rfgGmnCTPIJX2ikpDwBu3J4KaIVeVYqV1dlMg.Ewrk1YplpSaQrpyJABHF2OqqbqZ18oGJtCHxsJhhG2cg.JPEG/SE-8507B4D8-6B90-42A2-BA97-0CD4C3356F89.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMjE2/MDAxNzczMjg3NTIyNDA1.S3y8aXn6xm35jIhCD2MviNMetTyz9mc2z6f-1oL5G1Ug.ETM-WUQKiIBNAvkWUuA20FLtxNjIBdNXJyEH-VbodwYg.JPEG/SE-915A181C-04D4-47D4-B8FB-806D4B56BDCC.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMjU3/MDAxNzczMjg3NTIxNjM2.j028i4xbT6iK55f2S-VFmJIV6Vcabav6Tgp-BSAaHW8g.u-kl_1INA9qgi24ljJe_OjWa6zf9SMsmFhAc0H3pVakg.JPEG/SE-46A0B9D5-C267-4E11-AB16-2C6822A5263B.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMTM4/MDAxNzczMjg3NTIzNDI2.Suzl9wuvIITNWx-vKEyZTfoV1EtvoaPVXnbYtY4zAnog.2bqWU2NZmlgYOnPxN3uQr-5cO4aMd8W-uXYrtsVCwmYg.JPEG/SE-2A73ECAC-8609-46A3-82D5-5225162F22BB.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMjIw/MDAxNzczMjg3NTI1NTYx.0liZV9gtSTlNBFF5i9JlwYS9xL6MAQ6YoVJyNso8HyYg.pc6kge4xTP42amDNZ0Vo8qJqxuBCoRVBLRE-f2oKkgEg.JPEG/SE-38998d92-ee1c-4ca8-83ce-a693f38aa62e.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfOTAg/MDAxNzczMjg0OTc0Mzg3.e058K8XiP0fvwabI6SsII3nd9mK4y5H_Ftivk7i-4mgg.GV8-Zkq7X45jsqZaGBbgc228HdbAUD-RdCRbQ_oSxOcg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMTJfMTM0/MDAxNzczMjg0OTc0NjQ2.-xBkm3lEx1h8D2Hh4S0OJxddNPaqjRS2LOq_JY8EKIIg.QJIG86g4gVtoQd_VYR4-3-Z5rLC_0YfWCNp_I8Zm4rog.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+    ],
+    "reason": "본문 후보에 노출 배선·미설치 수전·보호테이프·공사 자재가 남아 있어 시공완료 대표사진 고신뢰 선정 불가",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAzMTJfNjMg/MDAxNzczMjg3NDY1NTE1.DMXIC_OJ8DLQCEmT6x4TorY3fh3gzJwEe43OQXIBEIsg.UR_zTDCDgsCBx6S_zL-dk6jnpUb19mZFXzazcKjhj5gg.JPEG/IMG%A3%DF9259.JPG?type=w2",
+    "sourceTitle": "인천 송도 마스터뷰 21단지 욕실 화장실 벽 타일 인테리어 네스트 쿼츠보드 포레스트그린, 세이지그린",
+    "status": "review",
+    "title": "인천 송도 마스터뷰 21단지"
+  },
+  "224227911041": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjAzMjRfMjg4/MDAxNzc0MzMzMzc4MTM5.viFoV8SXnsXhyaZhlwxsHAkDk2C35grr249XQlee66sg.mcDgk97TR-gUNcYcJksqObU71ymPmeejYZbtM3BWjAMg.JPEG/SE-59a028f6-2add-438a-b7aa-8227e11428bd.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjRfMTY3/MDAxNzc0MzMzMzI5ODM0._7mzw6xvgm2y2FAA4xdybRbOHet4QOVnmq7xJsrF7cwg.erRLFfFdU24TOGePFbM-KKlCqjwjd40PYjH_yauDiOUg.JPEG/SE-a7dca3ae-5a21-403d-8d19-3f74611fd1af.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjVfMjg5/MDAxNzc0NDA5NTEyNzQ3.Ii-p1yvZZGCKf4XXeeOUS500qy47AhAeD0vlHIJthp4g.21_1QjvIccT6nEKvWpmRUzg4RyylmQgVAd3_nmk7PyQg.JPEG/SE-ee4d3dbe-d839-45cb-913e-d6fad93c06c6.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjVfMzMg/MDAxNzc0NDA5NTIxNzIy.1FrQT-O5DknzESYwAF1XkX0y4z0c4xgWw-7_OpSD-t4g.KnVoquRKZ1EpWqe7XAgS4EPoxJjSQbDlCJuKSSN0ILog.JPEG/SE-4561b34b-341b-4859-8d53-095ac1359499.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjRfMTE0/MDAxNzc0MzMzNTAxNTU4.9ZAXHuQhfIC1B5MW6fBS3Hx2ZAQ82ykERxBzMwGjCHQg.6Hk4V1Llv39ROjhZA6rIpFqph5c07xCLze6ViGd-Xswg.JPEG/SE-ad855ee4-db73-4941-9e76-7679383653a2.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjVfMTQw/MDAxNzc0NDA4OTE2MTAy.HQQep61EgHYN-i4Rin03q7YyDtmPDaXwYQoWry0BtQog.8stl8w4XAKVlUDbCgVVe3tCdf_tZb9Sktiyr55WHSIgg.JPEG/SE-9e28abbe-3420-4078-aa7c-4853f0f75f13.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjVfMzYg/MDAxNzc0NDA4OTk5ODU4.-pCKSos2qqfFA1ZDEUTCP1stXNoB8Zms06-M3JyZAf0g.LqFb1IcI13FHhZgP29rUI150Slnl9vx1Ffj6O-bfRJ8g.JPEG/SE-f0eda172-1912-44b2-8ecc-d10377e86ca0.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjVfODUg/MDAxNzc0NDA5MDEzNzU2.bBTq60_chClrUABVNKiLD5ItkYexThi_woOQaSAVTFAg.ML2V4DYZODfJdxsKuhjejaHWFCuqNbblsi0CAs1RFy4g.JPEG/SE-97231736-6fd6-453c-bc4c-ca7528c1e785.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjRfMTgy/MDAxNzc0MzMzMjA2NDI3.eCjP80cQ49xvlosso_5-UoFcyMIKIVXXeC6zh2C152Ag.ZVZVjNAxSSR9EM75aF54n77FG97Pysp6-Xk5i7dxIXog.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAzMjRfNjAg/MDAxNzc0MzMzMjA2NDY0.Kt6uPIg70ryAC9hgHy4ErXqbazFmejOW5IhHMMrSscMg.x_AgacCqOQhIwmiz-XYoNClsYRvRGFWA36TkJvfc9zgg.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "reason": "본문 실제 마루 시공완료 바닥 확인 · 큰 홍보 문구·인물·공구 없음 · 원목 색·결·이음선이 넓게 보이는 가로 구도 전경",
+    "selected": "https://postfiles.pstatic.net/MjAyNjAzMjVfMzYg/MDAxNzc0NDA4OTk5ODU4.-pCKSos2qqfFA1ZDEUTCP1stXNoB8Zms06-M3JyZAf0g.LqFb1IcI13FHhZgP29rUI150Slnl9vx1Ffj6O-bfRJ8g.JPEG/SE-f0eda172-1912-44b2-8ecc-d10377e86ca0.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAzMjVfMTM4/MDAxNzc0NDA5NzE5ODI0.gXq-rkFfnYg7FeNfGwSGQgc5TyvbiqorojQ5u7e0uJ8g.BrvVs_xmHaDU65DnVlRywm7NXFhtDeqSYDLlC71AX24g.PNG/image.png?type=w2",
+    "sourceTitle": "샌딩 및 보이지 않는 바닥 기초가 중요한 이유 (feat. 노바 원목 STK 제스티)",
+    "status": "selected",
+    "title": "샌딩 및 보이지 않는 바닥 기초가 중요한 이유 (feat. 노바 원목 STK 제스티)"
+  },
   "224316093231": {
     "photos": [
       "https://postfiles.pstatic.net/MjAyNjEyMTdfMTIz/MDAxNzk3NDk0MTYwNzA1.kVk5nM0PawkSlO7SkWNkZR1HQPdheInUWBhsHzt0zVwg.RpYzEFMyW6FgOdQD6wNQFGb_sWQkiO4rGwhh3Rbw8dEg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(4).png?type=w966",

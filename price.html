@@ -4180,5 +4180,31 @@ if ('serviceWorker' in navigator) {
   }).catch(()=>{});
 }
 </script>
+<script>
+// Preview navigation only. The destination independently requires owner sign-in.
+(() => {
+  const query = new URLSearchParams(location.search);
+  if (query.get('preview') !== '1' || query.getAll('t').length !== 1) return;
+  const root = document.getElementById('mainWrap');
+  if (!root) return;
+  const show = () => {
+    if (!root.classList.contains('ready')) return;
+    observer.disconnect();
+    installContactStorageKey().then(key => {
+      if (key !== 'cm_install_contact_v1_9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08') return;
+      const link = document.createElement('a');
+      link.href = 'https://cheongin-partners-studio-26.dappercider3.chatgpt.site/#schedule';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '파트너스 · 공정관리 체험 ↗';
+      link.style.cssText = 'display:block;padding:13px;text-align:center;background:#174c41;color:white;border-radius:12px;font-weight:700;text-decoration:none;margin-bottom:12px';
+      root.prepend(link);
+    }).catch(() => {});
+  };
+  const observer = new MutationObserver(show);
+  observer.observe(root, {attributes:true, attributeFilter:['class']});
+  show();
+})();
+</script>
 </body>
 </html>

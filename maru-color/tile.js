@@ -123,6 +123,94 @@ function updateSelection(){
  $('compareTile').textContent='비교하기 ('+selected.size+'/3)';$('compareTile').disabled=!selected.size;
  for(const node of cards.values()){const b=node.querySelector('[data-pick]');if(!b)continue;const on=selected.has(b.dataset.pick);b.textContent=on?'선택 해제':'＋ 선택';b.setAttribute('aria-pressed',String(on));}
 }
+// Official manufacturer references for the current Hansol laminate patterns.
+const hansolLaminateRefs={
+ "c-한솔-강화마루스톤-몬테카라라-390-1200-8": [
+  5,
+  null
+ ],
+ "c-한솔-강화마루스톤-밀스톤-390-1200-8": [
+  6,
+  "10420"
+ ],
+ "dry-한솔-우드100-글렌오크-100-800-8": [
+  8,
+  "10429"
+ ],
+ "dry-한솔-우드100-파우더화이트-100-800-8": [
+  7,
+  "00765"
+ ],
+ "dry-한솔-우드100-브릭오크-100-800-8": [
+  10,
+  "00764"
+ ],
+ "dry-한솔-우드100-오트밀오크-100-800-8": [
+  9,
+  null
+ ],
+ "dry-한솔-우드190-겐트멀바우-190-1200-8": [
+  26,
+  "10422"
+ ],
+ "dry-한솔-우드190-하버그레이-190-1200-8": [
+  18,
+  null
+ ],
+ "dry-한솔-우드190-모튼엘름-190-1200-8": [
+  19,
+  "10423"
+ ],
+ "dry-한솔-우드190-스프링오크2-190-1200-8": [
+  24,
+  null
+ ],
+ "dry-한솔-우드190-스탠다드오크2-190-1200-8": [
+  23,
+  "10425"
+ ],
+ "dry-한솔-우드190-프로방스오크[1702]-190-1200-8": [
+  20,
+  "00761"
+ ],
+ "dry-한솔-우드190-멜로우오크[1705]-190-1200-8": [
+  21,
+  "00759"
+ ],
+ "dry-한솔-우드190-에스프레소월넛[1707]-190-1200-8": [
+  27,
+  "00758"
+ ],
+ "dry-한솔-우드190-윈터그레이오크[1706]-190-1200-8": [
+  25,
+  "00754"
+ ],
+ "dry-한솔-우드190-화이트파인3[1701]-190-1200-8": [
+  17,
+  "00756"
+ ],
+ "dry-한솔-우드190-스프렌더오크[1709]-190-1200-8": [
+  22,
+  "00753"
+ ],
+ "dry-한솔-우드190-코지화이트[1335]-190-1200-8": [
+  16,
+  "00752"
+ ]
+};
+function hansolReference(p){
+ const ref=hansolLaminateRefs[p.id];if(!ref||p.brand!=='한솔'||p.base!=='강화')return null;
+ const [page,id]=ref;
+ const host=['00765','00764','00759','10429'].includes(id)?'www.hansolhomedeco.co.kr':'www.hansolhomedeco.com';
+ const detail=id?'https://'+host+'/extension/deco/product/index.do?proMode=view&prdId=PRD'+id.padStart(17,'0'):p.url;
+ return {detail,detailLabel:id?'제조사 제품 상세':'제조사 제품군',catalog:'https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page='+page};
+}
+function appendHansolReference(host,p){
+ const r=hansolReference(p);if(!r)return;
+ const row=el('div','','hansol-laminate-links');
+ if(r.detail)row.append(link(r.detailLabel,r.detail));
+ row.append(link('카탈로그 패턴',r.catalog));host.append(row);
+}
 function photo(p,kind,chosen,detail=false,index=99){
  const box=el('div','','tile-photo-frame'),isCase=kind==='case';
  const src=isCase?p.cases[chosen??photos.caseIndex(p)]?.src:p.image;
@@ -170,6 +258,7 @@ function card(p,index){if(isHard)return hardwoodCard(p,index);const article=el('
  if(p.historical)info.append(el('small','시공 당시 규격'));
  const foot=el('div','','tile-card-actions');const add=button(selected.has(p.id)?'선택 해제':'선택',()=>{quote.toggle(p.id);},selected.has(p.id));add.dataset.pick=p.id;foot.append(add);
  if(p.referenceSize)info.append(el('small',p.referenceSize+' 참고 사진'));
+ if(mode==='product')appendHansolReference(info,p);
  info.append(foot);source.appendBlogLinks(info,p.cases,p.id,()=>show([p],'product'));article.append(pic,info);return article;}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function show(items,kind='product'){
@@ -180,7 +269,7 @@ function show(items,kind='product'){
  if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
  for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,productSpec(p),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,undefined,true));a.append(stage);
- if(active==='product'){if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(p.url)a.append(link('제품 자료',p.url));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
+ if(active==='product'){if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(hansolReference(p))appendHansolReference(a,p);else if(p.url)a.append(link('제품 자료',p.url));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
  else if(p.cases.length){const select=el('select'),caption=el('p'),post=link('블로그 시공사례 보기','https://blog.naver.com/chonginmaru/');select.setAttribute('aria-label',p.name+' 시공사례 선택');p.cases.forEach((c,i)=>select.append(new Option(c.title+(c.src?'':' (원문 링크)'),i)));select.value=String(photos.caseIndex(p));const change=()=>{const i=Number(select.value)||0,c=p.cases[i];stage.replaceChildren(photo(p,'case',i,true));caption.textContent=c.title+(c.size?' · '+c.size:'')+(isDry&&!c.size?' · 시공 당시 규격 미기재':'');post.href='https://blog.naver.com/chonginmaru/'+c.post;};change();select.onchange=change;a.append(select,caption,post);}
  grid.append(a);}
  $('tileDialogBody').replaceChildren(tabs,grid);}

@@ -502,7 +502,7 @@ $('viewer').addEventListener('close',()=>{
   const url=new URL(location.href);
   if(url.searchParams.has('product')&&!caseNav?.active){
     url.searchParams.delete('product');url.searchParams.delete('case');url.searchParams.delete('from');
-    history.replaceState(null,'',url);
+    history.replaceState(history.state,'',url);
   }
 });
 function showTone(p){
@@ -632,7 +632,7 @@ function updateAddress(){
     if(caseNav.target)url.searchParams.set('product',caseNav.target);
     if(params.has('from'))url.searchParams.set('from',params.get('from'));
   }else if(params.has('returnFrom'))url.searchParams.set('returnFrom',params.get('returnFrom'));
-  if(url.href!==location.href)history.replaceState(null,'',url);
+  if(url.href!==location.href)history.replaceState(history.state,'',url);
 }
 // 관리자가 저장한 순서와 제품별 색상 분류를 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
 const layoutUrl='https://cheongin-color-order.dappercider3.chatgpt.site/api/order';

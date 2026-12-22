@@ -2729,6 +2729,25 @@ table.items .ti-wrap[data-field="spec"]:empty::before{
 .trade-catalog-items .trade-catalog-spec{ font-size:11px; }
 .image-export .trade-catalog-group{ display:none!important; }
 @media print{ .trade-catalog-group{ display:none!important; } }
+
+.trade-discount-badge{
+  display:inline-block;
+  padding:1px 5px;
+  border:1px solid #de9a98;
+  border-radius:4px;
+  background:#ffe2df;
+  color:#8f2026;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.35;
+  white-space:nowrap;
+}
+#tradeItemsBody tr:not(.special-discount) .trade-discount-badge{ display:none; }
+#tradeItemsBody tr.special-discount .trade-discount-badge{ margin-left:4px; }
+#tabTrade #tradeItemsBody tr.special-discount td{ background:#fff1ef!important; }
+.trade-option-line.trade-option-discount{ background:#fff1ef; border-bottom-color:#e7b1ad; }
+.trade-option-discount > strong,.trade-option-discount .trade-option-line-total{ color:#8f2026; }
+.trade-option-discount .trade-option-line-total .trade-discount-badge{ margin-left:4px; }
 </style>
 </head>
 <body>
@@ -4286,11 +4305,12 @@ function renderTradeComparison(){
     var quantityChanged=changed.has('qty') || changed.has('unit');
     var isDiscountNote=String(it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0;
     var note=it.note && !isDiscountNote ? '<div class="trade-option-detail'+(changed.has('note')?' trade-value-changed':'')+'">'+esc(it.note)+'</div>' : '';
-    return '<div class="trade-option-line'+(common?' is-common':' is-different')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
+    var discount=isTradeDiscount(it);
+    return '<div class="trade-option-line'+(common?' is-common':' is-different')+(discount?' trade-option-discount':'')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
       '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd'+(changed.has('spec')?' class="trade-value-changed"':'')+'>'+esc(it.spec)+'</dd></div>':'')+
       '<div><dt>수량</dt><dd'+(quantityChanged?' class="trade-value-changed"':'')+'>'+esc(quantity)+'</dd></div>'+
       '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(tradeUnitPrice(it))+'원</dd></div>'+
-      '<div><dt title="부가세 별도 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원</dd></div></dl>'+note+'</div>';
+      '<div><dt title="부가세 별도 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원'+(discount?'<span class="trade-discount-badge">무상처리</span>':'')+'</dd></div></dl>'+note+'</div>';
   }
 
   var amounts=optionRows.map(tradeOptionTotals);
@@ -4713,7 +4733,8 @@ function renderTradeItems(){
       '<td><input type="text" inputmode="'+(isDiscount?'text':'decimal')+'" class="ti-input ti-small price-comma" data-f="price" data-idx="'+idx+'" value="'+(blank?'':fmt(it.price||0))+'" '+(isDiscount?'placeholder="-100,000"':'')+'></td>' +
       '<td class="num'+negCls+'" data-calc="supply">'+(blank?'':fmt(supply))+'</td>' +
       '<td class="num'+negCls+'" data-calc="vat">'+(blank?'':fmt(vat))+'</td>' +
-      '<td class="num amt'+negCls+'" data-calc="amt">'+(blank?'':fmt(amt))+'</td>' +
+      '<td class="num amt'+negCls+'" data-calc="amt"><span class="trade-row-amount">'+(blank?'':fmt(amt))+'</span>'+
+        '<span class="trade-discount-badge">무상처리</span></td>' +
       '<td><div class="ti-wrap'+((isDiscount && String(it.note||'').indexOf('마이너스로')>=0)?' edit-only-note':'')+'" contenteditable="true" data-f="note" data-idx="'+idx+'" data-placeholder="비고">'+esc(it.note)+'</div></td>' +
       '<td class="center"><div class="row-actions">' +
         '<button type="button" class="row-move" title="위로 이동" aria-label="위로 이동" onclick="moveTradeRow('+idx+',-1)" '+(position===0?'disabled':'')+'>↑</button>' +
@@ -4752,7 +4773,7 @@ function updateTradeRowCalc(idx){
     }
     supplyEl.textContent = blank ? '' : fmt(supply);
     vatEl.textContent = blank ? '' : fmt(vat);
-    amtEl.textContent = blank ? '' : fmt(amt);
+    amtEl.querySelector('.trade-row-amount').textContent = blank ? '' : fmt(amt);
     [supplyEl, vatEl, amtEl].forEach(function(el){ el.classList.toggle('neg', amt < 0); });
   }
   recalcTradeTotals();

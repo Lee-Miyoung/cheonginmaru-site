@@ -58,12 +58,14 @@
     "addressRegion": "인천광역시",
     "addressCountry": "KR"
   },
+  "hasMap": "https://naver.me/FSvJyU48",
   "areaServed": ["인천광역시", "서울특별시", "경기도"],
   "sameAs": [
     "https://www.instagram.com/cheonginmaru",
     "https://www.instagram.com/cheongin_maru_",
     "https://www.threads.com/@cheonginmaru",
-    "https://www.youtube.com/@wonmigood"
+    "https://www.youtube.com/@wonmigood",
+    "https://blog.naver.com/chonginmaru"
   ],
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
@@ -2225,6 +2227,8 @@
       </button>
     </div>
     <div class="mobile-submenu" id="mm-sub-media">
+      <a href="https://blog.naver.com/chonginmaru" target="_blank" rel="noopener">네이버 공식 블로그</a>
+      <a href="https://naver.me/FSvJyU48" target="_blank" rel="noopener">네이버 지도 · 업체 정보</a>
       <a href="https://www.youtube.com/@wonmigood" target="_blank" rel="noopener">유튜브 마루아빠</a>
       <a href="https://www.instagram.com/cheonginmaru" target="_blank" rel="noopener">청인마루 인스타</a>
       <a href="https://www.instagram.com/cheongin_maru_" target="_blank" rel="noopener">마루니와 루루의 마루툰</a>
@@ -5898,8 +5902,11 @@
       <!-- 유튜브 영상 카드: 구글시트 "미디어" 탭에서 관리합니다. 열: 유튜브링크 / 제목 -->
       <!-- 링크만 붙여넣으면 자동으로 썸네일이 뜨고, 클릭하면 유튜브로 연결됩니다. -->
       <div class="toon-video-grid" id="toonVideoGrid"></div>
+      <p style="text-align:center"><a href="https://www.youtube.com/@wonmigood/videos" target="_blank" rel="noopener" style="color:inherit">최신 영상 전체 보기 →</a></p>
 
       <div class="toon-social">
+        <a href="https://blog.naver.com/chonginmaru" target="_blank" rel="noopener" style="--mc:#03C75A"><span class="media-icon" style="background:#03C75A;color:white;font-weight:900">N</span><span class="media-text"><b>네이버 공식 블로그</b><span class="handle">시공사례 · 제품 소개</span></span></a>
+        <a href="https://naver.me/FSvJyU48" target="_blank" rel="noopener" style="--mc:#03C75A"><span class="media-icon" style="background:#03C75A;color:white;font-weight:900">N</span><span class="media-text"><b>네이버 지도</b><span class="handle">전시장 위치 · 업체 정보</span></span></a>
         <a href="https://www.youtube.com/@wonmigood" target="_blank" rel="noopener" style="--mc:#FF0000">
           <span class="media-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
@@ -5934,6 +5941,8 @@
     <div class="footer-inner">
       <p>© 2026 청인마루. All rights reserved.</p>
       <div class="footer-links">
+        <a href="https://blog.naver.com/chonginmaru" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="https://naver.me/FSvJyU48" target="_blank" rel="noopener">네이버 지도</a>
         <a href="#about">소개</a>
         <a href="#services">시공서비스</a>
         <a href="#contact">문의하기</a>
@@ -7231,11 +7240,19 @@
     });
   }
 
-  try {
-    loadToonVideosFromSheet();
-  } catch(e){
-    renderToonVideos([]);
+  async function loadLatestToonVideos(){
+    try {
+      const response = await fetch('/youtube-feed.json', {cache:'no-cache'});
+      if(!response.ok) throw new Error('feed unavailable');
+      const data = await response.json();
+      const items = (Array.isArray(data) ? data : []).filter(x => x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.title === 'string').slice(0,3);
+      if(!items.length) throw new Error('empty feed');
+      renderToonVideos(items.map(x => ({id:x.id,title:x.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),url:'https://www.youtube.com/watch?v='+x.id})));
+    } catch(e) {
+      try { loadToonVideosFromSheet(); } catch(e) { renderToonVideos([]); }
+    }
   }
+  loadLatestToonVideos();
 
   const reviewItems = [
     {

@@ -61,6 +61,9 @@ const colorKeys=['all','white','gray','beige','natural','brown','black'];
 let color=Math.max(0,colorKeys.indexOf(new URLSearchParams(location.search).get('color'))), mode='room', compareMode='room', selected=[], draft=[];
 let requestedColor=color;
 const params=new URLSearchParams(location.search);
+const caseNav=window.MaruCaseNavigation;
+const caseOriginId=caseNav?.active?Number(caseNav.target):0;
+let followCaseColor=!!caseOriginId;
 let casesOnly=params.get('cases')==='1' && !!window.MaruCases;
 const featuredCase=new Map();
 const photos=window.MaruPhotoDisplay;
@@ -164,7 +167,7 @@ $('clearFilters').onclick=$('empty').querySelector('button').onclick=()=>{
   casesOnly=false;chooseBand('all');setColor(0);base='all';activeLines=[];$('lineTitle').textContent='전체 제품군';$('query').value='';makeFilters();renderGallery();
 };
 function setColor(value){
-  requestedColor=0;color=value;updateAddress();
+  followCaseColor=false;requestedColor=0;color=value;updateAddress();
 }
 function makeFilters(){
   $('filters').innerHTML=colors.map(i=>{
@@ -201,6 +204,7 @@ function renderGallery(){
     if(key!=='all')btn.querySelector('span').textContent=byColor.filter(p=>(band==='all'?p.brand:p.base)===key).length;
   }
   const list=window.MaruPortfolio.sortCases(byColor.filter(basePass),$('woodOrder').value);
+  if(caseOriginId){const i=list.findIndex(p=>p.id===caseOriginId);if(i>0)list.unshift(...list.splice(i,1));}
   setMode($('modes'),mode);
   $('total').textContent=subset.filter(basePass).length;
   $('result').textContent='총 '+list.length+'종';
@@ -209,11 +213,13 @@ function renderGallery(){
   $('gallery').replaceChildren(...list.map((p,i)=>{
     const item=document.createElement('article');
     item.dataset.id=p.id;item.dataset.base=p.base;
+    if(p.id===caseOriginId)item.classList.add('case-origin-product');
     const src=mode==='room' && p.id===711?p.extras[0]:p[mode];
     const alt=(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,mode);
     const tag='<span class="photoLabels">'+badge(p.line)+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
     item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'loading="eager" fetchpriority="auto"')+' decoding="async" src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'||p.base==='mineral'?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
+    if(p.id===caseOriginId){const badge=document.createElement('small');badge.className='case-origin-tag';badge.textContent='시공 제품';item.querySelector('.caption').append(badge);}
     const preview=item.querySelector('.picture img');
     photos.load(preview,[preview.getAttribute('src'),src]);
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
@@ -494,7 +500,7 @@ $('viewer').addEventListener('close',()=>{
   activeCase=null;
   if($('comparison').open && compareMode==='sites')drawComparison();
   const url=new URL(location.href);
-  if(url.searchParams.has('product')){
+  if(url.searchParams.has('product')&&!caseNav?.active){
     url.searchParams.delete('product');url.searchParams.delete('case');url.searchParams.delete('from');
     history.replaceState(null,'',url);
   }
@@ -620,6 +626,12 @@ function updateAddress(){
   if(band==='all')url.searchParams.delete('width');else url.searchParams.set('width',band);
   if(color)url.searchParams.set('color',colorKeys[color]);else url.searchParams.delete('color');
   if($('comparison').open)url.search=comparisonQuery().toString();
+  // Keep navigation back to the portfolio in the current browser, never in shared comparison links.
+  if(caseNav?.active){
+    url.searchParams.set('entry','case');
+    if(caseNav.target)url.searchParams.set('product',caseNav.target);
+    if(params.has('from'))url.searchParams.set('from',params.get('from'));
+  }else if(params.has('returnFrom'))url.searchParams.set('returnFrom',params.get('returnFrom'));
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
 // 관리자가 저장한 순서와 제품별 색상 분류를 적용합니다. 새로 추가된 제품은 원래 순서로 뒤에 이어집니다.
@@ -676,7 +688,8 @@ async function loadOrder(){
     try{localStorage.setItem(cacheKey,JSON.stringify({bands:orders}));}catch{}
     if(changed){
       sortProducts();
-      if(requestedColor&&colors.includes(requestedColor))color=requestedColor;
+      if(followCaseColor){const p=find(caseOriginId);if(p){color=p.group||0;caseNav.describe(p.label+' · '+p.short+' · '+bands[band].title+' · '+groups[color]+' 계열');}}
+      else if(requestedColor&&colors.includes(requestedColor))color=requestedColor;
       if(color&&!colors.includes(color))colors.push(color);
       updateAddress();makeFilters();pickColors();renderGallery();
       if($('viewer').open&&current&&!activeCase)showTone(current);
@@ -692,6 +705,7 @@ async function loadOrder(){
 function chooseBand(next,initial=false){
   if(!initial){
     if(next===band)return;
+    followCaseColor=false;
     requestedColor=0;
     saved.set(band,{selected,color,activeLines,base,query:$('query').value});
   }
@@ -701,6 +715,7 @@ function chooseBand(next,initial=false){
   document.body.dataset.width=band;
   activeSeries=lines.map((_,i)=>i).filter(i=>band==='all'||bandOf(i)===band);
   sortProducts();
+  if(initial&&followCaseColor){const p=find(caseOriginId);if(p){color=p.group||0;caseNav.describe(p.label+' · '+p.short+' · '+bands[band].title+' · '+groups[color]+' 계열');}else{followCaseColor=false;caseNav.describe('시공 제품의 색상 정보를 찾지 못해 해당 폭의 전체 제품을 표시합니다.');}}
   const brands=[...new Set(products.map(p=>p.brand))];
   if(!initial){
     const state=saved.get(band);
@@ -739,10 +754,12 @@ if(linkedProduct){
   band=bandOf(linkedProduct.line);
   const origin=linkedProduct.cases.find(s=>s.post===params.get('from'));
   if(origin)featuredCase.set(linkedProduct.id,origin);
-  selected=[linkedProduct];
+  if(!caseNav?.active)selected=[linkedProduct];
   color=requestedColor=0;
+  casesOnly=false;
 }
 if(sharedSet){
+  followCaseColor=false;
   band=sharedSet.width;
   selected=sharedSet.items;window.MaruQuote.set(selected.map(p=>p.id));
   color=requestedColor=0;casesOnly=false;
@@ -756,14 +773,17 @@ if(sharedSet){
 }
 chooseBand(band,true);
 if(sharedSet){
+  if(caseNav?.active){const origin=allProducts.find(p=>p.id===caseOriginId);caseNav.describe(origin?origin.label+' · '+origin.short+' · 비교 선택 제품':'시공사례에서 연결된 비교 제품');}
   openCompare(params.get('view')||'room');
-}else if(linkedProduct){
+}else if(linkedProduct&&!caseNav?.active){
   const p=linkedProduct;
   const site=p.cases.find(s=>s.post===params.get('case')||s.extraPost===params.get('case'));
   if(site)openCase(p,site);
   else openPhoto(p,p.room,[p]);
 }else if(params.has('compare')){
   notice('이 조합을 열 수 없습니다. 비교할 제품을 다시 선택해 주세요.');
+}else if(caseNav?.active&&!linkedProduct){
+  caseNav.describe('시공 제품을 찾지 못해 해당 폭의 제품 목록을 표시합니다.');
 }
 
 window.maruParserReady.then(()=>window.MaruPortfolio?.load()).then(changed=>{if(changed){renderGallery();if($('comparison').open)drawComparison();}});

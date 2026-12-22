@@ -483,5 +483,15 @@ window.MaruBlogFeed={
   "size": "597 × 597 × 8.7 mm",
   "sourceSpec": "597(W) x 597(L) x 8.7(T)mm",
   "title": "구정마루 마뷸러스젠 리저브스톤 597각 타일형 강마루 시공 후기｜세종 도담동 신축 단독주택"
+ },
+ "224526334817": {
+  "category": "마루 시공",
+  "material": "노바마루_플로 '애프터눈오크'",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMjJfMjQ3/MDAxNzk3OTA3MzU1NTA2.1CnIACm_ZfD8GLwI7sGsTx1tJd2svqspZ_NEMxPOKFwg.Mk593woEloIHebMvh18XShQftS0X7mEYows8V1lDGbwg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%282%29.png?type=s3",
+  "product": "1143",
+  "siteTitle": "전북 익산시 황등면 단독주택",
+  "size": "190 × 1900 × 7.5 mm",
+  "sourceSpec": "190(W) x 1900(L) x 7.5(T)mm",
+  "title": "전북 익산 단독주택｜노바마루 플로 애프터눈오크 광폭 강마루 시공 업체"
  }
 };

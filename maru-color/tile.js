@@ -209,7 +209,7 @@ function appendHansolReference(host,p){
  const r=hansolReference(p);if(!r)return;
  const row=el('div','','hansol-laminate-links');
  if(r.detail)row.append(link(r.detailLabel,r.detail));
- row.append(link('카탈로그 패턴',r.catalog));host.append(row);
+ row.append(link('카탈로그 원문',r.catalog));host.append(row);
 }
 function photo(p,kind,chosen,detail=false,index=99){
  const box=el('div','','tile-photo-frame'),isCase=kind==='case';
@@ -219,7 +219,7 @@ function photo(p,kind,chosen,detail=false,index=99){
  const img=el('img');img.alt=p.name+(isCase?' 실제 시공 사진':' 제품 사진');
  img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';
  box.append(img);
- if(!isCase&&product.note){box.classList.add('catalog-pattern');box.append(el('small',product.note,'catalog-photo-note'));}
+ if(!isCase&&product.note){box.classList.add('catalog-pattern');if(photos.sourceFor(p)?.kind==='room')box.classList.add('catalog-room');box.append(el('small',product.note,'catalog-photo-note'));}
  photos.load(img,sources,isCase?(p.cases.length?'블로그에서 시공 사진 확인':'연결된 시공사례가 없습니다.'):sources.some(Boolean)?'제품 사진을 불러올 수 없습니다. 제조사 자료를 확인해 주세요.':'등록된 제품 사진이 없습니다.');
  return box;
 }

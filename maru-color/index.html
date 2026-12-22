@@ -30,10 +30,10 @@
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script>
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
-  <script defer src="product-photo-sources.js?v=hansol-laminate-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
+  <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
   <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=photo-fix-20261221"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=hansol-reference-20261222"></script>
+  <script defer src="tile.js?v=hansol-room-20261222"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -77,6 +77,7 @@ html[data-catalog="hardwood"] #tileBands .tile-band-grid button{display:inline-f
 :is(#gallery,#tileList)>article.catalogCard:has([aria-pressed=true]){border-color:#41634b;box-shadow:inset 0 0 0 1px #41634b}
 .catalogCard>.picture,#tileList .catalogCard>.tile-picture{grid-area:1/1;width:100%;height:auto;aspect-ratio:1.78;border:0;border-radius:0;overflow:hidden;margin:0;padding:0}
 #tileList .catalogCard .tile-photo-frame{width:100%;height:100%;aspect-ratio:auto}
+#tileList .catalogCard .tile-photo-frame.catalog-room img{object-fit:cover;object-position:center 75%}
 :is(#gallery,#tileList) .catalogMeta{grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;min-height:0;gap:4px;margin:0;padding:13px 14px 10px}
 .catalogMeta>.caption{width:100%;text-align:left}.catalogMeta h2,.catalogMeta .caption b{font-size:clamp(16px,1.6vw,21px);line-height:1.3;margin:0;overflow-wrap:anywhere}
 :is(#tileList,#gallery) .catalogPick{grid-area:1/1;z-index:2;position:relative;display:flex;align-items:center;justify-content:center;place-self:end;width:auto;min-width:60px;height:34px;min-height:34px;margin:0 9px 9px;padding:0 10px;box-shadow:0 1px 5px #0003;border:1px solid #b9c6bb;border-radius:18px;background:#fff;color:#324e3c;font:600 14px/1.25 system-ui}

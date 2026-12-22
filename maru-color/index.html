@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=photo-fix-20261221"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=case-links-20261222"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=hansol-room-20261222"></script>
+  <script defer src="tile.js?v=case-links-20261222"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -115,6 +115,19 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
+<style>
+.catalog-return{display:flex;align-items:center;justify-content:flex-start;padding-block:4px 6px!important}
+.catalog-return a{display:inline-flex;align-items:center;gap:6px;min-height:35px;padding:5px 11px;border:1px solid #c5cec3;border-radius:7px;font-size:13px;font-weight:700;color:#314b3b;background:#f6f8f4;text-decoration:none;white-space:nowrap}
+.catalog-return a:focus-visible{outline:2px solid #a35c31;outline-offset:3px}
+.case-entry-intro{padding-block:20px 10px!important}
+.case-entry-intro[hidden]{display:none!important}
+.case-entry-intro h1{margin:0 0 5px;font:700 clamp(21px,3vw,30px)/1.4 system-ui,sans-serif;color:#302d26}
+.case-entry-intro p{margin:0;color:#56544c;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
+:is(#gallery,#tileList)>article.case-origin-product{outline:2px solid #92603b;outline-offset:-2px}
+.case-origin-tag{color:#754a2b!important;font-weight:800!important;font-size:12px!important;display:block}
+@media(max-width:600px){.catalog-return{padding-block:2px 4px!important}.catalog-return a{font-size:12px;min-height:34px}.case-entry-intro{padding-block:14px 8px!important}.case-entry-intro p{font-size:13px}}
+</style>
 </head>
 <body>
 <header>
@@ -126,7 +139,24 @@ document.addEventListener('DOMContentLoaded',()=>{
       <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
     </nav>
   </div>
+  <div class="wrap catalog-return"><a id="homeReturn" href="/">← 홈페이지로 돌아가기</a></div>
 </header>
+<div class="wrap case-entry-intro" id="caseEntryIntro" hidden>
+  <h1>시공 제품과 비슷한 마루</h1>
+  <p id="caseEntryNote" role="status">시공에 사용된 제품의 규격과 색상을 찾고 있습니다.</p>
+</div>
+<script>
+(()=>{
+ const params=new URLSearchParams(location.search),from=params.get('from')||'',valid=/^\d{6,16}$/.test(from);
+ const active=params.get('entry')==='case'||(valid&&params.has('product')),target=active?params.get('product')||'':'';
+ const carried=params.get('returnFrom')||'',returnPost=active&&valid?from:/^\d{6,16}$/.test(carried)?carried:'';
+ const back=document.getElementById('homeReturn');
+ if(active){document.documentElement.dataset.caseEntry='true';document.getElementById('caseEntryIntro').hidden=false;}
+ if(active||returnPost){back.href=returnPost?'/?caseReturn='+encodeURIComponent(returnPost)+'#portfolio':'/#portfolio';back.setAttribute('aria-label','홈페이지로 돌아가기 · 시공사례');}
+ if(returnPost){for(const link of document.querySelectorAll('.maru-form-tabs a')){const u=new URL(link.href);u.searchParams.set('returnFrom',returnPost);link.href=u.pathname+u.search;}}
+ window.MaruCaseNavigation={active,target,describe(text){if(active)document.getElementById('caseEntryNote').textContent=text;}};
+})();
+</script>
 
 <main id="main">
   <section class="hero" aria-label="마루 공간 사진">

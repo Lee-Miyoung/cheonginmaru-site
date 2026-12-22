@@ -31,7 +31,7 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=case-links-20261222"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=return-navigation-20261222"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile.js?v=case-links-20261222"></script>
 <style>
@@ -118,7 +118,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 <style>
 .catalog-return{display:flex;align-items:center;justify-content:flex-start;padding-block:4px 6px!important}
 .catalog-return a{display:inline-flex;align-items:center;gap:6px;min-height:35px;padding:5px 11px;border:1px solid #c5cec3;border-radius:7px;font-size:13px;font-weight:700;color:#314b3b;background:#f6f8f4;text-decoration:none;white-space:nowrap}
-.catalog-return a:focus-visible{outline:2px solid #a35c31;outline-offset:3px}
+.catalog-return{gap:7px;flex-wrap:wrap}
+.catalog-return #catalogPrevView{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 12px;border:1px solid #26343b;border-radius:7px;font:700 13px/1.25 system-ui;color:#fff;background:#26343b;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.catalog-return #catalogPrevView[hidden]{display:none!important}
+.catalog-return a{min-height:44px;touch-action:manipulation}
+.catalog-return a:focus-visible,.catalog-return button:focus-visible{outline:2px solid #a35c31;outline-offset:3px}
 .case-entry-intro{padding-block:20px 10px!important}
 .case-entry-intro[hidden]{display:none!important}
 .case-entry-intro h1{margin:0 0 5px;font:700 clamp(21px,3vw,30px)/1.4 system-ui,sans-serif;color:#302d26}
@@ -126,7 +130,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 :is(#gallery,#tileList)>article.case-origin-product{outline:2px solid #92603b;outline-offset:-2px}
 .case-origin-tag{color:#754a2b!important;font-weight:800!important;font-size:12px!important;display:block}
-@media(max-width:600px){.catalog-return{padding-block:2px 4px!important}.catalog-return a{font-size:12px;min-height:34px}.case-entry-intro{padding-block:14px 8px!important}.case-entry-intro p{font-size:13px}}
+@media(max-width:600px){.catalog-return{padding-block:2px 4px!important}.catalog-return a{font-size:12px;min-height:44px}.case-entry-intro{padding-block:14px 8px!important}.case-entry-intro p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -139,7 +143,7 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
       <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
     </nav>
   </div>
-  <div class="wrap catalog-return"><a id="homeReturn" href="/">← 홈페이지로 돌아가기</a></div>
+  <div class="wrap catalog-return"><button type="button" id="catalogPrevView" hidden aria-label="이전에 보던 화면으로 돌아가기">← 이전 화면</button><a id="homeReturn" href="/">홈페이지로 돌아가기</a></div>
 </header>
 <div class="wrap case-entry-intro" id="caseEntryIntro" hidden>
   <h1>시공 제품과 비슷한 마루</h1>
@@ -155,6 +159,34 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
  if(active||returnPost){back.href=returnPost?'/?caseReturn='+encodeURIComponent(returnPost)+'#portfolio':'/#portfolio';back.setAttribute('aria-label','홈페이지로 돌아가기 · 시공사례');}
  if(returnPost){for(const link of document.querySelectorAll('.maru-form-tabs a')){const u=new URL(link.href);u.searchParams.set('returnFrom',returnPost);link.href=u.pathname+u.search;}}
  window.MaruCaseNavigation={active,target,describe(text){if(active)document.getElementById('caseEntryNote').textContent=text;}};
+ // 같은 탭에서 홈→색상 비교→형태 변경으로 이동할 때 이전 화면과 최초 홈을 구분합니다.
+ const prev=document.getElementById('catalogPrevView'), pendingKey='cm-catalog-nav-v2';
+ const current=location.pathname+location.search;
+ let ref=null;try{ref=new URL(document.referrer);}catch{}
+ const fromHome=ref&&ref.origin===location.origin&&['/','/index.html'].includes(ref.pathname);
+ const fromCatalog=ref&&ref.origin===location.origin&&ref.pathname==='/maru-color/';
+ let info=history.state?.cmCatalogNavigation||null;
+ if(!info){
+   let pending=null;try{pending=JSON.parse(sessionStorage.getItem(pendingKey)||'null');sessionStorage.removeItem(pendingKey);}catch{}
+   if(fromHome&&history.length>1)info={previous:true,homeSteps:1};
+   else if(fromCatalog&&history.length>1){
+     const matched=pending&&pending.to===current&&pending.from===ref.pathname+ref.search&&Date.now()-pending.at<60000;
+     info={previous:true,homeSteps:matched&&pending.homeSteps>0?pending.homeSteps+1:0};
+   }else info={previous:false,homeSteps:0};
+   history.replaceState({...history.state,cmCatalogNavigation:info},'');
+ }
+ prev.hidden=!info.previous;
+ prev.addEventListener('click',()=>history.back());
+ document.querySelectorAll('.maru-form-tabs a').forEach(tab=>tab.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   const dest=new URL(tab.href),fromNow=location.pathname+location.search;if(dest.pathname+dest.search===fromNow)return;
+   try{sessionStorage.setItem(pendingKey,JSON.stringify({from:fromNow,to:dest.pathname+dest.search,homeSteps:info.homeSteps,at:Date.now()}));}catch{}
+ }));
+ back.addEventListener('click',e=>{
+   if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   // 시공 사례는 기존의 카드·검색조건 복원 링크를 유지합니다.
+   if(!active&&!returnPost&&info.homeSteps>0&&history.length>info.homeSteps){e.preventDefault();history.go(-info.homeSteps);}
+ });
 })();
 </script>
 

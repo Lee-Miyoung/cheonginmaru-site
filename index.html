@@ -6546,6 +6546,18 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
   const PORTFOLIO_PAGE_SIZE = 9;
   let currentPage = 1;
   let portfolioSearchTerm = '';
+  const casePostId=value=>{try{const u=new URL(value,location.href);if(!['blog.naver.com','m.blog.naver.com'].includes(u.hostname))return '';const n=u.pathname.match(/^\/chonginmaru\/(\d+)\/?$/i)?.[1]||(u.searchParams.get('blogId')==='chonginmaru'&&u.searchParams.get('logNo'))||'';return /^\d{6,16}$/.test(n)?n:'';}catch{return ''}};
+  const returningParam=new URLSearchParams(location.search).get('caseReturn')||'';
+  let returningCase=/^\d{6,16}$/.test(returningParam)?returningParam:'';
+  if(returningCase){try{const s=JSON.parse(sessionStorage.getItem('cm-portfolio-return-v1')||'null');if(s?.post===returningCase){currentPage=Math.max(1,Number(s.page)||1);portfolioSearchTerm=typeof s.query==='string'?s.query.slice(0,200):'';if(Array.isArray(s.categories))activeCategories=new Set(s.categories.filter(v=>typeof v==='string').slice(0,30));}}catch{}}
+  function finishCaseReturn(){if(!returningCase)return;returningCase='';const u=new URL(location.href);u.searchParams.delete('caseReturn');u.hash='portfolio';history.replaceState(history.state,'',u);}
+  function caseCompareLink(link,site,product,shape,width,card){
+    const post=casePostId(card?.getAttribute('href'))||(/^\d{6,16}$/.test(String(site.post||''))?String(site.post):'');
+    const q=new URLSearchParams({entry:'case',product:String(product)});
+    if(shape)q.set('shape',shape);if(width)q.set('width',String(width));if(post)q.set('from',post);
+    link.href='/maru-color/?'+q.toString();
+    link.addEventListener('click',()=>{if(post)try{sessionStorage.setItem('cm-portfolio-return-v1',JSON.stringify({post,page:currentPage,query:portfolioSearchTerm,categories:[...activeCategories]}));}catch{}});
+  }
 
   // ---------- 시공사례 검색: 띄어쓰기 무시 + 헷갈리기 쉬운 모음(폐/패 등) 통합 ----------
   function normalizeKoreanSearch(str){
@@ -6592,21 +6604,21 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
     const src = card.hasAttribute('data-original-case-photo') ? card.dataset.originalCasePhoto : card.querySelector('.portfolio-thumb img')?.getAttribute('src');
     return window.MaruCases?.forCard(src, card.getAttribute('href'));
   }
-  function colorLinks(site, detailed){
+  function colorLinks(site, detailed, card){
     if(!site) return [];
     if(site.tileId){
       const link=document.createElement('a');
       link.className='portfolio-color-link';
-      link.href='/maru-color/?shape='+(site.tileShape==='dry'?'dry':site.tileShape==='hardwood'?'hardwood':'tile')+'&product='+encodeURIComponent(site.tileId);
+      caseCompareLink(link,site,site.tileId,site.tileShape==='dry'?'dry':site.tileShape==='hardwood'?'hardwood':'tile',null,card);
       link.textContent=site.tileShape==='dry'?'강화마루/건식시공':site.tileShape==='hardwood'?'원목마루':'타일형 마루';
       const action=document.createElement('span');action.textContent='색상 비교 →';link.append(action);
       return [link];
     }
-    const links = site.ids.map(id=>{
+    const links = (site.ids||[]).filter(id=>window.MaruCases.patterns[id]).map(id=>{
       const pattern = window.MaruCases.patterns[id];
       const link = document.createElement('a');
       link.className = 'portfolio-color-link';
-      link.href = '/maru-color/?width=' + pattern.band + '&product=' + id + '&from=' + site.post;
+      caseCompareLink(link,site,id,null,pattern.band,card);
       const label = (detailed ? pattern.series + ' · ' : '') + pattern.name;
       link.textContent = label;
       link.setAttribute('aria-label', pattern.series+' '+pattern.name+' 색상 비교');
@@ -6626,7 +6638,8 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
     if(!window.MaruCases) return;
     for(const card of portfolioGrid.querySelectorAll(':scope > .portfolio-card')){
       const site = matchedProject(card);
-      const links = colorLinks(site,false);
+      const links = colorLinks(site,false,card);
+      const post=casePostId(card.getAttribute('href'));if(post)card.dataset.casePost=post;
       const spec = card.querySelector('.portfolio-spec');
       if(spec && site?.installedSpec) spec.textContent = site.size;
       if(!links.length) continue;
@@ -6837,6 +6850,17 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
       filtered = filtered.filter(i => portfolioMatchesSearch(i, portfolioSearchTerm));
     }
 
+    if(returningCase){
+      const find=rows=>rows.findIndex(r=>casePostId(r.link)===returningCase);
+      let index=find(filtered);
+      if(index<0&&find(portfolioItems)>=0){
+        activeCategories.clear();portfolioSearchTerm='';filtered=portfolioItems;
+        const input=document.getElementById('portfolioSearchInput');if(input)input.value='';
+        const clear=document.getElementById('portfolioSearchClear');if(clear)clear.style.display='none';
+        renderFilters();index=find(filtered);
+      }
+      if(index>=0)currentPage=Math.floor(index/PORTFOLIO_PAGE_SIZE)+1;
+    }
     if(filtered.length===0){
       portfolioGrid.innerHTML = '';
       portfolioPagination.innerHTML = '';
@@ -6891,6 +6915,10 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
     }).join('');
 
     addPortfolioColors();
+    if(returningCase){
+      const card=[...portfolioGrid.querySelectorAll('[data-case-post]')].find(el=>el.dataset.casePost===returningCase);
+      if(card)requestAnimationFrame(()=>card.scrollIntoView({block:'center',behavior:'auto'}));
+    }
     if(totalPages <= 1){
       portfolioPagination.innerHTML = '';
       return;
@@ -6912,6 +6940,7 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
     if(!PORTFOLIO_SHEET_CSV_URL){
       renderFilters();
       renderPortfolio();
+      finishCaseReturn();
       return;
     }
     if(publishedPortfolio.length){
@@ -6954,10 +6983,12 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
         if(sourceRows.length) portfolioItems = withBlogCases(sourceRows);
         renderFilters();
         renderPortfolio();
+        finishCaseReturn();
       },
       error: function(){
         renderFilters();
         renderPortfolio();
+        finishCaseReturn();
       }
     });
   }
@@ -6967,14 +6998,19 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
   } catch(e){
     renderFilters();
     renderPortfolio();
+    finishCaseReturn();
   }
+  if(returningCase){document.getElementById('portfolio')?.addEventListener('pointerdown',finishCaseReturn,{once:true});document.getElementById('portfolio')?.addEventListener('keydown',finishCaseReturn,{once:true});}
 
   // ---------- 시공사례 검색 입력창 ----------
   (function initPortfolioSearch(){
     const input = document.getElementById('portfolioSearchInput');
     const clearBtn = document.getElementById('portfolioSearchClear');
     if(!input) return;
+    input.value=portfolioSearchTerm;
+    if(clearBtn)clearBtn.style.display=portfolioSearchTerm?'flex':'none';
     input.addEventListener('input', () => {
+      finishCaseReturn();
       portfolioSearchTerm = input.value;
       if(clearBtn) clearBtn.style.display = portfolioSearchTerm ? 'flex' : 'none';
       currentPage = 1;
@@ -7028,7 +7064,7 @@ header .priority-partner:hover{background:var(--copper-deep);border-color:var(--
       titleEl.textContent = title ? title.textContent : '';
       descEl.innerHTML = desc ? desc.innerHTML : '';
       specEl.innerHTML = specRow ? specRow.innerHTML : '';
-      document.getElementById('lightboxColors').replaceChildren(...colorLinks(matchedProject(card),true));
+      document.getElementById('lightboxColors').replaceChildren(...colorLinks(matchedProject(card),true,card));
       specEl.parentElement.scrollTop = 0;
 
       if(href){

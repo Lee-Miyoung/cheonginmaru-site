@@ -4147,10 +4147,17 @@ function tradeActiveRowIndices(){
   });
   return indices;
 }
+function isTradeDiscount(row){
+  return String(row.name||'').replace(/\s+/g,'').includes('특별할인');
+}
+function tradeUnitPrice(row){
+  var price=num(row.price);
+  return isTradeDiscount(row) && price ? -Math.abs(price) : price;
+}
 function tradeOptionTotals(rows){
   var supply=0, vat=0;
   rows.forEach(function(it){
-    var amount=num(it.qty)*num(it.price);
+    var amount=num(it.qty)*tradeUnitPrice(it);
     supply+=amount;
     vat+=Math.round(amount*0.1);
   });
@@ -4179,7 +4186,7 @@ function selectTradeComparisonOption(value, focusTab){
   saveTradeLocal();
 }
 function tradeComparisonFields(row){
-  var values={qty:num(row.qty),price:num(row.price)};
+  var values={qty:num(row.qty),price:tradeUnitPrice(row)};
   ['name','spec','unit','note'].forEach(function(field){
     values[field]=String(row[field]||'').trim().replace(/\s+/g,' ');
   });
@@ -4282,7 +4289,7 @@ function renderTradeComparison(){
     return '<div class="trade-option-line'+(common?' is-common':' is-different')+'"><strong'+(changed.has('name')?' class="trade-value-changed"':'')+'>'+esc(it.name||'품목')+'</strong>'+
       '<dl class="trade-option-specs">'+(it.spec?'<div><dt>규격</dt><dd'+(changed.has('spec')?' class="trade-value-changed"':'')+'>'+esc(it.spec)+'</dd></div>':'')+
       '<div><dt>수량</dt><dd'+(quantityChanged?' class="trade-value-changed"':'')+'>'+esc(quantity)+'</dd></div>'+
-      '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(it.price)+'원</dd></div>'+
+      '<div><dt>단가</dt><dd class="trade-option-price'+(changed.has('price')?' trade-value-changed':'')+'">'+fmt(tradeUnitPrice(it))+'원</dd></div>'+
       '<div><dt title="부가세 별도 품목 금액">금액</dt><dd class="trade-option-line-total'+(changed.has('total')?' trade-value-changed':'')+'">'+fmt(lineTotal)+'원</dd></div></dl>'+note+'</div>';
   }
 
@@ -4360,9 +4367,8 @@ function syncTradeItemPricesForRecipient(recipientType, previousType){
        직접 입력한 시공비/철거비/운반비/기타 비용은 그대로 유지한다. */
     if(it.source !== 'sheet') return;
 
-    var name = String(it.name||'').trim();
     var current = num(it.price);
-    if(name.indexOf('특별할인')>=0 || current < 0) return;
+    if(isTradeDiscount(it) || current < 0) return;
 
     var base = findSheetBasePriceForItem(it);
     if(base === null) return;
@@ -4640,7 +4646,7 @@ function addTradeRow(prefill){
   saveTradeLocal();
 }
 function addTradeDiscountRow(){
-  addTradeRow({ name:'특별할인', spec:'', unit:'식', qty:1, price:0, note:'단가를 마이너스로 입력하세요' });
+  addTradeRow({ name:'특별할인', spec:'', unit:'식', qty:1, price:0, note:'' });
 }
 function applyCommonTradeRow(index){
   var source=tradeItems[index];
@@ -4687,13 +4693,14 @@ function moveTradeRow(idx, dir){
 
 
 function renderTradeItems(){
+  tradeItems.forEach(function(row){if(isTradeDiscount(row)) row.price=tradeUnitPrice(row);});
   ensureMinTradeRows();
   var body = document.getElementById('tradeItemsBody');
   var activeIndices = tradeActiveRowIndices();
   body.innerHTML = activeIndices.map(function(idx, position){
     var it=tradeItems[idx];
     var supply = (it.qty||0)*(it.price||0), vat = Math.round(supply*0.1), amt = supply+vat;
-    var isDiscount = String(it.name||'').indexOf('특별할인') >= 0;
+    var isDiscount = isTradeDiscount(it);
     var negCls = amt < 0 ? ' neg' : '';
     var blank = isTradeRowBlank(it);
     return '<tr class="'+(isDiscount?'special-discount':'')+(blank?' trade-row-blank':'')+'" data-row="'+idx+'">' +
@@ -4703,11 +4710,11 @@ function renderTradeItems(){
       '<td><div class="ti-wrap" contenteditable="true" data-f="spec" data-idx="'+idx+'" data-placeholder="규격">'+esc(it.spec)+'</div></td>' +
       '<td><input class="ti-input ti-small" data-f="unit" data-idx="'+idx+'" value="'+escAttr(it.unit)+'"></td>' +
       '<td><input type="text" inputmode="decimal" pattern="[0-9.]*" class="ti-input ti-small qty-input" data-f="qty" data-idx="'+idx+'" value="'+(blank?'':(it.qty||0))+'"></td>' +
-      '<td><input type="text" inputmode="'+((it.name||'').indexOf('특별할인')>=0?'text':'decimal')+'" class="ti-input ti-small price-comma" data-f="price" data-idx="'+idx+'" value="'+(blank?'':fmt(it.price||0))+'" '+((it.name||'').indexOf('특별할인')>=0?'placeholder="-100,000"':'')+'></td>' +
+      '<td><input type="text" inputmode="'+(isDiscount?'text':'decimal')+'" class="ti-input ti-small price-comma" data-f="price" data-idx="'+idx+'" value="'+(blank?'':fmt(it.price||0))+'" '+(isDiscount?'placeholder="-100,000"':'')+'></td>' +
       '<td class="num'+negCls+'" data-calc="supply">'+(blank?'':fmt(supply))+'</td>' +
       '<td class="num'+negCls+'" data-calc="vat">'+(blank?'':fmt(vat))+'</td>' +
       '<td class="num amt'+negCls+'" data-calc="amt">'+(blank?'':fmt(amt))+'</td>' +
-      '<td><div class="ti-wrap'+(((it.name||'').indexOf('특별할인')>=0 && String(it.note||'').indexOf('마이너스로')>=0)?' edit-only-note':'')+'" contenteditable="true" data-f="note" data-idx="'+idx+'" data-placeholder="비고">'+esc(it.note)+'</div></td>' +
+      '<td><div class="ti-wrap'+((isDiscount && String(it.note||'').indexOf('마이너스로')>=0)?' edit-only-note':'')+'" contenteditable="true" data-f="note" data-idx="'+idx+'" data-placeholder="비고">'+esc(it.note)+'</div></td>' +
       '<td class="center"><div class="row-actions">' +
         '<button type="button" class="row-move" title="위로 이동" aria-label="위로 이동" onclick="moveTradeRow('+idx+',-1)" '+(position===0?'disabled':'')+'>↑</button>' +
         '<button type="button" class="row-move" title="아래로 이동" aria-label="아래로 이동" onclick="moveTradeRow('+idx+',1)" '+(position===activeIndices.length-1?'disabled':'')+'>↓</button>' +
@@ -4720,9 +4727,17 @@ function renderTradeItems(){
 }
 function updateTradeRowCalc(idx){
   var it = tradeItems[idx]; if(!it) return;
-  var supply=(it.qty||0)*(it.price||0), vat=Math.round(supply*0.1), amt=supply+vat;
+  var discount=isTradeDiscount(it);
+  if(discount) it.price=tradeUnitPrice(it);
+  var supply=(it.qty||0)*tradeUnitPrice(it), vat=Math.round(supply*0.1), amt=supply+vat;
   var row = document.querySelector('#tradeItemsBody tr[data-row="'+idx+'"]');
   if(row){
+    row.classList.toggle('special-discount',discount);
+    var priceInput=row.querySelector('[data-f="price"]');
+    if(discount && (it.price || document.activeElement!==priceInput)){
+      var formatted=fmt(it.price);
+      if(priceInput.value!==formatted) priceInput.value=formatted;
+    }
     var supplyEl = row.querySelector('[data-calc="supply"]');
     var vatEl = row.querySelector('[data-calc="vat"]');
     var amtEl = row.querySelector('[data-calc="amt"]');
@@ -4760,7 +4775,7 @@ document.addEventListener('input', function(e){
       delete tradeItems[idx].areaAppliedSqm;
       delete tradeItems[idx].areaAppliedLoss;
     }
-    if(f==='price' && tradeItems[idx].source==='sheet'){
+    if(f==='price' && tradeItems[idx].source==='sheet' && !isTradeDiscount(tradeItems[idx])){
       var entered = num(val);
       tradeItems[idx].baseTradePrice = entered - (currentTradeRecipientType()==='소비자' ? CONSUMER_UNIT_MARKUP : 0);
     }

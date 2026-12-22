@@ -2125,7 +2125,7 @@
 #partner-apply .partner-v2-secondary:hover{background:#efe5d9}
 #partner-apply a:focus-visible{outline:3px solid #ae6c36;outline-offset:4px}
 #partner-apply .partner-v2-image{min-width:0;min-height:390px;position:relative;display:flex;flex-direction:column;background:#b8a991;margin:0}
-#partner-apply .partner-v2-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+#partner-apply .partner-v2-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 76%}
 #partner-apply .partner-v2-image figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 20px;background:#332319e0;color:#fff;font-size:13px;line-height:1.5;text-align:right}
 #partner-apply .partner-v2-image figcaption a{text-decoration:underline;text-underline-offset:3px}
 #partner-apply .partner-v2-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 34px;background:#eee3d7;border-top:1px solid #e3d2c1;gap:8px}
@@ -2210,20 +2210,13 @@
 <style>
 /* Priority navigation and color comparison — warm material palette */
 header .nav .priority-nav{display:flex;gap:8px;flex-shrink:0;align-items:stretch}
-header .priority-link{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:52px;padding:9px 13px;border:1px solid transparent;border-radius:10px;white-space:nowrap;text-decoration:none;transition:background .2s,box-shadow .2s;min-width:0}
-header .priority-link:focus-visible{outline:3px solid #a84d2d;outline-offset:3px}
-header .priority-label{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.3;text-align:left;letter-spacing:-.035em}
-header .priority-label b{font-size:14px;font-weight:800}
-header .priority-label small{font-size:10.5px;font-weight:500;color:inherit;opacity:.9}
-header .priority-arrow{font-size:18px;font-weight:600;line-height:1;flex:none}
-header .priority-compare{background:#ae4b2b;border-color:#ae4b2b;color:#fff;box-shadow:0 3px 10px #ae4b2b22}
-header .priority-compare:hover{background:#913d23;border-color:#913d23;color:#fff}
-header .priority-partner{background:#463124;border-color:#463124;color:#fff9f1;box-shadow:0 3px 10px #46312420}
-header .priority-partner:hover{background:#62432e;border-color:#62432e;color:#fff}
-header .priority-swatches{display:flex;align-items:center;flex:none;width:32px;height:30px;position:relative}
-header .priority-swatches img{width:20px;height:27px;object-fit:cover;border:1px solid #fff5e7;border-radius:4px;box-shadow:0 2px 3px #33211744;position:absolute}
-header .priority-swatches img:first-child{left:1px;transform:rotate(-12deg)}
-header .priority-swatches img:last-child{right:0;transform:rotate(9deg)}
+header .priority-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:11px 17px;border:1px solid transparent;border-radius:var(--radius-sm);white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s,color .2s;min-width:0}
+header .priority-link:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+header .priority-label{font-size:14px;font-weight:750;line-height:1.35;letter-spacing:-.025em;text-align:center;min-width:0}
+header .priority-compare{background:var(--copper-deep);border-color:var(--copper-deep);color:#fff}
+header .priority-compare:hover{background:#913d10;border-color:#913d10;color:#fff}
+header .priority-partner{background:transparent;border-color:var(--copper-deep);color:var(--copper-deep)}
+header .priority-partner:hover{background:var(--copper-deep);border-color:var(--copper-deep);color:#fff}
 .floor-guide{background:#fbf6ef;border-color:#e9ded2}
 .floor-guide .floor-guide-title-row{display:flex;align-items:center;gap:5px;min-width:0}
 .floor-guide .floor-guide-title-row h2{color:#483124;flex:1;min-width:0}
@@ -2243,9 +2236,8 @@ header .priority-swatches img:last-child{right:0;transform:rotate(9deg)}
   header .nav .logo{grid-area:logo;justify-self:start}
   header .nav .mobile-actions{grid-area:actions;justify-self:end;min-width:0}
   header .nav .priority-nav{grid-area:priority;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
-  header .priority-link{width:100%;min-height:48px;padding:8px 10px}
-  header .priority-label b{font-size:13.5px}
-  header .priority-label small{font-size:10px}
+  header .priority-link{width:100%;min-height:44px;padding:9px 10px}
+  header .priority-label{font-size:13.5px}
   header .mobile-menu.open{max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px - env(safe-area-inset-bottom, 0px))}
   main :is(section[id],article[id]),#partner-apply,#partner-apply #partner-v2-benefits{scroll-margin-top:135px}
 }
@@ -2262,21 +2254,13 @@ header .priority-swatches img:last-child{right:0;transform:rotate(9deg)}
 }
 @media(max-width:480px){
   header .nav{padding-inline:12px!important}
-  header .priority-link{gap:5px;padding:8px 7px}
-  header .priority-label b{font-size:clamp(11.5px,3.2vw,13.5px)}
-  header .priority-label small{font-size:clamp(9px,2.55vw,10.5px)}
-  header .priority-swatches{width:25px;height:26px}
-  header .priority-swatches img{width:16px;height:22px}
-  header .priority-arrow{font-size:14px}
+  header .priority-link{padding:9px 7px}
+  header .priority-label{font-size:clamp(12px,3.4vw,13.5px)}
   header .header-portfolio-quick{margin-right:8px;font-size:12px}
-  header .priority-partner .priority-arrow{display:none}
   .floor-guide .floor-guide-mascot{width:90px;max-width:32%}
 }
 @media(max-width:360px){
-  header .priority-compare .priority-arrow{display:none}
-  header .priority-label b{font-size:11.5px}
-  header .priority-swatches{width:22px}
-  header .priority-swatches img{width:14px}
+  header .priority-label{font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){header .priority-link,#partner-apply .partner-v2-project img{transition:none}}
 </style>
@@ -2346,13 +2330,8 @@ header .priority-swatches img:last-child{right:0;transform:rotate(9deg)}
       <a href="#contact">문의하기</a>
     </nav>
     <div class="header-btns priority-nav" aria-label="주요 서비스">
-      <a href="/maru-color/" class="priority-link priority-compare">
-        <span class="priority-swatches" aria-hidden="true"><img src="/maru-color/thumb/KT711-pattern.webp" alt=""><img src="/maru-color/thumb/KT715-pattern.webp" alt=""></span>
-        <span class="priority-label"><b>마루 색상 비교</b><small>제품 비교 · 견적</small></span><span class="priority-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="#partner-apply" class="priority-link priority-partner">
-        <span class="priority-label"><b>파트너십 · 업체 협력</b><small>건축 · 인테리어 업체 전용</small></span><span class="priority-arrow" aria-hidden="true">→</span>
-      </a>
+      <a href="/maru-color/" class="priority-link priority-compare"><span class="priority-label">마루 색상 비교</span></a>
+      <a href="#partner-apply" class="priority-link priority-partner"><span class="priority-label">파트너십 · 업체 협력</span></a>
     </div>
     <div class="mobile-actions">
       <a href="#portfolio" class="header-portfolio-quick nav-hot-link">시공사례<span class="nav-hot-badge">HOT</span></a>
@@ -6043,8 +6022,8 @@ header .priority-swatches img:last-child{right:0;transform:rotate(9deg)}
           </div>
         </div>
         <figure class="partner-v2-image">
-          <img src="images/portfolio/portfolio_04.jpg" width="1414" height="1060" alt="여주 단독주택 노바 플로 마루와 동화 시그니월 시공 현장" loading="lazy" decoding="async">
-          <figcaption><a href="https://m.blog.naver.com/PostView.naver?blogId=chonginmaru&amp;logNo=224329869127&amp;navType=by" target="_blank" rel="noopener">청인마루 실제 시공 · 여주 단독주택</a></figcaption>
+          <img src="images/portfolio/portfolio_61.jpg" width="1920" height="2560" alt="충남 아산 80평 단독주택 구정 노블레스 디 앤티크 헤링본오크 원목마루 실제 시공 현장" loading="lazy" decoding="async">
+          <figcaption><a href="https://blog.naver.com/chonginmaru/224374442312" target="_blank" rel="noopener">청인마루 실제 시공 · 아산 80평 단독주택</a></figcaption>
         </figure>
         <div class="partner-v2-stats" aria-label="청인마루 시공 경험">
           <div class="partner-v2-stat"><b>20년+</b><span>시공 경력</span></div>

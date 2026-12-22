@@ -767,5 +767,18 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "구정마루 마뷸러스젠 리저브스톤 597각 타일형 강마루 시공 후기｜세종 도담동 신축 단독주택",
     "status": "selected",
     "title": "세종 도담동 단독주택"
+  },
+  "224526334817": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMjJfMTQ5/MDAxNzk3OTA3NzE5MzYy.VBx0gmfn_FZSc0x2E5OUOnysQYuM_bPqOve859wmM3og.YE97EYHU4b45TpNNlUIxsM81i2hU6-O9mZr34LjB7Igg.JPEG/SE-0A92F367-D47C-46E4-A941-1DE1938A54F8.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjJfMjYy/MDAxNzk3OTA3NzE3NzIw.7aMUmvKOvx9V6A4Il059WAVSFw7nP70zrGpCbEYruK4g.LbG5ANi6DpQ2ME0UPoeGhQUbWIF9Jj6yL-5a18PRkeIg.JPEG/SE-92B71518-E94F-4B22-B621-F3654BE69CA3.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjJfMTA4/MDAxNzk3OTA3NzEzOTE0.HaEamqA1ZgWyDTBEJRnS8vzpJgSPr9djlLof8f0nZP0g.D76R3qU_412_srL3-fvkqGeT3myeD1n7X0awFK8tItgg.JPEG/SE-B2DCF7AE-25BB-4513-8711-998EAC016D83.jpg?type=w966"
+    ],
+    "reason": "실제 마루 시공 완료 거실 전경 · 마루 색·결·이음선과 넓은 공간 확인 · 큰 홍보 문구 없음 · 작은 원본 워터마크 유지",
+    "selected": "https://postfiles.pstatic.net/MjAyNjEyMjJfMTQ5/MDAxNzk3OTA3NzE5MzYy.VBx0gmfn_FZSc0x2E5OUOnysQYuM_bPqOve859wmM3og.YE97EYHU4b45TpNNlUIxsM81i2hU6-O9mZr34LjB7Igg.JPEG/SE-0A92F367-D47C-46E4-A941-1DE1938A54F8.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMjJfMjQ3/MDAxNzk3OTA3MzU1NTA2.1CnIACm_ZfD8GLwI7sGsTx1tJd2svqspZ_NEMxPOKFwg.Mk593woEloIHebMvh18XShQftS0X7mEYows8V1lDGbwg.PNG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%282%29.png?type=s3",
+    "sourceTitle": "전북 익산 단독주택｜노바마루 플로 애프터눈오크 광폭 강마루 시공 업체",
+    "status": "selected",
+    "title": "전북 익산시 황등면 단독주택"
   }
 };

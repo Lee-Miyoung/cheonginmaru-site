@@ -2268,13 +2268,56 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
   .fab-kakao{font-size:13px;padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){header .priority-link,.fab-kakao,#partner-apply .partner-v2-project img{transition:none}}
+/* 공지: 사진·내용과 닫기 영역을 분리하고 내용만 스크롤 */
+.notice-popup-overlay{visibility:hidden}
+.notice-popup-overlay.show{visibility:visible}
+.notice-popup{display:flex;flex-direction:column;max-height:100%;min-height:0;padding:0;overflow:hidden}
+.notice-popup-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:8px 14px 8px 18px;background:#fbf8f2;border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:700;color:var(--ink-soft)}
+.notice-popup-close,.notice-popup-dismiss{position:static;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;height:auto;min-width:88px;width:auto;padding:0 13px;border:1px solid #26343b;border-radius:9px;background:#26343b;color:white;font:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;white-space:nowrap;backdrop-filter:none;transform:none}
+.notice-popup-close:hover,.notice-popup-dismiss:hover{background:#15232a;transform:none}
+.notice-popup-close:focus-visible,.notice-popup-dismiss:focus-visible,.notice-popup-btn:focus-visible,.notice-img-lightbox-close:focus-visible{outline:2px solid var(--copper-deep);outline-offset:2px}
+.notice-popup-scroll{min-height:0;flex:0 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.notice-popup-inner{padding:18px 22px 0}
+.notice-popup-footer{flex:0 0 auto;padding:10px 14px 4px;background:#fbf8f2;border-top:1px solid var(--line-strong)}
+.notice-popup-actions{display:flex;align-items:stretch;gap:10px}
+.notice-popup-dismiss{flex:1 1 0;min-width:0;font-size:15px}
+.notice-popup-btn{display:flex;align-items:center;justify-content:center;flex:0 1 44%;min-width:0;min-height:48px;width:auto;margin:0;padding:7px 9px;background:transparent;border:1px solid var(--line-strong);color:var(--ink-soft)!important;font-size:13px;font-weight:600;line-height:1.35;border-radius:9px;box-shadow:none;overflow-wrap:anywhere;touch-action:manipulation}
+.notice-popup-btn::before{display:none}
+.notice-popup-btn:hover{border-color:var(--copper);color:var(--copper-deep)!important;box-shadow:none;transform:none}
+.notice-popup-dontshow{min-height:40px;justify-content:center;color:var(--ink-soft);font-size:13px;touch-action:manipulation}
+.notice-popup-dontshow input{width:20px;height:20px}
+.notice-popup-dontshow input:checked::after{left:6px;top:2px;width:5px;height:10px}
+.notice-popup-nav .notice-nav-btn{width:44px;height:44px}
+.notice-img-lightbox-close{top:12px;right:12px;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:auto;min-width:92px;min-height:48px;height:auto;padding:0 14px;border-radius:9px;gap:7px;background:#fff;font-size:15px;font-weight:700;touch-action:manipulation}
+.notice-img-lightbox-close:hover{transform:none}
+.notice-img-lightbox-stack{max-height:100%;max-width:100%;min-height:0;padding-top:40px}
+.notice-img-lightbox-stack img{min-height:0;flex:0 1 auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
+.notice-img-lightbox-stack .notice-img-lightbox-cta{flex:0 0 auto;background:#fff;color:var(--ink)!important;box-shadow:none}
+@media(max-width:760px),(max-height:600px){
+  .notice-popup-overlay{align-items:center;justify-content:center;padding:12px!important;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+  .notice-popup-overlay.show{pointer-events:auto;background:rgba(18,22,24,.34)}
+  .notice-popup{max-width:420px;transform:translateY(8px) scale(.98)}
+  .notice-popup-inner{padding:16px 19px 0}
+  .notice-popup-head{padding:7px 12px 7px 16px}
+}
+/* 메뉴를 탐색하며 원래 보던 곳으로 돌아가기 */
+.site-view-back{position:fixed;left:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:145;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 15px;border:1px solid #bfb7a8;border-radius:999px;background:#fbf8f2;color:#26343b;font:700 14px/1.25 'Pretendard',sans-serif;box-shadow:0 3px 14px #0002;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.site-view-back[hidden]{display:none!important}
+.site-view-back:hover{border-color:#26343b;background:#fff}
+.site-view-back:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .site-view-back,body:has(#noticeImgLightbox.open) .site-view-back{visibility:hidden;pointer-events:none}
+@media(max-width:360px){.site-view-back{left:10px;padding:10px 11px;font-size:13px}}
 </style>
 </head>
 <body>
 
 <div class="notice-popup-overlay" id="noticePopupOverlay">
   <div class="notice-popup" role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle">
-    <button class="notice-popup-close" id="noticePopupCloseBtn" aria-label="닫기">✕</button>
+    <div class="notice-popup-head">
+      <span>공지사항</span>
+      <button type="button" class="notice-popup-close" id="noticePopupCloseBtn" aria-label="공지 닫기"><span aria-hidden="true">✕</span> 닫기</button>
+    </div>
+    <div class="notice-popup-scroll">
     <div class="notice-popup-img-wrap" id="noticePopupImgWrap" style="display:none;">
       <img class="notice-popup-img" id="noticePopupImg" alt="">
       <span class="notice-zoom-hint" aria-hidden="true">
@@ -2285,13 +2328,18 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
       <span class="notice-popup-tag" id="noticePopupTag" style="display:none;"></span>
       <h3 class="notice-popup-title" id="noticePopupTitle"></h3>
       <div class="notice-popup-body" id="noticePopupBody"></div>
-      <a class="notice-popup-btn" id="noticePopupBtn" href="#" target="_blank" rel="noopener" style="display:none;"></a>
       <div class="notice-popup-nav" id="noticePopupNav" style="display:none;">
         <button type="button" class="notice-nav-btn" id="noticeNavPrev" aria-label="이전 공지">‹</button>
         <div class="notice-popup-dots" id="noticePopupDots"></div>
         <button type="button" class="notice-nav-btn" id="noticeNavNext" aria-label="다음 공지">›</button>
       </div>
-      <div class="notice-popup-divider"></div>
+    </div>
+    </div>
+    <div class="notice-popup-footer">
+      <div class="notice-popup-actions">
+        <a class="notice-popup-btn" id="noticePopupBtn" href="#" target="_blank" rel="noopener" style="display:none;"></a>
+        <button type="button" class="notice-popup-dismiss" id="noticePopupCloseBottom" aria-label="공지 닫기">닫기 <span aria-hidden="true">✕</span></button>
+      </div>
       <label class="notice-popup-dontshow">
         <input type="checkbox" id="noticePopupDontShow">
         <span>오늘 하루 보지 않기</span>
@@ -2306,7 +2354,7 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
 </button>
 
 <div class="notice-img-lightbox" id="noticeImgLightbox" role="dialog" aria-modal="true" aria-label="공지 이미지 크게 보기">
-  <button type="button" class="notice-img-lightbox-close" id="noticeImgLightboxClose" aria-label="닫기">&times;</button>
+  <button type="button" class="notice-img-lightbox-close" id="noticeImgLightboxClose" aria-label="확대 이미지 닫기"><span aria-hidden="true">✕</span> 닫기</button>
   <div class="notice-img-lightbox-stack">
     <img id="noticeImgLightboxImg" src="" alt="">
     <a href="#" target="_blank" rel="noopener" class="notice-img-lightbox-cta" id="noticeImgLightboxCta" style="display:none;">
@@ -7222,7 +7270,7 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
     wrap.addEventListener('click', openLb);
     closeBtn.addEventListener('click', closeLb);
     overlay.addEventListener('click', (e) => { if(e.target === overlay) closeLb(); });
-    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLb(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && overlay.classList.contains('open')){ e.preventDefault(); closeLb(); } });
   })();
 
   function positionNoticeUI(){
@@ -7343,6 +7391,8 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
     noticeSlideIdx = ((idx % noticeItems.length) + noticeItems.length) % noticeItems.length;
     fillNoticeContent(noticeItems[noticeSlideIdx]);
     updateNoticeDots();
+    const scrollArea = document.querySelector('.notice-popup-scroll');
+    if(scrollArea) scrollArea.scrollTop = 0;
   }
 
   function openNoticePopup(){
@@ -7376,16 +7426,21 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
 
   // 스와이프(손가락으로 좌우로 밀기)로 다음/이전 공지 넘기기
   (function initNoticeSwipe(){
-    const popupEl = document.querySelector('.notice-popup');
+    const popupEl = document.querySelector('.notice-popup-scroll');
     if(!popupEl) return;
-    let touchStartX = 0;
+    let touchStart = null;
     popupEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
+      touchStart = e.touches.length === 1 && !e.target.closest('button,a,input,label')
+        ? {x:e.changedTouches[0].screenX,y:e.changedTouches[0].screenY} : null;
     }, { passive:true });
+    popupEl.addEventListener('touchcancel', () => { touchStart = null; }, { passive:true });
     popupEl.addEventListener('touchend', (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if(Math.abs(diff) > 40){
-        showNoticeSlide(noticeSlideIdx + (diff > 0 ? 1 : -1));
+      if(!touchStart) return;
+      const dx = touchStart.x - e.changedTouches[0].screenX;
+      const dy = touchStart.y - e.changedTouches[0].screenY;
+      touchStart = null;
+      if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){
+        showNoticeSlide(noticeSlideIdx + (dx > 0 ? 1 : -1));
       }
     }, { passive:true });
   })();
@@ -7432,14 +7487,21 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
         const overlayEl = document.getElementById('noticePopupOverlay');
         const reopenBtn = document.getElementById('noticeReopenBtn');
 
-        if(closeBtn) closeBtn.addEventListener('click', () => closeNoticePopup(noticeKey));
+        const closeBottomBtn = document.getElementById('noticePopupCloseBottom');
+        [closeBtn, closeBottomBtn].forEach(btn => {
+          if(btn) btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            closeNoticePopup(noticeKey);
+          });
+        });
         if(overlayEl){
           overlayEl.addEventListener('click', (e) => {
             if(e.target.id === 'noticePopupOverlay') closeNoticePopup(noticeKey);
           });
         }
         document.addEventListener('keydown', function(e){
-          if(e.key === 'Escape') closeNoticePopup(noticeKey);
+          if(e.key === 'Escape' && !e.defaultPrevented && overlayEl && overlayEl.classList.contains('show')) closeNoticePopup(noticeKey);
         });
         if(reopenBtn){
           reopenBtn.addEventListener('click', (e) => {
@@ -8044,6 +8106,56 @@ header .priority-partner:hover{background:#18262D;border-color:#18262D;color:#ff
     button.addEventListener('click',()=>{location.assign(url.pathname+url.search);});
     document.body.appendChild(button);
   }catch(e){}
+})();
+</script>
+<button type="button" class="site-view-back" id="siteViewBack" hidden aria-label="이전에 보던 위치로 돌아가기"><span aria-hidden="true">←</span> 이전 화면</button>
+<script>
+(function(){
+  const button=document.getElementById('siteViewBack');
+  if(!button)return;
+  const depth=()=>Math.max(0,Number(history.state?.cmViewDepth)||0);
+  const position=()=>Math.max(0,window.scrollY||0);
+  const update=()=>{button.hidden=depth()===0;};
+  const save=()=>history.replaceState({...history.state,cmViewY:position()},'');
+  let moving=false;
+  function restore(y){
+    if(!Number.isFinite(y))return;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'})));
+  }
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const link=e.target.closest('a[href]');
+    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+    const url=new URL(link.href,location.href);
+    if(url.origin!==location.origin)return;
+    if(url.pathname.startsWith('/maru-color/')){
+      // 브라우저의 이전 페이지 복귀에 스크롤 위치를 함께 보존합니다.
+      save();
+      return;
+    }
+    if(url.pathname!==location.pathname||url.search!==location.search||!url.hash||url.hash==='#')return;
+    let id;try{id=decodeURIComponent(url.hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);
+    if(!target)return;
+    if(url.hash===location.hash&&Math.abs(target.getBoundingClientRect().top)<180)return;
+    e.preventDefault();
+    save();
+    history.pushState({...history.state,cmViewDepth:depth()+1,cmViewY:null},'',url.hash);
+    update();
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+  });
+  button.addEventListener('click',()=>{if(moving||!depth())return;moving=true;history.back();setTimeout(()=>{moving=false;},800);});
+  window.addEventListener('popstate',e=>{
+    moving=false;update();
+    if(Number.isFinite(e.state?.cmViewY))restore(e.state.cmViewY);
+  });
+  window.addEventListener('pageshow',e=>{
+    update();
+    // BFCache에 담기지 못한 뒤로가기에서 위치 복원.
+    const nav=performance.getEntriesByType('navigation')[0];
+    if(!e.persisted&&nav?.type==='back_forward'&&Number.isFinite(history.state?.cmViewY))restore(history.state.cmViewY);
+  });
+  update();
 })();
 </script>
 </body>

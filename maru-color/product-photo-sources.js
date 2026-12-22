@@ -230,5 +230,185 @@ window.MaruProductPhotoSources={
     "source": "https://www.kujungmaru.com/product/detail?id=319",
     "original": "https://r2-kujung.kujungmaru.com/product/1792543660477/%EB%A6%AC%EB%B8%8C-%EB%AE%A4%EC%A7%80%EC%97%84%EA%B7%B8%EB%A0%88%EC%9D%B4.jpg",
     "sha256": "8fb18b7eb877584a55c4ce81cfe899065e1e8b7d930a9f81db9174014356439f"
+  },
+  "c-한솔-강화마루스톤-몬테카라라-390-1200-8": {
+    "src": "product-photos/hansol-laminate-390-monte-carrara.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=5",
+    "sha256": "dfe3708c5693c8d5aa16bb07625b9a493d863e6083db020fc3483787a7591731",
+    "xref": 50,
+    "sourceImageSha256": "2fadc3514205961ec53d7db4db4e26ed2c8ec105b70d33eb36537d6c27bf3a54",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1205"
+  },
+  "c-한솔-강화마루스톤-밀스톤-390-1200-8": {
+    "src": "product-photos/hansol-laminate-390-millstone.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=6",
+    "sha256": "5760d7a3439fe7b7ed63e4d9718f4eaf376b3f73164fb95464bc4097b5139e06",
+    "xref": 56,
+    "sourceImageSha256": "9825ac78fcfaa0aa2cd57c962b34d1a3bea53add821c463c03fd4e34edf25bef",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1204"
+  },
+  "dry-한솔-우드100-파우더화이트-100-800-8": {
+    "src": "product-photos/hansol-laminate-100-powder-white.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=7",
+    "sha256": "15e23b0833db74fb48a33d6c894905e6f0afbb67a764cffb8424d3996786839b",
+    "xref": 62,
+    "sourceImageSha256": "aa9310a53a0a57cdefb745d0e1d8605919378ecba38f1971cb66799e7432c19d",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "7703"
+  },
+  "dry-한솔-우드100-글렌오크-100-800-8": {
+    "src": "product-photos/hansol-laminate-100-glen-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=8",
+    "sha256": "2b681e4e69a04d4cd5170565b247cb0e6a2a96422372d534cedb2837d88af110",
+    "xref": 68,
+    "sourceImageSha256": "eca50e1aa590ed1bc063801d28d566138180dd97379784315742fc9181f25e8c",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "7707"
+  },
+  "dry-한솔-우드100-오트밀오크-100-800-8": {
+    "src": "product-photos/hansol-laminate-100-oatmeal-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=9",
+    "sha256": "c6dc5df2cb0a497ab5da711d1f4f3fbb489f5fdc38bc62cfd89e1f35a66b3cdc",
+    "xref": 74,
+    "sourceImageSha256": "5b402315584cd8d6b0e802fcf71f4eac2068a147143c38dc387a403882638113",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "7702"
+  },
+  "dry-한솔-우드100-브릭오크-100-800-8": {
+    "src": "product-photos/hansol-laminate-100-brick-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=10",
+    "sha256": "de604503815180324ca384fa3e3983ece08ee59bc6f0dda9241024a3c997690e",
+    "xref": 80,
+    "sourceImageSha256": "2ed917a2aa33bbc55be82b0790b5c1618b9415186e818a4a1907ff37712983cd",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "7705"
+  },
+  "dry-한솔-우드190-코지화이트[1335]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-cozy-white.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=16",
+    "sha256": "3bb0a6c3efdaa59f553ba3aad3b637b15da8c92bff7faed199e3b23907e929aa",
+    "xref": 127,
+    "sourceImageSha256": "4a9268d630fb042b102b892599af5b1c901ecfc220002c53d64d54751945b31c",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1335"
+  },
+  "dry-한솔-우드190-화이트파인3[1701]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-white-pine-3.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=17",
+    "sha256": "8041791ea50e68ff12f87d2e6c747ea455f6fcdd5c74b8e1a72c379644c4e93d",
+    "xref": 133,
+    "sourceImageSha256": "a68a3b7119e29289ad414d18a59027ca0b40e30476dedf1e565ac0b82702076b",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1701"
+  },
+  "dry-한솔-우드190-하버그레이-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-harbour-gray.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=18",
+    "sha256": "2f834fa7ae8f18e6a8ffefdab2c3d6df98e40d630a4a406ab6184795c6bc3db3",
+    "xref": 139,
+    "sourceImageSha256": "f532969a15f89856dab12a5d64e85b1f3a3ce92619497b30b22df8668a5b56aa",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1201"
+  },
+  "dry-한솔-우드190-모튼엘름-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-morton-elm.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=19",
+    "sha256": "a0bca3dadb093b58764fb2f784c8cf839ba56b95df42fb3ed1c1852fce2fb94d",
+    "xref": 145,
+    "sourceImageSha256": "f99d2e9a20d22d2ff1fb2687a3623d4452815754f77d8873be7792d92fd7fea9",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1202"
+  },
+  "dry-한솔-우드190-프로방스오크[1702]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-provence-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=20",
+    "sha256": "09569fc283f6c4da8f8138a830e4797488edb122abf96c1685103b0755b6855c",
+    "xref": 151,
+    "sourceImageSha256": "da3d059c3c0212c9d4a011f5db6a9e89435a7cc4a3baf8f647738427bf23a8df",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1702"
+  },
+  "dry-한솔-우드190-멜로우오크[1705]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-mellow-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=21",
+    "sha256": "0d27e9fbbb974f180e1f68e36d556454d22b89a276d0a1c7cde34e0f194bd380",
+    "xref": 157,
+    "sourceImageSha256": "663706cd4f7c5177a1fb80a1eb72481e4a7267cf1fa0bdf3a0c7112759e2dedd",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1705"
+  },
+  "dry-한솔-우드190-스프렌더오크[1709]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-splendor-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=22",
+    "sha256": "ea90d86acc0229d13c7f2a96c893e89b0f1f639c8f9ba44696b3ae514dcf94c5",
+    "xref": 163,
+    "sourceImageSha256": "4f8da3f712c883e3a58174069f23220ceb3659a2ff244af163e6da7def5df31c",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1709"
+  },
+  "dry-한솔-우드190-스탠다드오크2-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-standard-oak-2.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=23",
+    "sha256": "ba314c72ba904a31b75829954424de1b5da816c8bd1f4011947e5c4552ca96ee",
+    "xref": 170,
+    "sourceImageSha256": "4a4fec7b42101d629d6e19f043163a52a11d2d67198b707ed3d8d9122149f20e",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1355"
+  },
+  "dry-한솔-우드190-스프링오크2-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-spring-oak-2.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=24",
+    "sha256": "c14b7f3c604e6bcc6b298eedd8d5ea61668575bc8a008139de7bf2649398e33c",
+    "xref": 176,
+    "sourceImageSha256": "53514b5c4c86f9712ee01c23b0ee13e17efaf8b465d4e32a47878648b9900f9f",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1714"
+  },
+  "dry-한솔-우드190-윈터그레이오크[1706]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-winter-gray-oak.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=25",
+    "sha256": "fa93c31607855063d26832227ae3684ea51f6b25f25aa54f718803da67398c6e",
+    "xref": 182,
+    "sourceImageSha256": "81e6c9abf75f6930c6040f8a2141ec3e1fef7cdede3370c9a641424d49756aaf",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1706"
+  },
+  "dry-한솔-우드190-겐트멀바우-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-gent-merbau.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=26",
+    "sha256": "256261a8186b187747c9ac9d02f60dd245a19b422ca7a3279448396e8f0cee92",
+    "xref": 188,
+    "sourceImageSha256": "b13198215d86bcabc3be371082c0869c967142617bd0079819ec7303d1fcd51e",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1203"
+  },
+  "dry-한솔-우드190-에스프레소월넛[1707]-190-1200-8": {
+    "src": "product-photos/hansol-laminate-190-espresso-walnut.jpg",
+    "label": "제조사 카탈로그 패턴 사진",
+    "source": "https://www.hansolhomedeco.com/download/catalogue_ReveLock.pdf#page=27",
+    "sha256": "be1714ea87cb22a7cb8d69ece86a3b349a8bb5940ac7b3eb812efdf5d9f09d8e",
+    "xref": 194,
+    "sourceImageSha256": "5fc4c61abb2cbd535b117b108702abac0a6af5f227274da3bacf87b377c7b66d",
+    "sourcePdfSha256": "5809942960037af1962f48cabd2a6c3bc52cd37c70d3d2fdb5434a76532ae21d",
+    "patternCode": "1707"
   }
 };

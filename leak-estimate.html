@@ -6715,6 +6715,13 @@ function startLeakEstimateApp(){
   applyDefaultManager(false);
   initTradeSitePlaceholder();
   if(urlTab!=='trade' || !urlId) readyTradeAutosave();
+  if(restoring && loaded && urlTab==='trade' && params.get('contract')==='1' && tradeComparisonMode===1){
+    var cleanUrl=new URL(location.href);
+    cleanUrl.searchParams.delete('contract');
+    history.replaceState(null,'',cleanUrl.href);
+    setTradeStatus('선택안 복제 완료 · 새 견적 저장 시 번호가 부여됩니다.','ok');
+    openContractEditor();
+  }
 }
 </script>
 
@@ -6733,7 +6740,7 @@ function getTradeGrandTotalNumber(){
 }
 function contractDateKR(v){ if(!v) return '-'; var p=String(v).split('-'); return p.length===3?(Number(p[0])+'. '+Number(p[1])+'. '+Number(p[2])+'.'):v; }
 function contractItemsSummary(){
-  var rows=tradeRowsForOption(1).filter(function(it){return cleanContractText(it.name) && cleanContractText(it.name).indexOf('특별할인')<0;});
+  var rows=tradeRowsForOption(1).filter(function(it){return cleanContractText(it.name) && !isTradeDiscount(it);});
   var names=[], specs=[], qtys=[];
   rows.forEach(function(it){ if(names.indexOf(cleanContractText(it.name))<0) names.push(cleanContractText(it.name)); if(cleanContractText(it.spec)&&specs.indexOf(cleanContractText(it.spec))<0) specs.push(cleanContractText(it.spec)); if(Number(it.qty)||cleanContractText(it.unit)) qtys.push((Number(it.qty)||0)+(cleanContractText(it.unit)||'')); });
   return {name:names.join(' / ')||'-',spec:specs.join(' / ')||'-',qty:qtys.join(' / ')||'-'};
@@ -6748,8 +6755,35 @@ function contractSource(){
   var workText=workStart ? (contractDateKR(workStart)+(workEnd?' ~ '+contractDateKR(workEnd):'')) : '-';
   return {d:d,name:name,phone:cleanContractText(d['tr-ref-phone'])||'-',site:cleanContractText(d['tr-site']).replace(/^\[|\]$/g,'')||'-',estNo:estNo,issue:issue,items:items,total:getTradeGrandTotalNumber(),workText:workText,survey:d['tr-date-survey']||'',demo:d['tr-date-demo']||'',manager:cleanContractText(d['tr-manager'])||'',managerPhone:cleanContractText(d['tr-manager-phone'])||''};
 }
+function selectedTradeDraft(source, option){
+  var items=source.items.filter(function(row){return tradeOptionNumber(row.option)===option && !isTradeRowBlank(row);});
+  if(!items.some(function(row){return cleanContractText(row.name) && !isTradeDiscount(row);})) return null;
+  var draft=JSON.parse(JSON.stringify({docData:source.docData,meta:source.meta,items:items}));
+  draft.items.forEach(function(row){row.option=1;});
+  var doc=draft.docData;
+  delete doc.__tradeComparison;
+  delete doc.__tradeOptionNames;
+  ['tr-est-no','tr-contract-total','tr-contract-deposit-amount','tr-contract-paydate','tr-contract-client-sign'].forEach(function(key){doc[key]='';});
+  draft.meta.status='확인됨';
+  return draft;
+}
+function openSelectedTradeDraft(){
+  var option=tradeComparisonActive;
+  var draft=selectedTradeDraft(estimateDraft('trade'),option);
+  if(!draft){alert('선택한 안에 제품을 입력해 주세요.');return;}
+  var total=tradeOptionTotals(draft.items).total;
+  if(!confirm(tradeOptionLabels[option-1]+' · 부가세 포함 '+contractMoney(total)+'\n이 안을 별도 확정 견적으로 복제하고 계약서를 작성할까요?')) return;
+  var id='trade-'+crypto.randomUUID();
+  try{localStorage.setItem('wd-doc-v4-trade-'+id,JSON.stringify(draft));}
+  catch(error){alert('확정 견적을 저장할 기기 공간을 확인해 주세요.');return;}
+  var url=new URL(location.pathname,location.origin);
+  url.searchParams.set('tab','trade');
+  url.searchParams.set('draft',id);
+  url.searchParams.set('contract','1');
+  location.assign(url.href);
+}
 function openContractEditor(){
-  if(tradeComparisonMode>1){ alert('계약서는 확정된 제품으로 일반 견적을 작성한 뒤 열어 주세요.'); return; }
+  if(tradeComparisonMode>1){ openSelectedTradeDraft(); return; }
   var s=contractSource(); if(!s) return;
   var old=document.getElementById('contractOverlay'); if(old) old.remove();
   var pctEl=document.getElementById('trContractDepositPct');

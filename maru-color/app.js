@@ -35,7 +35,7 @@ const allProducts=inventory.map(p=>{
 let products=[],activeSeries=[],colors=[],scenes=[],sceneIndex=0;
 const saved=new Map();
 const norm=v=>v.toLowerCase().replace(/텍스처/g,'텍스쳐').replace(/[^가-힣a-z0-9]/g,'');
-const match=(p,v)=>v.trim().split(/\s+/).every(term=>norm([p.label,p.label.replace('진 ',''),p.name,p.english||'',p.code,p.tag,p.tone,groups[p.group],category(p),p.spec,p.line===2?'SB마루강':''].join(' ')).includes(norm(term)));
+const match=(p,v)=>v.trim().split(/\s+/).every(term=>norm([p.label,p.series.startsWith('스토리플로어')?'스킨플로어 스킨마루':'',p.label.replace('진 ',''),p.name,p.english||'',p.code,p.tag,p.tone,groups[p.group],category(p),p.spec,p.line===2?'SB마루강':''].join(' ')).includes(norm(term)));
 let activeLines=[],pending=[],base='all';
 const find = id=>products.find(p=>p.id===id);
 const $ = id=>document.getElementById(id);

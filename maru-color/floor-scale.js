@@ -1,6 +1,6 @@
 'use strict';
 // Millimetres in a sample living room. Both comparison panels use this camera.
-window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
+window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=false, format) => {
   const [width, length] = size.map(Number);
   if (!(width > 0 && length > 0)) return;
   const roomWidth = 4800, roomDepth = 4000;
@@ -9,7 +9,7 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
   surface.width = Math.round(roomWidth * pixels);
   surface.height = Math.round(roomDepth * pixels);
   const ctx = surface.getContext('2d');
-  const tile = length / width < 3;
+  const tile = format==='tile' || (format!=='wood' && length / width < 3);
   const longSide = length * pixels, shortSide = width * pixels;
   // Long edges run into the room. Sample separate strips from a multi-board catalogue panel.
   const plankWidth = shortSide, plankLength = longSide;
@@ -43,29 +43,41 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
       strips.push(...candidates.slice(0,12).map(c=>c.rect));
     }else strips.push([.28,.29,cw/128,ch/128]);
   }
-  let column = 0;
-  for (let x = -plankWidth * .37; x < surface.width; x += plankWidth, column++) {
-    const stagger = tile ? 0 : ((column * 7) % 13) / 13 * plankLength;
-    let row = 0;
-    for (let y = -stagger; y < surface.height; y += plankLength, row++) {
-      const variant = column * 17 + row * 7;
-      ctx.save();
-      const [u,v,sw,sh]=strips[variant % strips.length];
-      const crop=[u*photo.naturalWidth,v*photo.naturalHeight,sw*photo.naturalWidth,sh*photo.naturalHeight];
-      if(!checked && !tile && photo.naturalWidth>photo.naturalHeight){
-        ctx.translate(x,y+plankLength);ctx.rotate(-Math.PI/2);
-        ctx.drawImage(photo,...crop,0,0,plankLength,plankWidth);
-      }else ctx.drawImage(photo,...crop,x,y,plankWidth,plankLength);
-      ctx.restore();
-      ctx.beginPath();ctx.moveTo(x, y + plankLength);ctx.lineTo(x,y);ctx.lineTo(x+plankWidth,y);
-      ctx.strokeStyle = 'rgba(52,39,29,.35)';ctx.lineWidth = 1.2;ctx.stroke();
+  function piece(x,y,w,h,variant){
+    ctx.save();
+    const [u,v,sw,sh]=strips[variant % strips.length];
+    const crop=[u*photo.naturalWidth,v*photo.naturalHeight,sw*photo.naturalWidth,sh*photo.naturalHeight];
+    if(!checked && !tile && photo.naturalWidth>photo.naturalHeight){
+      ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);ctx.drawImage(photo,...crop,0,0,h,w);
+    }else ctx.drawImage(photo,...crop,x,y,w,h);
+    ctx.restore();
+    ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y);ctx.lineTo(x+w,y);
+    ctx.strokeStyle='rgba(52,39,29,.33)';ctx.lineWidth=1.15;ctx.stroke();
+  }
+  if(tile){
+    // Square grid or horizontal running bond with a repeating one-third offset.
+    const square=width===length;
+    for(let row=0,y=-shortSide*.25;y<surface.height;y+=shortSide,row++){
+      const shift=square?0:(row%3)*longSide/3;
+      for(let col=0,x=-longSide*.25-shift;x<surface.width;x+=longSide,col++)
+        piece(x,y,longSide,shortSide,row*17+col*7);
     }
+  }else{
+    for(let col=0,x=-plankWidth*.37;x<surface.width;x+=plankWidth,col++){
+      const shift=((col*7)%13)/13*plankLength;
+      for(let row=0,y=-shift;y<surface.height;y+=plankLength,row++)
+        piece(x,y,plankWidth,plankLength,col*17+row*7);
+    }
+  }
+  if(plan){
+    canvas.width=960;canvas.height=800;
+    canvas.getContext('2d').drawImage(surface,0,0,960,800);canvas.dataset.lit='true';return;
   }
   canvas.width = 1040;
   canvas.height = 828;
   const view = canvas.getContext('2d');
   // Inverse perspective maps each screen row to its real depth in the room.
-  const rear = [.38,.67,.64,.62,.57,.58][scene-1], nearScale = 2.65;
+  const rear = [.38,.67,.64,.62,.57,.58][scene-1], nearScale = 2.15;
   for (let y = 0; y < canvas.height; y++) {
     const v = Math.max(0, (y / canvas.height - rear) / (1 - rear));
     const magnification = 1 + (nearScale - 1) * v;

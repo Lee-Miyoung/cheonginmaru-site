@@ -6,11 +6,11 @@ window.MaruQuote=(()=>{
  const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  for(const p of inventory){
   const [brand,series,w,l,,t=7.5]=lines[p.line];
-  catalog.set(String(p.id),{id:p.id,brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],pattern:p.pattern,image:p.room||p.pattern});
+  catalog.set(String(p.id),{id:p.id,brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],floorFormat:'wood',pattern:p.pattern,image:p.room||p.pattern});
  }
- function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.find(c=>c.src)?.src});}
+ function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...catalog.get(String(p.id)),...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.find(c=>c.src)?.src});}
  addTiles(window.MaruHardwood||[]);
- addTiles(window.MaruTileCatalog||[]);
+ addTiles((window.MaruTileCatalog||[]).map(p=>({...p,floorFormat:p.dryOnly||p.base==='강화'||p.base==='원목'?undefined:'tile'})));
  addTiles(window.MaruPortfolio?.tiles()||[]);
  function clean(values){return Array.isArray(values)?[...new Set(values.map(String))].filter(id=>catalog.has(id)).slice(0,3):[];}
  let ids=[];try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}
@@ -82,7 +82,7 @@ window.MaruQuote=(()=>{
  function floorPhoto(p){
   return window.MaruFilmPatterns?.[p.id] || p.pattern;
  }
- function bindFilms(items,list,controls=$('filmControls'),start=1,initialShade='original'){
+ function bindFilms(items,list,controls=$('filmControls'),start=1,initialShade='original',initialWall='cream'){
   controls.replaceChildren();controls.hidden=true;
   if(!items.length||items.length>2||!items.every(floorPhoto))return;
   controls.hidden=false;
@@ -93,22 +93,38 @@ window.MaruQuote=(()=>{
   const palette=node('div');palette.className='film-palette';palette.setAttribute('role','group');palette.setAttribute('aria-label','가구색');
   const scaleNote=node('small','34평형 예시 · 거실 4.8 × 4.0 m 가정 · 이음매는 예상 배치입니다.');
   scaleNote.className='scale-note';
-  controls.append(node('b','34평형 인테리어 필름'),prev,label,next,reset,palette,scaleNote);
-  let shade=initialShade;
+  const modes=node('div');modes.className='room-modes';
+  let plan=false;
+  const viewButtons=['공간 전경','바닥 배치도','제품 사진'].map((title,i)=>{
+   const b=node('button',title);b.type='button';b.onclick=()=>{plan=i===1;draw(i===2?0:index||1);};modes.append(b);return b;
+  });
+  const sceneSelect=node('select');sceneSelect.setAttribute('aria-label','공간 선택');
+  layouts.slice(1).forEach((l,i)=>sceneSelect.add(new Option(l.label,''+(i+1))));
+  sceneSelect.onchange=()=>draw(Number(sceneSelect.value));
+  const scenes=node('label','공간');scenes.className='room-scene';scenes.append(sceneSelect);
+  controls.append(modes,scenes,palette,scaleNote);
+  palette.setAttribute('data-title','가구');let shade=initialShade;
   const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
   for(const [value,title] of Object.entries(shades)){
-   const b=node('button',title);b.type='button';b.dataset.shade=value;
+   const b=node('button',title);b.type='button';b.dataset.shade=value;b.title=title;
    b.onclick=()=>{shade=value;draw(index||1);};palette.append(b);
   }
-  let index=0;
+  const wallBox=node('div');wallBox.className='diamant-controls';
+  const labelWall=node('label','벽지 · 디아망 인기 패턴'),select=node('select'),swatch=node('img');swatch.alt='선택한 벽지의 공식 질감 사진';
+  window.MaruDiamant.controls(select,initialWall);labelWall.append(select);const source=node('a','공식 자료');source.href='https://www.lxzin.com/styling/style-trend/detail/7239';source.target='_blank';source.rel='noopener';wallBox.append(swatch,labelWall,source);palette.after(wallBox);
+  select.onchange=()=>draw(index);let index=0;
   function draw(value){
    index=(value+layouts.length)%layouts.length;
    label.textContent=index?index+' / '+(layouts.length-1)+' · '+layouts[index].label:layouts[0].label;
-   scaleNote.hidden=index===0;reset.hidden=index===0;palette.hidden=index===0;
+   const inPlan=plan&&index!==0;list.classList.toggle('in-plan',inPlan);
+   viewButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(index===0?2:inPlan?1:0))));
+   scenes.hidden=inPlan||!index;sceneSelect.value=String(index||1);
+   wallBox.hidden=index===0||inPlan;swatch.src=window.MaruDiamant.swatch(select.value);
+   scaleNote.hidden=index===0;reset.hidden=index===0;palette.hidden=index===0||inPlan;
    for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.shade===shade));
    [...list.children].forEach((card,i)=>{
     const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
-    stage.querySelectorAll('.film-overlay,.furniture-color,.scale-floor,.scale-error').forEach(layer=>layer.remove());
+    stage.querySelectorAll('.film-overlay,.furniture-color,.scale-floor,.scale-error,.diamant-wall').forEach(layer=>layer.remove());
     photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
     stage.classList.toggle('room-film',index!==0);
     img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
@@ -118,7 +134,7 @@ window.MaruQuote=(()=>{
      const roomIndex=[11,6,10,5,1,2][index-1];
      const lighting=new Image(), pattern=new Image();
      const render=()=>{if(canvas.isConnected&&pattern.naturalWidth)window.MaruFloorScale(canvas,pattern,p.size,
-       lighting.complete&&lighting.naturalWidth?lighting:null,/스토리플로어/.test(p.series),index);};
+       lighting.complete&&lighting.naturalWidth?lighting:null,/스토리플로어/.test(p.series),index,inPlan,p.floorFormat);};
      lighting.onload=render;
      lighting.src='catalog/storyfloor/'+String(roomIndex).padStart(2,'0')+'-room.webp';
      pattern.onload=render;
@@ -127,6 +143,8 @@ window.MaruQuote=(()=>{
      }};
      pattern.src=floorPhoto(p);
      const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
+     const wall=node('canvas');wall.className='diamant-wall';stage.append(wall);
+     window.MaruDiamant.apply(wall,layer,index,select.value);
      if(shade!=='original'){
       const colorLayer=layer.cloneNode();colorLayer.className='furniture-color';colorLayer.dataset.layout=index;colorLayer.dataset.shade=shade;stage.append(colorLayer);
      }
@@ -134,6 +152,7 @@ window.MaruQuote=(()=>{
    });
   }
   function turn(direction){
+   if(plan)return;
    const last=layouts.length-1;
    draw(index===0?(direction>0?1:last):1+(index-1+direction+last)%last);
   }
@@ -146,11 +165,11 @@ window.MaruQuote=(()=>{
   }
   if(list.id==='quoteItems'&&items.length===2){
    const wipe=node('button','한 화면에서 밀어 비교');wipe.type='button';wipe.className='wipe-launch';
-   wipe.onclick=()=>window.openMaruWipe(items,floorPhoto);controls.prepend(wipe);
+   wipe.onclick=()=>window.openMaruWipe(items,floorPhoto,select.value);controls.prepend(wipe);
    [...list.children].forEach((card,i)=>{
     const expand=node('button','크게 보기');expand.type='button';expand.className='film-expand';
     expand.setAttribute('aria-label',name(items[i])+' 크게 보기');
-    expand.onclick=()=>openFilm(items[i],index,shade);
+    expand.onclick=()=>openFilm(items[i],index,shade,select.value);
     card.querySelector('.removeQuoteItem').before(expand);
    });
   }
@@ -163,11 +182,11 @@ window.MaruQuote=(()=>{
   b.onclick=()=>openFilm(product);
   host.append(b);
  }
- function openFilm(product,start=1,shade='original'){
+ function openFilm(product,start=1,shade='original',wall='cream'){
    const dialog=$('singleFilm'),list=$('singleFilmList'),card=node('article'),stage=node('div'),img=node('img');
    $('singleFilmName').textContent=name(product);
    stage.className='quote-photo';stage.append(img);card.append(stage,quoteSpec(product));list.replaceChildren(card);
-   bindFilms([product],list,$('singleFilmControls'),start,shade);
+   bindFilms([product],list,$('singleFilmControls'),start,shade,wall);
    dialog.showModal();
  }
  $('singleFilmClose').onclick=()=>$('singleFilm').close();

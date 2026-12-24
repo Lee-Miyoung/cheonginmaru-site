@@ -531,6 +531,10 @@ function openPhoto(p,src,list){
   $('forward').setAttribute('aria-label','다음 패턴');
   $('detailCases').replaceChildren();
   appendCaseButton($('detailCases'),p);
+  const caseList=$('detailCases').querySelector('details');
+  if(caseList)caseList.open=true;
+  $('roomGuide').replaceChildren();
+  window.MaruGuide.recommendation($('roomGuide'),colorKeys[p.group],p.name);
   current=p;photoList=list;
   $('detailName').textContent=p.line===6?p.short:p.name;$('detailCode').textContent=p.label+' · '+category(p);
   showTone(p);$('detailText').textContent=p.spec;
@@ -785,7 +789,15 @@ if(sharedSet){
     });
   }
 }
+const guide=window.MaruGuide;
+guide.configure(()=>({color:colorKeys[color],band,base,activeLines,mode,casesOnly,query:$('query').value,order:$('woodOrder').value}));
+const prior=guide.previous;
+if(prior){
+  base=prior.base;activeLines=prior.activeLines;mode=prior.mode;casesOnly=prior.casesOnly;
+  $('query').value=prior.query;$('woodOrder').value=prior.order;
+}
 chooseBand(band,true);
+guide.restore();
 if(sharedSet){
   if(caseNav?.active){const origin=allProducts.find(p=>p.id===caseOriginId);caseNav.describe(origin?origin.label+' · '+origin.short+' · 비교 선택 제품':'시공사례에서 연결된 비교 제품');}
   openCompare(params.get('view')||'room');
@@ -806,3 +818,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder(
 window.addEventListener('pageshow',e=>{if(e.persisted)loadOrder()});
 
 }
+

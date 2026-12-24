@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="app.js?v=storyfloor-cases-20261224"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="quote.js?v=photo-fix-20261221"></script><script defer src="catalog-guide.js?v=1"></script><script defer src="app.js?v=catalog-guide-1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=case-links-20261222"></script>
+  <script defer src="tile.js?v=catalog-guide-1"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -132,12 +132,13 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 .case-origin-tag{color:#754a2b!important;font-weight:800!important;font-size:12px!important;display:block}
 @media(max-width:600px){.catalog-return{padding-block:2px 4px!important}.catalog-return a{font-size:12px;min-height:44px}.case-entry-intro{padding-block:14px 8px!important}.case-entry-intro p{font-size:13px}}
 </style>
+<link rel="stylesheet" href="catalog-guide.css?v=1">
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a href="/" aria-label="청인마루 홈페이지로" class="brand"><img src="images/cheongin.webp" alt="청인마루 공간의 위로가 되다"></a>
-    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형 마루</a><a id="tileForm" href="/maru-color/?shape=tile">타일형 마루</a><a id="dryForm" href="/maru-color/?shape=dry">강화마루/건식시공</a><a id="hardForm" href="/maru-color/?shape=hardwood">원목마루</a></div>
+    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형</a><a id="tileForm" href="/maru-color/?shape=tile">타일형</a><a id="dryForm" href="/maru-color/?shape=dry">강화/건식</a><a id="hardForm" href="/maru-color/?shape=hardwood">원목마루</a></div>
     <nav aria-label="상담 도구">
       <button class="catalog" id="sources" aria-haspopup="dialog"><span data-icon="book"></span>공식 자료</button>
       <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
@@ -358,15 +359,17 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
     </div>
     <div class="caseActions"><button id="showOfficial">제품 사진</button><div id="casePosts"></div></div>
   </div>
+  <div id="roomGuide"></div><div id="detailCases"></div>
   <div class="detailControls">
     <div id="variants" role="group" aria-label="사진 선택"></div>
     <div class="description"><b id="tone"></b><span id="detailText"></span><span id="specNote" hidden></span></div>
     <button id="related" class="pickButton">비슷한 색 비교</button><a class="official" id="official" href="https://www.greendongwha.com/product/dwelling" target="_blank" rel="noopener noreferrer">공식 제품 정보</a>
   </div>
-  <div id="detailCases"></div>
+
 </dialog>
 <div class="notice" id="toast" role="status" hidden></div>
 <noscript>사진 확대와 비교 기능을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 </body>
 </html>
+
 

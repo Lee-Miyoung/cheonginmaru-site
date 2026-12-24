@@ -64,6 +64,13 @@ if(isHard&&/^hw\d+$/.test(params.get('band')||''))params.set('band','hw'+widthBa
 const caseNav=window.MaruCaseNavigation;
 let caseOriginId=null;
 let current=[], historical=[], selected=new Set(quote.ids), mode='product', band=groups.some(g=>g[0]===params.get('band'))?params.get('band'):'all', exact='', color='all', target=params.get('product');
+const guide=window.MaruGuide;
+const wanted=params.get('color')==='black'?'dark':params.get('color');
+if(colors.some(c=>c[0]===wanted))color=wanted;
+const fields=['tileQuery','tileOrder','tileBase','tileBrand','tileSeries','tileVeneer'];
+guide.configure(()=>({color,band,exact,mode,fields:Object.fromEntries(fields.map(id=>[id,$(id).value]))}));
+const prior=guide.previous;
+if(prior){exact=prior.exact;mode=prior.mode;}
 const photos=window.MaruPhotoDisplay, photoCache=window.MaruPhotoCache||{}, cards=new Map();let bandsRendered='';
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 const button=(label,fn,pressed)=>{const b=el('button',label);b.type='button';if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));b.onclick=fn;return b;};
@@ -280,7 +287,11 @@ function show(items,kind='product'){
  if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
  for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,productSpec(p),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,undefined,true));a.append(stage);
- if(active==='product'){if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(hansolReference(p))appendHansolReference(a,p);else if(p.url)a.append(link('제품 자료',p.url));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
+ if(active==='product'){
+   guide.recommendation(a,tone(p),p.name);
+   source.appendBlogLinks(a,p.cases,p.id);
+   const details=a.querySelector('details.casePanel');if(details)details.open=true;
+   if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(hansolReference(p))appendHansolReference(a,p);else if(p.url)a.append(link('제품 자료',p.url));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
  else if(p.cases.length){const select=el('select'),caption=el('p'),post=link('블로그 시공사례 보기','https://blog.naver.com/chonginmaru/');select.setAttribute('aria-label',p.name+' 시공사례 선택');p.cases.forEach((c,i)=>select.append(new Option(c.title+(c.src?'':' (원문 링크)'),i)));select.value=String(photos.caseIndex(p));const change=()=>{const i=Number(select.value)||0,c=p.cases[i];stage.replaceChildren(photo(p,'case',i,true));caption.textContent=c.title+(c.size?' · '+c.size:'')+(isDry&&!c.size?' · 시공 당시 규격 미기재':'');post.href='https://blog.naver.com/chonginmaru/'+c.post;};change();select.onchange=change;a.append(select,caption,post);}
  grid.append(a);}
  $('tileDialogBody').replaceChildren(tabs,grid);}
@@ -310,5 +321,9 @@ let heroIndex=0;const paintHero=()=>{const slide=heroSlides[heroIndex];$('tileHe
 $('tileHeroImage').onerror=()=>{if(heroIndex<heroSlides.length-1){heroIndex++;paintHero();}};
 $('tileHeroNext').onclick=()=>{heroIndex=(heroIndex+1)%heroSlides.length;paintHero();};$('tileHeroPrev').onclick=()=>{heroIndex=(heroIndex+heroSlides.length-1)%heroSlides.length;paintHero();};
 $('tileHeroOpen').onclick=()=>{const s=heroSlides[heroIndex],img=el('img');img.src=s.src;img.alt=s.name;img.className='tile-hero-detail';$('tileDialogTitle').textContent=s.name;$('tileDialogBody').replaceChildren(img,link('사진 원문 보기',s.link));$('tileDialog').showModal();};paintHero();
-sync();window.maruParserReady.then(()=>source.load()).then(ok=>{if(ok)sync();}).catch(()=>{});
+sync();
+if(prior?.fields){for(const id of fields){$(id).value=prior.fields[id]||'';if(id==='tileBrand')render();}render();}
+guide.restore();
+window.maruParserReady.then(()=>source.load()).then(ok=>{if(ok)sync();}).catch(()=>{});
 })();
+

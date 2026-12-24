@@ -13,3 +13,7 @@
 .in-plan .quote-photo.room-film,.wipe-stage.in-plan{aspect-ratio:6/5!important}
 .in-plan .quote-photo>*:not(.scale-floor):not(.scale-error),.wipe-stage.in-plan canvas:nth-child(n+3){visibility:hidden}
 .furniture-color{opacity:.63!important}
+.room-locations{display:flex;gap:5px;margin-top:10px}.room-locations button{min-height:38px;padding:5px 18px;border-radius:22px;border:1px solid #c7c6bd;background:white}.room-locations [aria-pressed=true]{background:#424a3b;color:white}
+.wipe-options label[hidden]{display:none}.wipe-options a{font-size:11px;color:#526048}
+.scene-cards:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.scene-cards button{display:grid;padding:3px!important;overflow:hidden;text-align:center;gap:2px}.scene-cards img{width:100%;height:42px;object-fit:cover}.scene-cards span{min-width:0;font-size:12px}.scene-cards [aria-pressed=true]{outline:2px solid #5b674c}

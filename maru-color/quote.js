@@ -98,10 +98,12 @@ window.MaruQuote=(()=>{
   const viewButtons=['공간 전경','바닥 배치도','제품 사진'].map((title,i)=>{
    const b=node('button',title);b.type='button';b.onclick=()=>{plan=i===1;draw(i===2?0:index||1);};modes.append(b);return b;
   });
-  const sceneSelect=node('select');sceneSelect.setAttribute('aria-label','공간 선택');
-  layouts.slice(1).forEach((l,i)=>sceneSelect.add(new Option(l.label,''+(i+1))));
-  sceneSelect.onchange=()=>draw(Number(sceneSelect.value));
-  const scenes=node('label','공간');scenes.className='room-scene';scenes.append(sceneSelect);
+  const scenes=node('div');scenes.className='scene-cards';scenes.setAttribute('aria-label','공간 선택');
+  layouts.slice(1).forEach((layout,i)=>{
+    const button=node('button'),thumb=node('img');button.type='button';thumb.alt='';
+    thumb.src='catalog/storyfloor/'+String([11,6,10,5,1,2][i]).padStart(2,'0')+'-room.webp';
+    button.append(thumb,node('span',layout.label));button.onclick=()=>draw(i+1);scenes.append(button);
+  });
   controls.append(modes,scenes,palette,scaleNote);
   palette.setAttribute('data-title','가구');let shade=initialShade;
   const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
@@ -110,7 +112,7 @@ window.MaruQuote=(()=>{
    b.onclick=()=>{shade=value;draw(index||1);};palette.append(b);
   }
   const wallBox=node('div');wallBox.className='diamant-controls';
-  const labelWall=node('label','벽지 · 디아망 인기 패턴'),select=node('select'),swatch=node('img');swatch.alt='선택한 벽지의 공식 질감 사진';
+  const labelWall=node('label','비슷한 벽지 비교'),select=node('select'),swatch=node('img');swatch.alt='선택한 벽지의 공식 질감 사진';
   window.MaruDiamant.controls(select,initialWall);labelWall.append(select);const source=node('a','공식 자료');source.href='https://www.lxzin.com/styling/style-trend/detail/7239';source.target='_blank';source.rel='noopener';wallBox.append(swatch,labelWall,source);palette.after(wallBox);
   select.onchange=()=>draw(index);let index=0;
   function draw(value){
@@ -118,8 +120,8 @@ window.MaruQuote=(()=>{
    label.textContent=index?index+' / '+(layouts.length-1)+' · '+layouts[index].label:layouts[0].label;
    const inPlan=plan&&index!==0;list.classList.toggle('in-plan',inPlan);
    viewButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(index===0?2:inPlan?1:0))));
-   scenes.hidden=inPlan||!index;sceneSelect.value=String(index||1);
-   wallBox.hidden=index===0||inPlan;swatch.src=window.MaruDiamant.swatch(select.value);
+   scenes.hidden=inPlan||!index;[...scenes.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===index)));
+   wallBox.hidden=index===0||inPlan;swatch.src=window.MaruDiamant.swatch(select.value);source.href=window.MaruDiamant.source(select.value);
    scaleNote.hidden=index===0;reset.hidden=index===0;palette.hidden=index===0||inPlan;
    for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.shade===shade));
    [...list.children].forEach((card,i)=>{

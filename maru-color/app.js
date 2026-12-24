@@ -188,8 +188,21 @@ function labelButton(b,p){
   b.setAttribute('aria-label',(byWidth()?p.series+' ':'')+p.name+(on?' 선택 해제':' 선택'));
   b.innerHTML=icon(on?'check':'plus')+(on?'선택 해제':'선택');
 }
-function appendCaseButton(parent,p){
-  window.MaruPortfolio.appendBlogLinks(parent,p.cases,p.id);
+function appendCaseButton(parent,p,openProduct){
+  window.MaruPortfolio.appendBlogLinks(parent,p.cases,p.id,openProduct);
+  if(!p.legacyCases?.length)return;
+  for(const link of parent.querySelectorAll('.caseEntry')){
+    const post=new URL(link.href).pathname.split('/').pop();
+    const site=p.legacyCases.find(item=>item.post===post);
+    if(!site)continue;
+    link.href='https://m.blog.naver.com/chonginmaru/'+post;
+    const button=document.createElement('button');
+    button.type='button';button.className='patternDetail';
+    button.textContent='시공 사진 보기';
+    button.setAttribute('aria-label',site.title+' 시공 사진 보기');
+    button.onclick=()=>openCase(p,p.cases.find(item=>item.post===post)||site);
+    link.after(button);
+  }
 }
 function renderGallery(){
   const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
@@ -224,7 +237,7 @@ function renderGallery(){
     photos.load(preview,[preview.getAttribute('src'),src]);
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
-    window.MaruPortfolio.appendBlogLinks(item,p.cases,p.id,()=>openPhoto(p,src,list));
+    appendCaseButton(item,p,()=>openPhoto(p,src,list));
     return item;
   }));
   updateSelection();
@@ -484,7 +497,7 @@ function openCase(p,site){
   $('caseNote').textContent=[site.area,site.size].filter(Boolean).join(' · ');
   $('casePosts').replaceChildren(...[site.post,site.extraPost].filter(Boolean).map((post,i)=>{
     const link=document.createElement('a');
-    link.href='https://blog.naver.com/chonginmaru/'+post;
+    link.href=(p.legacyCases?.some(c=>c.post===post)?'https://m.blog.naver.com':'https://blog.naver.com')+'/chonginmaru/'+post;
     link.textContent=i?'다른 시공 글 ↗':'블로그 전체 사진 ↗';
     link.target='_blank';link.rel='noopener noreferrer';
     return link;

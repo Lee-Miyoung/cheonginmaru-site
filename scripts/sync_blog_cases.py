@@ -342,6 +342,9 @@ def main():
         title=html.unescape(item.findtext("title","")).strip()
         archived = archive.get(key, {})
         current = records.get(key, {})
+        # 원문 분류는 상품 분류와 별도 메타데이터로 관리한다.
+        source_category = html.unescape(item.findtext("category", "")).strip()
+        current_case = any(k not in {"title", "sourceCategory"} for k in current)
         if not title:
             raise ValueError(f"RSS 글 제목 누락: {key}")
         desc=html.unescape(re.sub("<[^>]+>"," ",item.findtext("description","")))
@@ -364,8 +367,10 @@ def main():
                 if checked and checked.get("product") == reviewed_id:
                     result = checked
         place = re.search(r"(?:^|\s)현장\s*[｜|:]\s*(.+?)(?=\s+(?:건축|인테리어|마루|제품|규격|시공)\s*[｜|:])", desc)
-        site = place is not None and ("시공사례" in item.findtext("category", "") or bool(not current and not archived and field(desc, "규격") and re.search(FIELD + "시공" + SEP + r"청인마루", desc)))
-        if result or site or current or archived.get("product"):
+        # 카테고리를 옮겨도 시공 여부 및 제품 매칭 판정은 바뀌지 않는다.
+        site = bool(place is not None and not current_case and not archived and field(desc, "규격")
+                    and re.search(FIELD + "시공" + SEP + r"청인마루", desc))
+        if result or site or current_case or archived.get("product"):
             entry = {"title": title, **(result or {"reason": "제품 확인 필요"})}
             if site or entry.get("product"):
                 photo = FeedPhoto()
@@ -378,6 +383,14 @@ def main():
                 if size := re.search(r"규격\s*[｜|:]\s*(.{3,85}?)(?=\s+시공\s*[｜|:])", desc):
                     entry.setdefault("sourceSpec", size[1].strip())
             records[key] = merge_record(archived, current, entry, protected.get(key))
+        elif key in archive or key in records:
+            # 보관 글이라면 매칭되지 않아도 원문 제목·분류만 갱신한다.
+            # 메타데이터만 있는 행은 다음 동기화에서 시공 사례로 오인하지 않는다.
+            records[key] = {**current, "title": title}
+        if key in records and source_category:
+            # 충돌·본문 검토 보류·수동 승인과 관계없이 원문 분류만 갱신.
+            # RSS에 분류가 빠졌으면 마지막으로 확인된 분류를 보존한다.
+            records[key]["sourceCategory"] = source_category
     if not validated:
         raise ValueError("청인마루 글 주소를 확인할 수 없습니다")
     assert_links_preserved(archive, before, records)

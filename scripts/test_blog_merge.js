@@ -12,7 +12,7 @@ const baseFeed=structuredClone(w.MaruBlogFeed);
 const keys=Array.from({length:7},(_,i)=>String(999999990000+i));
 const [changed, conflict, unlinked, rssOnly, excluded, hold, verified]=keys;
 Object.assign(w.MaruBlogArchive,{
- [changed]:{title:'이전 제목',product:a,photo:'https://blogthumb.pstatic.net/photo.jpg',size:'165 × 1200 × 7.5 mm'},
+ [changed]:{title:'이전 제목',product:a,photo:'https://blogthumb.pstatic.net/photo.jpg',size:'165 × 1200 × 7.5 mm',category:'마루 시공',sourceCategory:'이전 블로그 분류'},
  [conflict]:{title:'기존 글',product:a,siteTitle:'기존 현장'},
  [unlinked]:{title:'동일 제목',photo:'https://blogthumb.pstatic.net/photo.jpg'},
  [excluded]:{title:'수동 제외 글',product:a},
@@ -20,7 +20,7 @@ Object.assign(w.MaruBlogArchive,{
  [verified]:{title:'본문 확인',product:a,bodyReviewStatus:'본문 확인 · 제품 연결',bodyChecked:true}
 });
 Object.assign(w.MaruBlogFeed,{
- [changed]:{title:'수정된 제목',reason:'확인 필요'},
+ [changed]:{title:'수정된 제목',reason:'확인 필요',sourceCategory:'중·광폭 140-165mm'},
  [conflict]:{title:'다른 제품으로 매칭',product:b,siteTitle:'새 현장'},
  [unlinked]:{title:'동일 제목',product:b},
  [rssOnly]:{title:'신규 글',product:a},
@@ -33,6 +33,8 @@ vm.runInContext(fs.readFileSync(path.join(root,'portfolio-sync.js'),'utf8'),cont
 const p=w.MaruPortfolio, r=p.blogRecords;
 assert.equal(r[changed].product,a);
 assert.equal(r[changed].title,'수정된 제목');
+assert.equal(r[changed].sourceCategory,'중·광폭 140-165mm');
+assert.equal(r[changed].category,'마루 시공');
 assert.equal(r[changed].photo,'https://blogthumb.pstatic.net/photo.jpg');
 assert.equal(r[changed].size,'165 × 1200 × 7.5 mm');
 assert.ok(r[changed].reviewReason);

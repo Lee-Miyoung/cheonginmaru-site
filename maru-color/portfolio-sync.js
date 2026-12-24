@@ -382,6 +382,10 @@ function appendBlogLinks(parent,cases,productId,openProduct){
    const count=document.createElement('strong');count.textContent=label;copy.append(count);
   }
   const name=document.createElement('span');name.textContent=site.title||'시공 현장';copy.append(name);
+  const sourceCategory=blogRecords[post]?.sourceCategory;
+  if(typeof sourceCategory==='string'&&sourceCategory.trim()){
+   const category=document.createElement('small');category.textContent='블로그 분류 · '+sourceCategory;copy.append(category);
+  }
   const installed=site.manualBlog?site.size:site.size||blogRecords[post]?.size;
   if(installed&&(site.approvedBlog||/1600|1,600|650/.test(installed))){
    const spec=document.createElement('small');spec.textContent='시공 당시 · '+installed;copy.append(spec);

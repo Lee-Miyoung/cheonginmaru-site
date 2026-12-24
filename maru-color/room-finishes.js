@@ -4,6 +4,10 @@ window.setupRoomFinishes = (canvases, room, profile) => {
   MaruDiamant.controls(wall,'matter');
   wall.prepend(new Option('기본 벽지','original'));
   wall.value='original';
+  const names={matter:'순백 · 입체 질감',cream:'크림 화이트',white:'회벽 화이트',natural:'내추럴 화이트',modern:'모던 화이트',clean:'클린 화이트',shin:'소프트 화이트',sand:'샌드',dove:'도브 화이트',beige:'베이지',gray:'그레이',warmgray:'웜 그레이'};
+  for(const o of wall.options)if(names[o.value])o.textContent=names[o.value];
+  const saved=window.frameElement?.roomChoices;
+  if(saved)[wall,sofa,kitchen].forEach((control,i)=>{control.value=saved[i]});
   const base = canvases.map(canvas=>{const copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;copy.getContext('2d').drawImage(canvas,0,0);return copy});
   // Paths follow the photographed surfaces. Holes keep the light, cushions, throw and hardware in their original finish.
   const paths = profile ? {wall:profile.wall,sofa:profile.sofa,kitchen:profile.kitchen} : {
@@ -17,14 +21,14 @@ window.setupRoomFinishes = (canvases, room, profile) => {
   const original=ctx.getImageData(0,0,W,H);
   const masks={};
   for(const [key,path] of Object.entries(paths)){
-    ctx.clearRect(0,0,W,H);ctx.save();ctx.scale(W/724,H/543);ctx.filter='blur(0.65px)';ctx.fillStyle='#fff';
+    ctx.clearRect(0,0,W,H);ctx.save();ctx.scale(W/320,H/180);ctx.filter='blur(0.65px)';ctx.fillStyle='#fff';
     ctx.fill(new Path2D(path),'evenodd');ctx.restore();masks[key]=ctx.getImageData(0,0,W,H).data;
   }
   const wallImages=new Map();
-  const tones={brown:[124,84,60],ivory:[196,181,160],charcoal:[78,77,74],oak:[172,145,110],cream:[209,198,179],graphite:[98,98,94]};
+  const tones={brown:[124,84,60],ivory:[196,181,160],charcoal:[78,77,74],oak:[174,145,106],whitewood:[210,199,179],walnut:[104,74,54],cream:[209,198,179],graphite:[98,98,94]};
   let revision=0;
   async function refresh(){
-    const token=++revision;
+    const token=++revision;window.frameElement.roomChoices=[wall.value,sofa.value,kitchen.value];
     let swatch=null;
     if(wall.value!=='original'){
       if(!wallImages.has(wall.value)){const img=new Image();img.src=MaruDiamant.swatch(wall.value);wallImages.set(wall.value,img)}

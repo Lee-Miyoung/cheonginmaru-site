@@ -236,7 +236,8 @@ function renderGallery(){
       '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+ '<small>'+p.spec+'</small></button><button class="pickButton"></button></div>';
     if(p.id===caseOriginId){const badge=document.createElement('small');badge.className='case-origin-tag';badge.textContent='시공 제품';item.querySelector('.caption').append(badge);}
     const preview=item.querySelector('.picture img');
-    photos.load(preview,[preview.getAttribute('src'),src,p.pattern]);
+    const hansolRoom=mode==='room' && p.brand==='한솔' && p.series.startsWith('SB강');
+    photos.load(preview,hansolRoom?[src,p.pattern]:[preview.getAttribute('src'),src,p.pattern]);
     item.querySelector('.picture').onclick=item.querySelector('.caption').onclick=()=>openPhoto(p,src,list);
     item.querySelector('.pickButton').onclick=()=>toggle(p);
     appendCaseButton(item,p,()=>openPhoto(p,src,list));

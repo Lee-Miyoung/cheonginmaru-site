@@ -57,7 +57,11 @@ for(const product of inventory){
  const pattern='hansol-catalog/'+product.id+'.webp';
  // Keep the room photograph distinct from the catalogue grain sample.
  if(product.id>=440000 && product.id<=440007)product.room='hansol-room/'+product.id+'.webp';
- if(product.id>=430000 && product.id<=430007)product.room='hansol-room/'+product.id+'.webp';
+ if(product.id>=430000 && product.id<=430007){
+   product.room='sb-space/'+product.id+'.webp';
+   product.kind='공간';
+ }
+ if(product.line===2)product.kind='공간';
  if(product.id>=440000 && product.id<=440007)product.kind='공간';
  product.pattern=pattern;
 }

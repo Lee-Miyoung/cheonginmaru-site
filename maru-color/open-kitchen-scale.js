@@ -52,7 +52,7 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=
     }else ctx.drawImage(photo,...crop,x,y,w,h);
     ctx.restore();
     ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y);ctx.lineTo(x+w,y);
-    ctx.strokeStyle='rgba(52,39,29,.33)';ctx.lineWidth=1.15;ctx.stroke();
+    ctx.strokeStyle='rgba(60,48,39,.29)';ctx.lineWidth=Math.max(.5,pixels*1.5);ctx.stroke();
   }
   if(tile){
     // Square grid or horizontal running bond with a repeating one-third offset.

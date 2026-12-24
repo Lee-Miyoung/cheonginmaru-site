@@ -82,7 +82,7 @@ window.MaruQuote=(()=>{
  function floorPhoto(p){
   return window.MaruFilmPatterns?.[p.id] || p.pattern;
  }
- function bindFilms(items,list,controls=$('filmControls')){
+ function bindFilms(items,list,controls=$('filmControls'),start=1,initialShade='original'){
   controls.replaceChildren();controls.hidden=true;
   if(!items.length||items.length>2||!items.every(floorPhoto))return;
   controls.hidden=false;
@@ -94,7 +94,7 @@ window.MaruQuote=(()=>{
   const scaleNote=node('small','34평형 예시 · 거실 4.8 × 4.0 m 가정 · 이음매는 예상 배치입니다.');
   scaleNote.className='scale-note';
   controls.append(node('b','34평형 인테리어 필름'),prev,label,next,reset,palette,scaleNote);
-  let shade='original';
+  let shade=initialShade;
   const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
   for(const [value,title] of Object.entries(shades)){
    const b=node('button',title);b.type='button';b.dataset.shade=value;
@@ -115,8 +115,13 @@ window.MaruQuote=(()=>{
     if(index){
      const canvas=node('canvas');canvas.className='scale-floor';canvas.setAttribute('role','img');
      canvas.setAttribute('aria-label',name(p)+' · '+dims(p)+' 규격별 이음매 예상 배치');stage.append(canvas);
-     const pattern=new Image();
-     pattern.onload=()=>{if(canvas.isConnected)window.MaruFloorScale(canvas,pattern,p.size);};
+     const roomIndex=[11,6,10,5,1,2][index-1];
+     const lighting=new Image(), pattern=new Image();
+     const render=()=>{if(canvas.isConnected&&pattern.naturalWidth)window.MaruFloorScale(canvas,pattern,p.size,
+       lighting.complete&&lighting.naturalWidth?lighting:null,/스토리플로어/.test(p.series),index);};
+     lighting.onload=render;
+     lighting.src='catalog/storyfloor/'+String(roomIndex).padStart(2,'0')+'-room.webp';
+     pattern.onload=render;
      pattern.onerror=()=>{if(canvas.isConnected){
        const message=node('small','패턴 사진을 불러오지 못했습니다.');message.className='scale-error';stage.append(message);
      }};
@@ -139,20 +144,29 @@ window.MaruQuote=(()=>{
    stage.onpointercancel=()=>{start=null;};
    stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);}start=null;};
   }
-  draw(1);
+  if(list.id==='quoteItems'&&items.length===2){
+   [...list.children].forEach((card,i)=>{
+    const expand=node('button','크게 보기');expand.type='button';expand.className='film-expand';
+    expand.setAttribute('aria-label',name(items[i])+' 크게 보기');
+    expand.onclick=()=>openFilm(items[i],index,shade);
+    card.querySelector('.removeQuoteItem').before(expand);
+   });
+  }
+  draw(start);
  }
  function appendFilmButton(host,id){
   const product=catalog.get(String(id));
   if(!product||!floorPhoto(product))return;
   const b=node('button','가구색 대보기');b.type='button';b.className='film-launch';
-  b.onclick=()=>{
+  b.onclick=()=>openFilm(product);
+  host.append(b);
+ }
+ function openFilm(product,start=1,shade='original'){
    const dialog=$('singleFilm'),list=$('singleFilmList'),card=node('article'),stage=node('div'),img=node('img');
    $('singleFilmName').textContent=name(product);
    stage.className='quote-photo';stage.append(img);card.append(stage,quoteSpec(product));list.replaceChildren(card);
-   bindFilms([product],list,$('singleFilmControls'));
+   bindFilms([product],list,$('singleFilmControls'),start,shade);
    dialog.showModal();
-  };
-  host.append(b);
  }
  $('singleFilmClose').onclick=()=>$('singleFilm').close();
  function open(values=ids,consult=false,shared=false){

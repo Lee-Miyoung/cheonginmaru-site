@@ -336,6 +336,26 @@ function sortCases(list,order){
  const counts=new Map(list.map(p=>[p,casePosts(p.cases,p.id).size]));
  return list.sort((a,b)=>counts.get(b)-counts.get(a));
 }
+function previewCase(link,site,post){
+ const dialog=document.getElementById('catalogCaseView'),photo=document.getElementById('catalogCasePhoto');
+ const originX=window.scrollX,originY=window.scrollY;
+ const scrollers=[];
+ for(let node=link.parentElement;node;node=node.parentElement)if(node.scrollHeight>node.clientHeight)scrollers.push([node,node.scrollTop]);
+ document.getElementById('catalogCaseName').textContent=site.title||'시공사례';
+ document.getElementById('catalogCaseMeta').textContent=[site.area,site.size].filter(Boolean).join(' · ');
+ document.getElementById('catalogCaseOriginal').href=link.href;
+ const urls=[...new Set([site.src,blogRecords[post]?.photo].filter(Boolean))];
+ photo.alt=site.title||'시공사례';photo.referrerPolicy='no-referrer';
+ const next=()=>{photo.hidden=!urls.length;if(urls.length)photo.src=urls.shift();else photo.removeAttribute('src')};
+ photo.onerror=next;next();
+ document.getElementById('catalogCaseBack').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{
+   photo.onerror=null;photo.removeAttribute('src');link.focus({preventScroll:true});
+   for(const [node,y] of scrollers)node.scrollTop=y;
+   window.scrollTo({left:originX,top:originY,behavior:'instant'});
+ },{once:true});
+ dialog.showModal();
+}
 function appendBlogLinks(parent,cases,productId,openProduct){
  const posts=casePosts(cases,productId);
  if(!posts.size){
@@ -375,6 +395,10 @@ function appendBlogLinks(parent,cases,productId,openProduct){
  }
  for(const [post,site] of posts){
   const a=document.createElement('a');
+  a.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();previewCase(a,site,post);
+  });
   a.className='caseEntry';a.href='https://blog.naver.com/chonginmaru/'+post;
   a.target='_blank';a.rel='noopener noreferrer';
   const copy=document.createElement('span');

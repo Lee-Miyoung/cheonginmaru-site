@@ -55,7 +55,9 @@ const hansolCatalogueIds=new Set([11092, 11091, 11090, 11089, 11088, 10723, 1072
 for(const product of inventory){
  if(!hansolCatalogueIds.has(product.id))continue;
  const pattern='hansol-catalog/'+product.id+'.webp';
- if(product.kind==='공간' && product.room && product.room!==product.pattern)
-   product.extras=[...new Set([product.room,...(product.extras||[])])];
- Object.assign(product,{pattern,room:pattern,kind:'패턴'});
+ // Keep the room photograph distinct from the catalogue grain sample.
+ if(product.id>=440000 && product.id<=440007)product.room='hansol-room/'+product.id+'.webp';
+ if(product.id>=430000 && product.id<=430007)product.room='hansol-room/'+product.id+'.webp';
+ if(product.id>=440000 && product.id<=440007)product.kind='공간';
+ product.pattern=pattern;
 }

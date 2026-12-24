@@ -70,137 +70,24 @@ window.MaruQuote=(()=>{
   const site=fields.flatMap(([id,label])=>{const value=$(id).value.trim();return value?[label+'  '+value+(id==='estimateArea'?'평':'')]:[];});
   return ['마루 비교 견적 요청 · '+values.length+'종',...products,site.length?'[현장 정보]\n'+site.join('\n'):'','[선택 제품 사진]\n'+linkFor(values)].filter(Boolean).join('\n\n');
  }
- const layouts=[
-  {label:'제품 사진'},
-  {label:'아이보리 소파',file:'room-films/ivory.webp'},
-  {label:'차콜 소파',file:'room-films/charcoal.webp'},
-  {label:'월넛 식탁',file:'room-films/walnut.webp'},
-  {label:'그라파이트 주방',file:'room-films/graphite.webp'},
-  {label:'오크 아일랜드',file:'room-films/oak.webp'},
-  {label:'좌식 티룸',file:'room-films/tea.webp'}
- ];
- function floorPhoto(p){
-  return p.pattern?.startsWith('hansol-catalog/') ? p.pattern : window.MaruFilmPatterns?.[p.id] || p.pattern;
+ function floorPhoto(p){return p.pattern?.startsWith('hansol-catalog/')?p.pattern:window.MaruFilmPatterns?.[p.id]||p.pattern}
+ function showRoom(items,origin){
+   const dlg=node('dialog'),back=node('button','← 보던 화면으로'),frame=node('iframe');
+   dlg.style.cssText='width:min(100vw,850px);max-width:100vw;max-height:99dvh;padding:6px;border:0;border-radius:10px';
+   back.onclick=()=>dlg.close();frame.title='아파트 공간 마감 비교';
+   frame.roomProducts=items.map(p=>({name:p.name,series:p.series,size:p.size,format:p.floorFormat,pattern:floorPhoto(p)}));
+   frame.src='selected-room.html?v=apt3';frame.style.cssText='display:block;width:100%;height:85dvh;border:0';
+   dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();origin.focus({preventScroll:true})};dlg.showModal();
  }
- function bindFilms(items,list,controls=$('filmControls'),start=1,initialShade='original',initialWall='cream'){
-  controls.replaceChildren();controls.hidden=true;
-  if(!items.length||items.length>2||!items.every(floorPhoto))return;
-  controls.hidden=false;
-  const prev=node('button','‹'),next=node('button','›'),label=node('span'),reset=node('button','제품 사진');
-  label.setAttribute('aria-live','polite');
-  prev.setAttribute('aria-label','이전 가구 필름');next.setAttribute('aria-label','다음 가구 필름');
-  for(const b of [prev,next,reset])b.type='button';
-  const palette=node('div');palette.className='film-palette';palette.setAttribute('role','group');palette.setAttribute('aria-label','가구색');
-  const scaleNote=node('small','34평형 예시 · 거실 4.8 × 4.0 m 가정 · 이음매는 예상 배치입니다.');
-  scaleNote.className='scale-note';
-  const modes=node('div');modes.className='room-modes';
-  let plan=false;
-  const viewButtons=['공간 전경','바닥 배치도','제품 사진'].map((title,i)=>{
-   const b=node('button',title);b.type='button';b.onclick=()=>{plan=i===1;draw(i===2?0:index||1);};modes.append(b);return b;
-  });
-  const scenes=node('div');scenes.className='scene-cards';scenes.setAttribute('aria-label','공간 선택');
-  layouts.slice(1).forEach((layout,i)=>{
-    const button=node('button'),thumb=node('img');button.type='button';thumb.alt='';
-    thumb.src='catalog/storyfloor/'+String([11,6,10,5,1,2][i]).padStart(2,'0')+'-room.webp';
-    button.append(thumb,node('span',layout.label));button.onclick=()=>draw(i+1);scenes.append(button);
-  });
-  controls.append(modes,scenes,palette,scaleNote);
-  palette.setAttribute('data-title','가구');let shade=initialShade;
-  const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
-  for(const [value,title] of Object.entries(shades)){
-   const b=node('button',title);b.type='button';b.dataset.shade=value;b.title=title;
-   b.onclick=()=>{shade=value;draw(index||1);};palette.append(b);
-  }
-  const wallBox=node('div');wallBox.className='diamant-controls';
-  const labelWall=node('label','비슷한 벽지 비교'),select=node('select'),swatch=node('img');swatch.alt='선택한 벽지의 공식 질감 사진';
-  window.MaruDiamant.controls(select,initialWall);labelWall.append(select);const source=node('a','공식 자료');source.href='https://www.lxzin.com/styling/style-trend/detail/7239';source.target='_blank';source.rel='noopener';wallBox.append(swatch,labelWall,source);palette.after(wallBox);
-  select.onchange=()=>draw(index);let index=0;
-  function draw(value){
-   index=(value+layouts.length)%layouts.length;
-   label.textContent=index?index+' / '+(layouts.length-1)+' · '+layouts[index].label:layouts[0].label;
-   const inPlan=plan&&index!==0;list.classList.toggle('in-plan',inPlan);
-   viewButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(index===0?2:inPlan?1:0))));
-   scenes.hidden=inPlan||!index;[...scenes.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===index)));
-   wallBox.hidden=index===0||inPlan;swatch.src=window.MaruDiamant.swatch(select.value);source.href=window.MaruDiamant.source(select.value);
-   scaleNote.hidden=index===0;reset.hidden=index===0;palette.hidden=index===0||inPlan;
-   for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.shade===shade));
-   [...list.children].forEach((card,i)=>{
-    const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
-    stage.querySelectorAll('.film-overlay,.furniture-color,.scale-floor,.scale-error,.diamant-wall').forEach(layer=>layer.remove());
-    photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
-    stage.classList.toggle('room-film',index!==0);
-    img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
-    if(index){
-     const canvas=node('canvas');canvas.className='scale-floor';canvas.setAttribute('role','img');
-     canvas.setAttribute('aria-label',name(p)+' · '+dims(p)+' 규격별 이음매 예상 배치');stage.append(canvas);
-     const roomIndex=[11,6,10,5,1,2][index-1];
-     const lighting=new Image(), pattern=new Image();
-     const render=()=>{if(canvas.isConnected&&pattern.naturalWidth)window.MaruFloorScale(canvas,pattern,p.size,
-       lighting.complete&&lighting.naturalWidth?lighting:null,/스토리플로어/.test(p.series),index,inPlan,p.floorFormat);};
-     lighting.onload=render;
-     lighting.src='catalog/storyfloor/'+String(roomIndex).padStart(2,'0')+'-room.webp';
-     pattern.onload=render;
-     pattern.onerror=()=>{if(canvas.isConnected){
-       const message=node('small','패턴 사진을 불러오지 못했습니다.');message.className='scale-error';stage.append(message);
-     }};
-     pattern.src=floorPhoto(p);
-     const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
-     const wall=node('canvas');wall.className='diamant-wall';stage.append(wall);
-     window.MaruDiamant.apply(wall,layer,index,select.value);
-     if(shade!=='original'){
-      const colorLayer=layer.cloneNode();colorLayer.className='furniture-color';colorLayer.dataset.layout=index;colorLayer.dataset.shade=shade;stage.append(colorLayer);
-     }
-    }
-   });
-  }
-  function turn(direction){
-   if(plan)return;
-   const last=layouts.length-1;
-   draw(index===0?(direction>0?1:last):1+(index-1+direction+last)%last);
-  }
-  prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);reset.onclick=()=>draw(0);
-  for(const stage of list.querySelectorAll('.quote-photo')){
-   let start;
-   stage.onpointerdown=e=>{start=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);};
-   stage.onpointercancel=()=>{start=null;};
-   stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);}start=null;};
-  }
-  if(list.id==='quoteItems'&&items.length===2){
-   const wipe=node('button','한 화면에서 밀어 비교');wipe.type='button';wipe.className='wipe-launch';
-   wipe.onclick=()=>window.openMaruWipe(items,floorPhoto,select.value);controls.prepend(wipe);
-   if(items.every(p=>p.size?.slice(0,2).every(v=>Number(v)>0))){
-     const room=document.createElement('button');room.type='button';room.textContent='거실·주방에서 밀어 비교';
-     room.onclick=()=>{
-       const dlg=document.createElement('dialog'),back=document.createElement('button'),frame=document.createElement('iframe');
-       dlg.style.cssText='width:min(94vw,850px);max-height:94dvh;padding:8px;border:0;border-radius:12px';back.textContent='보던 화면으로';back.onclick=()=>dlg.close();
-       frame.title='선택한 두 마루의 거실·주방 비교';frame.roomProducts=items.map(p=>({name:p.name,series:p.series,size:p.size,format:p.floorFormat,pattern:floorPhoto(p)}));frame.src='selected-room.html';frame.style.cssText='width:100%;height:75dvh;border:0';
-       dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();room.focus({preventScroll:true})};dlg.showModal();
-     };controls.prepend(room);
-   }
-   [...list.children].forEach((card,i)=>{
-    const expand=node('button','크게 보기');expand.type='button';expand.className='film-expand';
-    expand.setAttribute('aria-label',name(items[i])+' 크게 보기');
-    expand.onclick=()=>openFilm(items[i],index,shade,select.value);
-    card.querySelector('.removeQuoteItem').before(expand);
-   });
-  }
-  draw(start);
+ function bindFilms(items,list){
+   const controls=$('filmControls');controls.replaceChildren();controls.hidden=!items.length||items.length>2||!items.every(floorPhoto);
+   if(controls.hidden)return;
+   const b=node('button',items.length===2?'거실·주방에서 밀어 비교':'공간에서 색상 보기');b.type='button';b.onclick=()=>showRoom(items,b);controls.append(b);
  }
  function appendFilmButton(host,id){
-  const product=catalog.get(String(id));
-  if(!product||!floorPhoto(product))return;
-  const b=node('button','가구색 대보기');b.type='button';b.className='film-launch';
-  b.onclick=()=>openFilm(product);
-  host.append(b);
+   const p=catalog.get(String(id));if(!p||!floorPhoto(p))return;
+   const b=node('button','가구색 대보기');b.type='button';b.className='film-launch';b.onclick=()=>showRoom([p],b);host.append(b);
  }
- function openFilm(product,start=1,shade='original',wall='cream'){
-   const dialog=$('singleFilm'),list=$('singleFilmList'),card=node('article'),stage=node('div'),img=node('img');
-   $('singleFilmName').textContent=name(product);
-   stage.className='quote-photo';stage.append(img);card.append(stage,quoteSpec(product));list.replaceChildren(card);
-   bindFilms([product],list,$('singleFilmControls'),start,shade,wall);
-   dialog.showModal();
- }
- $('singleFilmClose').onclick=()=>$('singleFilm').close();
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
   const dialog=$('quoteDialog'),list=$('quoteItems'),actions=$('quoteActions'),status=$('quoteStatus'),message=$('quoteMessage');

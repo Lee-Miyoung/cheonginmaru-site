@@ -23,17 +23,17 @@
   <link rel="stylesheet" href="tile.css?v=photo-fix-20261221">
   <link rel="stylesheet" href="case-panel.css?v=estimate2">
   <script defer src="case-thumbs.js?v=1"></script>
-  <script defer src="products.js?v=storyfloor-tones-20261224"></script><script defer src="narrow.js?v=hansol-vol8"></script>
+  <script defer src="products.js?v=storyfloor-tones-20261224"></script><script defer src="narrow.js?v=case-return-photos2"></script>
   <script defer src="cases.js?v=case-auto-20261215"></script>
   <script async src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" onload="maruParserDone()" onerror="maruParserDone()"></script>
   <script defer src="case-overrides.js?v=20261215c"></script>
   <script defer src="tile-catalog.js?v=blog-rss-20261215"></script><script defer src="duo-catalog.js?v=1"></script>
-  <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
+  <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-return-photos2"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=selected-room"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=compact-width"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=apt3"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=case-return-photos2"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=cards2"></script>
+  <script defer src="tile.js?v=case-return-photos2"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -156,6 +156,14 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
 .catalogCard .photoLabels{left:9px;right:30px;top:9px;gap:4px;pointer-events:none;text-align:left;z-index:1}
 .catalogCard .photoLabels .baseBadge{font:650 12px/1.4 system-ui,sans-serif;display:inline-flex;align-items:center;width:auto;height:auto;padding:3px 7px;border-radius:5px;color:white;box-shadow:0 1px 2px #0002}
 @media(max-width:600px){.catalogCard .photoLabels{left:6px;top:6px;right:22px}.catalogCard .photoLabels .baseBadge{padding:3px 5px;font-size:11px}}
+</style><style>
+#catalogCaseView{width:min(92vw,760px);max-height:88dvh;box-sizing:border-box;padding:16px;border:0;border-radius:14px}
+#catalogCaseView header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#catalogCaseView h2{font-size:18px;margin:0}
+#catalogCaseView button,#catalogCaseOriginal{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+#catalogCaseBack{flex:none;border:1px solid #b6b4ab;background:#fff;border-radius:8px}
+#catalogCasePhoto{display:block;margin:12px auto 0;max-height:57dvh;max-width:100%;object-fit:contain}
+#catalogCasePhoto[hidden]{display:none}
 </style></head>
 <body>
 <header>
@@ -279,6 +287,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
  <p id="tileStatus" role="status"></p>
  </div>
 </main>
+<dialog id="catalogCaseView" aria-labelledby="catalogCaseName"><header><h2 id="catalogCaseName">시공사례</h2><button type="button" id="catalogCaseBack">← 보던 화면으로</button></header><img id="catalogCasePhoto" alt=""><p id="catalogCaseMeta"></p><a id="catalogCaseOriginal" target="_blank" rel="noopener noreferrer">블로그 원문 보기 ↗</a></dialog>
 <dialog id="tileDialog"><div class="tile-dialog-head"><h2 id="tileDialogTitle">실제 시공 사진</h2><button id="closeTile" data-close class="solid">닫기</button></div><div id="tileDialogBody"></div></dialog>
 <footer>
   <div class="wrap credits">

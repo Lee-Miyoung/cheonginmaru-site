@@ -239,7 +239,7 @@ function photo(p,kind,chosen,detail=false,index=99){
  const img=el('img');img.alt=p.name+(isCase?' 실제 시공 사진':' 제품 사진');
  img.loading=detail||index<4?'eager':'lazy';img.decoding='async';img.fetchPriority=detail?'high':index<4?'auto':'low';
  box.append(img);
- if(!isCase&&product.note){box.classList.add('catalog-pattern');if(photos.sourceFor(p)?.kind==='room')box.classList.add('catalog-room');box.append(el('small',product.note,'catalog-photo-note'));}
+ if(!isCase&&product.note){box.classList.add('catalog-pattern');if(photos.sourceFor(p)?.kind==='room')box.classList.add('catalog-room');if(detail)box.append(el('small',product.note,'catalog-photo-note'));}
  photos.load(img,sources,isCase?(p.cases.length?'블로그에서 시공 사진 확인':'연결된 시공사례가 없습니다.'):sources.some(Boolean)?'제품 사진을 불러올 수 없습니다. 제조사 자료를 확인해 주세요.':'등록된 제품 사진이 없습니다.');
  return box;
 }
@@ -259,7 +259,7 @@ const nassColorNames={
 function photoBase(p){
  const labels=el('span','','photoLabels'),key=({합판:'ply',보드:'board',복합:'composite',미네랄:'mineral',강화:'laminate',원목:'hardwood',SPC:'spc',NSC:'mineral'})[p.base]||'unknown';
  const text=({합판:'합판',보드:'보드',SPC:'SPC 돌마루'})[p.base]||baseLabel(p);
- const badge=el('span',text,'baseBadge '+key);badge.title=baseLabel(p);labels.append(badge);return labels;
+ const badge=el('span',text,'baseBadge '+key);badge.title=baseLabel(p);labels.append(badge);if(Number(p.size?.[0])>0)labels.append(el('span',p.size[0]+'mm','baseBadge width'));return labels;
 }
 function hardwoodCard(p,index){
  const article=el('article','','tile-card hw-card');

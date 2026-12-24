@@ -1,6 +1,6 @@
 'use strict';
 // Millimetres in a sample living room. Both comparison panels use this camera.
-window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=false, format) => {
+window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=false, format, layout={}) => {
   const [width, length] = size.map(Number);
   if (!(width > 0 && length > 0)) return;
   const roomWidth = 8400, roomDepth = 7000;
@@ -15,7 +15,7 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=
   const plankWidth = shortSide, plankLength = longSide;
   const path=new URL(photo.src,document.baseURI).pathname;
   const swatch=/\/(?:catalog\/(?:storyfloor|duo)|film-patterns)\/([^/]+)$/.exec(path);
-  const checked=swatch && window.MaruCatalogInteriors?.[swatch[1]];
+  const checked=layout.interiorCrops || (swatch && window.MaruCatalogInteriors?.[swatch[1]]);
   const strips=checked ? [...checked] : [];
   if (!checked) {
     // Prefer a continuous interior section, avoiding coherent horizontal and vertical joints.
@@ -51,6 +51,10 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene, plan=
       ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);ctx.drawImage(photo,...crop,0,0,h,w);
     }else ctx.drawImage(photo,...crop,x,y,w,h);
     ctx.restore();
+    if (layout.onPiece) {
+      layout.onPiece(x / pixels, y / pixels, w / pixels, h / pixels);
+      return;
+    }
     ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y);ctx.lineTo(x+w,y);
     ctx.strokeStyle='rgba(60,48,39,.29)';ctx.lineWidth=Math.max(.5,pixels*1.5);ctx.stroke();
   }

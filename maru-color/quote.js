@@ -10,7 +10,7 @@ window.MaruQuote=(()=>{
  }
  function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...catalog.get(String(p.id)),...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.find(c=>c.src)?.src});}
  addTiles(window.MaruHardwood||[]);
- addTiles((window.MaruTileCatalog||[]).map(p=>({...p,floorFormat:p.dryOnly||p.base==='강화'||p.base==='원목'?undefined:'tile'})));
+ addTiles((window.MaruTileCatalog||[]).map(p=>({...p,floorFormat:p.base==='원목'||(p.base==='강화'&&!p.series.includes('스톤'))?'wood':'tile'})));
  addTiles(window.MaruPortfolio?.tiles()||[]);
  function clean(values){return Array.isArray(values)?[...new Set(values.map(String))].filter(id=>catalog.has(id)).slice(0,3):[];}
  let ids=[];try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}
@@ -71,13 +71,53 @@ window.MaruQuote=(()=>{
   return ['마루 비교 견적 요청 · '+values.length+'종',...products,site.length?'[현장 정보]\n'+site.join('\n'):'','[선택 제품 사진]\n'+linkFor(values)].filter(Boolean).join('\n\n');
  }
  function floorPhoto(p){return p.pattern?.startsWith('hansol-catalog/')?p.pattern:window.MaruFilmPatterns?.[p.id]||p.pattern}
- function showRoom(items,origin){
+ const roomStates=new Map();
+ const lastFinishes={};
+ let openRoom=null,lastRoomVisit=null;
+ window.addEventListener('popstate',()=>{
+   if(openRoom){
+     if(history.state?.cmRoom!==lastRoomVisit.entry)openRoom.close();
+   }else if(lastRoomVisit&&history.state?.cmRoom===lastRoomVisit.entry&&lastRoomVisit.origin.isConnected){
+     showRoom(lastRoomVisit.items,lastRoomVisit.origin,lastRoomVisit.entry);
+   }
+ });
+ function showRoom(items,origin,existingEntry){
+   if(openRoom)return;
+   const roomKey=JSON.stringify(items.map(p=>String(p.id)));
    const dlg=node('dialog'),back=node('button','← 보던 화면으로'),frame=node('iframe');
-   dlg.style.cssText='width:min(100vw,850px);max-width:100vw;max-height:99dvh;padding:6px;border:0;border-radius:10px';
-   back.onclick=()=>dlg.close();frame.title='아파트 공간 마감 비교';
-   frame.roomProducts=items.map(p=>({name:p.name,series:p.series,size:p.size,format:p.floorFormat,pattern:floorPhoto(p)}));
-   frame.src='selected-room.html?v=approved';frame.style.cssText='display:block;width:100%;height:85dvh;border:0';
-   dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();origin.focus({preventScroll:true})};dlg.showModal();
+   dlg.className='selected-room-dialog';dlg.setAttribute('aria-label','공간예시');
+   back.type='button';back.setAttribute('aria-label','보던 화면으로');back.autofocus=true;
+   frame.title='아파트 공간 마감 비교';
+   frame.roomProducts=items.map(p=>({id:String(p.id),name:p.name,series:p.series,size:p.size.slice(),format:p.floorFormat||(p.base==='원목'||p.base==='강화'?'wood':'tile'),pattern:floorPhoto(p)}));
+   frame.roomState={...(roomStates.get(roomKey)||lastFinishes)};
+   frame.src='selected-room.html?v=room-20261224b';
+   const positions=[];
+   for(let el=origin.parentElement;el;el=el.parentElement){
+     if(el.scrollHeight>el.clientHeight||el.scrollWidth>el.clientWidth)positions.push([el,el.scrollLeft,el.scrollTop]);
+   }
+   const returnX=window.scrollX,returnY=window.scrollY;
+   // Keep one room entry in browser history so the system Back gesture also returns to the open catalog.
+   const entry=existingEntry||Date.now()+'-'+Math.random();
+   let traversing=false;
+   const goBack=()=>{
+     if(traversing)return;
+     if(history.state?.cmRoom===entry){traversing=true;history.back();}
+     else dlg.close();
+   };
+   back.onclick=goBack;
+   dlg.addEventListener('cancel',event=>{event.preventDefault();goBack();});
+   dlg.addEventListener('close',()=>{
+     const state=frame.roomState||{};
+     roomStates.set(roomKey,{...state});
+     for(const key of ['scene','wall','sofa','kitchen'])if(state[key]!==undefined)lastFinishes[key]=state[key];
+     openRoom=null;dlg.remove();
+     if(origin.isConnected)origin.focus({preventScroll:true});
+     for(const [el,left,top] of positions)if(el.isConnected)el.scrollTo({left,top,behavior:'instant'});
+     window.scrollTo({left:returnX,top:returnY,behavior:'instant'});
+   });
+   dlg.append(back,frame);document.body.append(dlg);dlg.showModal();openRoom=dlg;
+   lastRoomVisit={entry,items,origin};
+   if(!existingEntry)try{history.pushState({...history.state,cmRoom:entry},'');}catch{}
  }
  function bindFilms(items,list){
    const controls=$('filmControls');controls.replaceChildren();controls.hidden=!items.length||items.length>2||!items.every(floorPhoto);

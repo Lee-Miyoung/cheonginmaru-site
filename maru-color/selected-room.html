@@ -1,63 +1,62 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>청인마루 공간예시</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#302d25;font:15px system-ui,sans-serif}main{max-width:850px;margin:auto;padding:18px 12px}h1{font:600 27px/1.2 serif;margin:5px 0 16px}small,label{font-size:12px}header small{color:#665f52}label{display:block;color:#514c40;font-weight:600}select,button{font:inherit;color:inherit;background:white;border:1px solid #ccc5b7;border-radius:8px;min-height:40px}select{width:100%;margin:4px 0 8px;font-size:14px;padding:3px}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stage{position:relative;aspect-ratio:600/338;overflow:hidden;border-radius:10px;background:#eee9dd}.stage canvas{width:100%;height:100%;display:block}.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:none;margin:0}.stage i{position:absolute;top:78%;width:23px;text-align:center;border-radius:20px;background:#fffd;transform:translateX(-50%);font-style:normal;pointer-events:none}.stage i:before{content:'';position:absolute;left:50%;bottom:100%;height:10px;border-left:1px solid white}nav{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 16px}button{min-height:36px;font-size:13px;padding:3px 9px}button[aria-pressed=true]{background:#354536;color:white}p{font-size:12px;line-height:1.5;color:#645f54}.detail{aspect-ratio:1}.floorLabel{margin:9px 0 5px}.stage:focus-within{outline:2px solid #817251}</style>
-<main><header><small>청인마루　/　마루 색상 비교</small><h1>공간예시</h1></header>
-<label>공간<select id="scene"><option>브라운 소파 · 월넛 주방</option><option>라이트 오크 거실</option><option>월넛 거실</option></select></label><label>벽·천장 벽지<select id="wall"></select></label><div class="row"><label>소파 원단<select id="sofa"><option value="brown">브라운 패브릭</option><option value="ivory">아이보리 패브릭</option><option value="charcoal">차콜 패브릭</option></select></label><label>주방 도어<select id="kitchen"><option value="walnut">월넛</option><option value="oak">내추럴 오크</option><option value="whitewood">화이트 우드</option><option value="cream">크림</option></select></label></div>
-<p class="floorLabel" id="caption"></p><div class="stage"><canvas id="view"></canvas><i>‹ ›</i><input id="split" type="range" min="0" max="100" value="50" aria-label="바닥 비교 경계"></div><nav></nav>
-<div class="row"><label>왼쪽 마루<select id="left"></select></label><label>오른쪽 마루<select id="right"></select></label></div><p>연출 공간 · 인쇄 견본과 화면의 색에는 차이가 있습니다. 이음매는 제품 규격을 적용한 예상 배치입니다.</p></main><script>
-</script><script src="catalog-interiors.js"></script><script src="open-kitchen-scale.js?v=apt4"></script><script>
-(async()=>{
-const $=id=>document.getElementById(id),make=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c}, img=async k=>{let im=new Image;im.dataset.file=k;im.src=k;await im.decode();return im};
-const wallpapers=[["LX하우시스", [["디아망 · 마띠에르 · 순백", "PR043-01", "102542"], ["디아망 · 회벽 · 크림 화이트", "PR002-12", "102540"], ["디아망 · 내추럴회벽 · 화이트", "PR031-01", "100690"], ["디아망 · 모던회벽 · 화이트", "PR028-01", "13396"], ["디아망 · 회벽 · 화이트", "PR002-01", "11441"], ["디아망 · 회벽 · 베이지", "PR002-02", "11445"], ["디아망 · 회벽 · 라이트그레이", "PR002-03", "11446"]]], ["KCC신한벽지", [["스케치 · 조용한 사색 · 화이트", "15053-1", "shin15053"]]], ["개나리벽지", [["프리모 · 클린 화이트", "87476-1", "gni87476-1"], ["프리모 · 화이트 도브", "87476-2", "gni87476-2"], ["프리모 · 라이트 웜그레이", "87476-4", "gni87476-4"]]]],products=[['조슈아베이지 165',165,1205,'06-pattern.webp','wood'],['조슈아베이지 190',190,1700,'06-pattern.webp','wood'],['아로하베이지',395,790,'terrace-12.webp','tile'],['테살로화이트 정사각',675,675,'grande-24.webp','tile'],['테살로화이트 직사각',675,1210,'grande-24.webp','tile']];
-for(const [brand,rows] of wallpapers){let group=document.createElement('optgroup');group.label=brand;for(const [name,id,key] of rows)group.append(new Option(brand+' · '+name+' ('+id+')',key));$('wall').append(group)}
-const paths=['catalog/storyfloor/06-pattern.webp','film-patterns/terrace-12.webp','film-patterns/grande-24.webp'];for(const p of products)p[3]=paths[p[4]==='wood'?0:p[1]===395?1:2];
-const incoming=window.frameElement?.roomProducts||[];const selected=incoming.map(p=>{let idx=products.findIndex(q=>q[3]===p.pattern&&q[1]===p.size[0]&&q[2]===p.size[1]);if(idx<0){idx=products.length;products.push([p.name,+p.size[0],+p.size[1],p.pattern,p.format])}return idx});
-for(const id of ['left','right'])products.forEach((p,i)=>$(id).add(new Option(p[0],i)));$('left').value=selected[0]??0;$('right').value=selected[1]??selected[0]??2;
-const frame=window.frameElement,scene=Math.min(2,Math.max(0,Number(new URLSearchParams(location.search).get('scene'))||0)),saved=frame?.roomState||{};
-$('scene').selectedIndex=scene;for(const id of ['wall','sofa','kitchen','left','right','split'])if(saved[id]!==undefined)$(id).value=saved[id];
-$('scene').onchange=()=>{if(frame)frame.roomState=Object.fromEntries(['wall','sofa','kitchen','left','right','split'].map(k=>[k,$(k).value]));location.replace('?v=approved&scene='+$('scene').selectedIndex)};
-const source=await img(scene?'rooms-v4/'+scene+'.webp':'approved-room.webp'),W=source.width,H=source.height,raw=make(W,H),base=raw.getContext('2d',{willReadFrequently:true});base.drawImage(source,0,0);
-const original=base.getImageData(0,0,W,H),paint=make(W,H),output=make(W,H);
-const floor='M0 260 H302 V244 L303 221 H318 L318 218 H326 V227 L345 243 H569 V220 H600 V338 H0Z';
-// The sofa feet and deep under-sofa contact shadow stay on the photographic foreground.
-const furniture='M0 160 Q12 162 23 160 Q39 159 48 160 Q67 162 80 158 Q85 159 93 160 Q114 162 134 159 Q149 158 163 159 L167 160 Q171 157 180 158 Q203 161 229 159 L250 158 Q255 157 256 162 L256 177 Q269 176 277 182 Q281 185 281 191 L281 246 Q281 251 277 250 L0 250Z';
-const walls='M0 0 H600 V57 H530 L510 68 H318 V220 H303 V244 H282 V187 Q279 176 256 176 L256 161 Q255 156 250 157 Q215 161 179 157 L165 159 Q148 157 134 158 Q105 162 81 157 Q62 161 43 159 Q15 158 0 160Z';
-const cabinets='M318 69 H510 V118 H318Z M530 58 H600 V219 H571 V88 H530Z M505 120 H510 V70 L529 59 V157 H505Z M531 90 H569 V157 H531Z M346 162 H567 V241 H346Z M328 163 L343 162 V240 L328 227Z';
-const profile=[
- {floor:'M0 139 H109 L110 134 H133 L136 124 H161 L166 133 H176 L191 128 L193 134 L202 141 H276 L277 132 L311 142 L320 143 V180 H0Z',wall:'M0 0 H320 V45 L311 45 L277 58 L257 66 L176 63 L166 68 L161 64 L132 62 L131 133 H111 L109 111 Q86 107 68 109 H24 L9 115 L8 137 H0Z',sofa:'M9 115 L23 112 L25 109 H101 L105 114 H109 V131 L104 135 H13 L8 133Z',kitchen:'M177 68 H216 V88 H177Z M194 108 H276 V141 H203 L194 135Z M278 58 L311 46 V140 L278 131Z'},
- {floor:'M0 140 H110 L112 138 H133 L136 125 H160 L168 138 H176 L192 130 L194 140 L202 145 H278 L278 137 L311 145 L320 147 V180 H0Z',wall:'M0 0 H320 V44 L312 45 L277 58 L256 66 L176 63 L168 67 L161 64 L133 62 V136 H111 L110 116 L104 111 H25 L9 117 L8 139 H0Z',sofa:'M8 117 L22 114 L26 110 H99 L105 114 H109 V135 L103 138 H12 L8 135Z',kitchen:'M177 69 H216 V90 H177Z M194 111 H277 V145 H202 L194 140Z M278 58 L312 45 V144 L278 136Z'},
- {floor:'M0 142 H110 L113 139 H132 L137 126 H159 L168 139 H176 L192 132 L194 145 L203 148 H279 L280 138 L311 147 L320 150 V180 H0Z',wall:'M0 0 H320 V46 L312 46 L278 59 L257 69 L176 63 L168 68 L161 66 L134 62 V138 H111 L110 116 L104 111 H25 L9 118 L8 140 H0Z',sofa:'M8 118 L23 115 L26 110 H99 L105 115 H109 V137 L104 140 H12 L8 138Z',kitchen:'M177 69 H218 V91 H177Z M195 114 H279 V148 H202 L195 144Z M280 59 L312 47 V146 L280 137Z'}
-][scene];
-function mask(path){let c=make(W,H),x=c.getContext('2d');x.scale(W/(scene?320:600),H/(scene?180:338));x.fill(new Path2D(path));return x.getImageData(0,0,W,H).data}
-const masks=[mask(scene?profile.wall:walls),mask(scene?profile.sofa:furniture),mask(scene?profile.kitchen:cabinets)],tones={brown:scene?[90,68,52]:null,walnut:scene?[103,77,53]:null,ivory:[198,187,168],charcoal:[62,60,57],oak:[167,137,100],whitewood:[206,198,181],cream:[201,190,168]};
-const swatches={},planes=new Map;let revision=0,zoom=0;
-async function finish(){
- let seq=++revision,key=$('wall').value;if(!swatches[key]){const im=await img("diamant/"+key+".webp"),c=make(32,32),x=c.getContext('2d');x.drawImage(im,0,0,32,32);swatches[key]=x.getImageData(0,0,32,32).data}
- if(seq!==revision)return;const sw=swatches[key],avg=[0,0,0];for(let j=0;j<sw.length;j+=4)for(let k=0;k<3;k++)avg[k]+=sw[j+k]/1024;
- const result=new ImageData(new Uint8ClampedArray(original.data),W,H),src=original.data,dst=result.data;
- for(const [n,choice,ref,target] of [[0,key,[217,208,195],avg],[1,$('sofa').value,scene?[182,169,149]:[88,69,55],tones[$('sofa').value]],[2,$('kitchen').value,scene?(scene===1?[180,156,123]:[135,111,86]):[104,77,53],tones[$('kitchen').value]]]){
-  if(!target)continue;let a=masks[n];for(let j=0;j<src.length;j+=4){const alpha=a[j+3]/255;if(!alpha)continue;
-   const lum=.24*src[j]+.62*src[j+1]+.14*src[j+2];const shadow=n?Math.min(1,Math.max(0,(lum-19)/36)):1;
-   const sample=4*((Math.floor(j/4/W)%32)*32+(j/4%W)%32);
-   for(let k=0;k<3;k++){const raw=src[j+k];const ratio=target[k]/ref[k];const col=raw*Math.pow(ratio,n?.75:.8)+(n===0?(sw[sample+k]-avg[k])*.09:0);dst[j+k]=raw+(col-raw)*alpha*shadow}
-  }
- }
- paint.getContext('2d').putImageData(result,0,0);await floors();document.body.dataset.ready=String(seq);
-}
-async function plane(i){
- if(planes.has(i))return planes.get(i);
- const task=(async()=>{let p=products[i],im=await img(p[3]),plan=make(1,1);MaruFloorScale(plan,im,p.slice(1,3),null,false,1,true,p[4]);
- let c=make(W,H),x=c.getContext('2d');x.scale(W/600,H/338);x.save();if(scene)x.scale(600/320,338/180);const path=new Path2D(scene?profile.floor:floor);x.restore();if(scene){const scaled=new Path2D();scaled.addPath(path,new DOMMatrix().scale(600/320,338/180));x.clip(scaled)}else x.clip(path);
- for(let y=0;y<H;y++){const v=(y+.5)*338/H;if(v<218)continue;const depth=555000/(v-129),scale=545/depth,sy=(7000-depth)*plan.height/7000;x.drawImage(plan,0,sy,plan.width,1,300-4200*scale,y*338/H,8400*scale,338/H)}
- x.globalCompositeOperation='multiply';x.globalAlpha=.62;x.drawImage(source,0,0,600,338);return c})();planes.set(i,task);return task;
-}
-let floorLayers=[],generation=0;
-async function floors(){const g=++generation,idx=[$('left').value,$('right').value];const layers=await Promise.all(idx.map(plane));if(g!==generation)return;floorLayers=layers;$('caption').textContent=idx.map((i,k)=>(k?'오른쪽':'왼쪽')+' '+products[i][1]+' × '+products[i][2]+' mm').join('　/　');draw()}
-const crops=scene?[[0,0,600,338],[136,178,125,125],[332,163,155,155],[90,235,340,102]]:[[0,0,600,338],[197,142,122,122],[309,130,159,159],[90,233,340,105]],labels=['전경','소파 팔걸이','주방 마감','바닥 확대'];
-function draw(){
- if(!floorLayers.length)return;const ctx=output.getContext('2d'),f=+$('split').value/100;ctx.drawImage(paint,0,0);ctx.drawImage(floorLayers[0],0,0);ctx.save();ctx.beginPath();ctx.rect(W*f,0,W*(1-f),H);ctx.clip();ctx.drawImage(floorLayers[1],0,0);ctx.restore();
- const [x,y,w,h]=crops[zoom],v=$('view');v.width=Math.round(w*W/600);v.height=Math.round(h*H/338);v.getContext('2d').drawImage(output,x*W/600,y*H/338,v.width,v.height,0,0,v.width,v.height);const stage=v.parentNode;stage.style.aspectRatio=w+'/'+h;stage.querySelector('i').hidden=zoom!==0;stage.querySelector('i').style.left='calc('+f*100+'% - 0px)';$('split').hidden=zoom===1||zoom===2;
-}
-for(let i=0;i<4;i++){let b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>{zoom=i;document.querySelectorAll('nav button').forEach((n,k)=>n.setAttribute('aria-pressed',k===i));draw()};b.setAttribute('aria-pressed',i===0);document.querySelector('nav').append(b)}
-for(const id of ['wall','sofa','kitchen'])$(id).onchange=finish;for(const id of ['left','right'])$(id).onchange=floors;$('split').oninput=draw;
-await finish();
-})().catch(()=>{document.querySelector('.stage').textContent='공간 이미지를 불러올 수 없습니다. 보던 화면으로 돌아가 다시 열어 주세요.'})</script></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>공간예시 · 청인마루</title>
+  <link rel="stylesheet" href="selected-room.css?v=room-2412b">
+  <script defer src="catalog-interiors.js"></script>
+  <script defer src="open-kitchen-scale.js?v=room-2412b"></script>
+  <script defer src="selected-room-finishes.js?v=room-2412b"></script>
+  <script defer src="room-floor.js?v=room-2412b"></script>
+  <script defer src="selected-room.js?v=room-2412b"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading">
+        <div class="breadcrumb"><span>청인마루</span><span aria-hidden="true">/</span><span id="catalogLink">마루 색상 비교</span></div>
+        <h1>공간예시</h1>
+      </div>
+      <label class="scene-picker"><span class="sr-only">공간 선택</span>
+        <select id="scene"><option value="0">오픈 키친 거실</option><option value="1">라이트 오크 거실</option><option value="2">월넛 거실</option></select>
+      </label>
+    </header>
+
+    <section class="viewer" aria-label="공간 미리보기">
+      <nav aria-label="보기 선택">
+        <button type="button" aria-pressed="true">전경</button>
+        <button type="button" aria-pressed="false">소파 팔걸이</button>
+        <button type="button" aria-pressed="false">주방 마감</button>
+        <button type="button" aria-pressed="false">바닥 확대</button>
+      </nav>
+      <div class="stage" id="stage" data-kind="full" aria-busy="true">
+        <canvas id="view" width="600" height="338" aria-label="선택한 마루와 실내 마감이 적용된 공간"></canvas>
+        <div class="divider" id="divider" aria-hidden="true"><span class="knob"><i></i><i></i></span></div>
+        <input class="sr-only" id="split" type="range" min="0" max="100" step="1" value="50" aria-label="왼쪽 마루가 보이는 비율" aria-describedby="gesture">
+        <div class="stage-status" id="status" role="status">공간을 불러오는 중…</div>
+      </div>
+      <div class="viewer-footer">
+        <span id="gesture">사진을 좌우로 밀어 마루를 비교하세요.</span>
+        <output id="ratio" for="split">50 : 50</output>
+      </div>
+    </section>
+
+    <section class="selection" aria-label="비교할 마루">
+      <div class="product"><label for="left"><span class="marker"></span>왼쪽 마루</label><select id="left"></select><p class="dim" id="leftSize"></p></div>
+      <div class="product"><label for="right"><span class="marker lighter"></span>오른쪽 마루</label><select id="right"></select><p class="dim" id="rightSize"></p></div>
+    </section>
+
+    <section class="finishes" aria-labelledby="finishTitle">
+      <h2 id="finishTitle">공간 마감</h2>
+      <div class="finish-grid">
+        <label class="wall-field">벽·천장 벽지 <span class="model" id="wallCode"></span><span class="swatch-select"><span class="wall-sample" id="wallChip"></span><select id="wall"></select></span></label>
+        <label>소파 원단<span class="swatch-select"><span id="sofaChip"></span><select id="sofa"></select></span></label>
+        <label>주방 도어<span class="swatch-select"><span id="kitchenChip"></span><select id="kitchen"></select></span></label>
+      </div>
+    </section>
+    <p class="note">마루 이음매는 제품의 폭과 길이를 반영한 예상 배치입니다. 화면 색상은 조명과 디스플레이에 따라 실제 견본과 다를 수 있습니다.</p>
+  </main>
+</body>
+</html>

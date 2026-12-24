@@ -1,0 +1,56 @@
+name: 청인마루 블로그 RSS 자동 동기화
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-rss-sync.yml'
+      - 'scripts/run_blog_sync_ci.sh'
+      - 'scripts/verify_blog_sync.py'
+      - 'scripts/sync_blog_cases.py'
+      - 'scripts/test*blog*.py'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cheonginmaru-blog-rss-main
+  cancel-in-progress: false
+
+jobs:
+  sync-blog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 최신 main 관련 파일 체크아웃
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/blog-rss-sync.yml
+            /scripts/sync_blog_cases.py
+            /scripts/verify_blog_sync.py
+            /scripts/run_blog_sync_ci.sh
+            /scripts/test*blog*.py
+            /maru-color/products.js
+            /maru-color/tile-catalog.js
+            /maru-color/hardwood.js
+            /maru-color/blog-archive.js
+            /maru-color/blog-feed.js
+            /maru-color/cases.js
+            /maru-color/case-overrides.js
+            /maru-color/blog-case-overrides.js
+            /maru-color/portfolio-sync.js
+            /maru-color/case-approvals.js
+            /maru-color/case-approval-candidates.js
+      - name: 동일 RSS 두 번 검증 · 변경 시에만 커밋 · 실제 배포 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/run_blog_sync_ci.sh

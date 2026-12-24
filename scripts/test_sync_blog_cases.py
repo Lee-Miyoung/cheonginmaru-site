@@ -8,6 +8,15 @@ import xml.etree.ElementTree as ET
 
 import sync_blog_cases as sync
 
+def sync_pairs(archive, feed):
+    return {(post, str(pid)) for post in archive.keys() | feed.keys()
+            if (pid := archive.get(post, {}).get("product") or feed.get(post, {}).get("product"))}
+
+
+def structured_desc():
+    return "현장｜인천 아파트 마루｜노바 블랙라벨 유세이지 규격｜165 × 1200 × 7.5 시공｜청인마루"
+
+
 class SyncTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -32,8 +41,13 @@ class SyncTest(unittest.TestCase):
             for tag, value in (("link", f"https://blog.naver.com/chonginmaru/{post}"), ("title", title), ("description", desc)):
                 ET.SubElement(item, tag).text = value
         self.rss.write_bytes(ET.tostring(root, encoding="utf-8"))
+        def snapshot(feed):
+            pairs = sync_pairs(self.archive_data, feed)
+            return {"posts": sorted(set(self.archive_data) | set(feed)), "pairs": sorted(pairs),
+                    "manual": {}, "approved": {}, "protected": {}}
         with patch.object(sync, "ARCHIVE", self.archive), patch.object(sync, "OUTPUT", self.output), \
-             patch.object(sync, "catalog", return_value=[self.product, self.second]), patch.object(sync.sys, "argv", ["sync", str(self.rss)]):
+             patch.object(sync, "catalog", return_value=[self.product, self.second]), \
+             patch.object(sync, "portfolio_snapshot", side_effect=snapshot), patch.object(sync.sys, "argv", ["sync", str(self.rss)]):
             sync.main()
         return sync.read_records(self.output, sync.PREFIX)
 
@@ -58,17 +72,22 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(first, self.output.read_bytes())
 
     def test_new_match_and_new_post(self):
-        entries = [(post, "인천 아파트 노바 블랙라벨 유세이지 시공", "165 × 1200 × 7.5") for post in ("11", "15")]
+        entries = [(post, "인천 아파트 노바 블랙라벨 유세이지 시공", structured_desc()) for post in ("11", "15")]
         data = self.run_feed(entries)
         self.assertEqual(data["11"]["product"], "100")
         self.assertEqual(data["15"]["product"], "100")
         self.assertNotIn("reason", data["11"])
 
+    def test_title_only_is_a_candidate(self):
+        row = self.run_feed([("15", "인천 아파트 노바 블랙라벨 유세이지 시공", "165 × 1200 × 7.5")])["15"]
+        self.assertNotIn("product", row)
+        self.assertEqual(row["candidateProduct"], "100")
+
     def test_body_review_hold_is_not_replaced_by_rss(self):
         self.archive_data["11"].update(bodyReviewStatus="검토 필요 · 규격 불일치", bodyChecked=True,
                                        bodyReviewReason="본문 규격 불일치")
         self.archive.write_text("window.MaruBlogArchive=" + json.dumps(self.archive_data) + ";", encoding="utf-8")
-        result = self.run_feed([("11", "인천 아파트 노바 블랙라벨 유세이지 시공", "165 x 1200 x 7.5")])["11"]
+        result = self.run_feed([("11", "인천 아파트 노바 블랙라벨 유세이지 시공", structured_desc())])["11"]
         self.assertNotIn("product", result)
         self.assertEqual(result["candidateProduct"], "100")
         self.assertEqual(result["bodyReviewReason"], "본문 규격 불일치")

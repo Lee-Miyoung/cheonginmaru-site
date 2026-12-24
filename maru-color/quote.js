@@ -91,7 +91,9 @@ window.MaruQuote=(()=>{
   prev.setAttribute('aria-label','이전 가구 필름');next.setAttribute('aria-label','다음 가구 필름');
   for(const b of [prev,next,reset])b.type='button';
   const palette=node('div');palette.className='film-palette';palette.setAttribute('role','group');palette.setAttribute('aria-label','가구색');
-  controls.append(node('b','공간 필름'),prev,label,next,reset,palette);
+  const scaleNote=node('small','34평형 예시 · 거실 4.8 × 4.0 m 가정 · 이음매는 예상 배치입니다.');
+  scaleNote.className='scale-note';
+  controls.append(node('b','34평형 인테리어 필름'),prev,label,next,reset,palette,scaleNote);
   let shade='original';
   const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
   for(const [value,title] of Object.entries(shades)){
@@ -102,15 +104,23 @@ window.MaruQuote=(()=>{
   function draw(value){
    index=(value+layouts.length)%layouts.length;
    label.textContent=index?index+' / '+(layouts.length-1)+' · '+layouts[index].label:layouts[0].label;
-   reset.hidden=index===0;palette.hidden=index===0;
+   scaleNote.hidden=index===0;reset.hidden=index===0;palette.hidden=index===0;
    for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.shade===shade));
    [...list.children].forEach((card,i)=>{
     const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
-    stage.querySelectorAll('.film-overlay,.furniture-color').forEach(layer=>layer.remove());
+    stage.querySelectorAll('.film-overlay,.furniture-color,.scale-floor,.scale-error').forEach(layer=>layer.remove());
     photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
     stage.classList.toggle('room-film',index!==0);
     img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
     if(index){
+     const canvas=node('canvas');canvas.className='scale-floor';canvas.setAttribute('role','img');
+     canvas.setAttribute('aria-label',name(p)+' · '+dims(p)+' 규격별 이음매 예상 배치');stage.append(canvas);
+     const pattern=new Image();
+     pattern.onload=()=>{if(canvas.isConnected)window.MaruFloorScale(canvas,pattern,p.size);};
+     pattern.onerror=()=>{if(canvas.isConnected){
+       const message=node('small','패턴 사진을 불러오지 못했습니다.');message.className='scale-error';stage.append(message);
+     }};
+     pattern.src=floorPhoto(p);
      const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
      if(shade!=='original'){
       const colorLayer=layer.cloneNode();colorLayer.className='furniture-color';colorLayer.dataset.layout=index;colorLayer.dataset.shade=shade;stage.append(colorLayer);

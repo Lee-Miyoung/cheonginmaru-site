@@ -145,6 +145,8 @@ window.MaruQuote=(()=>{
    stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);}start=null;};
   }
   if(list.id==='quoteItems'&&items.length===2){
+   const wipe=node('button','한 화면에서 밀어 비교');wipe.type='button';wipe.className='wipe-launch';
+   wipe.onclick=()=>window.openMaruWipe(items,floorPhoto);controls.prepend(wipe);
    [...list.children].forEach((card,i)=>{
     const expand=node('button','크게 보기');expand.type='button';expand.className='film-expand';
     expand.setAttribute('aria-label',name(items[i])+' 크게 보기');

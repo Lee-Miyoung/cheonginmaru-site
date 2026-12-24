@@ -11,40 +11,41 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
   const ctx = surface.getContext('2d');
   const tile = length / width < 3;
   const longSide = length * pixels, shortSide = width * pixels;
-  const sample = document.createElement('canvas');
-  // Align the long axis of the catalogue swatch with the board.
-  const turn = !tile && photo.naturalHeight > photo.naturalWidth;
-  sample.width = Math.min(640, turn ? photo.naturalHeight : photo.naturalWidth);
-  sample.height = Math.min(640, turn ? photo.naturalWidth : photo.naturalHeight);
-  const brush = sample.getContext('2d');
-  if (turn) {
-    brush.translate(sample.width, 0);
-    brush.rotate(Math.PI / 2);
-    brush.drawImage(photo, 0, 0, sample.height, sample.width);
-  } else brush.drawImage(photo, 0, 0, sample.width, sample.height);
   // Long edges run into the room. Sample separate strips from a multi-board catalogue panel.
   const plankWidth = shortSide, plankLength = longSide;
   // The Storyfloor catalogue shows five laid strips. Avoid their existing end joints.
   const strips = [];
-  if (storyfloor) {
-    const probe=document.createElement('canvas');probe.width=100;probe.height=200;
-    const pixels=probe.getContext('2d');pixels.drawImage(photo,0,0,100,200);
-    const rgb=pixels.getImageData(0,0,100,200).data;
-    for(let col=0;col<5;col++){
-      const edges=[];
-      for(let y=1;y<200;y++){
-        let difference=0;
-        for(let x=col*19+3;x<col*19+17;x++){
-          const n=(y*100+x)*4;
-          difference+=rgb[n]-rgb[n-400];
+  // The Joshua Beige sheet has visible end cuts at different heights in each column.
+  // These interior rectangles are measured on the manufacturer’s 06-pattern sheet.
+  const joshua = storyfloor && /06-pattern[.]webp/.test(photo.src);
+  if (joshua) {
+    strips.push([.035,.23,.118,.29],[.227,.11,.115,.34],[.413,.17,.12,.32],
+      [.599,.48,.119,.29],[.807,.21,.123,.32]);
+  } else {
+    // Prefer a continuous interior section, avoiding coherent horizontal and vertical joints.
+    const probe=document.createElement('canvas');probe.width=128;probe.height=128;
+    const probeCtx=probe.getContext('2d');probeCtx.drawImage(photo,0,0,128,128);
+    let data;
+    try{data=probeCtx.getImageData(0,0,128,128).data;}catch{/* Remote colour samples may restrict pixel reads. */}
+    const vertical=photo.naturalHeight>=photo.naturalWidth;
+    const cw=tile?40:vertical?14:35,ch=tile?40:vertical?35:14;
+    const candidates=[];
+    if(data){
+      for(let top=5;top+ch<124;top+=7)for(let left=5;left+cw<124;left+=7){
+        let score=0;
+        for(let y=top+1;y<top+ch;y++){
+          let sum=0;for(let x=left;x<left+cw;x++){const n=4*(128*y+x);sum+=data[n]-data[n-512];}
+          score=Math.max(score,Math.abs(sum)/cw);
         }
-        edges.push(Math.abs(difference/14));
+        for(let x=left+1;x<left+cw;x++){
+          let sum=0;for(let y=top;y<top+ch;y++){const n=4*(128*y+x);sum+=data[n]-data[n-4];}
+          score=Math.max(score,Math.abs(sum)/ch);
+        }
+        candidates.push({score,rect:[left/128,top/128,cw/128,ch/128]});
       }
-      const starts=[];
-      for(let y=5;y<=128;y+=4)starts.push([Math.max(...edges.slice(y,y+66)),y/200]);
-      starts.sort((a,b)=>a[0]-b[0]);
-      strips.push(starts.slice(0,5).map(item=>item[1]));
-    }
+      candidates.sort((a,b)=>a.score-b.score);
+      strips.push(...candidates.slice(0,12).map(c=>c.rect));
+    }else strips.push([.28,.29,cw/128,ch/128]);
   }
   let column = 0;
   for (let x = -plankWidth * .37; x < surface.width; x += plankWidth, column++) {
@@ -53,16 +54,12 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
     for (let y = -stagger; y < surface.height; y += plankLength, row++) {
       const variant = column * 17 + row * 7;
       ctx.save();
-      if (storyfloor) {
-        const u = .025 + (variant % 5) * .19;
-        const v = strips[variant % 5][(column + row * 3) % 5];
-        ctx.drawImage(photo, u * photo.naturalWidth, v * photo.naturalHeight,
-          .145 * photo.naturalWidth, .33 * photo.naturalHeight, x, y, plankWidth, plankLength);
-      } else {
-        ctx.translate(x, y + plankLength);
-        ctx.rotate(-Math.PI / 2);
-        ctx.drawImage(sample, 0, 0, plankLength, plankWidth);
-      }
+      const [u,v,sw,sh]=strips[variant % strips.length];
+      const crop=[u*photo.naturalWidth,v*photo.naturalHeight,sw*photo.naturalWidth,sh*photo.naturalHeight];
+      if(!tile && photo.naturalWidth>photo.naturalHeight){
+        ctx.translate(x,y+plankLength);ctx.rotate(-Math.PI/2);
+        ctx.drawImage(photo,...crop,0,0,plankLength,plankWidth);
+      }else ctx.drawImage(photo,...crop,x,y,plankWidth,plankLength);
       ctx.restore();
       ctx.beginPath();ctx.moveTo(x, y + plankLength);ctx.lineTo(x,y);ctx.lineTo(x+plankWidth,y);
       ctx.strokeStyle = 'rgba(52,39,29,.35)';ctx.lineWidth = 1.2;ctx.stroke();
@@ -85,8 +82,9 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
   // Transfer the room photograph's low-frequency light, including furniture contact shadows.
   if (!lighting) return;
   const map = document.createElement('canvas');
-  map.width = 260; map.height = 207;
+  map.width = 40; map.height = 32;
   const light = map.getContext('2d');
+  light.imageSmoothingQuality='high';
   light.drawImage(lighting, 0, 0, map.width, map.height);
   const reference = light.getImageData(0,0,map.width,map.height);
   const luminance = new Float32Array(map.width*map.height);

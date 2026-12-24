@@ -31,7 +31,7 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="floor-scale.js?v=roomlight2"></script><script defer src="quote.js?v=roomlight2"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=return-1"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="floor-scale.js?v=wipe2"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="room-wipe.js?v=1"></script><script defer src="quote.js?v=wipe1"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=return-1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile.js?v=duo-base-1"></script>
 <style>
@@ -278,6 +278,15 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
     </div>
   </div>
 </aside>
+<dialog id="roomWipe" aria-labelledby="wipe-title">
+<div class="dialogTop"><h2 id="wipe-title">거실에서 밀어 비교</h2><button type="button" data-close onclick="this.closest('dialog').close()">보던 화면으로</button></div>
+<div class="wipe-products"></div><div class="wipe-stage">
+<canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+<div class="wipe-divider" aria-hidden="true"><b>‹ ›</b></div>
+<input type="range" min="0" max="100" value="50" aria-label="두 마루의 비교 경계"></div><p role="status"></p>
+<div class="wipe-options"><label>벽지 · 디아망 회벽<select data-wall><option value="cream">크림 화이트 · PR002-12</option><option value="white">화이트 · PR002-01</option><option value="beige">베이지 · PR002-02</option><option value="gray">라이트그레이 · PR002-03</option></select></label>
+<label>소파 색상<select data-sofa><option value="original">기존 패브릭</option><option value="cream">크림</option><option value="brown">브라운</option><option value="charcoal">차콜</option></select></label></div>
+<p class="wipe-note">34평형 거실 예시 · 4.8 × 4.0 m<br>벽지색과 이음매는 화면상 예상 표현입니다.</p></dialog>
 <dialog id="singleFilm" aria-labelledby="singleFilmName">
  <div class="dialogTop"><h2 id="singleFilmName"></h2><button type="button" id="singleFilmClose" aria-label="가구 필름 닫기">닫기</button></div>
  <div id="singleFilmControls" class="film-controls"></div><div id="singleFilmList"></div>

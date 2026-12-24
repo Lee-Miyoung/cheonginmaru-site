@@ -6,7 +6,7 @@ window.MaruQuote=(()=>{
  const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  for(const p of inventory){
   const [brand,series,w,l,,t=7.5]=lines[p.line];
-  catalog.set(String(p.id),{id:p.id,brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],image:p.room||p.pattern});
+  catalog.set(String(p.id),{id:p.id,brand,series,name:window.maruDisplayName(p.id,p.name.replace(/^그랜드 /,'').replace(/ 165$|1900$/,'')),size:[w,p.length||l,t],pattern:p.pattern,image:p.room||p.pattern});
  }
  function addTiles(rows){for(const p of rows)catalog.set(String(p.id),{...p,name:window.maruDisplayName(p.id,p.name),image:p.image||p.cases?.find(c=>c.src)?.src});}
  addTiles(window.MaruHardwood||[]);
@@ -70,6 +70,49 @@ window.MaruQuote=(()=>{
   const site=fields.flatMap(([id,label])=>{const value=$(id).value.trim();return value?[label+'  '+value+(id==='estimateArea'?'평':'')]:[];});
   return ['마루 비교 견적 요청 · '+values.length+'종',...products,site.length?'[현장 정보]\n'+site.join('\n'):'','[선택 제품 사진]\n'+linkFor(values)].filter(Boolean).join('\n\n');
  }
+ const layouts=[
+  {label:'제품 사진'},
+  {label:'거실 · 소파',file:'film-living.svg'},
+  {label:'다이닝 · 식탁',file:'film-dining.svg'},
+  {label:'침실 · 침대',file:'film-bedroom.svg'}
+ ];
+ function floorPhoto(p){
+  if(p.id==='c-노바-테라스-아로하베이지-395-790-75')return 'aroha-beige-floor.webp';
+  return p.pattern;
+ }
+ function bindFilms(items,list){
+  const controls=$('filmControls');
+  controls.replaceChildren();controls.hidden=true;
+  if(items.length!==2||!items.every(floorPhoto))return;
+  controls.hidden=false;
+  const prev=node('button','‹'),next=node('button','›'),label=node('span'),reset=node('button','제품 사진');
+  label.setAttribute('aria-live','polite');
+  prev.setAttribute('aria-label','이전 가구 필름');next.setAttribute('aria-label','다음 가구 필름');
+  for(const b of [prev,next,reset])b.type='button';
+  controls.append(node('b','가구 필름'),prev,label,next,reset);
+  let index=0;
+  function draw(value){
+   index=(value+layouts.length)%layouts.length;
+   label.textContent=layouts[index].label;reset.hidden=index===0;
+   [...list.children].forEach((card,i)=>{
+    const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
+    stage.querySelector('.film-overlay')?.remove();
+    photos.load(img,index?[floorPhoto(p)]:photos.product(p).sources);
+    img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
+    if(index){
+     const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
+    }
+   });
+  }
+  prev.onclick=()=>draw(index-1);next.onclick=()=>draw(index+1);reset.onclick=()=>draw(0);
+  for(const stage of list.querySelectorAll('.quote-photo')){
+   let start;
+   stage.onpointerdown=e=>{start=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);};
+   stage.onpointercancel=()=>{start=null;};
+   stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))draw(index+(dx<0?1:-1));}start=null;};
+  }
+  label.textContent=layouts[0].label;reset.hidden=true;
+ }
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
   const dialog=$('quoteDialog'),list=$('quoteItems'),actions=$('quoteActions'),status=$('quoteStatus'),message=$('quoteMessage');
@@ -77,12 +120,14 @@ window.MaruQuote=(()=>{
   list.replaceChildren();actions.replaceChildren();status.textContent='';
   for(const [i,id] of active.entries()){
    const p=catalog.get(id),card=node('article');
-   {const img=node('img'),photo=photos.product(p);img.alt=name(p);card.append(img);photos.load(img,photo.sources,'사진 미등록 또는 원문 확인 필요');if(photo.note)card.append(node('small',photo.note));}
+   {const img=node('img'),photo=photos.product(p);img.alt=name(p);const stage=node('div');stage.className='quote-photo';stage.append(img);card.append(stage);photos.load(img,photo.sources,'사진 미등록 또는 원문 확인 필요');if(photo.note)img.title=photo.note;}
    card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),quoteSpec(p));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
    remove.setAttribute('aria-label',name(p)+' 선택 해제');
    remove.onclick=()=>{if(editingShared)open(active.filter(key=>key!==id),false,true);else set(ids.filter(key=>key!==id));};
    card.append(remove);list.append(card);
   }
+  list.classList.toggle('pair',active.length===2);
+  bindFilms(active.map(id=>catalog.get(id)),list);
   $('quoteFields').hidden=!active.length;$('quoteSteps').hidden=true;message.hidden=true;
   const chat=node('a','② 카카오톡 채팅 열기');chat.href=channel;chat.target='_blank';chat.rel='noopener noreferrer';chat.className='kakaoQuote';chat.hidden=!!active.length;
   if(active.length){
@@ -112,3 +157,4 @@ window.MaruQuote=(()=>{
  document.addEventListener('DOMContentLoaded',()=>{tray();if(initialLink)open(initialLink.split(','),false,true);else{const q=new URLSearchParams(location.search).get('q');if(q){const map=shareMap(),ids=q.split('.').map(code=>map.get(code));if(ids.length<=3&&ids.every(Boolean))open(ids,false,true);}}});
  return {get ids(){return ids.slice()},set,toggle,open,tray,addTiles};
 })();
+

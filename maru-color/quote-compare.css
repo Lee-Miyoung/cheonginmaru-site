@@ -1,0 +1,13 @@
+#quoteItems.pair,#quoteItems.pair:has(.hw-spec){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;align-items:stretch}
+#quoteItems.pair article{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px;min-width:0}
+#quoteItems.pair article>*{margin:0}
+#quoteItems .quote-photo{position:relative;overflow:hidden;border-radius:6px;touch-action:pan-y}
+#quoteItems.pair .quote-photo{aspect-ratio:180/140;background:#f3f0e9}
+#quoteItems.pair .quote-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+#quoteItems.pair .quote-photo .film-overlay{position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#quoteItems.pair .removeQuoteItem{margin-top:auto!important}
+#filmControls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin-block:8px;color:#343d31}
+#filmControls button{min-height:40px;min-width:38px;border:1px solid #b6baaf;background:#fff;border-radius:8px;cursor:pointer}
+#filmControls span{font-size:13px;text-align:center;min-width:84px}
+#filmControls b{margin-right:auto;font-size:13px}
+@media(max-width:600px){#quoteItems:not(.pair) article>.quote-photo{grid-column:1;grid-row:1/4}#quoteItems.pair article>span{font-size:12px}}

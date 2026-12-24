@@ -77,8 +77,7 @@ window.MaruQuote=(()=>{
   {label:'침실 · 침대',file:'film-bedroom.svg'}
  ];
  function floorPhoto(p){
-  if(p.id==='c-노바-테라스-아로하베이지-395-790-75')return 'aroha-beige-floor.webp';
-  return p.pattern;
+  return window.MaruFilmPatterns?.[p.id] || p.pattern;
  }
  function bindFilms(items,list){
   const controls=$('filmControls');
@@ -97,7 +96,7 @@ window.MaruQuote=(()=>{
    [...list.children].forEach((card,i)=>{
     const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
     stage.querySelector('.film-overlay')?.remove();
-    photos.load(img,index?[floorPhoto(p)]:photos.product(p).sources);
+    photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
     img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
     if(index){
      const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
@@ -120,10 +119,12 @@ window.MaruQuote=(()=>{
   list.replaceChildren();actions.replaceChildren();status.textContent='';
   for(const [i,id] of active.entries()){
    const p=catalog.get(id),card=node('article');
-   {const img=node('img'),photo=photos.product(p);img.alt=name(p);const stage=node('div');stage.className='quote-photo';stage.append(img);card.append(stage);photos.load(img,photo.sources,'사진 미등록 또는 원문 확인 필요');if(photo.note)img.title=photo.note;}
+   {const img=node('img'),photo=photos.product(p);img.alt=name(p);const stage=node('div');stage.className='quote-photo';stage.append(img);card.append(stage);photos.load(img,[...photo.sources,floorPhoto(p)],'사진 미등록 또는 원문 확인 필요');if(photo.note)img.title=photo.note;}
    card.append(node('small',(i+1)+'. '+p.brand+' '+p.series),node('strong',p.name),quoteSpec(p));const remove=node('button','선택 해제');remove.type='button';remove.className='removeQuoteItem';
    remove.setAttribute('aria-label',name(p)+' 선택 해제');
    remove.onclick=()=>{if(editingShared)open(active.filter(key=>key!==id),false,true);else set(ids.filter(key=>key!==id));};
+   if(p.id==='c-한솔-sb스퀘어-무이네라이트-800-800-75')card.append(node('small','필름은 동일 패턴 600 규격 색상 참고'));
+   if(p.id==='c-구정-마뷸러스리브-뮤지엄그레이-393-797-77')card.append(node('small','필름은 동일 색상 8.2 mm 제품 참고'));
    card.append(remove);list.append(card);
   }
   list.classList.toggle('pair',active.length===2);

@@ -45,19 +45,8 @@ window.MaruGuide=(()=>{
       else document.querySelector(shape==='wood'?'#filters':'#tileColors')?.scrollIntoView({block:'start',behavior:'instant'});
     }));
   }
-  const advice={
-    white:'화이트 벽과 밝은 패브릭 소파를 둔 거실에 어울려요.',
-    beige:'크림색 주방과 오크 식탁을 함께 놓은 다이닝 공간에 어울려요.',
-    gray:'회색 소파와 무광 금속 조명을 둔 차분한 거실에 어울려요.',
-    natural:'린넨 커튼과 밝은 원목 가구를 둔 침실에 어울려요.',
-    brown:'아이보리 벽과 짙은 가구가 만나는 거실·주방에 어울려요.',
-    black:'밝은 벽과 가구로 바닥의 대비를 살린 서재에 어울려요.'
-  };
-  function recommendation(host,color,name){
+  function recommendation(host,color){
     const c=colorKey(color);
-    const text=document.createElement('p');text.className='room-advice';
-    text.textContent=name==='앤내추럴'?'아이보리 벽과 짙은 주방 가구 사이를 브라운 나뭇결로 잇고 싶은 집에 어울려요.':advice[c]||(shape==='tile'?'큰 면의 패턴을 살릴 수 있는 거실·다이닝 공간에 추천해요.':'바닥 무늬가 잘 드러나는 간결한 가구 배치에 추천해요.');
-    host.append(text);
     if(!['wood','tile'].includes(shape))return;
     const other=shape==='wood'?'타일형':'우드형';
     const cross=document.createElement('a');cross.className='cross-floor';

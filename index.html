@@ -2490,7 +2490,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       <div class="intro-copy">
         <div class="floor-guide-title-row">
           <h2 id="floorGuideTitle">마루 색상 비교,<br>우리 집에 딱 맞게.</h2>
-          <img class="floor-guide-mascot" src="images/mascot/guide-sample.webp" alt="마루 견본을 든 마루니와 발치에서 나뭇결을 살펴보는 작은 루루" width="375" height="242" loading="lazy" decoding="async">
+          <img class="floor-guide-mascot" src="images/mascot/compare-sample.webp" alt="마루 견본을 든 마루니와 발치에서 나뭇결을 살펴보는 작은 루루" width="408" height="282" loading="lazy" decoding="async">
         </div>
         <p>따뜻한 나뭇결부터 차분한 스톤 질감까지.<br>마음에 드는 마루를 나란히 비교하고<br>실제 시공사례와 견적도 확인해 보세요.</p>
         <div class="guide-actions">
@@ -2544,9 +2544,16 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
  const section=document.querySelector('.floor-guide');
  const mascot=section.querySelector('.floor-guide-mascot');
  const poses={tile:'tile',dry:'install',hardwood:'wood'};
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let pose='sample';
+ function render(){
+   const path='images/mascot/compare-'+pose+(motion.matches?'.webp':'.gif');
+   if(mascot.getAttribute('src')!==path)mascot.src=path;
+ }
+ render();motion.addEventListener('change',render);
  function show(link){
-   const pose=poses[new URL(link.href).searchParams.get('shape')]||'sample';
-   mascot.src='images/mascot/guide-'+pose+'.webp';
+   pose=poses[new URL(link.href).searchParams.get('shape')]||'sample';
+   render();
    mascot.alt={sample:'마루 견본을 든 마루니와 나뭇결을 살펴보는 작은 루루',tile:'체크리스트를 확인하는 마루니와 돋보기로 살펴보는 작은 루루',install:'마루를 맞물리는 마루니와 수평계 옆의 작은 루루',wood:'원목 견본을 보여주는 마루니와 앞발을 든 작은 루루'}[pose];
  }
  for(const link of section.querySelectorAll('a[href*="maru-color"]')){

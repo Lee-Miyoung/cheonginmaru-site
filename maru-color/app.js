@@ -231,9 +231,9 @@ function renderGallery(){
     if(p.id===caseOriginId)item.classList.add('case-origin-product');
     const src=mode==='room' && p.id===711?p.extras[0]:p[mode];
     const alt=(byWidth()?p.series+' ':'')+p.name+' '+photoName(p,mode);
-    const tag='<span class="photoLabels">'+badge(p.line)+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
+    const tag='<span class="photoLabels">'+baseBadge(p.base)+(byWidth()?badge(p.line):'')+(p.kind&&mode==='room'?'<span class="photoTag">'+photoName(p,'room')+'</span>':'')+(p.tag?'<span class="photoTag">'+p.tag+'</span>':'')+'</span>';
     item.innerHTML='<button class="picture" aria-label="'+alt+' 확대" aria-haspopup="dialog"><img '+(i>3?'loading="lazy"':'loading="eager" fetchpriority="auto"')+' decoding="async" src="'+(src===p[mode]?p.mini(mode):src)+'" alt="'+alt+'">'+tag+'<span class="magnify">'+icon('expand')+'</span></button>'+
-      '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+(band!=='165'||['mineral','composite','unknown'].includes(p.base)?'<small>'+p.spec+'</small>':'')+'</button><button class="pickButton"></button></div>';
+      '<div class="details"><button class="caption" aria-label="'+category(p)+' '+p.label+' '+p.name+' 상세 보기"><span>'+p.label+'</span><b>'+p.short+'</b>'+ '<small>'+p.spec+'</small></button><button class="pickButton"></button></div>';
     if(p.id===caseOriginId){const badge=document.createElement('small');badge.className='case-origin-tag';badge.textContent='시공 제품';item.querySelector('.caption').append(badge);}
     const preview=item.querySelector('.picture img');
     photos.load(preview,[preview.getAttribute('src'),src]);

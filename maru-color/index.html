@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=kitchen2"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=return-1"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=kitchen2"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=cards2"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=duo-base-1"></script>
+  <script defer src="tile.js?v=cards2"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -139,7 +139,13 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 dialog .dialogTop,dialog .tile-dialog-head{position:sticky;top:0;z-index:5;background:#fff}
 dialog button.dialog-return{width:auto!important;min-width:fit-content;height:auto;min-height:44px;padding:0 .65rem;flex:none;font-weight:600;line-height:1.2;font-family:inherit;font-size:.82rem;white-space:nowrap;border:1px solid #b2aba0;border-radius:8px;background:#fff;color:#302d27}
 @media(max-width:600px){dialog .dialogTop,dialog .tile-dialog-head{flex-wrap:wrap}dialog .dialog-return{margin-left:auto}}
-</style><style>.diamant-controls:not([hidden]){display:flex;align-items:center;gap:8px;flex-basis:100%;justify-content:center}.diamant-controls img{width:46px;height:46px;border:1px solid #ccc;border-radius:6px}.diamant-controls label{display:grid;gap:3px;font-size:12px;text-align:left}.diamant-controls select{max-width:72vw;min-height:40px;border-radius:6px;font:inherit;font-size:14px}.quote-photo>.diamant-wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}</style><link rel="stylesheet" href="room-studio.css?v=kitchen2"></head>
+</style><style>.diamant-controls:not([hidden]){display:flex;align-items:center;gap:8px;flex-basis:100%;justify-content:center}.diamant-controls img{width:46px;height:46px;border:1px solid #ccc;border-radius:6px}.diamant-controls label{display:grid;gap:3px;font-size:12px;text-align:left}.diamant-controls select{max-width:72vw;min-height:40px;border-radius:6px;font:inherit;font-size:14px}.quote-photo>.diamant-wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}</style><link rel="stylesheet" href="room-studio.css?v=kitchen2"><style>
+.baseBadge{background:#53554d;color:white}.baseBadge.composite{background:#605040;color:white}
+.catalogCard>.tile-picture,.catalogCard>.picture{position:relative}
+.catalogCard .photoLabels{left:9px;right:30px;top:9px;gap:4px;pointer-events:none;text-align:left;z-index:1}
+.catalogCard .photoLabels .baseBadge{font:650 12px/1.4 system-ui,sans-serif;display:inline-flex;align-items:center;width:auto;height:auto;padding:3px 7px;border-radius:5px;color:white;box-shadow:0 1px 2px #0002}
+@media(max-width:600px){.catalogCard .photoLabels{left:6px;top:6px;right:22px}.catalogCard .photoLabels .baseBadge{padding:3px 5px;font-size:11px}}
+</style></head>
 <body>
 <header>
   <div class="wrap nav">

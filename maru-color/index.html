@@ -31,7 +31,7 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="quote.js?v=ohp-six-1"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=duo-base-1"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="quote.js?v=ohp-six-1"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=return-1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
   <script defer src="tile.js?v=duo-base-1"></script>
 <style>
@@ -134,7 +134,12 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 </style>
 <link rel="stylesheet" href="catalog-guide.css?v=1">
 <link rel="stylesheet" href="quote-compare.css?v=ohp-six-1">
-</head>
+<script defer src="dialog-return.js?v=1"></script>
+<style>
+dialog .dialogTop,dialog .tile-dialog-head{position:sticky;top:0;z-index:5;background:#fff}
+dialog button.dialog-return{width:auto!important;min-width:fit-content;height:auto;min-height:44px;padding:0 .65rem;flex:none;font-weight:600;line-height:1.2;font-family:inherit;font-size:.82rem;white-space:nowrap;border:1px solid #b2aba0;border-radius:8px;background:#fff;color:#302d27}
+@media(max-width:600px){dialog .dialogTop,dialog .tile-dialog-head{flex-wrap:wrap}dialog .dialog-return{margin-left:auto}}
+</style></head>
 <body>
 <header>
   <div class="wrap nav">

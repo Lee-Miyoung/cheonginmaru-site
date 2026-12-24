@@ -319,7 +319,7 @@ $('related').onclick=()=>{
   if(window.MaruQuote.ids.length!==selected.length){if(!window.MaruQuote.ids.includes(String(p.id)))toggle(p);window.MaruQuote.open();return;}
   const next=[p,...selected.filter(v=>v!==p)];
   if(next.length===3 && !mixed(next)){notice('합판과 보드를 함께 비교할 수 있도록 선택한 패턴을 하나 빼 주세요.');return;}
-  $('viewer').close();openPicker(next);
+  openPicker(next);
 };
 // Scale each image from its unmodified source. The comparison uses one shared transform.
 function zoomButtons(node,apply){
@@ -482,7 +482,12 @@ function adjust(next,x=0,y=0){
 }
 // 시공사례는 제조사 사진과 분리하고, 같은 확대·이동 조작을 사용합니다.
 let activeCase=null;
+let caseReturn=null;
 function openCase(p,site){
+  if($('viewer').open&&!activeCase){
+    const product=current, list=photoList, image=big.getAttribute('src'), y=$('viewer').scrollTop;
+    caseReturn=()=>{openPhoto(product,image,list);$('viewer').scrollTop=y;};
+  }
   current=p;activeCase=site;
   featuredCase.set(p.id,site);
   const thumb=document.querySelector('article[data-id="'+p.id+'"] .caseButton img');
@@ -512,8 +517,12 @@ function openCase(p,site){
   big.alt=p.label+' '+p.short+' · '+site.title+' 시공사례';
   $('viewer').scrollTop=0;
 }
+$('viewer').querySelector('[data-close]').onclick=()=>{
+  if(activeCase&&caseReturn){const restore=caseReturn;caseReturn=null;restore();}
+  else $('viewer').close();
+};
 $('viewer').addEventListener('close',()=>{
-  activeCase=null;
+  caseReturn=null;activeCase=null;
   if($('comparison').open && compareMode==='sites')drawComparison();
   const url=new URL(location.href);
   if(url.searchParams.has('product')&&!caseNav?.active){

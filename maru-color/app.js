@@ -297,7 +297,7 @@ $('pickerDone').onclick=()=>{
 };
 $('editSet').onclick=()=>openPicker();
 $('openTray').onclick=()=>window.MaruQuote.open();
-$('compareNow').onclick=()=>selected.length===window.MaruQuote.ids.length&&mixed(selected)&&selected.every(p=>bandOf(p.line)===band)?openCompare():window.MaruQuote.open();
+$('compareNow').onclick=()=>selected.length===window.MaruQuote.ids.length&&mixed(selected)&&(band==='all'||selected.every(p=>bandOf(p.line)===band))?openCompare():window.MaruQuote.open();
 $('related').onclick=()=>{
   const p=current;
   if(selected.length>=3 && !selected.includes(p)){notice('선택함에서 패턴을 하나 빼 주세요.');return;}
@@ -335,6 +335,7 @@ function sharedSelection(){
   if(!raw||!/^[1-9]\d{0,8}(?:-[1-9]\d{0,8}){1,2}$/.test(raw))return;
   const items=raw.split('-').map(n=>allProducts.find(p=>p.id===Number(n)));
   if(items.includes(undefined)||new Set(items).size!==items.length)return;
+  if(initialWidth==='all')return {items,width:'all'};
   const width=bandOf(items[0].line);
   if(items.some(p=>bandOf(p.line)!==width)||(initialWidth&&initialWidth!==width))return;
   if(items.length<2||width!=='200'&&!items.some(p=>p.base==='mineral')&&new Set(items.map(p=>p.base)).size!==2)return;

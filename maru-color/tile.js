@@ -14,6 +14,7 @@ for(const id of ['woodForm','tileForm','dryForm','hardForm'])$(id).removeAttribu
 $(isHard?'hardForm':isDry?'dryForm':isTile?'tileForm':'woodForm').setAttribute('aria-current','page');
 $('openTray').hidden=false;$('sources').hidden=isCatalog;
 if(!isCatalog)return;
+if(isTile&&params.get('base')==='composite')$('tileBase').value='복합';
 $('veneerFilter').hidden=!isHard;
 {
  const colorsPanel=document.createElement('section');
@@ -39,7 +40,7 @@ const bn=b=>norm(b).replace(/자연마루|홈데코|마루$|하우시스$/,'');
 const sn=s=>norm(s).replace(/^마뷸러스/,'').replace(/^grin/,'그린');
 const dimensions=p=>p.size.slice(0,2).join(' × ');
 const spec=p=>p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':'')+(p.availability?' · '+p.availability:'');
-const baseLabel=p=>({원목:'원목마루',합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
+const baseLabel=p=>({복합:'복합(합판+보드)',원목:'원목마루',합판:'합판 베이스',보드:'보드 베이스',강화:'강화마루',미네랄:'미네랄 코어',NSC:'내추럴 스톤 코어(NSC)',SPC:'SPC 베이스'}[p.base]||'베이스 미확인')+(p.baseInferred?' (제품군 기준)':'');
 const baseTag=p=>el('span',baseLabel(p),'tile-base-label '+(p.base==='합판'?'tile-base-ply':p.base==='보드'?'tile-base-board':'tile-base-other'));
 const widthBand=w=>w<150?100:w<=165?150:w>=220?220:w>=180&&w<=190?190:w;
 const widthLabel=w=>({100:'150 mm 미만',150:'150~165 mm',190:'180~190 mm',220:'220 mm 이상'}[w]||w+' mm');
@@ -302,7 +303,7 @@ function show(items,kind='product'){
 $('tileOrder').onchange=render;
 $('tileModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;exact='';$('tileBrand').value='';$('tileSeries').value='';render()});
 ['tileBase','tileBrand','tileSeries','tileQuery','tileVeneer'].forEach(id=>$(id).addEventListener(id==='tileQuery'?'input':'change',render));
-$('clearTile').onclick=()=>{band='all';if(isHard){$('tileVeneer').value='';$('tileBase').value='';}exact='';color='all';['tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render()};
+$('clearTile').onclick=()=>{band='all';$('tileVeneer').value='';$('tileBase').value='';exact='';color='all';['tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render()};
 function compareSelection(){
  const items=quote.ids.map(id=>[...current,...historical].find(p=>p.id===id)).filter(Boolean);
  if(items.length>=2&&items.length===quote.ids.length)show(items,mode);else quote.open();

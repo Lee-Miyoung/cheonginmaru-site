@@ -13,15 +13,11 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
   const longSide = length * pixels, shortSide = width * pixels;
   // Long edges run into the room. Sample separate strips from a multi-board catalogue panel.
   const plankWidth = shortSide, plankLength = longSide;
-  // The Storyfloor catalogue shows five laid strips. Avoid their existing end joints.
-  const strips = [];
-  // The Joshua Beige sheet has visible end cuts at different heights in each column.
-  // These interior rectangles are measured on the manufacturer’s 06-pattern sheet.
-  const joshua = storyfloor && /06-pattern[.]webp/.test(photo.src);
-  if (joshua) {
-    strips.push([.035,.23,.118,.29],[.227,.11,.115,.34],[.413,.17,.12,.32],
-      [.599,.48,.119,.29],[.807,.21,.123,.32]);
-  } else {
+  const path=new URL(photo.src,document.baseURI).pathname;
+  const swatch=/\/(?:catalog\/(?:storyfloor|duo)|film-patterns)\/([^/]+)$/.exec(path);
+  const checked=swatch && window.MaruCatalogInteriors?.[swatch[1]];
+  const strips=checked ? [...checked] : [];
+  if (!checked) {
     // Prefer a continuous interior section, avoiding coherent horizontal and vertical joints.
     const probe=document.createElement('canvas');probe.width=128;probe.height=128;
     const probeCtx=probe.getContext('2d');probeCtx.drawImage(photo,0,0,128,128);
@@ -56,7 +52,7 @@ window.MaruFloorScale = (canvas, photo, size, lighting, storyfloor, scene) => {
       ctx.save();
       const [u,v,sw,sh]=strips[variant % strips.length];
       const crop=[u*photo.naturalWidth,v*photo.naturalHeight,sw*photo.naturalWidth,sh*photo.naturalHeight];
-      if(!tile && photo.naturalWidth>photo.naturalHeight){
+      if(!checked && !tile && photo.naturalWidth>photo.naturalHeight){
         ctx.translate(x,y+plankLength);ctx.rotate(-Math.PI/2);
         ctx.drawImage(photo,...crop,0,0,plankLength,plankWidth);
       }else ctx.drawImage(photo,...crop,x,y,plankWidth,plankLength);

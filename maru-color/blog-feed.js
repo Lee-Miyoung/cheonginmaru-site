@@ -503,7 +503,7 @@ window.MaruBlogFeed={
   "product": "c-네스트-돌마루spc-흰여울nfs02-310-620-6",
   "siteTitle": "인천 서해구 루원시티 대성베르힐",
   "size": "310 × 620 × 6 mm",
-  "sourceCategory": "직사각 타일형",
+  "sourceCategory": "돌마루 SPC마루",
   "sourceSpec": "310(W) x 620(L) x 6(T)mm",
   "title": "네스트 타일형 돌마루 SPC마루 흰여울 시공｜인천 루원시티 대성베르힐 아파트 강화마루 누수"
  },
@@ -528,5 +528,16 @@ window.MaruBlogFeed={
   "sourceCategory": "광폭 190mm대",
   "sourceSpec": "190(W) x 1900(L) x 7.5(T)mm",
   "title": "전북 익산 단독주택｜노바마루 플로 애프터눈오크 광폭 강마루 시공 업체"
+ },
+ "224529361590": {
+  "category": "마루 시공",
+  "material": "성원_오르보 '샌드오크'",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMjNfMjM5/MDAxNzk4MDA5MDEzNzEw.dxKPyHQpkJb1QkfXpD0MjzMhJ8DH1u4xz991OVR9aUcg.7ri8P2grPDXDLZvPa_nqTScQg44Q7YaWaWl9hsEz4yEg.PNG/제목_없는_디자인_(3).png?type=s3",
+  "product": "42602",
+  "siteTitle": "인천 연수구 송도홀리데이인 호텔",
+  "size": "240 × 2200 × 12 mm",
+  "sourceCategory": "초광폭 200mm 이상",
+  "sourceSpec": "240(W) x 2200(L) x 12(T)mm",
+  "title": "송도 홀리데이인 호텔｜성원 Nass 나스 강마루 오르보 샌드오크 시공"
  }
 };

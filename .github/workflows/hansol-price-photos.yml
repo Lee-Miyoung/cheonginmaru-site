@@ -1,0 +1,44 @@
+name: 한솔 단가표 대표 사진 동기화
+on:
+  repository_dispatch:
+    types: [hansol-product-links-changed]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync-hansol-photos.py
+      - .github/workflows/hansol-price-photos.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: hansol-price-photos
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11,<14'
+      - run: python scripts/sync-hansol-photos.py
+        env:
+          HANSOL_PHOTO_FEED_TOKEN: ${{ secrets.HANSOL_PHOTO_FEED_TOKEN }}
+      - name: Publish new photos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- price.html images/hansol-products
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Add verified Hansol product photos"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

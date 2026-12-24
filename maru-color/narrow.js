@@ -49,3 +49,13 @@
 {line,...{"id": 440006, "name": "로얄티크", "group": 5, "tag": "", "code": "", "url": "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010063&proMode=productList", "kind": "패턴", "pattern": "narrow/440006.webp", "room": "narrow/440006.webp", "similar": [], "extras": []}},
 {line,...{"id": 440007, "name": "미드나잇브라운", "group": 5, "tag": "", "code": "", "url": "https://www.hansolhomedeco.co.kr/extension/deco/product/index.do?depth2MenuId=MENU0000000000010044&depth3MenuId=MENU0000000000010063&proMode=productList", "kind": "패턴", "pattern": "narrow/440007.webp", "room": "narrow/440007.webp", "similar": [], "extras": []}});
 }
+
+// Product swatches from Hansol Ultra Vol.8 and the SB Strong catalogue.
+const hansolCatalogueIds=new Set([11092, 11091, 11090, 11089, 11088, 10723, 10722, 11087, 11086, 11085, 11084, 10721, 10747, 10535, 10746, 10745, 10744, 10743, 10534, 10533, 10742, 10741, 430000, 430001, 430002, 430003, 430004, 430005, 430006, 430007, 440000, 440001, 440002, 440003, 440004, 440005, 440006, 440007]);
+for(const product of inventory){
+ if(!hansolCatalogueIds.has(product.id))continue;
+ const pattern='hansol-catalog/'+product.id+'.webp';
+ if(product.kind==='공간' && product.room && product.room!==product.pattern)
+   product.extras=[...new Set([product.room,...(product.extras||[])])];
+ Object.assign(product,{pattern,room:pattern,kind:'패턴'});
+}

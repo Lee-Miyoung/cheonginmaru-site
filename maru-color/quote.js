@@ -80,7 +80,7 @@ window.MaruQuote=(()=>{
   {label:'좌식 티룸',file:'room-films/tea.webp'}
  ];
  function floorPhoto(p){
-  return window.MaruFilmPatterns?.[p.id] || p.pattern;
+  return p.pattern?.startsWith('hansol-catalog/') ? p.pattern : window.MaruFilmPatterns?.[p.id] || p.pattern;
  }
  function bindFilms(items,list,controls=$('filmControls'),start=1,initialShade='original',initialWall='cream'){
   controls.replaceChildren();controls.hidden=true;
@@ -168,12 +168,12 @@ window.MaruQuote=(()=>{
   if(list.id==='quoteItems'&&items.length===2){
    const wipe=node('button','한 화면에서 밀어 비교');wipe.type='button';wipe.className='wipe-launch';
    wipe.onclick=()=>window.openMaruWipe(items,floorPhoto,select.value);controls.prepend(wipe);
-   if(items.length===2 && items.every(p=>p.name.includes('조슈아베이지')) && [165,190].every(w=>items.some(p=>Number(p.size[0])===w))){
-     const room=document.createElement('button');room.type='button';room.textContent='거실·주방에서 판 폭 비교';
+   if(items.every(p=>p.size?.slice(0,2).every(v=>Number(v)>0))){
+     const room=document.createElement('button');room.type='button';room.textContent='거실·주방에서 밀어 비교';
      room.onclick=()=>{
        const dlg=document.createElement('dialog'),back=document.createElement('button'),frame=document.createElement('iframe');
        dlg.style.cssText='width:min(94vw,850px);max-height:94dvh;padding:8px;border:0;border-radius:12px';back.textContent='보던 화면으로';back.onclick=()=>dlg.close();
-       frame.title='조슈아베이지 165·190 공간 비교';frame.src='joshua-room.html';frame.style.cssText='width:100%;height:75dvh;border:0';
+       frame.title='선택한 두 마루의 거실·주방 비교';frame.roomProducts=items.map(p=>({name:p.name,series:p.series,size:p.size,format:p.floorFormat,pattern:floorPhoto(p)}));frame.src='selected-room.html';frame.style.cssText='width:100%;height:75dvh;border:0';
        dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();room.focus({preventScroll:true})};dlg.showModal();
      };controls.prepend(room);
    }

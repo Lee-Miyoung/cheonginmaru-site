@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>거실·주방 마루 비교</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#302e28;font:16px system-ui}main{max-width:900px;margin:auto;padding:20px 12px}h1{font-size:24px;margin:7px 0 15px}small,p{font-size:13px;color:#635f53}.labels,nav{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.labels b{font-size:14px}.labels small{display:block}.view{position:relative;overflow:hidden;border-radius:10px;background:#ece7dc;aspect-ratio:4/3;touch-action:pan-y}.view canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.view.zoom{aspect-ratio:1}.zoom canvas{object-position:50% 100%;width:200%;height:200%;left:-50%;top:-100%}.divider{position:absolute;inset:0 auto 0 50%;border-left:2px solid white;filter:drop-shadow(0 1px 2px #444)}.divider:after{content:'‹ ›';position:absolute;top:49%;left:-17px;width:32px;text-align:center;background:white;border-radius:20px;font-weight:bold}.view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;touch-action:none;cursor:ew-resize}button{background:white;border:1px solid #bcb8ad;padding:10px 14px;border-radius:20px;font:inherit}button[aria-pressed=true]{background:#3d493a;color:white}p{line-height:1.6}</style>
+<main><small>청인마루　/　공간 비교</small><h1>거실·주방 밀어비교</h1><div class="labels"><div><b></b><small></small></div><div><b></b><small></small></div></div><div class="view"><canvas></canvas><canvas></canvas><i class="divider"></i><input type="range" aria-label="바닥 비교 경계" value="50"></div><nav><button aria-pressed="true">거실·주방 전경</button><button aria-pressed="false">바닥 확대</button></nav><p>경계선을 좌우로 밀어 판 폭과 끝 이음의 간격을 비교하세요.<br>34평형 예시 공간 · 예상 시공 배치</p></main>
+<script src="catalog-interiors.js"></script><script src="open-kitchen-scale.js"></script><script>
+(async()=>{
+const load=async src=>{const img=new Image();img.src=src;await img.decode();return img};
+const items=window.frameElement?.roomProducts;
+if(items?.length!==2)throw Error();
+document.querySelectorAll('.labels>div').forEach((label,i)=>{
+ const p=items[i];label.querySelector('b').textContent=p.name;
+ label.querySelector('small').textContent=p.series+' · '+p.size.map(v=>Number(v).toLocaleString('en-US')).join(' × ')+' mm';
+});
+const [room,...grains]=await Promise.all([load('open-kitchen.webp'),...items.map(p=>load(p.pattern))]);
+const canvases=[...document.querySelectorAll('canvas')],view=document.querySelector('.view'),slider=document.querySelector('input');
+const floor=new Path2D('M0 448 L151 443 Q163 442 167 427 L235 323 Q242 314 242 282 L336 274 Q341 281 362 277 L366 269 L402 267 L402 294 L405 295 L408 267 L416 266 L415 296 L419 298 L421 271 L431 270 L431 308 L435 310 L437 275 L454 272 L455 299 L483 305 L493 299 L492 278 L508 281 L510 299 L514 300 L512 279 L524 279 L526 309 L530 310 L529 278 L543 280 L548 304 L551 303 L547 259 L622 268 L622 304 L693 314 L693 392 L713 408 L724 409 L724 543 L0 543 Z M234 338 Q230 322 253 317 L269 312 L267 294 L271 287 L279 287 L285 309 Q301 306 302 306 Q319 304 331 310 Q378 311 377 326 Q377 337 357 345 L356 361 Q346 368 321 364 L291 369 L291 389 Q274 398 252 389 L251 351 Q237 347 234 338 Z');
+for(const [i,canvas] of canvases.entries()){
+ canvas.width=1448;canvas.height=1086;const c=canvas.getContext('2d');c.scale(2,2);c.drawImage(room,0,0,724,543);
+ const plan=document.createElement('canvas');MaruFloorScale(plan,grains[i],items[i].size,null,false,1,true,items[i].format);
+ c.save();c.clip(floor,'evenodd');
+ // Perspective floor plane in millimetres, principal point x=348 and horizon y=162.
+ for(let y=254;y<543;y+=.5){const depth=570000/(y-162),scale=740/depth;const sy=(6800-depth)*plan.height/7000;
+ const sx=348-3500*scale,w=8400*scale;c.drawImage(plan,0,sy,plan.width,1,sx,y,w,.55);}
+ const light=document.createElement('canvas');light.width=724;light.height=543;const l=light.getContext('2d');l.filter='blur(11px) grayscale(1)';l.drawImage(room,0,0,724,543);c.globalCompositeOperation='soft-light';c.globalAlpha=.65;c.drawImage(light,0,0);c.restore();
+}
+function update(){const t=Number(slider.value);document.querySelector('.divider').style.left=t+'%';canvases[1].style.clipPath='inset(0 0 0 '+(view.classList.contains('zoom')?25+t/2:t)+'%)'}
+slider.oninput=update;slider.onpointerdown=e=>{e.preventDefault();slider.focus({preventScroll:true});slider.setPointerCapture(e.pointerId);slide(e)};
+slider.onpointermove=e=>{if(slider.hasPointerCapture(e.pointerId))slide(e)};
+slider.onpointerup=e=>{if(slider.hasPointerCapture(e.pointerId)){slide(e);slider.releasePointerCapture(e.pointerId)}};
+function slide(e){const r=view.getBoundingClientRect();slider.value=100*(e.clientX-r.left)/r.width;update()}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{view.classList.toggle('zoom',!!i);document.querySelectorAll('button').forEach((k,j)=>k.setAttribute('aria-pressed',j===i));update()});update();document.body.dataset.ready='1';
+})().catch(()=>{document.querySelector('.view').textContent='선택한 제품의 패턴 사진을 불러올 수 없습니다. 보던 화면으로 돌아가 다시 열어 주세요.'})</script></html>

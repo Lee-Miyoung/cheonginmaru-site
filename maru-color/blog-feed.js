@@ -105,8 +105,8 @@ window.MaruBlogFeed={
   "reason": "현장·제품·규격 확인 필요",
   "siteTitle": "송도 더프라우 3단지 52평형 모델｜lx하우시스_ 에디톤_ 솔티애쉬",
   "size": "420 × 900 × 5 mm",
-  "sourceCategory": "시공사례",
-  "title": "타일이야 마루야? 고급스러움 끝판왕 LX 에디톤 솔티 애쉬 시공",
+  "sourceCategory": "직사각 타일형",
+  "title": "LX하우시스 에디톤 솔티애쉬 타일형 강마루 송도 더프라우 3단지 50평형 아파트 시공",
   "verifiedMaterial": "lx하우시스_ 에디톤_ 솔티애쉬",
   "verifiedSpec": "420 × 900 × 5 mm"
  },

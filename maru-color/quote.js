@@ -75,33 +75,46 @@ window.MaruQuote=(()=>{
   {label:'아이보리 소파',file:'room-films/ivory.webp'},
   {label:'차콜 소파',file:'room-films/charcoal.webp'},
   {label:'월넛 식탁',file:'room-films/walnut.webp'},
-  {label:'그라파이트 주방',file:'room-films/graphite.webp'}
+  {label:'그라파이트 주방',file:'room-films/graphite.webp'},
+  {label:'오크 아일랜드',file:'room-films/oak.webp'},
+  {label:'좌식 티룸',file:'room-films/tea.webp'}
  ];
  function floorPhoto(p){
   return window.MaruFilmPatterns?.[p.id] || p.pattern;
  }
- function bindFilms(items,list){
-  const controls=$('filmControls');
+ function bindFilms(items,list,controls=$('filmControls')){
   controls.replaceChildren();controls.hidden=true;
-  if(items.length!==2||!items.every(floorPhoto))return;
+  if(!items.length||items.length>2||!items.every(floorPhoto))return;
   controls.hidden=false;
   const prev=node('button','‹'),next=node('button','›'),label=node('span'),reset=node('button','제품 사진');
   label.setAttribute('aria-live','polite');
   prev.setAttribute('aria-label','이전 가구 필름');next.setAttribute('aria-label','다음 가구 필름');
   for(const b of [prev,next,reset])b.type='button';
-  controls.append(node('b','가구 필름'),prev,label,next,reset);
+  const palette=node('div');palette.className='film-palette';palette.setAttribute('role','group');palette.setAttribute('aria-label','가구색');
+  controls.append(node('b','공간 필름'),prev,label,next,reset,palette);
+  let shade='original';
+  const shades={original:'기본색',cream:'크림',brown:'브라운',charcoal:'차콜'};
+  for(const [value,title] of Object.entries(shades)){
+   const b=node('button',title);b.type='button';b.dataset.shade=value;
+   b.onclick=()=>{shade=value;draw(index||1);};palette.append(b);
+  }
   let index=0;
   function draw(value){
    index=(value+layouts.length)%layouts.length;
-   label.textContent=layouts[index].label;reset.hidden=index===0;
+   label.textContent=index?index+' / '+(layouts.length-1)+' · '+layouts[index].label:layouts[0].label;
+   reset.hidden=index===0;palette.hidden=index===0;
+   for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.shade===shade));
    [...list.children].forEach((card,i)=>{
     const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
-    stage.querySelector('.film-overlay')?.remove();
+    stage.querySelectorAll('.film-overlay,.furniture-color').forEach(layer=>layer.remove());
     photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
     stage.classList.toggle('room-film',index!==0);
     img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
     if(index){
      const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
+     if(shade!=='original'){
+      const colorLayer=layer.cloneNode();colorLayer.className='furniture-color';colorLayer.dataset.layout=index;colorLayer.dataset.shade=shade;stage.append(colorLayer);
+     }
     }
    });
   }
@@ -118,6 +131,20 @@ window.MaruQuote=(()=>{
   }
   draw(1);
  }
+ function appendFilmButton(host,id){
+  const product=catalog.get(String(id));
+  if(!product||!floorPhoto(product))return;
+  const b=node('button','가구색 대보기');b.type='button';b.className='film-launch';
+  b.onclick=()=>{
+   const dialog=$('singleFilm'),list=$('singleFilmList'),card=node('article'),stage=node('div'),img=node('img');
+   $('singleFilmName').textContent=name(product);
+   stage.className='quote-photo';stage.append(img);card.append(stage,quoteSpec(product));list.replaceChildren(card);
+   bindFilms([product],list,$('singleFilmControls'));
+   dialog.showModal();
+  };
+  host.append(b);
+ }
+ $('singleFilmClose').onclick=()=>$('singleFilm').close();
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
   const dialog=$('quoteDialog'),list=$('quoteItems'),actions=$('quoteActions'),status=$('quoteStatus'),message=$('quoteMessage');
@@ -162,7 +189,8 @@ window.MaruQuote=(()=>{
  for(const b of document.querySelectorAll('[data-quote-consult]'))b.onclick=()=>open(ids,true);
  window.addEventListener('pageshow',()=>{try{ids=clean(JSON.parse(sessionStorage.getItem(key)));}catch{}tray();window.dispatchEvent(new Event('maru-quote-change'));});
  document.addEventListener('DOMContentLoaded',()=>{tray();if(initialLink)open(initialLink.split(','),false,true);else{const q=new URLSearchParams(location.search).get('q');if(q){const map=shareMap(),ids=q.split('.').map(code=>map.get(code));if(ids.length<=3&&ids.every(Boolean))open(ids,false,true);}}});
- return {get ids(){return ids.slice()},set,toggle,open,tray,addTiles};
+ return {get ids(){return ids.slice()},set,toggle,open,tray,addTiles,appendFilmButton};
 })();
+
 
 

@@ -535,6 +535,7 @@ function openPhoto(p,src,list){
   if(caseList)caseList.open=true;
   $('roomGuide').replaceChildren();
   window.MaruGuide.recommendation($('roomGuide'),colorKeys[p.group],p.name);
+  window.MaruQuote.appendFilmButton($('roomGuide'),p.id);
   current=p;photoList=list;
   $('detailName').textContent=p.line===6?p.short:p.name;$('detailCode').textContent=p.label+' · '+category(p);
   showTone(p);$('detailText').textContent=p.spec;
@@ -818,4 +819,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOrder(
 window.addEventListener('pageshow',e=>{if(e.persisted)loadOrder()});
 
 }
+
 

@@ -6,7 +6,8 @@ const visibilityKey=(b,s)=>String(b||'').normalize('NFKC').replace(/\s/g,'').toL
 const hiddenKeys=new Set(hiddenSeries.filter(x=>Array.isArray(x)&&x.length===2).map(x=>visibilityKey(...x)));
 const hiddenProduct=p=>hiddenKeys.has(visibilityKey(p.brand,p.series));
 const params=new URLSearchParams(location.search), isDry=params.get('shape')==='dry', isTile=params.get('shape')==='tile', isHard=params.get('shape')==='hardwood', isCatalog=isDry||isTile||isHard;
-const catalog=isHard?window.MaruHardwood:fullCatalog.filter(p=>!hiddenProduct(p)&&(isDry?p.base==='강화'&&['동화','한솔'].includes(p.brand):!p.dryOnly));
+const isStoneClick=p=>p.brand==='네스트'&&p.base==='SPC';
+const catalog=isHard?window.MaruHardwood:fullCatalog.filter(p=>!hiddenProduct(p)&&(isDry?(isStoneClick(p)||p.base==='강화'&&['동화','한솔'].includes(p.brand)):!p.dryOnly));
 if(!$('tilePanel'))return;
 $('tilePanel').hidden=!isCatalog;$('main').hidden=isCatalog;
 for(const id of ['woodForm','tileForm','dryForm','hardForm'])$(id).removeAttribute('aria-current');
@@ -24,9 +25,9 @@ $('veneerFilter').hidden=!isHard;
  $('tileSizes').before(details);details.append(summary,$('tileSizes'));
 }
 
-$('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교';
+$('tileHeroTitle').textContent=isHard?'원목마루 색상 비교':isDry?'건식시공 · 강화/SPC 돌마루':'타일형 마루 색상 비교';
 $('tileHeroDesc').textContent=isHard?'폭×길이×두께 · 단판 (mm)':isDry?'접착제 없이 결합하는 건식시공':'정사각 · 직사각 · 석재 패턴';
-$('tileHeroBrands').textContent=isHard?'노바 · 성원 NASS · 구정':isDry?'동화자연마루 · 한솔홈데코':'다양한 제조사 · 합판 및 보드 베이스';
+$('tileHeroBrands').textContent=isHard?'노바 · 성원 NASS · 구정':isDry?'동화자연마루 · 한솔홈데코 · 네스트':'다양한 제조사 · 합판 및 보드 베이스';
 $('tileBaseLabel').hidden=isDry||isHard;
 const quote=window.MaruQuote;
 $('openTray').onclick=()=>quote.open();
@@ -43,7 +44,7 @@ const baseTag=p=>el('span',baseLabel(p),'tile-base-label '+(p.base==='합판'?'t
 const widthBand=w=>w<150?100:w<=165?150:w>=220?220:w>=180&&w<=190?190:w;
 const widthLabel=w=>({100:'150 mm 미만',150:'150~165 mm',190:'180~190 mm',220:'220 mm 이상'}[w]||w+' mm');
 const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b)=>a-b).map(w=>['hw'+w,'폭 '+widthLabel(w),p=>widthBand(p.size[0])===w]):isDry?[
- ['dry89','89 × 801 mm',p=>p.size[0]===89],['dry100','100 × 800 mm',p=>p.size[0]===100],['dry163','163 × 1207 mm',p=>p.size[0]===163],['dry190','190 × 1200 mm',p=>p.size[0]===190],['dry325','325 × 800 mm',p=>p.size[0]===325],['dry390','390 × 1200 mm',p=>p.size[0]===390],['other','기타 규격',()=>true]
+ ['spc310','310 × 620 mm',isStoneClick],['dry89','89 × 801 mm',p=>p.size[0]===89],['dry100','100 × 800 mm',p=>p.size[0]===100],['dry163','163 × 1207 mm',p=>p.size[0]===163],['dry190','190 × 1200 mm',p=>p.size[0]===190],['dry325','325 × 800 mm',p=>p.size[0]===325],['dry390','390 × 1200 mm',p=>p.size[0]===390],['other','기타 규격',()=>true]
 ]:[
  ['sq600','600각',p=>p.size[0]===p.size[1]&&p.size[0]>=590&&p.size[0]<=610],
  ['sq650','650~675각',p=>p.size[0]===p.size[1]&&p.size[0]>=650&&p.size[0]<=675],
@@ -84,7 +85,7 @@ function sync(){
  for(const old of isHard?[]:source.tiles()){
   if(hiddenProduct(old))continue;
   const dryMatch=fullCatalog.some(p=>p.base==='강화'&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series));
-  if(isDry&&!dryMatch||!isDry&&dryMatch&&fullCatalog.some(p=>p.dryOnly&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)))continue;
+  if(isDry&&!dryMatch&&!catalog.some(p=>isStoneClick(p)&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series))||!isDry&&dryMatch&&fullCatalog.some(p=>p.dryOnly&&bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)))continue;
   const hit=current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)&&norm(p.name)===norm(old.name)&&(p.size.join()===old.size.join()||source.previousSize(p,old.size)));
   if(hit.length===1){hit[0].oldIds.push(old.id);for(const c of old.cases)if(!hit[0].cases.some(q=>q.post===c.post&&q.image===c.image))hit[0].cases.push(c);}
   else {const bases=[...new Set(current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)).map(p=>p.base).filter(Boolean))];historical.push({...old,historical:true,oldIds:[old.id],image:'',url:'',base:bases.length===1?bases[0]:'',baseInferred:bases.length===1});}
@@ -108,7 +109,7 @@ function setBand(b){$('tileVeneer').value='';band=b;exact='';$('tileBase').value
 function render(){
  const all=pool();if(!(band==='all')&&!all.some(p=>group(p)===band))band=isHard?'all':groups.find(g=>all.some(p=>group(p)===g[0]))?.[0]||'sq600';
  const visibleGroups=groups.filter(g=>all.some(p=>group(p)===g[0]));
- const sections=isHard?[['원목마루 폭',()=>true]]:isDry?[['우드형 강화마루',g=>['dry89','dry100','dry163','dry190'].includes(g[0])],['스톤형 강화마루',g=>['dry325','dry390'].includes(g[0])],['기타 규격',g=>g[0]==='other']]:[['정사각 마루',g=>g[0].startsWith('sq')],['직사각 마루',g=>!g[0].startsWith('sq')&&g[0]!=='other'],['기타 규격',g=>g[0]==='other']];
+ const sections=isHard?[['원목마루 폭',()=>true]]:isDry?[['네스트 SPC 돌마루',g=>g[0]==='spc310'],['우드형 강화마루',g=>['dry89','dry100','dry163','dry190'].includes(g[0])],['스톤형 강화마루',g=>['dry325','dry390'].includes(g[0])],['기타 규격',g=>g[0]==='other']]:[['정사각 마루',g=>g[0].startsWith('sq')],['직사각 마루',g=>!g[0].startsWith('sq')&&g[0]!=='other'],['기타 규격',g=>g[0]==='other']];
  const bandSignature=mode+'|'+visibleGroups.map(g=>g[0]+':'+all.filter(p=>group(p)===g[0]).length).join('|');
  if(bandSignature!==bandsRendered){bandsRendered=bandSignature;$('tileBands').replaceChildren(...sections.map(([label,predicate])=>{const subset=visibleGroups.filter(predicate);if(!subset.length)return null;const row=el('section','','tile-band-section'),heading=el('h2',label,'tile-band-heading'),grid=el('div','','tile-band-grid');if(label===sections.find(([,test])=>visibleGroups.some(test))?.[0]){const every=button(isHard?'전체 폭':'전체 규격',()=>setBand('all'),band==='all');every.dataset.band='all';grid.append(every);}grid.append(...subset.map(([id,name])=>{const n=all.filter(p=>group(p)===id),b=button(name,()=>setBand(id),band===id);b.dataset.band=id;b.setAttribute('aria-label',label+' '+name);if(isHard)return b;const strip=el('span','','tile-band-preview');const samples=n.filter(p=>photos.product(p).sources.some(Boolean)).sort((a,b)=>Number(!!photos.sourceFor(b)||!!photoCache[b.image])-Number(!!photos.sourceFor(a)||!!photoCache[a.image])).slice(0,3);for(const p of samples){const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.referrerPolicy='no-referrer';strip.append(img);photos.load(img,photos.product(p,'preview').sources,'');}if(samples.length)b.prepend(strip);b.append(el('small',n.length+'종'));return b;}));row.append(heading,grid);return row;}).filter(Boolean));}
  $('tileBands').querySelectorAll('button[data-band]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.band===band)));
@@ -282,16 +283,17 @@ function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.re
 function show(items,kind='product'){
  let active=kind;
  function draw(){
- $('tileDialogTitle').textContent=items.length>1?(isHard?'원목마루 색상 비교':isDry?'강화마루 색상 비교':'타일형 마루 색상 비교'):items[0].name+' · '+items[0].series;
+ $('tileDialogTitle').textContent=items.length>1?(isHard?'원목마루 색상 비교':isDry?'건식시공 · 강화/SPC 돌마루':'타일형 마루 색상 비교'):items[0].name+' · '+items[0].series;
  const tabs=el('div','','tile-dialog-modes');tabs.append(button('제품 사진',()=>{active='product';draw()},active==='product'));if(items.some(p=>p.cases.length))tabs.append(button('시공사례',()=>{active='case';draw()},active==='case'));
  if(items.length>1){const consult=button('카카오채널 견적',()=>quote.open(undefined,true));consult.className='kakaoQuote';tabs.append(consult);}
  const grid=el('div','','tile-comparison');
  for(const p of items){const a=el('article'),title=el('h3',p.brand+' '+p.series+' · '+p.name);a.append(title,productSpec(p),baseTag(p),el('small',colorLabel(p),'tile-tone-label'));const stage=el('div');stage.append(photo(p,active,undefined,true));a.append(stage);
  if(active==='product'){
    guide.recommendation(a,tone(p),p.name);
+   quote.appendFilmButton(a,p.id);
    source.appendBlogLinks(a,p.cases,p.id);
    const details=a.querySelector('details.casePanel');if(details)details.open=true;
-   if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(hansolReference(p))appendHansolReference(a,p);else if(p.url)a.append(link('제품 자료',p.url));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
+   if(p.specNote)a.append(el('p',p.specNote));if(p.veneerRange)a.append(el('p','제품군 단판 3 또는 4 mm · 모델별 확인'));if(p.photoNote==='제조사 공통 패턴 사진')a.append(el('p','공통 패턴 사진'));if(p.referenceSize)a.append(el('p','동일 색상 · '+p.referenceSize+' 참고 사진 (선택 규격과 다름)'));if(hansolReference(p))appendHansolReference(a,p);else if(p.url)a.append(link('제품 자료',p.url));else if(isStoneClick(p))a.append(link('네스트 공식 돌마루 목록','https://www.nestshop.co.kr/product/list.html?cate_no=77'));if(photos.sourceFor(p)?.source)a.append(link('사진 출처',photos.sourceFor(p).source));if(p.historical)a.append(el('p','시공 당시 규격이며 현재 제품 목록에 없습니다.'));}
  else if(p.cases.length){const select=el('select'),caption=el('p'),post=link('블로그 시공사례 보기','https://blog.naver.com/chonginmaru/');select.setAttribute('aria-label',p.name+' 시공사례 선택');p.cases.forEach((c,i)=>select.append(new Option(c.title+(c.src?'':' (원문 링크)'),i)));select.value=String(photos.caseIndex(p));const change=()=>{const i=Number(select.value)||0,c=p.cases[i];stage.replaceChildren(photo(p,'case',i,true));caption.textContent=c.title+(c.size?' · '+c.size:'')+(isDry&&!c.size?' · 시공 당시 규격 미기재':'');post.href='https://blog.naver.com/chonginmaru/'+c.post;};change();select.onchange=change;a.append(select,caption,post);}
  grid.append(a);}
  $('tileDialogBody').replaceChildren(tabs,grid);}
@@ -326,4 +328,5 @@ if(prior?.fields){for(const id of fields){$(id).value=prior.fields[id]||'';if(id
 guide.restore();
 window.maruParserReady.then(()=>source.load()).then(ok=>{if(ok)sync();}).catch(()=>{});
 })();
+
 

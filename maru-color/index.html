@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=body-review-20261217"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-newest-20261217"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="quote.js?v=room-films-1"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=catalog-guide-1"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="quote.js?v=ohp-six-1"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=ohp-six-1"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=catalog-guide-1"></script>
+  <script defer src="tile.js?v=ohp-six-1"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -133,13 +133,13 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 @media(max-width:600px){.catalog-return{padding-block:2px 4px!important}.catalog-return a{font-size:12px;min-height:44px}.case-entry-intro{padding-block:14px 8px!important}.case-entry-intro p{font-size:13px}}
 </style>
 <link rel="stylesheet" href="catalog-guide.css?v=1">
-<link rel="stylesheet" href="quote-compare.css?v=room-films-1">
+<link rel="stylesheet" href="quote-compare.css?v=ohp-six-1">
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a href="/" aria-label="청인마루 홈페이지로" class="brand"><img src="images/cheongin.webp" alt="청인마루 공간의 위로가 되다"></a>
-    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page">우드형</a><a id="tileForm" href="/maru-color/?shape=tile">타일형</a><a id="dryForm" href="/maru-color/?shape=dry">강화/건식</a><a id="hardForm" href="/maru-color/?shape=hardwood">원목마루</a></div>
+    <div class="maru-form-tabs" role="group" aria-label="마루 형태 선택"><a id="woodForm" href="/maru-color/" aria-current="page"><svg aria-hidden="true" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="3" width="26" height="18" rx="2"/><path d="M2 9h26M2 15h26M12 3v6m8 0v6M9 15v6"/></svg><span>우드형</span></a><a id="tileForm" href="/maru-color/?shape=tile"><svg aria-hidden="true" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="2" width="24" height="20" rx="2"/><path d="M15 2v20M3 12h24"/></svg><span>타일형</span></a><a id="dryForm" href="/maru-color/?shape=dry"><svg aria-hidden="true" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m2 13 9-6 7 4-5 3 3 2-5 3zM18 9l4-3 7 4-9 6-3-2 4-3z"/></svg><span>건식시공<small>(강화/SPC 돌마루)</small></span></a><a id="hardForm" href="/maru-color/?shape=hardwood"><svg aria-hidden="true" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 18C2 14 3 6 11 4c7-3 13 1 15 6s0 9-5 10c-7 2-12 2-17-2Z"/><path d="M9 15c-2-4 1-7 5-8s8 2 8 5-3 5-6 5-6 0-7-2Zm4-1c-1-2 1-4 3-4s4 2 3 3-4 2-6 1Z"/></svg><span>원목마루</span></a></div>
     <nav aria-label="상담 도구">
       <button class="catalog" id="sources" aria-haspopup="dialog"><span data-icon="book"></span>공식 자료</button>
       <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
@@ -271,9 +271,13 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
     </div>
   </div>
 </aside>
+<dialog id="singleFilm" aria-labelledby="singleFilmName">
+ <div class="dialogTop"><h2 id="singleFilmName"></h2><button type="button" id="singleFilmClose" aria-label="가구 필름 닫기">닫기</button></div>
+ <div id="singleFilmControls" class="film-controls"></div><div id="singleFilmList"></div>
+</dialog>
 <dialog id="quoteDialog" aria-labelledby="quoteHeading">
  <div class="dialogTop"><h2 id="quoteHeading">제품 선택 견적</h2><button type="button" id="quoteClose" aria-label="닫기">닫기</button></div>
- <div id="filmControls" hidden></div>
+ <div id="filmControls" class="film-controls" hidden></div>
  <div id="quoteItems"></div>
  <section id="quoteFields" aria-label="현장 정보">
   <p><strong>현장 정보</strong>　아는 항목만 입력해 주세요.</p>
@@ -373,6 +377,7 @@ html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 <noscript>사진 확대와 비교 기능을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 </body>
 </html>
+
 
 
 

@@ -164,7 +164,25 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
 #catalogCaseBack{flex:none;border:1px solid #b6b4ab;background:#fff;border-radius:8px}
 #catalogCasePhoto{display:block;margin:12px auto 0;max-height:57dvh;max-width:100%;object-fit:contain}
 #catalogCasePhoto[hidden]{display:none}
-</style></head>
+</style><style id="compact-comparison-cases">
+@media (max-width: 680px) {
+  :is(#columns, .tile-comparison) .casePanel {container-type:inline-size}
+  @container (max-width: 185px) {
+    :is(#columns, .tile-comparison) .casePanel .caseEntry {
+      display:block; min-height:44px; padding:7px; text-align:left;
+    }
+    :is(#columns, .tile-comparison) .caseEntry .caseMini,
+    :is(#columns, .tile-comparison) .caseEntry::after {display:none}
+    :is(#columns, .tile-comparison) .caseEntry > span:not(.caseMini) {
+      display:block; width:100%; white-space:normal; word-break:normal;
+    }
+    :is(#columns, .tile-comparison) .caseEntry > span > span {
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+    }
+  }
+}
+</style>
+</head>
 <body>
 <header>
   <div class="wrap nav">

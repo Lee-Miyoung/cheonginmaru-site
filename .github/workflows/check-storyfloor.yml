@@ -1,0 +1,35 @@
+name: Check Storyfloor
+on:
+  push:
+    branches: [review/hansol-storyfloor-20261224]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright
+      - run: |
+          python -m http.server 8345 >/tmp/story-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel='chrome')
+              page = browser.new_page(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True)
+              page.goto('http://localhost:8345/maru-color/',wait_until='domcontentloaded')
+              page.locator('#query').fill('스토리플로어')
+              cards = page.locator('#gallery article')
+              assert cards.count() == 17
+              for ident in (165000, 190002):
+                  page.locator(f'article[data-id="{ident}"] .pickButton').click()
+              page.locator('#openTray').click()
+              summary = page.locator('#quoteItems').inner_text()
+              assert all(s in summary for s in ('스토리플로어 165','스토리플로어 190','조슈아베이지')), summary
+              page.locator('#quoteClose').click()
+              for card in cards.all():
+                  img = card.locator('.picture img')
+                  img.scroll_into_view_if_needed()
+                  assert img.evaluate('(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)'), card.inner_text()
+          PY

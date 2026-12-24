@@ -11,3 +11,7 @@
 #filmControls span{font-size:13px;text-align:center;min-width:84px}
 #filmControls b{margin-right:auto;font-size:13px}
 @media(max-width:600px){#quoteItems:not(.pair) article>.quote-photo{grid-column:1;grid-row:1/4}#quoteItems.pair article>span{font-size:12px}}
+
+#quoteItems.pair .quote-photo.room-film{aspect-ratio:520/414;isolation:isolate}
+#quoteItems.pair .room-film>img:first-child{transform:perspective(480px) rotateX(28deg) scale(1.32);transform-origin:50% 75%}
+#quoteItems.pair .room-film>.film-overlay{object-fit:fill}

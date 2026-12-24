@@ -72,9 +72,10 @@ window.MaruQuote=(()=>{
  }
  const layouts=[
   {label:'제품 사진'},
-  {label:'거실 · 소파',file:'film-living.svg'},
-  {label:'다이닝 · 식탁',file:'film-dining.svg'},
-  {label:'침실 · 침대',file:'film-bedroom.svg'}
+  {label:'아이보리 소파',file:'room-films/ivory.webp'},
+  {label:'차콜 소파',file:'room-films/charcoal.webp'},
+  {label:'월넛 식탁',file:'room-films/walnut.webp'},
+  {label:'그라파이트 주방',file:'room-films/graphite.webp'}
  ];
  function floorPhoto(p){
   return window.MaruFilmPatterns?.[p.id] || p.pattern;
@@ -97,20 +98,25 @@ window.MaruQuote=(()=>{
     const stage=card.querySelector('.quote-photo'),img=stage.querySelector('img'),p=items[i];
     stage.querySelector('.film-overlay')?.remove();
     photos.load(img,index?[floorPhoto(p)]:[...photos.product(p).sources,floorPhoto(p)]);
+    stage.classList.toggle('room-film',index!==0);
     img.alt=name(p)+(index?' 바닥 무늬':' 제품 사진');
     if(index){
      const layer=node('img');layer.className='film-overlay';layer.alt='';layer.src=layouts[index].file;stage.append(layer);
     }
    });
   }
-  prev.onclick=()=>draw(index-1);next.onclick=()=>draw(index+1);reset.onclick=()=>draw(0);
+  function turn(direction){
+   const last=layouts.length-1;
+   draw(index===0?(direction>0?1:last):1+(index-1+direction+last)%last);
+  }
+  prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);reset.onclick=()=>draw(0);
   for(const stage of list.querySelectorAll('.quote-photo')){
    let start;
    stage.onpointerdown=e=>{start=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);};
    stage.onpointercancel=()=>{start=null;};
-   stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))draw(index+(dx<0?1:-1));}start=null;};
+   stage.onpointerup=e=>{if(start){const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);}start=null;};
   }
-  label.textContent=layouts[0].label;reset.hidden=true;
+  draw(1);
  }
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;
@@ -158,4 +164,5 @@ window.MaruQuote=(()=>{
  document.addEventListener('DOMContentLoaded',()=>{tray();if(initialLink)open(initialLink.split(','),false,true);else{const q=new URLSearchParams(location.search).get('q');if(q){const map=shareMap(),ids=q.split('.').map(code=>map.get(code));if(ids.length<=3&&ids.every(Boolean))open(ids,false,true);}}});
  return {get ids(){return ids.slice()},set,toggle,open,tray,addTiles};
 })();
+
 

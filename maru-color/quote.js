@@ -76,17 +76,17 @@ window.MaruQuote=(()=>{
    dlg.style.cssText='width:min(100vw,850px);max-width:100vw;max-height:99dvh;padding:6px;border:0;border-radius:10px';
    back.onclick=()=>dlg.close();frame.title='아파트 공간 마감 비교';
    frame.roomProducts=items.map(p=>({name:p.name,series:p.series,size:p.size,format:p.floorFormat,pattern:floorPhoto(p)}));
-   frame.src='selected-room.html?v=apt4';frame.style.cssText='display:block;width:100%;height:85dvh;border:0';
+   frame.src='selected-room.html?v=approved';frame.style.cssText='display:block;width:100%;height:85dvh;border:0';
    dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();origin.focus({preventScroll:true})};dlg.showModal();
  }
  function bindFilms(items,list){
    const controls=$('filmControls');controls.replaceChildren();controls.hidden=!items.length||items.length>2||!items.every(floorPhoto);
    if(controls.hidden)return;
-   const b=node('button',items.length===2?'거실·주방 공간 비교':'공간에서 색상 보기');b.type='button';b.onclick=()=>showRoom(items,b);controls.append(b);
+   const b=node('button','공간예시');b.type='button';b.onclick=()=>showRoom(items,b);controls.append(b);
  }
  function appendFilmButton(host,id){
    const p=catalog.get(String(id));if(!p||!floorPhoto(p))return;
-   const b=node('button','가구색 대보기');b.type='button';b.className='film-launch';b.onclick=()=>showRoom([p],b);host.append(b);
+   const b=node('button','공간예시');b.type='button';b.className='film-launch';b.onclick=()=>showRoom([p],b);host.append(b);
  }
  function open(values=ids,consult=false,shared=false){
   active=clean(values);editingShared=shared;

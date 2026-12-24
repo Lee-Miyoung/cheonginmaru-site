@@ -3,17 +3,17 @@ if(!['tile','dry','hardwood'].includes(new URLSearchParams(location.search).get(
 const groups=['전체','화이트','그레이','베이지','내추럴','브라운','블랙'];
 const bands={
   all:{title:'전체 폭',scenes:[711,33030,30305,1271]},
-  '115':{title:'115mm',scenes:[81101,81102,81116]},
+  '115':{title:'115mm 이하',scenes:[81101,81102,81116]},
   '165':{title:'161~168mm',scenes:[711,5017,2119,11091,10742,1187]},
   '190':{title:'190mm대',scenes:[33030,1276,36004,33034,36002,1277]},
   '200':{title:'200mm 이상',scenes:[30305,1271,2323,2127,2324,30304]}
 };
-const bandOf=i=>lines[i][2]===115?'115':lines[i][2]>=200?'200':lines[i][2]>=190?'190':'165';
+const bandOf=i=>lines[i][2]<=115?'115':lines[i][2]>=200?'200':lines[i][2]>=190?'190':'165';
 const initialWidth=new URLSearchParams(location.search).get('width');
 let band=Object.keys(bands).includes(initialWidth)?initialWidth:'all';
 const byWidth=()=>band==='200'||band==='all';
 const baseNames={composite:'복합(합판+보드)',unknown:'베이스 미확인',ply:'합판',board:'보드',mineral:'미네랄 코어'};
-const lineBase=i=>lines[i][1].startsWith('듀오 ')?'composite':lines[i][1].startsWith('스토리플로어 ')?'board':lines[i][0]==='네스트'&&lines[i][1]==='미네랄마루 우드형'?'mineral':bandOf(i)==='200'?(i===12?'ply':'unknown'):[2,4,7,8].includes(i)?'board':'ply';
+const lineBase=i=>['SB강 95','뉴트로'].includes(lines[i][1])?'board':lines[i][1].startsWith('듀오 ')?'composite':lines[i][1].startsWith('스토리플로어 ')?'board':lines[i][0]==='네스트'&&lines[i][1]==='미네랄마루 우드형'?'mineral':bandOf(i)==='200'?(i===12?'ply':'unknown'):[2,4,7,8].includes(i)?'board':'ply';
 const opposite=base=>base==='ply'?'board':'ply';
 const baseTitle=b=>['mineral','composite','unknown'].includes(b)?baseNames[b]:baseNames[b]+' 베이스';
 const baseBadge=(base,long=false)=>'<span class="baseBadge '+base+'">'+(long?baseTitle(base):baseNames[base])+'</span>';

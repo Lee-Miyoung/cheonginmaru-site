@@ -168,6 +168,15 @@ window.MaruQuote=(()=>{
   if(list.id==='quoteItems'&&items.length===2){
    const wipe=node('button','한 화면에서 밀어 비교');wipe.type='button';wipe.className='wipe-launch';
    wipe.onclick=()=>window.openMaruWipe(items,floorPhoto,select.value);controls.prepend(wipe);
+   if(items.length===2 && items.every(p=>p.name.includes('조슈아베이지')) && [165,190].every(w=>items.some(p=>Number(p.size[0])===w))){
+     const room=document.createElement('button');room.type='button';room.textContent='거실·주방에서 판 폭 비교';
+     room.onclick=()=>{
+       const dlg=document.createElement('dialog'),back=document.createElement('button'),frame=document.createElement('iframe');
+       dlg.style.cssText='width:min(94vw,850px);max-height:94dvh;padding:8px;border:0;border-radius:12px';back.textContent='보던 화면으로';back.onclick=()=>dlg.close();
+       frame.title='조슈아베이지 165·190 공간 비교';frame.src='joshua-room.html';frame.style.cssText='width:100%;height:75dvh;border:0';
+       dlg.append(back,frame);document.body.append(dlg);dlg.onclose=()=>{dlg.remove();room.focus({preventScroll:true})};dlg.showModal();
+     };controls.prepend(room);
+   }
    [...list.children].forEach((card,i)=>{
     const expand=node('button','크게 보기');expand.type='button';expand.className='film-expand';
     expand.setAttribute('aria-label',name(items[i])+' 크게 보기');

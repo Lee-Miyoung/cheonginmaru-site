@@ -10,7 +10,7 @@ window.MaruHomeCover=(()=>{
     const hasConfirmedPhoto=Object.entries(approved).some(([key,v])=>(key===post||key.startsWith(post+'/'))&&v?.products?.some(p=>p.usePhoto===true||p.photo))||
       manual[post]?.products?.some(p=>p.usePhoto===true||p.photo);
     // Do not replace a confirmed product photo with a post-level generic cover.
-    if(hasConfirmedPhoto)return {photo:'',hidden:false};
+    if(hasConfirmedPhoto)return {photo:'',hidden:false,allowOriginal:true};
     const m=overrides[post];
     if(m?.hidden===true)return {photo:'',hidden:true};
     if(safe(m?.photo))return {photo:m.photo,hidden:false};

@@ -1403,6 +1403,8 @@
   }
   .portfolio-card:hover .portfolio-thumb img{transform:scale(1.06);filter:saturate(1.08) brightness(1.03);}
   .portfolio-thumb img.homepage-clean-cover,.portfolio-card:hover .portfolio-thumb img.homepage-clean-cover{filter:none;transform:none;}
+  .portfolio-photo-pending{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#695d4d;background:#f0ebe2;font-size:13px;font-weight:600;text-align:center;}
+  .portfolio-photo-pending[hidden]{display:none;}
   .portfolio-view{
     position:absolute;left:20px;bottom:20px;z-index:2;
     background:rgba(13,22,18,0.82);color:#fff;
@@ -6358,7 +6360,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
 <script src="/maru-color/blog-feed.js"></script>
 <script src="/maru-color/home-cover-candidates.js"></script>
 <script src="/maru-color/home-cover-overrides.js"></script>
-<script src="/maru-color/home-cover.js?v=20261221"></script>
+<script src="/maru-color/home-cover.js?v=20261224-coverguard"></script>
 <script src="/maru-color/hardwood.js?v=bands2"></script><script src="/maru-color/blog-case-overrides.js?v=20261217b"></script><script src="/maru-color/case-approvals.js"></script><script src="/maru-color/portfolio-sync.js?v=case-newest-20261217"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
@@ -6605,9 +6607,13 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       const photo=/^https:\/\/(?:blogthumb\.pstatic\.net|postfiles\.pstatic\.net|blogfiles\.naver\.net)\/[^"<>\s]+$/.test(row.photo||'')?row.photo:'';
       const cover=window.MaruHomeCover?.resolve(post,row)||{};
       if(cover.hidden)continue;
+      // Newly imported RSS cases must wait for a visually confirmed body photo.
+      // Historic archive images and explicit administrator photo priority are preserved.
+      const allowOriginal=cover.allowOriginal===true||Object.prototype.hasOwnProperty.call(window.MaruBlogArchive||{},post);
+      const displayPhoto=cover.photo||(allowOriginal?photo:'');
       extras.push({category:escape(row.category||'마루 시공'),title:escape(row.siteTitle||row.title),
         desc:escape((row.material||row.title)+(row.size?' (규격: '+row.size+')':'')),
-        blogPhoto:escape(cover.photo||photo),originalBlogPhoto:escape(photo),hasHomeCover:!!cover.photo,link:'https://blog.naver.com/chonginmaru/'+post});
+        blogPhoto:escape(displayPhoto),originalBlogPhoto:escape(photo),hasHomeCover:!!cover.photo,needsHomeCover:!displayPhoto&&!allowOriginal,link:'https://blog.naver.com/chonginmaru/'+post});
     }
     // 신규 블로그 시공사례와 시트 사례를 글 번호 최신순으로 함께 표시한다.
     // 대표사례는 카테고리 필터 및 동일 글 안에서의 우선순위에만 사용한다.
@@ -6891,19 +6897,18 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
   }
 
   window.onPortfolioThumbError = function(imgEl, color){
-    // A temporarily unavailable body photo must not remove the existing card image.
-    const card = imgEl.closest('.portfolio-card');
-    const original = card?.dataset.originalCasePhoto;
-    if(imgEl.classList.contains('homepage-clean-cover') && original && imgEl.getAttribute('src')!==original){
-      imgEl.classList.remove('homepage-clean-cover');
-      imgEl.src=original;
-      return;
-    }
+    // A clean cover must never fall back to an unreviewed blog thumbnail.
+    // The original image URL remains a product-lookup key only.
+    const clean=imgEl.classList.contains('homepage-clean-cover');
     imgEl.onerror = null;
     const thumb = imgEl.closest('.portfolio-thumb');
     if(!thumb) return;
     imgEl.style.display = 'none';
     thumb.style.backgroundColor = color || '#C99456';
+    if(clean){
+      const pending=thumb.querySelector('.portfolio-photo-pending');
+      if(pending){pending.hidden=false;pending.textContent='시공 사진을 불러올 수 없습니다';}
+    }
   };
 
   function goToPortfolioPage(p){
@@ -6974,9 +6979,10 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
         .map(s => `<span class="portfolio-spec">${s}</span>`)
         .join('');
       return `
-      <${tag} class="portfolio-card"${attrs}${i.hasHomeCover?` data-original-case-photo="${i.originalBlogPhoto}"`:""}>
+      <${tag} class="portfolio-card"${attrs}${Object.prototype.hasOwnProperty.call(i,"originalBlogPhoto")?` data-original-case-photo="${i.originalBlogPhoto}"`:""}>
         <div class="portfolio-thumb" ${imageSrc ? '' : `style="background-color:${color}"`}>
           ${imageSrc ? `<img src="${imageSrc}" ${i.hasHomeCover?'class="homepage-clean-cover"':""} referrerpolicy="no-referrer" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
+          ${i.needsHomeCover||i.hasHomeCover?`<span class="portfolio-photo-pending"${i.hasHomeCover?' hidden':''}>시공사진 확인 중</span>`:''}
           <span class="pill">${i.category}</span>
           ${i.link ? `<span class="portfolio-view">전체 사진 보기 →</span>` : ''}
         </div>

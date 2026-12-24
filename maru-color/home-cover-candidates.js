@@ -780,5 +780,18 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "전북 익산 단독주택｜노바마루 플로 애프터눈오크 광폭 강마루 시공 업체",
     "status": "selected",
     "title": "전북 익산시 황등면 단독주택"
+  },
+  "224529361590": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMjNfMjk1/MDAxNzk4MDA5MzYxNzkw.vyxqYaMWBH976a8aKkDeawRe7MC8uki774hBL1hAHesg.lsEo4bQ3FAhvWyBTzxff94gPMiDIZO45NodBZL8C4Ggg.PNG/SE-3905a822-3220-42c3-b519-f9312fa0c7ba.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjNfMTIw/MDAxNzk4MDA5MzcxNDMw.iUues8fvN3TSGHOQH_vLU6eKJbuzQOAQ6gZ31M_FoB8g.5wI09ePFcI2e9rGLla9c_5eNn5QVmdfFM2uUz9ATmWAg.PNG/SE-2c371604-f0d3-48bc-aa21-78ed632c5eae.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjNfNjUg/MDAxNzk4MDA5Mzg5NzQx.GE7wdZGyhtAZvnMXLFsxIdsrA6BOlZM9sps8rT_e2ygg.IpznT9yEP8sd__xfcc9Uw1cZQcgwzOrMM1T0ZMijjvYg.PNG/SE-2b46fb8d-2312-4b5d-951b-3fadbf8ffdab.png?type=w966"
+    ],
+    "reason": "본문 실제 시공 완료 사진 7번 확인 · 가로 4:3 전경, 마루 색·결·이음선 확인 · 홍보 문구·시공 중 사진 제외 · 작은 원본 워터마크 유지",
+    "selected": "https://postfiles.pstatic.net/MjAyNjEyMjNfMTIw/MDAxNzk4MDA5MzcxNDMw.iUues8fvN3TSGHOQH_vLU6eKJbuzQOAQ6gZ31M_FoB8g.5wI09ePFcI2e9rGLla9c_5eNn5QVmdfFM2uUz9ATmWAg.PNG/SE-2c371604-f0d3-48bc-aa21-78ed632c5eae.png?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMjNfMjM5/MDAxNzk4MDA5MDEzNzEw.dxKPyHQpkJb1QkfXpD0MjzMhJ8DH1u4xz991OVR9aUcg.7ri8P2grPDXDLZvPa_nqTScQg44Q7YaWaWl9hsEz4yEg.PNG/제목_없는_디자인_(3).png?type=s3",
+    "sourceTitle": "송도 홀리데이인 호텔｜성원 Nass 나스 강마루 오르보 샌드오크 시공",
+    "status": "selected",
+    "title": "인천 연수구 송도홀리데이인 호텔"
   }
 };

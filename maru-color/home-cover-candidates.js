@@ -576,7 +576,7 @@ window.MaruHomeCoverCandidates = {
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMjNfMjk1/MDAxNzk1NDIyMTE2NTkz.2Zys5s55lIYI03fpouDoZ8EMWvLU4oyzFvTA2Esmph0g.zlLdFmdH_9oD2QCizOiqC5hcF2GBqsHvR8V8Oh_YB9sg.JPEG/IMG%EF%BC%BF7590.jpg?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMjNfMjM0/MDAxNzk1NDIyMTE2NTQw.faKhqEjfxdnFn_6Pq2lH_MRRxX4uqngW8iLO7z1xE0gg.QhxedjVDYaB8AZBE_im0A_LB1dlruFfZpvnAJeee9Lwg.JPEG/IMG%A3%DF7591.jpg?type=w2",
-    "sourceTitle": "강남 청담동 옷가게 의류매장 인테리어 바닥 강마루 시공 노바마루 블랙라벨 클래시월넛",
+    "sourceTitle": "강남 청담동 옷가게 의류매장 인테리어 바닥 강마루 시공｜노바마루 블랙라벨 클래시월넛",
     "status": "selected",
     "title": "서울 강남구 청담동 금탁프라자"
   },
@@ -603,7 +603,7 @@ window.MaruHomeCoverCandidates = {
     "reason": "본문 실제 시공 사진 확인 · 큰 홍보 문구 없음 · 바닥 및 공간 전경",
     "selected": "https://postfiles.pstatic.net/MjAyNjExMjdfMTQ0/MDAxNzk1NzUyNTk3NTg5.8KwrbehH6caSYTcgQY6ADN96N8ZCIj8IHnXr1dPKfuAg.UsgiOFYeyPwVWaLPnRhQQg5-ulUqnJ2lAqFxir7mo8wg.JPEG/IMG%EF%BC%BF7644.JPG?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMjdfMTQ0/MDAxNzk1NzUyNTk3NTg5.8KwrbehH6caSYTcgQY6ADN96N8ZCIj8IHnXr1dPKfuAg.UsgiOFYeyPwVWaLPnRhQQg5-ulUqnJ2lAqFxir7mo8wg.JPEG/IMG%A3%DF7644.JPG?type=w2",
-    "sourceTitle": "경기도 광주 상가주택 단독주택 공간기록 한솔 SB스톤 스퀘어 800각 마테라베이지 대형 타일 마루 시공",
+    "sourceTitle": "경기도 광주 상가주택 단독주택 공간기록｜한솔 SB스톤 스퀘어 800각 마테라베이지 대형 타일 마루 시공",
     "status": "selected",
     "title": "경기도 광주시 역동 상가주택"
   },
@@ -793,5 +793,16 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "송도 홀리데이인 호텔｜성원 Nass 나스 강마루 오르보 샌드오크 시공",
     "status": "selected",
     "title": "인천 연수구 송도홀리데이인 호텔"
+  },
+  "224095351280": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTEyMDJfMjkg/MDAxNzY0NjQxOTc3MDkx.Qo5HGA8aFRp60bargimMEaRVi_lxi2uVxmsMkXkHSqwg.ovfPAwpezLLsNMamCQBbIWOvMNCToI-NZ9IzCSAHRFYg.JPEG/KakaoTalk_20251127_161917343.jpg?type=w966"
+    ],
+    "reason": "본문 실제 벽장재 시공완료 사진 확인 · 사하라라이트 벽면 및 마루 바닥 전경 · 큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTEyMDJfMjkg/MDAxNzY0NjQxOTc3MDkx.Qo5HGA8aFRp60bargimMEaRVi_lxi2uVxmsMkXkHSqwg.ovfPAwpezLLsNMamCQBbIWOvMNCToI-NZ9IzCSAHRFYg.JPEG/KakaoTalk_20251127_161917343.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTEyMDJfMjk2/MDAxNzY0NjQxOTc2ODA1.BSuvPJQxceug_gyv7hDDo0WcI9dKH6hb6qRorGyxlZkg.2YE7t9wQcU52tZjOK2M3in9prn1_JDpMTzTG6zZAS9gg.JPEG/KakaoTalk_20251127_161917343_01.jpg?type=w2",
+    "sourceTitle": "동화 시그니월 사하라라이트 시공 추천 무광 스톤 인테리어 벽면 마감재 신검단중앙역 제일풍경채 어바니티 2차",
+    "status": "selected",
+    "title": "인천 서구 신검단중앙역 제일풍경채 어바니티 2차"
   }
 };

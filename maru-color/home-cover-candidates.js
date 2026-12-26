@@ -804,5 +804,40 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "동화 시그니월 사하라라이트 시공 추천 무광 스톤 인테리어 벽면 마감재 신검단중앙역 제일풍경채 어바니티 2차",
     "status": "selected",
     "title": "인천 서구 신검단중앙역 제일풍경채 어바니티 2차"
+  },
+  "224072031601": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTExMTBfMTQ0/MDAxNzYyNzY1OTUwODEx._U9AT33DbGe9NwtXnYNndhk4f5koLsLilkOaEe7tUJog.4DFzZaLjEEk44GZ3pfETOSfw84pv5m7VhLJw5vVZ_1Ug.JPEG/IMG%EF%BC%BF4231.JPG?type=w966"
+    ],
+    "reason": "본문 16번 · 벽장재 시공완료 복도, 사하라라이트 벽면 색·결·이음선과 마감된 바닥 확인 · 공구·인물·큰 홍보 문구 없음 (세로 구도)",
+    "selected": "https://postfiles.pstatic.net/MjAyNTExMTBfMTQ0/MDAxNzYyNzY1OTUwODEx._U9AT33DbGe9NwtXnYNndhk4f5koLsLilkOaEe7tUJog.4DFzZaLjEEk44GZ3pfETOSfw84pv5m7VhLJw5vVZ_1Ug.JPEG/IMG%EF%BC%BF4231.JPG?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTExMTBfMjY5/MDAxNzYyNzY1OTQ5ODgz.PcV5BylKtUnqwDunw3AHUFBzxgdrFSHLlPYcdq36HYwg.JcrAeni0g0EDwWOjppUX2dDCAyzHwHst-LFk-_yFuYYg.JPEG/IMG%A3%DF4244.JPG?type=w2",
+    "sourceTitle": "무광 스톤 벽장재 동화마루 시그니월 사하라라이트 시공 호텔 인테리어 송도 더샵하버뷰 13단지 아파트",
+    "status": "selected",
+    "title": "인천 연수구 송도 더샵하버뷰 13단지"
+  },
+  "224036091191": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTEwMDlfMjEz/MDAxNzYwMDA4NDI5MjEw.bs6rHv_19VOwCHXzMJIV5pPgDvtl2mNqgcZ10sOF1CQg.MXry0IOX7EqtKX0Z4FvOXGFRFnHOPCQwb77fTMWLFw0g.JPEG/IMG%EF%BC%BF3137.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTEwMDlfMjY2/MDAxNzYwMDA4NDI4MDc4.nG7mBUK8rgefKJorKMoWJZuNOakcNjyRqmhfx5Expkog.e0cV8YuZ67ub3uOylA3Xp605bM7SvzRD00d0hn6qGfAg.JPEG/IMG%EF%BC%BF3142.JPG?type=w966"
+    ],
+    "reason": "본문 12번 · 시공완료 공간 가로 전경에서 멜나이트 바닥 색·결·이음선이 넓고 선명하게 보임 · 공구·인물·큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTEwMDlfMjEz/MDAxNzYwMDA4NDI5MjEw.bs6rHv_19VOwCHXzMJIV5pPgDvtl2mNqgcZ10sOF1CQg.MXry0IOX7EqtKX0Z4FvOXGFRFnHOPCQwb77fTMWLFw0g.JPEG/IMG%EF%BC%BF3137.JPG?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTEwMDlfMTIy/MDAxNzYwMDA4NDI4ODcx.hKwIsPqncu9Zj250tgJ9IGofLRxzReW2rQdxlUL31ocg.TsOWcvxmh0HxuzVAQ4ay79aBj-0-ZT_32FlCihn9nAsg.JPEG/IMG%A3%DF3146.JPG?type=w2",
+    "sourceTitle": "주간보호센터 인테리어 바닥 시공 네스트 미네랄마루 멜나이트 문경가톨릭주간보호센터",
+    "status": "selected",
+    "title": "경북 문경시 점천동 문경가톨릭주간보호센터"
+  },
+  "224029778672": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTEwMDJfMTU4/MDAxNzU5Mzg3MzE0MjA3.B45Hm86IIUWnPtXgEf0Sp3pXqlN6E42nAhzLMUOf-tAg.Fc0q1PijuBKNObXl2pxPjBRh7rXyQmu-4ArB420FZPwg.JPEG/IMG%EF%BC%BF2959.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTEwMDJfNTkg/MDAxNzU5Mzg3MzEzODg5.am--vEQ4agNYo0xLmfhtQaWczv0PkF320pzJoqrYR2Qg.lMGEucRy235VzrVIYEU1S_YOA6vF9yROaL8_5dj27GMg.JPEG/IMG%EF%BC%BF2963.JPG?type=w966"
+    ],
+    "reason": "창호 보호필름·보양테이프·공구/자재 및 미마감 부분이 남아 있어 시공완료 대표사진 고신뢰 선정 불가",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTEwMDJfMTk5/MDAxNzU5Mzg3MzEzODA3.IcrwZxySBsG5Tfugh_Q64sW5Akofp31_-gY-1LMkVpog.SI_xJFMTG06wWyAvCKTS-O3v9euP7l6yrB_k9EtoVXog.JPEG/IMG%A3%DF2965.JPG?type=w2",
+    "sourceTitle": "양평 전원주택 단독주택 바닥재 시공 네스트 미네랄마루 세일트 후기",
+    "status": "review",
+    "title": "경기도 양평군 양서면 단독주택"
   }
 };

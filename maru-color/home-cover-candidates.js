@@ -839,5 +839,40 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "양평 전원주택 단독주택 바닥재 시공 네스트 미네랄마루 세일트 후기",
     "status": "review",
     "title": "경기도 양평군 양서면 단독주택"
+  },
+  "224028340727": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTEwMDFfMTE1/MDAxNzU5MjkzMzIwMTU3.UvuBXGRN9KaKoc-KUqvgUuXHpQvSP3vtzcuauSLgzO8g.-w_QDrXw571bX8BfoJhDSgjBbZhZb3Y_mpMNDry7MUkg.JPEG/KakaoTalk_20250924_130608170_03.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTEwMDFfMjA0/MDAxNzU5MjkzMzIwNDIz.Mxx7Sa9_hi2nax5DCV5dpY9_KEYTZ463rSD1XwDjNQUg.YxFC21uZcWbr8prpMfHK-1S6XezgeJ1dlp18l3aeBhMg.JPEG/KakaoTalk_20250924_130608170_04.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTEwMDFfNyAg/MDAxNzU5MjkzMzE5MTcz.rXQD-mmubvFo5LV9Tf8vJlZ-O-_dzWw4mDOY7jUPLt0g.VwbBIGv5NU4wLbQBwBNK8iCGiSt3LQaw5xU8scXOs4og.JPEG/KakaoTalk_20250924_130608170_01.jpg?type=w966"
+    ],
+    "reason": "바닥 자체는 깔려 있으나 벽면·걸레받이 주변 미마감 및 노출 전기배선·보양 흔적이 남아 완료 공간 대표사진 고신뢰 선정 불가",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTEwMDFfMTgg/MDAxNzU5MjkzMzE5NTAy.zU7bWz5BOGaJfbTz4O2TrPiOZafAkWCtN8rsUjuSRMsg.KWPO2cwaqWTK82M7taRKXmQFmqwrG5_ZbnlUfy0Xppsg.JPEG/KakaoTalk_20250924_130608170_05.jpg?type=w2",
+    "sourceTitle": "밝은 톤 화이트 강마루 추천 인테리어 바닥재 색상 노바마루 블랙라벨 솔티 송도 웰카운티 1단지",
+    "status": "review",
+    "title": "인천 연수구 송도 웰카운티 1단지"
+  },
+  "224002394928": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTA5MDlfMTkg/MDAxNzU3NDI1ODIyNDY5.gQnuVusuMHImiKsDqlP5c06aaH6jYq9YHD7XvUZ_P3Yg.FUL7jlOey5TrHLeDN3pCXP1mrXKOFozaIDIhOS9j0Agg.JPEG/KakaoTalk_20250908_121637186_23.jpg?type=w966"
+    ],
+    "reason": "본문 20번 · 시공완료 거실 가로 전경, 미네랄마루 색·결·이음선 및 넓은 바닥 확인 · 인물·공구·큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTA5MDlfMTkg/MDAxNzU3NDI1ODIyNDY5.gQnuVusuMHImiKsDqlP5c06aaH6jYq9YHD7XvUZ_P3Yg.FUL7jlOey5TrHLeDN3pCXP1mrXKOFozaIDIhOS9j0Agg.JPEG/KakaoTalk_20250908_121637186_23.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA5MDlfMTE1/MDAxNzU3NDI1ODIxODMy.kBquLxLZ5k0ZoMowPv0kg03-bRA2wSBeYN20aBD9iJ4g.27zHdrNoVAnZxHPcMrsFoD75_lWUnZuyzndGVzC7Jusg.JPEG/KakaoTalk_20250908_121637186_07.jpg?type=w2",
+    "sourceTitle": "네스트 미네랄마루 아크로, 유광 벽재 쿼츠보드 인천 힐스테이트검단웰카운티 강아지 바닥 인테리어",
+    "status": "selected",
+    "title": "인천 서구 불로동 힐스테이트검단웰카운티"
+  },
+  "223992155964": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTA5MDJfMjE0/MDAxNzU2Nzc3MDg5Nzg5.UYlu2OPvINNFH7t0eSC_-njq_6VYsyIYXy1HurswhiIg.o-xXBukDCj8J-K5e2_MqY4LjzkMLcdPygFK62PBf_rog.JPEG/IMG%EF%BC%BF0667.JPG?type=w966"
+    ],
+    "reason": "본문 6번 · 시공완료 복도 가로 전경, 타일형 바닥 색·결·이음선 확인 · 인물·공구·큰 홍보 문구 없음; 복합 시공글의 제품 연결은 변경하지 않음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTA5MDJfMjE0/MDAxNzU2Nzc3MDg5Nzg5.UYlu2OPvINNFH7t0eSC_-njq_6VYsyIYXy1HurswhiIg.o-xXBukDCj8J-K5e2_MqY4LjzkMLcdPygFK62PBf_rog.JPEG/IMG%EF%BC%BF0667.JPG?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA5MDJfMjc4/MDAxNzU2Nzc3NzYzMzI1.Mxdazszj6zxcpSgyH_MvCkjnWKmp07_C-JHaapt9_s0g.xNpSe5j_ebQdH2Fs6CGf4oeHkGr_-HDiytRpom-3lm4g.PNG/image.png?type=w2",
+    "sourceTitle": "노바마루 테라스 아보리샌즈, 네스트 미네랄마루 멜나이트 연수하나2차타운 타일형 강마루 시공",
+    "status": "selected",
+    "title": "인천 하나공영 아파트"
   }
 };

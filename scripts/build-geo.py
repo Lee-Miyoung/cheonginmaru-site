@@ -277,10 +277,10 @@ def render(slug, label, cases, links, supplemental=()):
     if not is_cross and parent not in {"products"} and not parent.startswith(("brand-","product-")):label=region_title
     title = f"{label} 마루 시공사례 | 청인마루" if slug!="products" else "브랜드·제품별 마루 시공사례 | 청인마루"
     if is_cross:title=f"{label} 시공사례·견적 상담 | 청인마루"
-    description = f"{label} 관련 실제 마루 시공 기록 {len(cases)}건을 제품명과 확인된 규격, 원본 블로그 링크로 확인하세요. 청인마루의 전시장은 인천 송도에 있으며 지역별 출장 시공은 현장 조건에 따라 상담합니다."
-    if is_cross:description=f"{label} 시공 기록 {len(cases)}건. 확인된 제품명과 시공사례 원문, 마루 색상 비교와 견적 상담을 확인하세요. 전시장은 인천 송도에 있습니다."
-    if not is_cross and parent in {"seoul","gyeonggi","chungcheong","chungbuk","chungnam"}:
-        description=f"{label} 마루 시공업체를 알아보실 때 청인마루의 확인된 블로그 기록 {len(cases)}건과 제품별 사례를 참고하세요. 인천 송도 전시장 방문 및 출장 시공 견적은 현장 조건에 따라 상담합니다."
+    description = f"{label} 마루 시공사례, 사용 제품과 실제 현장 사진을 만나보세요. 인천 송도 청인마루 전시장 및 출장 시공 상담."
+    if is_cross:description=f"{label} 시공사례와 제품을 살펴보세요. 마루 색상 비교 및 시공 견적 상담은 인천 송도 청인마루."
+    # Lead with real published photographs, retaining every source link and schema entry.
+    cases=sorted(cases,key=lambda c:not bool(c.get("photo")))
     canonical = url(slug)
     region={"incheon":"인천광역시","seoul":"서울특별시","gyeonggi":"경기도","chungcheong":["충청북도","충청남도"]}.get(parent,region_title)
     if parent=="products" or parent.startswith(("brand-","product-")):region=["인천광역시","서울특별시","경기도","충청북도","충청남도"]
@@ -296,29 +296,27 @@ def render(slug, label, cases, links, supplemental=()):
          "addressLocality":"연수구","addressRegion":"인천광역시","addressCountry":"KR"}},
         {"@type":"Service","name":(label if is_cross else "마루")+" 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":region}
     ]}
-    counts=Counter(c["label"] for c in cases)
-    coverage=""
-    if parent in {"incheon","seoul","gyeonggi","chungcheong","chungbuk","chungnam","daejeon","sejong"} and len(counts)>1:
-        coverage='<p><strong>확인된 지역별 게시물:</strong> '+escape(" · ".join(f"{n} {count}건" for n,count in counts.most_common()))+'</p>'
     extra=""
     if supplemental:
-        extra='<section><h2>추가 블로그 기록 '+str(len(supplemental))+'건 (제품·규격 검토 중)</h2><p class="muted">원문은 공개되어 있으나 모델 또는 규격이 확정되지 않아 위 확인 건수 및 제품별 시공실적에 포함하지 않았습니다.</p><ul>'+''.join(f'<li>{escape(c["label"])} · {escape(c["status"])} <a href="https://blog.naver.com/chonginmaru/{c["post"]}">블로그 원문 보기</a></li>' for c in supplemental)+'</ul></section>'
+        extra='<section><details><summary>블로그 시공사례 더 보기</summary><ul>'+''.join(f'<li><a href="https://blog.naver.com/chonginmaru/{c["post"]}">{escape(c["label"])} 시공사례</a></li>' for c in supplemental)+'</ul></details></section>'
     cards=[]
     for c in cases:
         post=c["post"]
         products="".join(f"<li>{escape(name)}"+(f" <span>{escape(spec)}</span>" if spec else "")+"</li>" for name,spec in c["materials"])
         photo=c.get("photo","")
         image=f'<img src="{escape(photo,quote=True)}" alt="{escape(c["label"])} 시공사례 사진" loading="lazy" decoding="async" width="400" height="250">' if photo else ""
-        historical='<p class="muted">과거 제품 시공 기록 · 현재 취급 및 규격은 별도 확인</p>' if c.get("historic") else ""
-        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공 기록</h3><ul>{products}</ul>{historical}<a href="https://blog.naver.com/chonginmaru/{post}">실제 시공사진과 상세 기록 보기</a></article>')
+        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3><ul>{products}</ul><a href="https://blog.naver.com/chonginmaru/{post}">시공사례 자세히 보기</a></article>')
     regional=[(s,n) for s,n in links if s!="products" and not s.startswith(("brand-","product-")) and not any(s.endswith("-"+k) for k in TYPE_LABELS)]
     brand=[(s,n) for s,n in links if s=="products" or s.startswith("brand-")]
     models=[(s,n) for s,n in links if s.startswith("product-")]
     def navlinks(items):
         return " · ".join(f'<a href="{url(s).removeprefix(BASE)}">{escape(n)}</a>' for s,n in items if s!=slug)
     core={"incheon","seoul","gyeonggi","chungcheong","songdo","cheongna","geomdan","bupyeong","yeongjong"}
+    # Keep ordinary HTML links crawlable; compact controls remove the long directory from the first screen.
+    primary=[(s,n) for s,n in regional if s in {"incheon","seoul","gyeonggi","chungcheong"}]
+    primary_chips="".join(f'<a href="{url(s).removeprefix(BASE)}"'+(' aria-current="page"' if s==parent else '')+f'>{escape(n)}</a>' for s,n in primary)
     nav=f"<p><strong>주요 지역</strong> {navlinks([(s,n) for s,n in regional if s in core])}</p>"
-    for heading,regions in (("인천 세부 지역",REGIONS),("서울 구별",SEOUL),("경기 시별",METRO),("충청권 시·군",tuple((s,n,"") for s,(n,_) in CHUNG_ZONES.items())),("그 외 지역의 과거 시공사례",PROVINCES)):
+    for heading,regions in (("인천 세부 지역",REGIONS),("서울 구별",SEOUL),("경기 시별",METRO),("충청권 시·군",tuple((s,n,"") for s,(n,_) in CHUNG_ZONES.items())),("기타 지역",PROVINCES)):
         keys={s for s,_,_ in regions}-core
         more=navlinks([(s,n) for s,n in regional if s in keys])
         if more:
@@ -330,7 +328,8 @@ def render(slug, label, cases, links, supplemental=()):
     if slug=="products":
         nav+='<p><a class="cta" href="/cases/forms/">마루 형태·폭·규격별 비교</a></p>'
     if slug=="products" or slug.startswith(("brand-","product-")):
-        nav+=f"<details><summary>제품별 확인 사례 보기</summary><p>{navlinks(models)}</p></details>"
+        nav+=f"<details><summary>제품별 시공사례</summary><p>{navlinks(models)}</p></details>"
+    local_chips="".join(f'<a href="{url(s).removeprefix(BASE)}"'+(' aria-current="page"' if s==slug else '')+f'>{escape(n.removeprefix(region_title+" "))}</a>' for s,n in local_types)
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return f'''<!doctype html>
 {MARK}
@@ -340,14 +339,14 @@ def render(slug, label, cases, links, supplemental=()):
 <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
 <script type="application/ld+json">{schema}</script>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#faf7f2;color:#12100e;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;word-break:keep-all}}main,header,footer{{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,48px)}}header,footer{{border-bottom:1px solid #ddd2c1}}a{{color:#1a3026;text-underline-offset:4px}}h1,h2,h3{{line-height:1.35}}h1{{font-size:clamp(30px,5vw,44px);margin:18px 0}}h3{{margin:0 0 12px;font-size:17px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}}article{{background:#fff;border:1px solid #e6d8be;padding:20px;border-radius:12px;overflow-wrap:anywhere}}article img{{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;margin-bottom:12px}}article ul{{padding-left:20px}}article span{{display:block;color:#54483c;font-size:14px}}.cta{{display:inline-block;background:#1a3026;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}}.region{{padding:14px 0;border-bottom:1px solid #ddd2c1}}details{{border-bottom:1px solid #ddd2c1;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}.muted{{color:#54483c}}
+*{{box-sizing:border-box}}body{{margin:0;background:#faf7f2;color:#12100e;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;word-break:keep-all}}main,header,footer{{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,48px)}}header,footer{{border-bottom:1px solid #ddd2c1}}a{{color:#1a3026;text-underline-offset:4px}}h1,h2,h3{{line-height:1.35}}h1{{font-size:clamp(30px,5vw,44px);margin:18px 0}}h3{{margin:0 0 12px;font-size:17px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}}article{{background:#fff;border:1px solid #e6d8be;padding:20px;border-radius:12px;overflow-wrap:anywhere}}article img{{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;margin-bottom:12px}}article ul{{padding-left:20px}}article span{{display:block;color:#54483c;font-size:14px}}.cta{{display:inline-block;background:#1a3026;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}}.region{{padding:14px 0;border-bottom:1px solid #ddd2c1}}details{{border-bottom:1px solid #ddd2c1;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}.muted{{color:#54483c}}.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}.chips a{{text-decoration:none;border:1px solid #ddd2c1;border-radius:7px;background:white;padding:5px 11px;font-size:14px;white-space:nowrap}}.chips a[aria-current]{{background:#1a3026;color:white;border-color:#1a3026}}.region{{padding:8px 0 12px}}.region details{{padding:8px 0;border:0}}.region details details{{border-bottom:1px solid #ddd2c1}}.region p{{margin:8px 0}}.case-heading{{margin:20px 0 10px}}
 </style></head><body>
 <header><a href="/">청인마루</a> / <a href="/#portfolio">전체 시공사례</a> / {escape(label)}</header>
 <main><h1>{escape(label)}{" 시공사례" if is_cross else " 마루 시공사례"}</h1><p>{escape(description)}</p>
 <p><a class="cta" href="/#contact">견적·전시장 방문 상담</a> <a href="/maru-color/">마루 색상 및 규격 비교</a></p>
-<nav class="region" aria-label="지역별 시공사례">{nav}</nav>
-<section><h2>확인된 시공 기록 {len(cases)}건</h2>{coverage}<p class="muted">공개 블로그에서 제품명이 확인되거나 관리자 승인된 기록을 선별했습니다. 과거 제품은 현재 판매 여부나 규격을 확정하지 않습니다. 게시물 기준 건수이며 전체 시공 실적은 아닙니다.</p>
-<div class="grid">{''.join(cards)}</div></section>{extra}
+<nav class="region" aria-label="지역별 시공사례"><div class="chips">{primary_chips}</div>{f'<div class="chips">{local_chips}</div>' if local_chips else ''}<details><summary>지역·브랜드·제품별 시공사례</summary>{nav}</details></nav>
+<section><h2 class="case-heading">시공사례</h2>
+<div class="grid">{''.join(cards)}</div><p class="muted">제품의 현재 판매 여부는 상담 시 확인해 주세요.</p></section>{extra}
 <section><h2>마루 시공 상담 안내</h2>
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
 <details open><summary>시공 비용은 어떻게 확인하나요?</summary><p>제품, 실제 시공 면적, 철거 여부와 바닥 상태에 따라 달라집니다. 현장 정보와 원하는 제품을 알려주시면 상담할 수 있습니다.</p></details>

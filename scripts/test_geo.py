@@ -118,7 +118,10 @@ class GeoTests(unittest.TestCase):
         self.assertEqual(len(r["chungcheong-engineered"]),0)
         self.assertEqual(len(r["__supplemental__"]["chungcheong"]),1)
         html=geo.render("chungcheong","충청권",r["chungcheong"],[("chungcheong","충청권")],r["__supplemental__"]["chungcheong"])
-        self.assertIn("제품·규격 검토 중",html)
+        self.assertIn("블로그 시공사례 더 보기",html)
+        self.assertIn("223456789",html)
+        self.assertNotIn("검토 중",html)
+        self.assertNotIn("확인된 시공 기록",html)
         self.assertNotIn("123호",html)
         schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
         self.assertEqual(schema["@graph"][1]["numberOfItems"],1)
@@ -132,7 +135,7 @@ class GeoTests(unittest.TestCase):
             self.assertTrue(file.exists(),slug)
             content=file.read_text()
             self.assertGreaterEqual(content.count("<article>"),3,slug)
-            self.assertIn("송도에 있습니다",content)
+            self.assertIn("인천 송도 청인마루",content)
             self.assertIn("전체 시공사례",content)
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]

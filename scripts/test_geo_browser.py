@@ -28,9 +28,13 @@ try:
                         page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
                     continue
                 assert page.locator("article").count()>=3,relative
+                assert page.locator("h2.case-heading").inner_text()=="시공사례"
+                assert page.locator("nav.region > details").count()==1
+                assert not page.locator("body").inner_text().count("확인된 시공 기록")
+                assert not page.locator("body").inner_text().count("관리자 승인")
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi-hardwood","cases/chungcheong"):
+                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong"):
                     for img in page.locator("article img").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")

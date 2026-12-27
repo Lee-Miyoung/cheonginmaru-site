@@ -15,6 +15,8 @@ class GeoTests(unittest.TestCase):
     def test_competitive_search_evidence(self):
         identity=geo.public_business(ROOT)
         self.assertIn(geo.DAANGN_PROFILE,identity["sameAs"])
+        self.assertIn(geo.SOOMGO_PROFILE,identity["sameAs"])
+        self.assertIn("https://pf.kakao.com/_xkcwEn",identity["sameAs"])
         self.assertNotIn(geo.CUSTOMER_REVIEW,identity["sameAs"])
         self.assertEqual(identity["address"]["addressRegion"],"인천광역시")
         for slug,label in (("seoul","서울"),("gyeonggi","경기"),("seoul-gangnam","강남구"),("dongtan","동탄")):
@@ -30,6 +32,7 @@ class GeoTests(unittest.TestCase):
             if slug in {"seoul","gyeonggi"}:
                 self.assertIn(geo.CUSTOMER_REVIEW,html)
                 self.assertIn("오늘의집 송도 고객 시공 후기",html)
+                self.assertIn(geo.SOOMGO_SONGPA if slug=="seoul" else geo.SOOMGO_GUNPO,html)
             else:
                 self.assertNotIn(geo.CUSTOMER_REVIEW,html)
         self.assertIn("대전광역시",identity["areaServed"])

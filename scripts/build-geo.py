@@ -349,6 +349,9 @@ def full_region_label(slug,label):
     return "인천" if slug=="incheon" else label
 
 # Reuse the public homepage identity rather than maintaining conflicting copies.
+SOOMGO_PROFILE = "https://soomgo.com/profile/users/7104625?from=portfolio_detail"
+SOOMGO_SONGPA = "https://soomgo.com/portfolio/detail/690869d4d16fbb3fbe96a6a5"
+SOOMGO_GUNPO = "https://soomgo.com/portfolio/detail/690869d5d16fbb3fbe96aa73?from=portfolio_detail"
 CUSTOMER_REVIEW = "https://contents.ohou.se/contents/card_collections/21863705"
 DAANGN_PROFILE = "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%9D%B8%EB%A7%88%EB%A3%A8-%EC%86%A1%EB%8F%84%EB%A7%88%EB%A3%A8%EC%A0%84%EC%8B%9C%EC%9E%A5-jswtfbd91yr9/"
 
@@ -458,7 +461,10 @@ def render(slug, label, cases, links, supplemental=(), source_only=(), business=
             local_faq+=f'<details><summary>{region_question}</summary><p>{region_answer}</p></details>'
         local_faq+='<details><summary>시공 후 문의는 어떻게 하나요?</summary><p>시공 후 불편한 부분이 있으면 카카오톡으로 현장 사진을 보내주세요. 확인 후 필요한 조치를 상담합니다. <a href="/#contact">청인마루 연락처</a></p></details>'
         if parent in {"seoul","gyeonggi"} and not is_cross:
-            local_faq+=f'<details><summary>고객의 실제 시공 후기를 볼 수 있나요?</summary><p><a href="{CUSTOMER_REVIEW}">오늘의집 송도 고객 시공 후기</a> · <a href="{DAANGN_PROFILE}">당근 청인마루 업체 정보 및 후기</a></p></details>'
+            local_faq+=f'<details><summary>고객의 실제 시공 후기를 볼 수 있나요?</summary><p><a href="{CUSTOMER_REVIEW}">오늘의집 송도 고객 시공 후기</a> · <a href="{DAANGN_PROFILE}">당근 청인마루 업체 정보 및 후기</a> · <a href="{SOOMGO_PROFILE}">숨고 청인마루 프로필</a></p></details>'
+        if not is_cross and parent in {"seoul","seoul-songpa","gyeonggi","gunpo"}:
+            external=(SOOMGO_SONGPA,"서울 송파구 한솔 강마루 시공사례") if parent in {"seoul","seoul-songpa"} else (SOOMGO_GUNPO,"경기 군포시 노바 강마루 시공사례")
+            local_faq+=f'<details><summary>숨고에 등록된 지역 시공사례</summary><p><a href="{external[0]}">{external[1]}</a></p></details>'
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return f'''<!doctype html>
 {MARK}

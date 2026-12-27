@@ -125,10 +125,26 @@ class GeoTests(unittest.TestCase):
         self.assertNotIn("123호",html)
         schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
         self.assertEqual(schema["@graph"][1]["numberOfItems"],1)
-        self.assertEqual(schema["@graph"][3]["areaServed"],["충청북도","충청남도"])
+        self.assertEqual(schema["@graph"][3]["areaServed"],["충청북도","충청남도","대전광역시","세종특별자치시"])
         self.assertNotIn("223456789",str(schema))
         self.assertEqual(geo.types_for("원목마루 느낌 강마루","","",{}),set())
         self.assertNotIn("spc",geo.types_for("돌마루","","",{}))
+    def test_priority_sources_are_location_only(self):
+        row={"siteTitle":"경기 광명시 소하동 101동 123호","category":"마루 시공"}
+        archive={"123456789":row,"223456789":dict(row,bodyReviewStatus="검토 필요 · 기존 현장 연결과 불일치"),"323456789":dict(row,category="벽장재"),"423456789":dict(row,siteTitle="경기도 세종시 장군면")}
+        r=geo.collect(archive,{}, {})
+        self.assertEqual(len(r["gwangmyeong"]),0)
+        source=r["__source_only__"]["gwangmyeong"]
+        self.assertEqual([c["post"] for c in source],["123456789"])
+        self.assertEqual(source[0]["materials"],[])
+        self.assertNotIn("123호",str(source))
+        self.assertEqual(geo.subregion("경기도 화성시 동탄구 장지동",("hwaseong","화성")),"dongtan")
+        self.assertEqual(geo.subregion("경기도 성남시 분당구 정자동",("seongnam","성남")),"bundang")
+        for slug in geo.PRIORITY_KEYS:
+            page=ROOT/"cases"/slug/"index.html"
+            self.assertTrue(page.exists(),slug)
+            self.assertIn("시공사례",page.read_text())
+            self.assertIn("견적",page.read_text())
     def test_core_region_type_pages(self):
         for slug in ("seoul-engineered","seoul-hardwood","gyeonggi-engineered","gyeonggi-hardwood","chungcheong-engineered","chungcheong-hardwood"):
             file=ROOT/"cases"/slug/"index.html"

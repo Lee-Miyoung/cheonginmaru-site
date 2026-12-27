@@ -348,7 +348,23 @@ def full_region_label(slug,label):
     if slug in {s for s,_,_ in REGIONS}:return "인천 "+label
     return "인천" if slug=="incheon" else label
 
-def render(slug, label, cases, links, supplemental=(), source_only=()):
+# Reuse the public homepage identity rather than maintaining conflicting copies.
+SOOMGO_PROFILE = "https://soomgo.com/profile/users/7104625?from=portfolio_detail"
+SOOMGO_SONGPA = "https://soomgo.com/portfolio/detail/690869d4d16fbb3fbe96a6a5"
+SOOMGO_GUNPO = "https://soomgo.com/portfolio/detail/690869d5d16fbb3fbe96aa73?from=portfolio_detail"
+CUSTOMER_REVIEW = "https://contents.ohou.se/contents/card_collections/21863705"
+DAANGN_PROFILE = "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%9D%B8%EB%A7%88%EB%A3%A8-%EC%86%A1%EB%8F%84%EB%A7%88%EB%A3%A8%EC%A0%84%EC%8B%9C%EC%9E%A5-jswtfbd91yr9/"
+
+def public_business(root):
+    html=(root/"index.html").read_text(encoding="utf-8")
+    for raw in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>',html):
+        node=json.loads(raw)
+        if node.get("@id")==ORG and node.get("@type")=="HomeAndConstructionBusiness":
+            fields=("@type","@id","name","url","image","telephone","address","hasMap","areaServed","sameAs","openingHoursSpecification","description")
+            return {key:node[key] for key in fields if key in node}
+    raise ValueError("public homepage business identity missing")
+
+def render(slug, label, cases, links, supplemental=(), source_only=(), business=None):
     cross=next(((slug.removesuffix("-"+kind),kind) for kind in TYPE_LABELS if slug.endswith("-"+kind)),None)
     is_cross=bool(cross)
     region_labels=dict(links)
@@ -372,21 +388,22 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         if is_cross:
             description=f"{label} 실제 시공사진과 사용 제품을 비교하고 출장 시공 견적을 상담하세요. 인천 송도 청인마루 전시장에서 실물 제품을 비교할 수 있습니다."
         else:
-            description=f"{region_title} 아파트·주택 마루 시공사례를 살펴보고 강마루·원목마루·타일형 마루를 비교해 보세요. 청인마루는 {region_title} 시공 견적을 상담하며, 전시장은 인천 송도에 있습니다."
+            description=f"청인마루의 {region_title} 아파트·주택 마루 시공사례입니다. 강마루·원목마루·타일형 마루 제품 비교, 출장 실측과 시공 견적을 상담하세요. 전시장은 인천 송도에 있습니다."
     canonical = url(slug)
     region={"incheon":"인천광역시","seoul":"서울특별시","gyeonggi":"경기도","chungcheong":["충청북도","충청남도","대전광역시","세종특별자치시"]}.get(parent,region_title)
     if parent=="products" or parent.startswith(("brand-","product-")):region=["인천광역시","서울특별시","경기도","충청북도","충청남도"]
+    business=business or public_business(ROOT)
+    service={"@type":"Service","@id":canonical+"#service","name":(label if is_cross else region_title+" 마루")+" 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":region,"url":canonical}
+    if parent in SEO_METRO_KEYS:
+        service["serviceType"]=TYPE_LABELS[cross[1]]+" 시공" if is_cross else "마루 시공 및 현장 실측·견적 상담"
     data = {"@context":"https://schema.org","@graph":[
         {"@type":"CollectionPage","@id":canonical+"#page","url":canonical,"name":title,
          "description":description,"inLanguage":"ko","publisher":{"@id":ORG},
-         "mainEntity":{"@id":canonical+"#cases"}},
+         "mainEntity":{"@id":canonical+"#cases"},"about":{"@id":canonical+"#service"}},
         {"@type":"ItemList","@id":canonical+"#cases","numberOfItems":len(cases),
          "itemListElement":[{"@type":"ListItem","position":i,"name":c["label"]+" 마루 시공사례"+(" · "+c["materials"][0][0] if c["materials"] else ""),"url":"https://blog.naver.com/chonginmaru/"+c["post"]}
                             for i,c in enumerate(cases,1)]},
-        {"@type":"HomeAndConstructionBusiness","@id":ORG,"name":"청인마루","url":BASE+"/",
-         "telephone":"032-210-6268","sameAs":["https://blog.naver.com/chonginmaru"],"address":{"@type":"PostalAddress","streetAddress":"송도미래로 30, E동 1505호",
-         "addressLocality":"연수구","addressRegion":"인천광역시","addressCountry":"KR"}},
-        {"@type":"Service","name":(label if is_cross else region_title+" 마루")+" 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":region}
+        business, service
     ]}
     extra=""
     if supplemental:
@@ -435,6 +452,19 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         broader=next((key for key, members in (("incheon",PRIORITY[0][1]),("seoul",PRIORITY[1][1]),("gyeonggi",tuple(s for _,m in PRIORITY[2:5] for s in m)),("chungcheong",tuple(s for _,m in PRIORITY[5:] for s in m))) if parent in members),None)
         if broader:nav+=f'<p><strong>인근 권역의 제품별 시공사례</strong> {navlinks([(s,n) for s,n in links if s in {broader+"-"+k for k in TYPE_LABELS}])}</p>'
     local_chips="".join(f'<a href="{url(s).removeprefix(BASE)}"'+(' aria-current="page"' if s==slug else '')+f'>{escape(n.removeprefix(region_title+" "))}</a>' for s,n in local_types)
+    local_faq=""
+    if parent in SEO_METRO_KEYS:
+        local_faq=f'<details open><summary>{escape(region_title)} 현장 실측과 시공은 어떻게 진행하나요?</summary><p>공간의 지역, 면적, 원하는 제품과 기존 바닥 사진을 알려주시면 방문 전 예상 견적을 안내합니다. 담당자가 현장을 실측한 뒤 자재와 시공비를 확인하고 일정을 조율합니다. <a href="/#process">시공 절차 보기</a></p></details>'
+        if parent in {"seoul","gyeonggi"}:
+            region_question="아파트 리모델링 시 철거도 함께 상담할 수 있나요?" if parent=="seoul" else "신축 입주와 기존 마루 교체 시 견적이 달라지나요?"
+            region_answer="기존 바닥재의 종류와 철거 범위, 공사 가능한 일정, 걸레받이 등 마감 조건을 함께 알려주세요. 현장에 맞는 시공 범위와 견적을 확인할 수 있습니다." if parent=="seoul" else "기존 마루 철거 여부, 바닥 상태와 실제 시공 면적에 따라 달라집니다. 입주 예정일과 원하는 마루를 알려주시면 시공 일정과 자재를 상담할 수 있습니다."
+            local_faq+=f'<details><summary>{region_question}</summary><p>{region_answer}</p></details>'
+        local_faq+='<details><summary>시공 후 문의는 어떻게 하나요?</summary><p>시공 후 불편한 부분이 있으면 카카오톡으로 현장 사진을 보내주세요. 확인 후 필요한 조치를 상담합니다. <a href="/#contact">청인마루 연락처</a></p></details>'
+        if parent in {"seoul","gyeonggi"} and not is_cross:
+            local_faq+=f'<details><summary>고객의 실제 시공 후기를 볼 수 있나요?</summary><p><a href="{CUSTOMER_REVIEW}">오늘의집 송도 고객 시공 후기</a> · <a href="{DAANGN_PROFILE}">당근 청인마루 업체 정보 및 후기</a> · <a href="{SOOMGO_PROFILE}">숨고 청인마루 프로필</a></p></details>'
+        if not is_cross and parent in {"seoul","seoul-songpa","gyeonggi","gunpo"}:
+            external=(SOOMGO_SONGPA,"서울 송파구 한솔 강마루 시공사례") if parent in {"seoul","seoul-songpa"} else (SOOMGO_GUNPO,"경기 군포시 노바 강마루 시공사례")
+            local_faq+=f'<details><summary>숨고에 등록된 지역 시공사례</summary><p><a href="{external[0]}">{external[1]}</a></p></details>'
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return f'''<!doctype html>
 {MARK}
@@ -452,7 +482,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
 <nav class="region" aria-label="지역별 시공사례"><div class="chips">{primary_chips}</div>{priority_chips}{f'<div class="chips">{local_chips}</div>' if local_chips else ''}<details><summary>지역·브랜드·제품별 시공사례</summary>{nav}</details></nav>
 <section><h2 class="case-heading">시공사례</h2>
 <div class="grid">{''.join(cards)}</div></section>{extra}
-<section><h2>마루 시공 상담 안내</h2>
+<section><h2>마루 시공 상담 안내</h2>{local_faq}
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
 <details open><summary>시공 비용은 어떻게 확인하나요?</summary><p>제품, 실제 시공 면적, 철거 여부와 바닥 상태에 따라 달라집니다. 현장 정보와 원하는 제품을 알려주시면 상담할 수 있습니다.</p></details>
 <details open><summary>전시장 주소와 상담 시간은?</summary><p>인천광역시 연수구 송도미래로 30, E동 1505호. 평일 10:00~17:00, 방문 예약 필수, 주말 예약제. <a href="tel:0322106268">032-210-6268</a></p></details></section>
@@ -492,9 +522,10 @@ def build(root, date):
     tree = ET.parse(sitemap)
     rootxml = tree.getroot()
     entries = {e.findtext(f"{{{NS}}}loc"):e for e in rootxml.findall(f"{{{NS}}}url")}
+    business=public_business(root)
     for slug,label in links:
         dest = root/"cases"/("index.html" if slug=="incheon" else slug+"/index.html")
-        changed = write_changed(dest,render(slug,"인천" if slug=="incheon" else label,groups[slug],links,groups["__supplemental__"].get(slug,[]),groups["__source_only__"].get(slug,[])))
+        changed = write_changed(dest,render(slug,"인천" if slug=="incheon" else label,groups[slug],links,groups["__supplemental__"].get(slug,[]),groups["__source_only__"].get(slug,[]),business))
         canonical=url(slug)
         element=entries.get(canonical)
         if element is None:

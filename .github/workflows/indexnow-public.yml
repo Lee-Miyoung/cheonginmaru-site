@@ -1,0 +1,33 @@
+name: Notify public map pages to IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'cases/**/index.html'
+      - 'maru-color/index.html'
+      - 'sitemap.xml'
+      - '.github/workflows/indexnow-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-public
+  cancel-in-progress: true
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/submit-indexnow.py
+            sitemap.xml
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Notify only verified live public pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/submit-indexnow.py

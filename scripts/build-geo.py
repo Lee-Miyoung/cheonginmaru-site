@@ -373,6 +373,14 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
             description=f"{label} 실제 시공사진과 사용 제품을 비교하고 출장 시공 견적을 상담하세요. 인천 송도 청인마루 전시장에서 실물 제품을 비교할 수 있습니다."
         else:
             description=f"{region_title} 아파트·주택 마루 시공사례를 살펴보고 강마루·원목마루·타일형 마루를 비교해 보세요. 청인마루는 {region_title} 시공 견적을 상담하며, 전시장은 인천 송도에 있습니다."
+    # Show the count of distinct, location-confirmed public posts, not total jobs.
+    # Keep the established Incheon snippets and catalogue/brand pages unchanged.
+    regional_page=parent in {"seoul","gyeonggi","chungcheong",*ALIASES,*CHUNG_ZONES,*[s for s,_,_ in (*SEOUL,*METRO,*PROVINCES)]}
+    if regional_page and cases:
+        case_count=len({c["post"] for c in cases})
+        subject=label if is_cross else region_title+" 마루"
+        title=f"{subject} 시공사례 {case_count}건 · 견적 상담 | 청인마루"
+        description=f"{subject} 공개 시공사례 {case_count}건을 확인하세요. 실제 현장과 확인된 제품 정보를 비교하세요. 인천 송도 청인마루 전시장(예약제) 및 출장 시공 견적 상담."
     canonical = url(slug)
     region={"incheon":"인천광역시","seoul":"서울특별시","gyeonggi":"경기도","chungcheong":["충청북도","충청남도","대전광역시","세종특별자치시"]}.get(parent,region_title)
     if parent=="products" or parent.startswith(("brand-","product-")):region=["인천광역시","서울특별시","경기도","충청북도","충청남도"]
@@ -388,6 +396,18 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
          "addressLocality":"연수구","addressRegion":"인천광역시","addressCountry":"KR"}},
         {"@type":"Service","name":(label if is_cross else region_title+" 마루")+" 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":region}
     ]}
+    if regional_page:
+        data["@graph"][3].update({"@id":canonical+"#service","url":canonical,"serviceType":(label if is_cross else "마루 시공"),"mainEntityOfPage":{"@id":canonical+"#page"}})
+        data["@graph"][2]["sameAs"].append("https://pf.kakao.com/_xkcwEn")
+    # External public evidence is relevant to the exact area, never a fabricated local office or review.
+    references=[]
+    if parent in {"seoul","seoul-songpa"} and not is_cross:
+        references=[("숨고 서울 송파구 시공사례","https://soomgo.com/portfolio/detail/690869d4d16fbb3fbe96a6a5")]
+    elif parent in {"incheon","songdo","yeonsu"} and not is_cross:
+        references=[("오늘의집 고객 시공후기","https://contents.ohou.se/contents/card_collections/21863705"),("숨고 송도 시공사례","https://soomgo.com/portfolio/detail/690869dcd16fbb3fbe96bdd8")]
+    external_links="".join(f' · <a href="{escape(href,quote=True)}">{escape(name)}</a>' for name,href in references)
+    if references:
+        data["@graph"][2]["subjectOf"]=[{"@type":"WebPage","name":name,"url":href} for name,href in references]
     extra=""
     if supplemental:
         extra='<section><details><summary>블로그 시공사례 더 보기</summary><ul>'+''.join(f'<li><a href="https://blog.naver.com/chonginmaru/{c["post"]}">{escape(c["label"])} 시공사례</a></li>' for c in supplemental)+'</ul></details></section>'
@@ -456,7 +476,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
 <details open><summary>시공 비용은 어떻게 확인하나요?</summary><p>제품, 실제 시공 면적, 철거 여부와 바닥 상태에 따라 달라집니다. 현장 정보와 원하는 제품을 알려주시면 상담할 수 있습니다.</p></details>
 <details open><summary>전시장 주소와 상담 시간은?</summary><p>인천광역시 연수구 송도미래로 30, E동 1505호. 평일 10:00~17:00, 방문 예약 필수, 주말 예약제. <a href="tel:0322106268">032-210-6268</a></p></details></section>
-</main><footer><a href="/">공식 홈페이지</a> · <a href="https://blog.naver.com/chonginmaru">공식 블로그</a> · <a href="https://naver.me/FSvJyU48">전시장 지도</a></footer></body></html>
+</main><footer><a href="/">공식 홈페이지</a> · <a href="https://blog.naver.com/chonginmaru">공식 블로그</a> · <a href="https://naver.me/FSvJyU48">전시장 지도</a>{external_links}</footer></body></html>
 '''
 
 def build(root, date):

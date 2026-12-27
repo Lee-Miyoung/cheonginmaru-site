@@ -12,6 +12,22 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_public_complex_names_without_private_details(self):
+        site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
+        self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")
+        self.assertEqual(geo.evidence_label(site,"화성"),"화성 청계동 동탄역센트럴푸르지오")
+        self.assertEqual(geo.evidence_label("서울 강남구 청담동 현대2차 82동","강남구"),"강남구 청담동 현대2차")
+        self.assertEqual(geo.public_place("경기도 화성시 장지동 123-4 단독주택 2층"),"단독주택")
+        self.assertEqual(geo.public_place("서울 강남구 삼성동 300-2 고객명 105호"),"")
+        row={"siteTitle":site,"category":"마루 시공","bodyReviewStatus":"검토 필요 · 제품 식별 불충분"}
+        r=geo.collect({"123456789":row},{},{})
+        html=geo.render("hwaseong","화성",[],[("hwaseong","화성")],source_only=r["__source_only__"]["hwaseong"])
+        self.assertIn("화성 청계동 동탄역센트럴푸르지오",html)
+        self.assertNotIn("101동",html)
+        self.assertNotIn("1203호",html)
+        self.assertNotIn("제품 식별 불충분",html)
+        self.assertEqual(geo.area_for("경기도 포천시 소흘읍 단독주택")[2][0],"pocheon")
+
     def test_filter_and_dedup(self):
         verified={"siteTitle":"인천 연수구 송도 101동 123호","bodyChecked":True,"product":"p","bodyReviewStatus":"본문 확인 · 제품 연결","verifiedMaterial":"오크","verifiedSpec":"165 × 1200 × 7.5 mm"}
         result=geo.collect({"123456789":verified,"223456789":dict(verified,siteTitle="서울 송도길"),"323456789":dict(verified,bodyReviewStatus="검토 필요 · 규격 불일치")},{"123456789":verified},{})

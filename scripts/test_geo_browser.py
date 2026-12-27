@@ -28,14 +28,21 @@ try:
                         page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
                     continue
                 assert page.locator("article").count()>=3,relative
+                assert page.locator("h2.case-heading").inner_text()=="시공사례"
+                assert page.locator("nav.region > details").count()==1
+                assert not page.locator("body").inner_text().count("확인된 시공 기록")
+                assert not page.locator("body").inner_text().count("관리자 승인")
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi-hardwood","cases/chungcheong"):
+                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong"):
                     for img in page.locator("article img").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
+                    if relative=="cases/gyeonggi":
+                        page.locator("h2.case-heading").evaluate("(el)=>el.scrollIntoView({block:'start'})")
+                        page.screenshot(path=out/f"cases-gyeonggi-gallery-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
             assert page.locator('a[href="/cases/"]').count()==2
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
@@ -75,6 +82,7 @@ try:
             assert page.locator('a[href="/cases/products/"]').count()==1
             page.locator('a[href="/cases/products/"]').click()
             assert page.locator("h1").inner_text()=="브랜드·제품 전체 마루 시공사례"
+            page.locator("nav.region > details > summary").click()
             page.locator('a[href="/cases/forms/"]').click()
             assert page.locator("h1").inner_text()=="마루 형태·폭·규격별 비교"
             for path,selector in (("form-wood-190",'#widths button[data-width="190"][aria-pressed="true"]'),

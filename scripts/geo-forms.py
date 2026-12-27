@@ -55,7 +55,7 @@ def render(slug,page,pages):
     name=page["title"] if page else "마루 형태·폭·규격별 비교"
     title=name+" | 청인마루"
     url=form_url(slug)
-    desc=(name+" 제품의 실제 공개 카탈로그 규격과 확인된 시공 기록을 비교하세요. 시공과 견적 상담은 인천 송도 청인마루.") if page else "우드형, 타일형, 강화·건식시공, 원목마루의 제품명과 규격을 비교하고 실제 시공사례를 확인하세요."
+    desc=(name+" 제품의 색상과 규격을 비교하세요. 시공과 견적 상담은 인천 송도 청인마루.") if page else "우드형, 타일형, 강화·건식시공, 원목마루의 제품명과 규격을 비교하고 실제 시공사례를 확인하세요."
     group_links=[]
     for shape,shape_name in SHAPES.items():
         main="form-"+shape
@@ -67,8 +67,10 @@ def render(slug,page,pages):
     if page:
         products=page["products"]
         rows="".join(f'<li><strong>{escape(title_of(p))}</strong><span>{escape(" × ".join(str(x) for x in p["size"]))} mm</span>{("<small>"+escape(str(p["availability"]))+"</small>") if p["availability"] else ""}</li>' for p in products)
-        case_rows="".join(f'<li><strong>{escape(region)}</strong> · {escape(" / ".join(n+" "+s for n,s in materials))} <a href="https://blog.naver.com/chonginmaru/{post}">실제 시공 기록 보기</a></li>' for post,region,materials in page["cases"])
-        content=f'<p><a class="cta" href="{escape(catalog_url(page["shape"],page["band"]),quote=True)}">이 규격의 마루 색상 비교하기</a> <a href="/#contact">전시장·견적 상담</a></p><section><h2>비교 목록 {len(products)}개</h2><p>공개 제품 비교 자료에 등록된 항목입니다. 재고와 단종 여부는 상담 시 확인해 주세요. 규격은 폭 × 길이 × 두께입니다.</p><ul class="products">{rows}</ul></section><section><h2>제품·규격 일치 시공 기록 {len(page["cases"])}건</h2><p>제품 ID와 확인된 규격이 모두 일치하는 기존 블로그 기록만 연결했습니다. 전체 시공 실적을 뜻하지 않습니다.</p><ul>{case_rows}</ul>{"" if case_rows else "<p>정확한 제품과 규격이 일치하는 기록은 아직 등록되지 않았습니다. 관련 사례는 전체 시공사례에서 확인할 수 있습니다.</p>"}<a href="/cases/products/">브랜드·제품별 실제 시공사례</a></section>'
+        case_rows="".join(f'<li><strong>{escape(region)}</strong> · {escape(" / ".join(n+" "+s for n,s in materials))} <a href="https://blog.naver.com/chonginmaru/{post}">시공사례 자세히 보기</a></li>' for post,region,materials in page["cases"])
+        case_section=f'<section><h2>시공사례</h2><ul>{case_rows}</ul><a href="/cases/products/">브랜드·제품별 시공사례 더 보기</a></section>' if case_rows else '<p><a href="/cases/products/">브랜드·제품별 시공사례 보기</a></p>'
+        content=f'<p><a class="cta" href="{escape(catalog_url(page["shape"],page["band"]),quote=True)}">이 규격의 마루 색상 비교하기</a> <a href="/#contact">전시장·견적 상담</a></p><section><h2>제품 목록</h2><p>규격은 폭 × 길이 × 두께입니다. 현재 판매 여부는 상담 시 확인해 주세요.</p><ul class="products">{rows}</ul></section>{case_section}'
+
     else:
         content='<p><a class="cta" href="/maru-color/">마루 색상 비교하기</a> <a href="/cases/products/">브랜드·제품별 실제 시공사례</a></p>'
     return f'''<!doctype html>

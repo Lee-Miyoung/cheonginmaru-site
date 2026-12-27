@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 
 <style>
-.catalog-return{display:flex;align-items:center;justify-content:flex-start;padding-block:4px 6px!important}
+.catalog-return{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start;padding-block:4px 6px!important}
 .catalog-return a{display:inline-flex;align-items:center;gap:6px;min-height:35px;padding:5px 11px;border:1px solid #c5cec3;border-radius:7px;font-size:13px;font-weight:700;color:#314b3b;background:#f6f8f4;text-decoration:none;white-space:nowrap}
 .catalog-return{gap:7px;flex-wrap:wrap}
 .catalog-return #catalogPrevView{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 12px;border:1px solid #26343b;border-radius:7px;font:700 13px/1.25 system-ui;color:#fff;background:#26343b;cursor:pointer;touch-action:manipulation;white-space:nowrap}
@@ -193,7 +193,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
       <button type="button" class="kakaoQuote quoteNav" data-quote-consult>카카오채널 견적</button><button class="compare-nav" id="openTray" aria-haspopup="dialog"><span data-icon="compare"></span>선택함<span id="count">0</span></button>
     </nav>
   </div>
-  <div class="wrap catalog-return"><button type="button" id="catalogPrevView" hidden aria-label="이전에 보던 화면으로 돌아가기">← 이전 화면</button><a id="homeReturn" href="/">홈페이지로 돌아가기</a></div>
+  <div class="wrap catalog-return"><button type="button" id="catalogPrevView" hidden aria-label="이전에 보던 화면으로 돌아가기">← 이전 화면</button><a id="homeReturn" href="/">홈페이지로 돌아가기</a> <a href="/cases/products/" style="font-size:13px;white-space:normal">제품별 실제 시공사례</a></div>
 </header>
 <div class="wrap case-entry-intro" id="caseEntryIntro" hidden>
   <h1>시공 제품과 비슷한 마루</h1>

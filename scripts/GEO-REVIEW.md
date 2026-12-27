@@ -1,19 +1,12 @@
-# 청인마루 GEO/AEO 검수본 (운영 미배포)
-
-기준 main: befcdaf4c2143d59381c5afe7d34dce2a1e5a889 (2026-12-27).
-- 운영 robots.txt: 모든 검색 에이전트 허용. 학습 허용 정책은 현 설정을 그대로 보존. 검색용 OAI-SearchBot / PerplexityBot / Googlebot과 모델 학습용 GPTBot / Google-Extended는 별도 정책임.
-- 기존 홈페이지에 업체 구조화 데이터, 정적 구글 시트 시공카드 존재. 기존 SEO workflow는 index.html만 커밋하며 sitemap의 날짜 수정은 커밋 범위 밖임.
-- 기존 sitemap은 두 URL. 신규 정적 페이지 8개를 추가하여 10개 URL로 구성.
-- 검색 결과에 노출된 case-admin.html에 noindex,nofollow 추가. noindex는 접근 통제나 인증이 아님. 검색엔진 재수집 필요. 거래처/직원 페이지도 별도 인증·색인 검수 권장.
-- 블로그 archive 944개, feed 40개, 관리자 승인 93개 (서로 중복 가능). 명시적인 인천 현장 + 관리자 승인 또는 본문 확인 및 제품 연결이 된 게시물 61개만 분류. 사진은 기존 사진선별 규칙을 변경하지 않고 원문 링크로 제공; 주소·동호수·개인정보·단가·토큰 미복제. 전체 물량이나 전체 시공실적과 동일하지 않음.
-- 홈 페이지의 기존 디자인/스크립트 유지, CTA 1개와 구조화 데이터 ID 1개 추가. 지역 페이지는 별도 스타일과 정적 HTML로 제공.
-- 외부 정보 확인: 공개 검색에서 당근의 09:00–18:00와 공식 전시장 10:00–17:00 불일치; 송도스토리 주소/전화 일치, 114는 건축자재판매 및 별도 대리점 표기가 있어 확인 필요, 사람인 업종 분류 확인 필요; 지도 조회에서 Flooring contractor와 영업시간/전화 확인. 네이버 플레이스/오늘의집 관리자 설정 직접 수정하지 않음.
-- 검색에서 상단 노출 보장 없음. OpenAI 공식 봇 문서 https://developers.openai.com/api/docs/bots, Google https://developers.google.com/search/docs/fundamentals/ai-optimization-guide, Perplexity https://docs.perplexity.ai/docs/resources/perplexity-crawlers
-
-## 검수 및 적용
-1. python3 -m unittest discover -s scripts -p test_geo.py (4개 테스트)
-2. python3 scripts/build-geo.py (동일 데이터 재생성 시 내용/lastmod 변화 없음)
-3. GitHub 검수 브랜치의 변경 파일 확인, 모바일 실제 화면은 브라우저 실행 환경 제약으로 추가 검수 필요.
-4. 승인 전 main 병합 금지. 병합 후 하루 1회(10:17 KST) GitHub Actions가 public archive/feed/approval만 읽고 cases 및 sitemap 변경만 커밋, 강제 푸시 없음. 기존 RSS 동기화/시트 SEO/사진 선별 자동화 수정하지 않음.
-5. 관리자 승인 또는 새 글의 본문 검증이 마련되면 다음 실행에 반영. 인천 사례 기준 미달/기존 지역 페이지 증거 부족이면 중단하고 기존 파일 보존.
-6. 운영 배포 이후 Search Console/네이버 서치어드바이저에 sitemap 갱신 요청, 사업자 플랫폼의 영업시간/업종/홈페이지 링크 통일. AI 응답에서 비브랜드 질문(인천 마루 시공업체, 송도 마루 비교, 청라 강마루 시공 등) 인용 여부와 유입 및 상담 수를 월 단위로 측정.
+# 청인마루 GEO/AEO 종합 검수본 (운영 미배포)
+기준 main: befcdaf4c2143d59381c5afe7d34dce2a1e5a889, 기존 PR #3 연장.
+- robots.txt는 현재 허용 정책 유지. Google의 noindex 수집을 위해 관리 페이지를 robots.txt로 막지 않음.
+- 블로그 archive 944개, feed 40개, 고유 949개. 관리자 승인(복수 연결 포함) 또는 본문 확인·제품 연결 근거가 있는 192개 게시물만 공개 색인 생성. 미확인 자료는 기존 홈페이지/블로그에 그대로 유지. 전체 시공 숫자와 동일하지 않음.
+- 40개 시공사례 검색 페이지(지역 17, 제품 전체 1, 브랜드 6, 모델·규격 16)와 기존 2개 URL을 포함한 sitemap 42개. 지역별 시공실적 3건 이상일 때만 생성. 정확한 제품 ID와 규격이 같은 기록만 모델별 그룹으로 묶음. 실제 공개 홈페이지의 동일 게시물에 이미 연결된 로컬 시공사진만 재사용, 제품이 복수인 기록은 제품별 페이지에서 일반 사진을 생략.
+- 메인과 색상비교에는 기존 스타일의 링크만 추가. 기존 디자인·사진·제품·RSS·시트·거래처·견적 파일의 동작 로직 변경 없음.
+- 색인 제외: price, stock, reply, internal-stats, leak-estimate, leak-dashboard, case-admin, case-approval-publish, home-cover-admin 총 9개. noindex/nofollow는 권한 제어가 아니며 실제 검색 제거에는 배포 후 재수집 필요.
+- 인증 소스 점검: 직원 업무 화면의 Firebase 로그인 상태 게이트와 거래처 단가표의 토큰 확인 로직 확인. 승인/대표사진 편집의 GitHub 토큰 요구 확인. 답변 모음은 브라우저 내 비밀번호 체크 방식으로 서버 인증이 아니므로 보호가 필요한 내용은 별도 서버 인증 권장. Firebase 보안 규칙/서버 접근 권한은 현재 저장소에서 확증 불가. 인증/권한 설정 및 실제 고객 자료에 접근하지 않음.
+- 외부 검색: 공식 홈페이지 평일 10~17시와 당근 09~18시 불일치. 외부 채널 관리자 정보는 미변경. 지난 검수에서 지도 주소·전화 일치, 114·사람인 업종 분류 확인 필요.
+- 운영 자동화는 승인·main 병합 뒤 매일 10:17 KST 한 번. 기존 자동화 변경 없음. 새 GEO 작업은 정적 사례와 sitemap만 변경하고 정상 푸시, 실배포 확인. evidence 부족/동시 변경 시 실패 처리, 강제 푸시 없음.
+- 검수: Python 6개 테스트, 기존 JS 테스트, GitHub Actions PR 읽기 전용 모바일/PC 브라우저 및 화면 캡처. 배포 작업은 PR에서 반드시 스킵.
+- 승인 후 Search Console·네이버 서치어드바이저 sitemap 재제출 및 관리자 URL 색인 제거 요청. 비브랜드 검색/AI 인용·유입·상담 전환 추이 확인. 1위 보장 없음.

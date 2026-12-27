@@ -29,7 +29,15 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_geo.py
           python3 scripts/build-geo.py
           git diff --exit-code -- cases sitemap.xml
-      - name: 모바일·PC 정적 HTML 검수
+      - name: 기존 제품·사진·블로그 연동 회귀 검수
+        run: |
+          node scripts/test_blog_merge.js
+          node scripts/test_blog_manual.js
+          node scripts/test_case_approvals.js
+          node scripts/test_case_approval_publish.js
+          node scripts/test_home_covers.js
+          node scripts/test_color_photos.js
+      - name: 모바일·PC 정적 HTML 및 기존 기능 검수
         run: |
           python3 -m pip install playwright
           python3 scripts/test_geo_browser.py

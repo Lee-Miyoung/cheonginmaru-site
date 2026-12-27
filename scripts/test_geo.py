@@ -16,6 +16,7 @@ class GeoTests(unittest.TestCase):
         verified={"siteTitle":"인천 연수구 송도 101동 123호","bodyChecked":True,"product":"p","bodyReviewStatus":"본문 확인 · 제품 연결","verifiedMaterial":"오크","verifiedSpec":"165 × 1200 × 7.5 mm"}
         result=geo.collect({"123456789":verified,"223456789":dict(verified,siteTitle="서울 송도길"),"323456789":dict(verified,bodyReviewStatus="검토 필요 · 규격 불일치")},{"123456789":verified},{})
         self.assertEqual(len(result["incheon"]),1)
+        self.assertEqual(len(result["seoul"]),1)
         self.assertEqual(len(result["songdo"]),1)
         self.assertNotIn("123호",str(result))
     def test_approval_and_escape(self):
@@ -34,6 +35,7 @@ class GeoTests(unittest.TestCase):
             for n in ["blog-archive.js","blog-feed.js","case-approvals.js"]:
                 shutil.copyfile(ROOT/"maru-color"/n,d/n)
             shutil.copyfile(ROOT/"sitemap.xml",root/"sitemap.xml")
+            shutil.copyfile(ROOT/"index.html",root/"index.html")
             geo.build(root,"2026-12-27")
             files=[*root.glob("cases/**/index.html"),root/"sitemap.xml"]
             first={p:p.read_bytes() for p in files}
@@ -46,6 +48,8 @@ class GeoTests(unittest.TestCase):
                 canonical=re.search(r'<link rel="canonical" href="([^"]+)"',html).group(1)
                 self.assertIn(canonical,urls)
                 self.assertNotIn("blogthumb.pstatic",html)
+                for src in re.findall(r'src="([^"]+)"',html):
+                    self.assertIn(src,geo.published_photos(root).values())
                 self.assertNotIn("회의록",html)
                 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
                 entries=data["@graph"][1]["itemListElement"]
@@ -53,6 +57,24 @@ class GeoTests(unittest.TestCase):
                 self.assertEqual(len(entries),html.count("<article>"))
             self.assertIn("https://cheonginmaru.com/",urls)
             self.assertIn("https://cheonginmaru.com/maru-color/",urls)
+    def test_product_groups_and_approval_variants(self):
+        row={"siteTitle":"경기도 김포시 아파트","bodyReviewStatus":"검토 필요"}
+        ap={"123456789/2":{"products":[{"id":"42","productName":"한솔 SB강 오크","size":"165 × 1205 × 7.5 mm"}]}}
+        result=geo.collect({"123456789":row},{},ap)
+        self.assertEqual(len(result["gimpo"]),1)
+        self.assertEqual(len(result["gyeonggi"]),1)
+        self.assertEqual(len(result["brand-hansol"]),1)
+        self.assertEqual(len(result["products"]),1)
+        self.assertEqual(len(result["__labels__"]),1)
+
+    def test_noindex_private_not_in_sitemap(self):
+        names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]
+        urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter(f"{{{geo.NS}}}loc")]
+        for name in names:
+            html=(ROOT/name).read_text()
+            self.assertRegex(html,r'<meta name="robots" content="noindex,nofollow">')
+            self.assertNotIn(geo.BASE+"/"+name,urls)
+
     def test_empty_input_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);d=root/"maru-color";d.mkdir()

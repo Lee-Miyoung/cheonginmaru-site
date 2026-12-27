@@ -24,14 +24,47 @@ try:
                 assert page.locator("article").count()>=3,relative
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative=="cases":
-                    page.screenshot(path=out/f"incheon-{width}.png")
+                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol"):
+                    for img in page.locator("article img").all()[:3]:
+                        img.scroll_into_view_if_needed()
+                        assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
+                    page.evaluate("window.scrollTo(0,0)")
+                    page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
             assert page.locator('a[href="/cases/"]').count()==1
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
-            page.goto("http://127.0.0.1:8765/maru-color/case-admin.html",wait_until="domcontentloaded")
-            assert page.locator('meta[name="robots"]').get_attribute("content")=="noindex,nofollow"
-            print(f"{width}px: 8 regional pages, main link and administrator noindex verified")
+            page.screenshot(path=out/f"home-{width}.png")
+            page.locator('a[href="/cases/"]').scroll_into_view_if_needed()
+            page.screenshot(path=out/f"home-link-{width}.png")
+            for private in ("price.html","stock.html","reply.html","internal-stats.html","leak-estimate.html","leak-dashboard.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"):
+                page.goto("http://127.0.0.1:8765/"+private,wait_until="domcontentloaded")
+                assert page.locator('meta[name="robots"]').get_attribute("content")=="noindex,nofollow",private
+            print(f"{width}px: {len(list((ROOT/'cases').rglob('index.html')))} case pages, main link and 9 private noindex verified")
+            context.close()
+            context=browser.new_context(viewport={"width":width,"height":height},is_mobile=(width==390),has_touch=(width==390))
+            context.route("**/*",lambda route:route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
+            page=context.new_page()
+            page.goto("http://127.0.0.1:8765/maru-color/",wait_until="domcontentloaded")
+            page.locator("#query").fill("스토리플로어")
+            cards=page.locator("#gallery article")
+            assert cards.count()==17,cards.count()
+            for ident in (165000,190002):
+                page.locator(f'article[data-id="{ident}"] .pickButton').click()
+            page.locator("#openTray").click()
+            summary=page.locator("#quoteItems").inner_text()
+            assert all(x in summary for x in ("스토리플로어 165","스토리플로어 190","조슈아베이지")),summary
+            page.locator("#quoteClose").click()
+            for card in cards.all():
+                img=card.locator(".picture img")
+                img.scroll_into_view_if_needed()
+                assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
+            page.locator('a[href="/cases/products/"]').scroll_into_view_if_needed()
+            page.screenshot(path=out/f"catalog-{width}.png")
+            # Existing compare and selection UI, no real customer information or network writes.
+            assert page.locator('a[href="/cases/products/"]').count()==1
+            page.locator('a[href="/cases/products/"]').click()
+            assert page.locator("h1").inner_text()=="브랜드·제품 전체 마루 시공사례"
+            print(f"{width}px: existing Storyfloor filtering, 2 product selection, quote dialog, 17 photos, product-case link verified")
             context.close()
         browser.close()
 finally:

@@ -17,11 +17,13 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 _form_spec=importlib.util.spec_from_file_location("geo_forms",ROOT/"scripts/geo-forms.py")
 forms=importlib.util.module_from_spec(_form_spec);_form_spec.loader.exec_module(forms)
+_wall_spec=importlib.util.spec_from_file_location("wall_cases",ROOT/"scripts/wall-cases.py")
+walls=importlib.util.module_from_spec(_wall_spec);_wall_spec.loader.exec_module(walls)
 BASE = "https://cheonginmaru.com"
 ORG = BASE + "/#business"
 WEBSITE = BASE + "/#website"
 # Priority search queries are mapped to existing, evidence-backed pages only.
-FOCUS_REGIONS = {"incheon", "seoul", "gyeonggi", "chungcheong", "gwangmyeong", "dongtan", "cheonan"}
+FOCUS_REGIONS = {"incheon", "seoul", "gyeonggi", "chungcheong", "gwangmyeong", "dongtan", "cheonan", "bucheon", "siheung", "suwon"}
 FOCUS_TYPES = {"engineered", "hardwood"}
 # Explicitly reviewed first-party public homepage cases; no catalogue matching,
 # new case count, price, household identifier or unverified dimensions inferred.
@@ -466,6 +468,14 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
                 references.append(EXTERNAL_SEOUL_WOOD)
         if parent=="incheon" and not is_cross:
             references.append(EXTERNAL_SONGDO)
+        if parent=="bucheon":
+            if not is_cross or cross[1]=="hardwood":
+                references.extend([("부천 상동 다정한마을 원목마루 시공 영상","https://www.youtube.com/watch?v=q_SZQSJ4FV4")])
+            if not is_cross or cross[1]=="engineered":
+                references.extend([("부천 중동 꿈마을 동아아파트 타일형 강마루 시공 영상","https://www.youtube.com/watch?v=GabChQGiuXs")])
+            if not is_cross:
+                references.append(("부천 상동 진달래마을 노바 플로 시공 영상","https://www.youtube.com/watch?v=sfduvzX0Fm8"))
+
     external_links="".join(f' · <a href="{escape(href,quote=True)}">{escape(name)}</a>' for name,href in references)
     if references:
         data["@graph"][2]["subjectOf"]=[{"@type":"WebPage","name":name,"url":href} for name,href in references]
@@ -548,6 +558,8 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         else:
             guide=f"{region_title} 현장의 아파트명 또는 주택 유형, 실제 시공 면적, 기존 바닥재와 교체 범위, 희망 마루 제품을 알려주시면 출장 시공 견적을 상담할 수 있습니다."
         evidence_faq+=f'<details><summary>{escape(subject)} 견적 비교 시 확인할 항목은?</summary><p>{escape(guide)} <a href="/maru-color/">제품 색상·규격 비교</a></p></details>'
+    if focused and not is_cross:
+        nav += '<p><strong>벽장재 시공사례</strong> <a href="/cases/walls/">벽장재 모음</a> · <a href="/cases/signiwall/">동화 시그니월</a></p>'
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return f'''<!doctype html>
 {MARK}
@@ -634,6 +646,26 @@ def build(root, date):
             last=element.find(f"{{{NS}}}lastmod")
             if last is None:last=ET.SubElement(element,f"{{{NS}}}lastmod")
             last.text=date
+    # Static source indexes remain visible to search engines without JavaScript.
+    wall_rows=walls.collect(archive,feed,(root/"index.html").read_text(encoding="utf-8"),area_for,evidence_label)
+    sig_rows=[r for r in wall_rows if "signiwall" in r["families"]]
+    if len(wall_rows)<60 or len(sig_rows)<27:
+        raise ValueError("wall source data unexpectedly incomplete")
+    style=re.search(r"<style>(.*?)</style>",(root/"cases/index.html").read_text(encoding="utf-8"),re.S).group(1)
+    for slug,rows in (("walls",wall_rows),("signiwall",sig_rows)):
+        dest=root/"cases"/slug/"index.html"
+        changed=write_changed(dest,walls.render(slug,rows,style))
+        canonical=url(slug)
+        element=entries.get(canonical)
+        if element is None:
+            element=ET.SubElement(rootxml,f"{{{NS}}}url")
+            ET.SubElement(element,f"{{{NS}}}loc").text=canonical
+            changed=True
+        if changed:
+            last=element.find(f"{{{NS}}}lastmod")
+            if last is None:last=ET.SubElement(element,f"{{{NS}}}lastmod")
+            last.text=date
+    print("벽장재 관련 글:",len(wall_rows),"시그니월:",len(sig_rows),"대표사진:",sum(bool(r["photo"]) for r in wall_rows),sum(bool(r["photo"]) for r in sig_rows))
     # Prevent silently abandoning previously indexed filter groups.
     for p in (root/"cases").rglob("index.html"):
         if forms.MARK in p.read_text(encoding="utf-8") and p.parent.name not in form_pages_with_hub:

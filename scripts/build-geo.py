@@ -3,6 +3,7 @@
 No network, prices, private feeds, photo selection, product mapping or deployment.
 """
 import argparse
+import importlib.util
 from collections import defaultdict, Counter
 from hashlib import sha256
 from datetime import datetime
@@ -14,6 +15,8 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+_form_spec=importlib.util.spec_from_file_location("geo_forms",ROOT/"scripts/geo-forms.py")
+forms=importlib.util.module_from_spec(_form_spec);_form_spec.loader.exec_module(forms)
 BASE = "https://cheonginmaru.com"
 ORG = BASE + "/#business"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -153,7 +156,7 @@ def collect(archive, feed, approvals, photos=None):
         if not safe:
             continue
         label=zone[1] if zone else (area_label or "지역 미분류")
-        case={"post":post,"label":label,"materials":list(dict.fromkeys((n,s) for n,s,_ in safe)),"photo":photos.get(post,"")}
+        case={"post":post,"label":label,"materials":list(dict.fromkeys((n,s) for n,s,_ in safe)),"photo":photos.get(post,""),"verified":safe}
         groups["products"].append(case)
         if area:
             groups[area].append(case)
@@ -223,6 +226,8 @@ def render(slug, label, cases, links):
         if more:
             nav+=f"<details><summary>{heading}</summary><p>{more}</p></details>"
     nav+=f"<p><strong>브랜드별</strong> {navlinks(brand)}</p>"
+    if slug=="products":
+        nav+='<p><a class="cta" href="/cases/forms/">마루 형태·폭·규격별 비교</a></p>'
     if slug=="products" or slug.startswith(("brand-","product-")):
         nav+=f"<details><summary>제품별 확인 사례 보기</summary><p>{navlinks(models)}</p></details>"
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
@@ -284,6 +289,26 @@ def build(root, date):
             if last is None:
                 last=ET.SubElement(element,f"{{{NS}}}lastmod")
             last.text=date
+    form_pages=forms.collect_pages(forms.catalog(root),groups["products"])
+    form_pages_with_hub={"forms":None,**form_pages}
+    for slug,page in form_pages_with_hub.items():
+        dest=root/"cases"/slug/"index.html"
+        changed=write_changed(dest,forms.render(slug,page,form_pages))
+        canonical=forms.form_url(slug)
+        element=entries.get(canonical)
+        if element is None:
+            element=ET.SubElement(rootxml,f"{{{NS}}}url")
+            ET.SubElement(element,f"{{{NS}}}loc").text=canonical
+            changed=True
+        if changed:
+            last=element.find(f"{{{NS}}}lastmod")
+            if last is None:last=ET.SubElement(element,f"{{{NS}}}lastmod")
+            last.text=date
+    # Prevent silently abandoning previously indexed filter groups.
+    for p in (root/"cases").rglob("index.html"):
+        if forms.MARK in p.read_text(encoding="utf-8") and p.parent.name not in form_pages_with_hub:
+            raise ValueError("catalogue filter disappeared: "+str(p))
+    print("형태·규격 페이지:",len(form_pages_with_hub))
     ET.register_namespace("",NS)
     ET.indent(tree,space="  ")
     write_changed(sitemap,'<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(rootxml,encoding="unicode")+"\n")

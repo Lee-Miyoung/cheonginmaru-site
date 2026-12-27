@@ -21,6 +21,12 @@ try:
                 response=page.goto("http://127.0.0.1:8765/"+relative+"/",wait_until="domcontentloaded")
                 assert response and response.status==200,relative
                 assert page.locator("h1").count()==1,relative
+                if page.locator("html[data-form-page]").count():
+                    assert page.locator("a.cta").first.get_attribute("href").startswith("/maru-color/")
+                    assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
+                    if relative in ("cases/forms","cases/form-wood-190","cases/form-tile-sq600"):
+                        page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
+                    continue
                 assert page.locator("article").count()>=3,relative
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
@@ -69,6 +75,16 @@ try:
             assert page.locator('a[href="/cases/products/"]').count()==1
             page.locator('a[href="/cases/products/"]').click()
             assert page.locator("h1").inner_text()=="브랜드·제품 전체 마루 시공사례"
+            page.locator('a[href="/cases/forms/"]').click()
+            assert page.locator("h1").inner_text()=="마루 형태·폭·규격별 비교"
+            for path,selector in (("form-wood-190",'#widths button[data-width="190"][aria-pressed="true"]'),
+                                  ("form-tile-sq600",'#tileBands button[data-band="sq600"][aria-pressed="true"]'),
+                                  ("form-dry-spc310",'#tileBands button[data-band="spc310"][aria-pressed="true"]'),
+                                  ("form-hardwood-hw190",'#tileBands button[data-band="hw190"][aria-pressed="true"]')):
+                page.goto("http://127.0.0.1:8765/cases/"+path+"/",wait_until="domcontentloaded")
+                page.locator("a.cta").click()
+                page.locator(selector).wait_for(state="visible",timeout=15000)
+            print(f"{width}px: 4 exact catalogue filter destinations verified")
             print(f"{width}px: existing Storyfloor filtering, 2 product selection, quote dialog, 17 photos, product-case link verified")
             context.close()
         browser.close()

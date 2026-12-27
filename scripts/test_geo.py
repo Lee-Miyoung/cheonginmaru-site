@@ -32,8 +32,10 @@ class GeoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
             d=root/"maru-color";d.mkdir()
-            for n in ["blog-archive.js","blog-feed.js","case-approvals.js"]:
+            for n in ["blog-archive.js","blog-feed.js","case-approvals.js","products.js","narrow.js","tile-catalog.js","duo-catalog.js","hardwood.js","product-names.js","display-name.js","tile-visibility.js"]:
                 shutil.copyfile(ROOT/"maru-color"/n,d/n)
+            (root/"scripts").mkdir()
+            shutil.copyfile(ROOT/"scripts/export-geo-catalog.js",root/"scripts/export-geo-catalog.js")
             shutil.copyfile(ROOT/"sitemap.xml",root/"sitemap.xml")
             shutil.copyfile(ROOT/"index.html",root/"index.html")
             geo.build(root,"2026-12-27")
@@ -52,6 +54,10 @@ class GeoTests(unittest.TestCase):
                     self.assertIn(src,geo.published_photos(root).values())
                 self.assertNotIn("회의록",html)
                 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
+                if geo.forms.MARK in html:
+                    self.assertEqual(data["@type"],"CollectionPage")
+                    self.assertEqual(data["url"],canonical)
+                    continue
                 entries=data["@graph"][1]["itemListElement"]
                 self.assertEqual(len(entries),len(set(x["url"] for x in entries)))
                 self.assertEqual(len(entries),html.count("<article>"))
@@ -79,6 +85,22 @@ class GeoTests(unittest.TestCase):
         self.assertEqual(geo.area_for("서울 강남구 청담동")[2][0],"seoul-gangnam")
         self.assertEqual(geo.area_for("동탄 단독주택")[2][0],"hwaseong")
 
+    def test_form_catalogue_and_exact_case_match(self):
+        rows=geo.forms.catalog(ROOT)
+        pages=geo.forms.collect_pages(rows,[])
+        self.assertGreaterEqual(len(pages),27)
+        self.assertEqual(sum(len(p["products"]) for p in pages.values() if not p["band"]),len(rows))
+        self.assertTrue(all(590<=p["size"][0]<=610 and p["size"][0]==p["size"][1] for p in pages["form-tile-sq600"]["products"]))
+        self.assertTrue(all(190<=p["size"][0]<200 for p in pages["form-wood-190"]["products"]))
+        row=pages["form-wood-190"]["products"][0]
+        spec=" × ".join(str(x) for x in row["size"])+" mm"
+        cases=[{"post":"123456789","label":"인천","verified":[("확인 제품",spec,row["id"])]},
+               {"post":"223456789","label":"인천","verified":[("다른 제품",spec,"wrong")]},
+               {"post":"323456789","label":"인천","verified":[("다른 규격","190 × 1700 × 100 mm",row["id"])]}]
+        matched=geo.forms.collect_pages(rows,cases)["form-wood-190"]["cases"]
+        self.assertEqual([r[0] for r in matched],["123456789"])
+        self.assertEqual(geo.forms.catalog_url("tile","sq600"),"/maru-color/?shape=tile&band=sq600")
+        self.assertEqual(geo.forms.catalog_url("wood","190"),"/maru-color/?width=190")
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]
         urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter(f"{{{geo.NS}}}loc")]

@@ -19,6 +19,20 @@ _form_spec=importlib.util.spec_from_file_location("geo_forms",ROOT/"scripts/geo-
 forms=importlib.util.module_from_spec(_form_spec);_form_spec.loader.exec_module(forms)
 BASE = "https://cheonginmaru.com"
 ORG = BASE + "/#business"
+WEBSITE = BASE + "/#website"
+# Priority search queries are mapped to existing, evidence-backed pages only.
+FOCUS_REGIONS = {"incheon", "seoul", "gyeonggi", "chungcheong", "gwangmyeong", "dongtan", "cheonan"}
+FOCUS_TYPES = {"engineered", "hardwood"}
+# Explicitly reviewed first-party public homepage cases; no catalogue matching,
+# new case count, price, household identifier or unverified dimensions inferred.
+HOMEPAGE_EVIDENCE = {
+    "gwangmyeong": [("223590524822", "철산푸르지오하늘채 · 노바 플로 시그니처오크")],
+    "cheonan": [("224347094048", "천안 독립기념관 제7관 · 성원 원목마루 복합 시공")],
+    "chungcheong": [("224347094048", "천안 독립기념관 제7관 · 성원 원목마루 복합 시공")],
+}
+EXTERNAL_SEOUL = ("숨고 서울 송파구 강마루 시공사례", "https://soomgo.com/portfolio/detail/690869d4d16fbb3fbe96a6a5")
+EXTERNAL_SEOUL_WOOD = ("유튜브 서울 은평구 원목마루 시공 영상", "https://www.youtube.com/watch?v=zgfr-UqCdA4")
+EXTERNAL_SONGDO = ("송도스토리 청인마루 업체 소개", "https://songdostory.com/stores/%EA%B1%B0%EC%8B%A4-%EB%A7%88%EB%A3%A8-%EA%B2%AC%EC%A0%81%EC%9D%80-%EC%B2%AD%EC%9D%B8%EB%A7%88%EB%A3%A8/")
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 REGIONS = (
     ("songdo", "송도", r"송도"),
@@ -381,6 +395,23 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         subject=label if is_cross else region_title+" 마루"
         title=f"{subject} 시공사례 {case_count}건 · 견적 상담 | 청인마루"
         description=f"{subject} 공개 시공사례 {case_count}건을 확인하세요. 실제 현장과 확인된 제품 정보를 비교하세요. 인천 송도 청인마루 전시장(예약제) 및 출장 시공 견적 상담."
+    focused = parent in FOCUS_REGIONS and (not is_cross or cross[1] in FOCUS_TYPES)
+    verified_count = len({c["post"] for c in cases if c.get("materials")})
+    source_count = len({c["post"] for c in cases}) - verified_count
+    subject = label if is_cross else region_title+" 마루"
+    # Preserve the established Incheon title/snippet, while making the other
+    # priority targets explicit service + region pages, not "recommendation" claims.
+    if focused and cases and parent != "incheon":
+        title = f"{subject} 시공업체 청인마루 | 공개 시공사례 {len(cases)}건"
+        # Specific public homepage examples improve the snippet without presenting
+        # a still-unmatched product as a catalogue match.
+        homepage_example=next((name for post,name in HOMEPAGE_EVIDENCE.get(parent,[])
+                               if not is_cross and post in {c["post"] for c in cases}),"")
+        example_text=(f"대표 사례: {homepage_example}. " if homepage_example else
+                      (f"제품 정보 확인 사례 {verified_count}건. " if verified_count else ""))
+        description = (f"청인마루는 {subject} 출장 시공 및 견적 상담을 제공합니다. "
+                       f"공개 블로그 시공사례 {len(cases)}건. "
+                       +example_text+"인천 송도 전시장은 방문 예약제로 운영합니다.")
     canonical = url(slug)
     region={"incheon":"인천광역시","seoul":"서울특별시","gyeonggi":"경기도","chungcheong":["충청북도","충청남도","대전광역시","세종특별자치시"]}.get(parent,region_title)
     if parent=="products" or parent.startswith(("brand-","product-")):region=["인천광역시","서울특별시","경기도","충청북도","충청남도"]
@@ -399,12 +430,42 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
     if regional_page:
         data["@graph"][3].update({"@id":canonical+"#service","url":canonical,"serviceType":(label if is_cross else "마루 시공"),"mainEntityOfPage":{"@id":canonical+"#page"}})
         data["@graph"][2]["sameAs"].append("https://pf.kakao.com/_xkcwEn")
+    if focused:
+        page, listing, business, service = data["@graph"]
+        page.update({"isPartOf":{"@id":WEBSITE},"about":{"@id":canonical+"#service"},
+                     "breadcrumb":{"@id":canonical+"#breadcrumb"}})
+        service.update({"@id":canonical+"#service","url":canonical,
+                        "serviceType":(TYPE_LABELS[cross[1]] if is_cross else "마루 시공"),
+                        "name":subject+" 시공 및 견적 상담",
+                        "mainEntityOfPage":{"@id":canonical+"#page"}})
+        if "https://pf.kakao.com/_xkcwEn" not in business["sameAs"]:
+            business["sameAs"].append("https://pf.kakao.com/_xkcwEn")
+        business["hasMap"]="https://naver.me/FSvJyU48"
+        crumbs=[("청인마루",BASE+"/"),("지역별 시공사례",url("incheon"))]
+        if parent!="incheon" and (is_cross or parent in ALIASES or parent in CHUNG_ZONES or parent in {s for s,_,_ in METRO}):
+            if parent in ALIASES or parent in {s for s,_,_ in METRO}:crumbs.append(("경기",url("gyeonggi")))
+            if parent in CHUNG_ZONES:crumbs.append(("충청권",url("chungcheong")))
+            if is_cross:crumbs.append((region_title,url(parent)))
+        if canonical!=crumbs[-1][1]:crumbs.append((subject+" 시공사례",canonical))
+        data["@graph"].append({"@type":"BreadcrumbList","@id":canonical+"#breadcrumb",
+            "itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate(crumbs,1)]})
+        # A visible summary is derived from the same case cards (no invented reviews).
+        if verified_count:
+            listing["description"]=f"공개 블로그 시공사례 {len(cases)}건 중 제품명이 확인된 기록 {verified_count}건"
     # External public evidence is relevant to the exact area, never a fabricated local office or review.
     references=[]
     if parent in {"seoul","seoul-songpa"} and not is_cross:
         references=[("숨고 서울 송파구 시공사례","https://soomgo.com/portfolio/detail/690869d4d16fbb3fbe96a6a5")]
     elif parent in {"incheon","songdo","yeonsu"} and not is_cross:
         references=[("오늘의집 고객 시공후기","https://contents.ohou.se/contents/card_collections/21863705"),("숨고 송도 시공사례","https://soomgo.com/portfolio/detail/690869dcd16fbb3fbe96bdd8")]
+    if focused:
+        if parent=="seoul":
+            if not is_cross or cross[1]=="engineered":
+                references=[EXTERNAL_SEOUL]
+            if not is_cross or cross[1]=="hardwood":
+                references.append(EXTERNAL_SEOUL_WOOD)
+        if parent=="incheon" and not is_cross:
+            references.append(EXTERNAL_SONGDO)
     external_links="".join(f' · <a href="{escape(href,quote=True)}">{escape(name)}</a>' for name,href in references)
     if references:
         data["@graph"][2]["subjectOf"]=[{"@type":"WebPage","name":name,"url":href} for name,href in references]
@@ -455,13 +516,45 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         broader=next((key for key, members in (("incheon",PRIORITY[0][1]),("seoul",PRIORITY[1][1]),("gyeonggi",tuple(s for _,m in PRIORITY[2:5] for s in m)),("chungcheong",tuple(s for _,m in PRIORITY[5:] for s in m))) if parent in members),None)
         if broader:nav+=f'<p><strong>인근 권역의 제품별 시공사례</strong> {navlinks([(s,n) for s,n in links if s in {broader+"-"+k for k in TYPE_LABELS}])}</p>'
     local_chips="".join(f'<a href="{url(s).removeprefix(BASE)}"'+(' aria-current="page"' if s==slug else '')+f'>{escape(n.removeprefix(region_title+" "))}</a>' for s,n in local_types)
+    evidence_faq=""
+    if focused:
+        source_explanation=(f"그중 제품 정보 확인이 완료된 블로그 글은 {verified_count}건이며, "
+                            f"제품 비교 데이터 연결 검토가 필요한 원문은 {source_count}건입니다. "
+                            "게시글 수는 전체 공사 건수나 서로 다른 현장 수가 아닙니다.")
+        examples=[]
+        # Exact known public portfolio descriptions, paired with the matching post.
+        # Do not promote these into product catalogue matches or verified counts.
+        case_ids={c["post"] for c in cases}
+        for selected_id, name in HOMEPAGE_EVIDENCE.get(parent,[]):
+            if not is_cross and selected_id in case_ids:
+                examples.append((selected_id,name+" (홈페이지 대표 시공사례)"))
+        used={post for post,_ in examples}
+        used_labels=set()
+        for c in cases:
+            if len(examples)>=3:break
+            if c["post"] in used or not c.get("materials") or c["label"] in used_labels:continue
+            examples.append((c["post"],c["label"]+" · "+c["materials"][0][0]))
+            used.add(c["post"]);used_labels.add(c["label"])
+        examples_html=" · ".join(f'<a href="https://blog.naver.com/chonginmaru/{post}">{escape(name)}</a>' for post,name in examples)
+        summary_text=f"청인마루의 {subject} 공개 시공사례는 {len(cases)}건입니다. {source_explanation}"
+        evidence_faq=(f'<details open><summary>{escape(subject)} 시공 경험은 어디에서 확인할 수 있나요?</summary>'
+                      f'<p>{escape(summary_text)}</p>'
+                      +(f'<p>공개 사례 원문: {examples_html}</p>' if examples_html else "")
+                      +'</details>')
+        if is_cross and cross[1]=="hardwood":
+            guide="원목마루는 제품별 원목 단판 두께, 전체 두께, 폭·길이, 표면 마감과 바닥 조건을 함께 비교해 주세요. 사진 색상과 실물은 다를 수 있으므로 예약 상담 시 샘플을 확인할 수 있습니다."
+        elif is_cross:
+            guide="강마루는 우드형·타일형과 판 폭, 길이, 전체 두께를 비교하고 기존 바닥재 철거 여부, 수평 상태, 문틀·걸레받이 마감 범위를 견적 전에 확인해 주세요."
+        else:
+            guide=f"{region_title} 현장의 아파트명 또는 주택 유형, 실제 시공 면적, 기존 바닥재와 교체 범위, 희망 마루 제품을 알려주시면 출장 시공 견적을 상담할 수 있습니다."
+        evidence_faq+=f'<details><summary>{escape(subject)} 견적 비교 시 확인할 항목은?</summary><p>{escape(guide)} <a href="/maru-color/">제품 색상·규격 비교</a></p></details>'
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return f'''<!doctype html>
 {MARK}
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
 <link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
-<meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">{'<meta property="og:site_name" content="청인마루"><meta property="og:locale" content="ko_KR">' if focused else ''}
 <script type="application/ld+json">{schema}</script>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#faf7f2;color:#12100e;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;word-break:keep-all}}main,header,footer{{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,48px)}}header,footer{{border-bottom:1px solid #ddd2c1}}a{{color:#1a3026;text-underline-offset:4px}}h1,h2,h3{{line-height:1.35}}h1{{font-size:clamp(30px,5vw,44px);margin:18px 0}}h3{{margin:0 0 12px;font-size:17px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}}article{{background:#fff;border:1px solid #e6d8be;padding:20px;border-radius:12px;overflow-wrap:anywhere}}article img{{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;margin-bottom:12px}}article ul{{padding-left:20px}}article span{{display:block;color:#54483c;font-size:14px}}.cta{{display:inline-block;background:#1a3026;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}}.region{{padding:14px 0;border-bottom:1px solid #ddd2c1}}details{{border-bottom:1px solid #ddd2c1;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}.muted{{color:#54483c}}.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}.chips a{{text-decoration:none;border:1px solid #ddd2c1;border-radius:7px;background:white;padding:5px 11px;font-size:14px;white-space:nowrap}}.chips a[aria-current]{{background:#1a3026;color:white;border-color:#1a3026}}.region{{padding:8px 0 12px}}.region details{{padding:8px 0;border:0}}.region details details{{border-bottom:1px solid #ddd2c1}}.region p{{margin:8px 0}}.case-heading{{margin:20px 0 10px}}
@@ -472,7 +565,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
 <nav class="region" aria-label="지역별 시공사례"><div class="chips">{primary_chips}</div>{priority_chips}{f'<div class="chips">{local_chips}</div>' if local_chips else ''}<details><summary>지역·브랜드·제품별 시공사례</summary>{nav}</details></nav>
 <section><h2 class="case-heading">시공사례</h2>
 <div class="grid">{''.join(cards)}</div></section>{extra}
-<section><h2>마루 시공 상담 안내</h2>
+<section><h2>마루 시공 상담 안내</h2>{evidence_faq}
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
 <details open><summary>시공 비용은 어떻게 확인하나요?</summary><p>제품, 실제 시공 면적, 철거 여부와 바닥 상태에 따라 달라집니다. 현장 정보와 원하는 제품을 알려주시면 상담할 수 있습니다.</p></details>
 <details open><summary>전시장 주소와 상담 시간은?</summary><p>인천광역시 연수구 송도미래로 30, E동 1505호. 평일 10:00~17:00, 방문 예약 필수, 주말 예약제. <a href="tel:0322106268">032-210-6268</a></p></details></section>

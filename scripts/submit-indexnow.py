@@ -1,4 +1,5 @@
 """Submit changed public sitemap URLs only, after confirming Pages deployment."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -43,7 +44,7 @@ def main():
     event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     after=os.environ["GITHUB_SHA"]
     if os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch":
-        targets=sorted(allowed); probe=None
+        targets=sorted(allowed); changed={}
     else:
         before=event.get("before","")
         if not re.fullmatch(r"[0-9a-f]{40}",before) or not re.fullmatch(r"[0-9a-f]{40}",after) or before=="0"*40:
@@ -54,7 +55,6 @@ def main():
         if len(files)>=300:raise RuntimeError("Compare limit reached; run workflow manually")
         changed=changed_urls(files,allowed)
         targets=sorted(changed)
-        probe=next(iter(changed.items()),None)
     if not targets:
         print("No changed public sitemap pages");return
     key_url=BASE+"/"+KEY+".txt"
@@ -64,9 +64,17 @@ def main():
             if key_body.decode().strip()!=KEY:raise ValueError("verification key not deployed")
             _,live_sitemap=request(BASE+"/sitemap.xml?v="+after)
             if not set(targets)<=public_urls(live_sitemap):raise ValueError("sitemap not deployed")
-            if probe:
-                _,page=request(probe[0]+"?v="+after)
-                if blob_sha(page)!=probe[1]:raise ValueError("changed page not deployed")
+            # A single verified URL is not sufficient when several regional
+            # pages changed. Verify every changed page against its commit blob.
+            def verify_page(item):
+                url,expected=item
+                _,page=request(url+"?v="+after)
+                if blob_sha(page)!=expected:
+                    raise ValueError("changed page not deployed: "+url)
+                return url
+            with ThreadPoolExecutor(max_workers=6) as executor:
+                verified=list(executor.map(verify_page,changed.items()))
+            if changed:print(f"Verified live page content matches commit: {len(verified)} URLs",flush=True)
             break
         except (OSError,ValueError) as exc:
             print(f"Waiting for Pages ({attempt+1}/30): {type(exc).__name__}",flush=True)

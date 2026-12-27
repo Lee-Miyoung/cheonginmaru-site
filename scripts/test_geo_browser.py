@@ -40,6 +40,9 @@ try:
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
+                    if relative=="cases/gyeonggi":
+                        page.locator("h2.case-heading").evaluate("(el)=>el.scrollIntoView({block:'start'})")
+                        page.screenshot(path=out/f"cases-gyeonggi-gallery-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
             assert page.locator('a[href="/cases/"]').count()==2
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
@@ -79,6 +82,7 @@ try:
             assert page.locator('a[href="/cases/products/"]').count()==1
             page.locator('a[href="/cases/products/"]').click()
             assert page.locator("h1").inner_text()=="브랜드·제품 전체 마루 시공사례"
+            page.locator("nav.region > details > summary").click()
             page.locator('a[href="/cases/forms/"]').click()
             assert page.locator("h1").inner_text()=="마루 형태·폭·규격별 비교"
             for path,selector in (("form-wood-190",'#widths button[data-width="190"][aria-pressed="true"]'),

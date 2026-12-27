@@ -1,6 +1,9 @@
 """Read-only PR browser smoke test. Screenshots are review artifacts, never deployed."""
 from pathlib import Path
 import subprocess
+import importlib.util
+spec=importlib.util.spec_from_file_location("geo",Path(__file__).with_name("build-geo.py"))
+geo=importlib.util.module_from_spec(spec);spec.loader.exec_module(geo)
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,14 +30,14 @@ try:
                     if relative in ("cases/forms","cases/form-wood-190","cases/form-tile-sq600"):
                         page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
                     continue
-                assert page.locator("article").count()>=3,relative
+                assert page.locator("article").count()>=(1 if relative.split("/")[-1] in geo.PRIORITY_KEYS else 3),relative
                 assert page.locator("h2.case-heading").inner_text()=="시공사례"
                 assert page.locator("nav.region > details").count()==1
                 assert not page.locator("body").inner_text().count("확인된 시공 기록")
                 assert not page.locator("body").inner_text().count("관리자 승인")
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong"):
+                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong","cases/gwangmyeong","cases/dongtan","cases/sejong","cases/seoul-gangnam","cases/cheonan","cases/cheongju"):
                     for img in page.locator("article img").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")

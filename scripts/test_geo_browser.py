@@ -1,6 +1,7 @@
 """Read-only PR browser smoke test. Screenshots are review artifacts, never deployed."""
 from pathlib import Path
 import subprocess
+import os
 import importlib.util
 spec=importlib.util.spec_from_file_location("geo",Path(__file__).with_name("build-geo.py"))
 geo=importlib.util.module_from_spec(spec);spec.loader.exec_module(geo)
@@ -13,7 +14,7 @@ server=subprocess.Popen(["python3","-m","http.server","8765","--bind","127.0.0.1
                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     with sync_playwright() as p:
-        browser=p.chromium.launch(channel="chrome",headless=True)
+        browser=p.chromium.launch(executable_path=os.environ["GEO_CHROMIUM"],headless=True) if os.environ.get("GEO_CHROMIUM") else p.chromium.launch(channel="chrome",headless=True)
         for width,height in [(390,844),(1440,900)]:
             context=browser.new_context(viewport={"width":width,"height":height},java_script_enabled=False)
             # External images/scripts are not needed: this verifies the public HTML offline.
@@ -37,15 +38,15 @@ try:
                 assert not page.locator("body").inner_text().count("관리자 승인")
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong","cases/gwangmyeong","cases/dongtan","cases/sejong","cases/seoul-gangnam","cases/cheonan","cases/cheongju"):
+                if relative in ("cases","cases/seoul","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong","cases/gwangmyeong","cases/dongtan","cases/sejong","cases/seoul-gangnam","cases/cheonan","cases/cheongju"):
                     for img in page.locator("article img").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
-                    if relative=="cases/gyeonggi":
+                    if relative in ("cases/seoul","cases/gyeonggi","cases/seoul-gangnam","cases/dongtan"):
                         page.locator("h2.case-heading").evaluate("(el)=>el.scrollIntoView({block:'start'})")
-                        page.screenshot(path=out/f"cases-gyeonggi-gallery-{width}.png")
+                        page.screenshot(path=out/f"{relative.replace('/','-')}-gallery-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
             assert page.locator('a[href="/cases/"]').count()==2
             assert page.locator("#portfolioGrid .portfolio-card").count()>0

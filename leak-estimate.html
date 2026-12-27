@@ -757,6 +757,10 @@
     border:1px solid #d9e0e8; border-radius:12px; background:#fff; padding:15px 12px;
     font-family:inherit; cursor:pointer; text-align:left;
   }
+  #contractOptionPicker{ margin:auto; max-height:85vh; overflow:auto; }
+  #contractOptionPicker::backdrop{ background:rgba(15,23,42,.52); }
+  #contractOptionPicker .dup-type-actions{ grid-template-columns:1fr; }
+  #contractOptionPicker .dup-type-btn:disabled{ opacity:.55; cursor:default; }
   .dup-type-btn:hover{ border-color:var(--brand-2); background:#f6f8fc; }
   .dup-type-btn b{ display:block; font-size:15px; color:var(--brand); margin-bottom:4px; }
   .dup-type-btn span{ display:block; font-size:11.5px; color:#7b8491; line-height:1.45; }
@@ -3968,17 +3972,23 @@ function ensureEstimateNo(which, force){
    화면의 임시번호는 -01일 수 있지만 Firebase에 처음 저장될 때 -02, -03...으로 확정된다. */
 function allocateNextEstimateNo(which){
   var isTrade = which === 'trade';
-  var prefix = isTrade ? 'TR' : 'EST';
-  var path = isTrade ? 'b2b_estimates' : 'leak_estimates';
   var noEl = document.querySelector(isTrade ? '#tabTrade [data-k="tr-est-no"]' : '#tabLeak [data-k="est-no"]');
   var dateEl = document.querySelector(isTrade ? '#tabTrade [data-k="tr-date"]' : '#tabLeak [data-k="est-date"]');
   if(!noEl || !dateEl || !db) return Promise.resolve('');
-  var dateStr = dateEl.value || todayISOGlobal();
+  return nextEstimateNumber(isTrade, dateEl.value || todayISOGlobal()).then(function(number){
+    noEl.textContent = number;
+    return number;
+  });
+}
+function nextEstimateNumber(isTrade, dateStr, reservedNumber){
+  var prefix = isTrade ? 'TR' : 'EST';
+  var path = isTrade ? 'b2b_estimates' : 'leak_estimates';
   var parts = dateStr.split('-');
   var ymd = (parts[0]||'') + (parts[1]||'') + (parts[2]||'');
-  var re = new RegExp('^' + prefix + '-(\\d{4})-(\\d{4})-(\\d{2})$');
+  var re = new RegExp('^' + prefix + '-(\\d{4})-(\\d{4})-(\\d{2,})$');
   return db.ref(path).once('value').then(function(snap){
-    var maxSeq = 0;
+    var reserved = String(reservedNumber || '').match(re);
+    var maxSeq = reserved && reserved[1]+reserved[2] === ymd ? Number(reserved[3]) : 0;
     var val = snap.val() || {};
     Object.keys(val).forEach(function(id){
       if(id === '__clients') return;
@@ -3993,9 +4003,7 @@ function allocateNextEstimateNo(which){
         if(n > maxSeq) maxSeq = n;
       }
     });
-    var nextNo = genDisplayEstimateNo(prefix, dateStr, maxSeq + 1);
-    noEl.textContent = nextNo;
-    return nextNo;
+    return genDisplayEstimateNo(prefix, dateStr, maxSeq + 1);
   });
 }
 
@@ -4187,6 +4195,7 @@ function tradeOptionTotals(rows){
     supply+=amount;
     vat+=Math.round(amount*0.1);
   });
+  supply=Math.round(supply);
   return {supply:supply,vat:vat,total:supply+vat};
 }
 function changeTradeComparisonMode(value){
@@ -5150,10 +5159,9 @@ function autoRegisterTradeClientFromPayload(payload){
   });
 }
 
-function getTradeMeta(){
-  var docData = collectTradeDocData();
-  var primary=tradeOptionTotals(tradeRowsForOption(1));
-  var grand=tradeComparisonMode>1 ? primary.total : primary.supply+Math.round(primary.supply*0.1);
+function getTradeMeta(docData, rows){
+  docData = docData || collectTradeDocData();
+  var grand = tradeOptionTotals(rows || tradeRowsForOption(1)).total;
   return {
     estimateId: tradeEstimateId,
     estimateNo: docData['tr-est-no'] || '',
@@ -5310,6 +5318,7 @@ function loadTradeFromFirebase(id){
         tradeAutosaveBlocked=serverVersion===null || serverVersion!==tradeSyncBase;
         readyTradeAutosave();
         setTradeStatus(tradeAutosaveBlocked?'서버에 다른 변경이 있습니다. 기기 초안은 보관되었습니다.':'기기 초안 복원 · 서버 동기화 대기 중…',tradeAutosaveBlocked?'err':'');
+        if(!tradeAutosaveBlocked) openRequestedTradeContract(id);
         return;
       }
       if(!val){ setTradeStatus('해당 견적을 찾을 수 없음','err'); return; }
@@ -5327,6 +5336,7 @@ function loadTradeFromFirebase(id){
       onTradeRecipientTypeChange(false);
       readyTradeAutosave();
       setTradeStatus('불러옴 · 마지막 수정: ' + (val.meta && val.meta.updatedAt ? new Date(val.meta.updatedAt).toLocaleString('ko-KR') : '-'), 'ok');
+      openRequestedTradeContract(id);
     }).catch(function(err){
       console.error(err);
       tradeAutosaveLoading=false;
@@ -5748,17 +5758,20 @@ function openDuplicateTypePicker(){
   document.body.appendChild(overlay);
 }
 
-function duplicateTradeAsType(type){
+function duplicateTradeAsType(type, selectedOption){
+  var recipientType = type === '소비자' ? '소비자' : '거래처';
+  var issueDate = todayISOGlobal();
+  if(selectedOption !== undefined) return saveConfirmedTradeOption(selectedOption, recipientType, issueDate);
   var overlay=document.getElementById('dupTypeOverlay');
   if(overlay) overlay.remove();
 
   tradeEstimateId = null;
   var typeEl=document.getElementById('tradeRecipientType');
-  if(typeEl) typeEl.value = (type === '소비자' ? '소비자' : '거래처');
+  if(typeEl) typeEl.value = recipientType;
   onTradeRecipientTypeChange(false);
 
   var trDateEl=document.querySelector('#tabTrade [data-k="tr-date"]');
-  if(trDateEl) trDateEl.value = todayISOGlobal();
+  if(trDateEl) trDateEl.value = issueDate;
   ensureEstimateNo('trade', true);
 
   var url = new URL(window.location.href);
@@ -6721,6 +6734,9 @@ function startLeakEstimateApp(){
 <script>
 /* ===== 공사도급 계약서 ===== */
 function contractRound1000(n){ return Math.round((Number(n)||0)/1000)*1000; }
+function contractDepositForPercent(total,pct){
+  return pct>=100 ? total : Math.min(total,contractRound1000(total*pct/100));
+}
 function contractStoredNumber(el){
   var value=el?el.value.trim().replace(/,/g,''):'';
   var n=Number(value);
@@ -6728,28 +6744,136 @@ function contractStoredNumber(el){
 }
 function contractMoney(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
 function cleanContractText(v){ return String(v||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
-function getTradeGrandTotalNumber(){
-  return tradeOptionTotals(tradeRowsForOption(1)).total;
+function getTradeGrandTotalNumber(rows){
+  return tradeOptionTotals(rows || tradeRowsForOption(tradeComparisonActive)).total;
 }
 function contractDateKR(v){ if(!v) return '-'; var p=String(v).split('-'); return p.length===3?(Number(p[0])+'. '+Number(p[1])+'. '+Number(p[2])+'.'):v; }
-function contractItemsSummary(){
-  var rows=tradeRowsForOption(1).filter(function(it){return cleanContractText(it.name) && cleanContractText(it.name).indexOf('특별할인')<0;});
+function contractItemsSummary(rows){
+  rows=(rows || tradeRowsForOption(tradeComparisonActive)).filter(function(it){return cleanContractText(it.name) && !isTradeDiscount(it);});
   var names=[], specs=[], qtys=[];
   rows.forEach(function(it){ if(names.indexOf(cleanContractText(it.name))<0) names.push(cleanContractText(it.name)); if(cleanContractText(it.spec)&&specs.indexOf(cleanContractText(it.spec))<0) specs.push(cleanContractText(it.spec)); if(Number(it.qty)||cleanContractText(it.unit)) qtys.push((Number(it.qty)||0)+(cleanContractText(it.unit)||'')); });
   return {name:names.join(' / ')||'-',spec:specs.join(' / ')||'-',qty:qtys.join(' / ')||'-'};
 }
 function contractSource(){
   if(currentTab!=='trade'){ alert('공사도급 계약서는 현재 일반 견적에서 사용할 수 있습니다.'); return null; }
-  var d=collectTradeDocData(), items=contractItemsSummary();
+  var rows=tradeRowsForOption(tradeComparisonActive);
+  var d=collectTradeDocData(), items=contractItemsSummary(rows);
   var name=cleanContractText(d['tr-customer']).replace(/^\[|\]$/g,'')||'-';
   var estNo=cleanContractText(d['tr-est-no'])||'-';
   var issue=d['tr-date']||new Date().toISOString().slice(0,10);
   var workStart=d['tr-date-work']||'', workEnd=d['tr-date-work-end']||'';
   var workText=workStart ? (contractDateKR(workStart)+(workEnd?' ~ '+contractDateKR(workEnd):'')) : '-';
-  return {d:d,name:name,phone:cleanContractText(d['tr-ref-phone'])||'-',site:cleanContractText(d['tr-site']).replace(/^\[|\]$/g,'')||'-',estNo:estNo,issue:issue,items:items,total:getTradeGrandTotalNumber(),workText:workText,survey:d['tr-date-survey']||'',demo:d['tr-date-demo']||'',manager:cleanContractText(d['tr-manager'])||'',managerPhone:cleanContractText(d['tr-manager-phone'])||''};
+  return {d:d,name:name,phone:cleanContractText(d['tr-ref-phone'])||'-',site:cleanContractText(d['tr-site']).replace(/^\[|\]$/g,'')||'-',estNo:estNo,issue:issue,items:items,total:getTradeGrandTotalNumber(rows),workText:workText,survey:d['tr-date-survey']||'',demo:d['tr-date-demo']||'',manager:cleanContractText(d['tr-manager'])||'',managerPhone:cleanContractText(d['tr-manager-phone'])||''};
+}
+function openRequestedTradeContract(id){
+  var url=new URL(location.href);
+  if(currentTab!=='trade' || tradeComparisonMode!==1 || url.searchParams.get('id')!==id || url.searchParams.get('contract')!=='1') return;
+  url.searchParams.delete('contract');
+  history.replaceState({},'',url);
+  openContractEditor();
+}
+function openContractOptionPicker(){
+  if(tradeAutosaveLoading || document.getElementById('contractOptionPicker')) return;
+  var dialog=document.createElement('dialog');
+  dialog.id='contractOptionPicker';
+  dialog.className='dup-type-card';
+  dialog.setAttribute('aria-labelledby','contractOptionTitle');
+  dialog.innerHTML='<div id="contractOptionTitle" class="dup-type-title">계약할 견적안 선택</div>'+
+    '<div class="dup-type-desc" role="status">고객이 선택한 안을 새 확정 견적으로 저장합니다.</div>'+
+    '<div class="dup-type-actions"></div><button type="button" class="dup-type-cancel">닫기</button>';
+  var actions=dialog.querySelector('.dup-type-actions');
+  tradeOptionLabels.slice(0,tradeComparisonMode).forEach(function(label,index){
+    var option=index+1, rows=tradeRowsForOption(option);
+    var button=document.createElement('button');
+    button.type='button';
+    button.className='dup-type-btn';
+    button.disabled=!rows.some(function(row){return !isTradeRowBlank(row) && !isTradeDiscount(row);});
+    button.innerHTML='<b>'+esc(label)+'</b><span>'+esc(contractItemsSummary(rows).name)+'</span><span>'+
+      (button.disabled?'입력한 품목 없음':'부가세 포함 '+contractMoney(getTradeGrandTotalNumber(rows)))+'</span>';
+    button.onclick=function(){duplicateTradeAsType(currentTradeRecipientType(),option);};
+    actions.appendChild(button);
+  });
+  dialog.querySelector('.dup-type-cancel').onclick=function(){dialog.close();};
+  dialog.addEventListener('cancel',function(event){if(dialog.dataset.saving) event.preventDefault();});
+  dialog.addEventListener('close',function(){dialog.remove();});
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+async function saveConfirmedTradeOption(option,recipientType,issueDate){
+  var dialog=document.getElementById('contractOptionPicker');
+  if(!dialog || dialog.dataset.saving || currentTab!=='trade' || option<1 || option>tradeComparisonMode) return;
+  var message=dialog.querySelector('[role="status"]');
+  if(!db || !firebaseReady){message.textContent='서버 연결을 확인한 뒤 다시 선택해 주세요.'; return;}
+  var actions=dialog.querySelector('.dup-type-actions');
+  var close=dialog.querySelector('.dup-type-cancel');
+  var label=tradeOptionLabels[option-1];
+  var rows=tradeRowsForOption(option).filter(function(row){return !isTradeRowBlank(row);});
+  if(!rows.some(function(row){return !isTradeDiscount(row);})) return;
+  var items=rows.map(function(row){
+    var copy=Object.assign({},row,{option:1,price:tradeUnitPrice(row)});
+    delete copy.commonId;
+    return copy;
+  });
+  var doc=collectTradeDocData();
+  var sourceNumber=doc['tr-est-no'];
+  delete doc.__tradeComparison;
+  delete doc.__tradeOptionNames;
+  doc['tr-recipient-type']=recipientType;
+  doc['tr-date']=issueDate;
+  ['total','deposit-amount','paydate','client-sign'].forEach(function(key){doc['tr-contract-'+key]='';});
+  var meta=getTradeMeta(doc,items);
+  meta.status='계약전환';
+  dialog.dataset.saving='1';
+  actions.inert=true;
+  close.disabled=true;
+  message.textContent=label+' 확정 견적을 저장하고 있습니다.';
+  try{
+    await authReadyPromise;
+    var committed=false;
+    while(!committed){
+      var number=await nextEstimateNumber(true,issueDate,sourceNumber);
+      var id='TR'+issueDate.replace(/-/g,'')+'-CONF-'+number.split('-').pop();
+      var ref=db.ref('b2b_estimates/'+id);
+      doc['tr-est-no']=meta.estimateNo=number;
+      meta.estimateId=id;
+      var payload={docData:doc,items:items,meta:meta};
+      // 같은 날짜·순번을 다른 직원이 먼저 확정하면 다음 번호로 다시 시도한다.
+      try{
+        await saveEstimateWithBackup(ref,payload,async function(){
+          var result=await ref.transaction(function(current){if(current===null) return payload;},undefined,false);
+          committed=result.committed;
+          if(!committed) throw new Error('number-in-use');
+        });
+      }catch(error){
+        if(error.message!=='number-in-use') throw error;
+        sourceNumber=number;
+      }
+    }
+    message.textContent=label+'을 '+number+'로 저장했습니다.';
+    var link=document.createElement('a');
+    var url=new URL(location.pathname,location.origin);
+    url.searchParams.set('tab','trade');
+    url.searchParams.set('id',id);
+    url.searchParams.set('contract','1');
+    link.href=url.href;
+    link.target='_blank';
+    link.rel='noopener';
+    link.className='dup-type-btn';
+    link.textContent='계약서 작성하기 ↗';
+    actions.replaceChildren(link);
+    actions.inert=false;
+    link.focus();
+    loadTradeArchive();
+  }catch(error){
+    message.textContent='확정 견적 저장 실패 · '+(error.message || '연결을 확인해 주세요.');
+  }finally{
+    actions.inert=false;
+    close.disabled=false;
+    delete dialog.dataset.saving;
+  }
 }
 function openContractEditor(){
-  if(tradeComparisonMode>1){ alert('계약서는 확정된 제품으로 일반 견적을 작성한 뒤 열어 주세요.'); return; }
+  if(currentTab==='trade' && tradeComparisonMode>1){ openContractOptionPicker(); return; }
   var s=contractSource(); if(!s) return;
   var old=document.getElementById('contractOverlay'); if(old) old.remove();
   var pctEl=document.getElementById('trContractDepositPct');
@@ -6764,7 +6888,7 @@ function openContractEditor(){
   var contractTotal=savedTotal>0?savedTotal:s.total;
   var depositSaved=contractStoredNumber(depositEl);
   // 저장된 원 단위 금액(0원 포함)이 우선. 없을 때만 저장된 비율 또는 기본 30%를 적용한다.
-  var depositAmount=depositSaved===null?contractRound1000(contractTotal*pct/100):depositSaved;
+  var depositAmount=depositSaved===null ? contractDepositForPercent(contractTotal,pct) : Math.min(contractTotal,depositSaved);
   var payDate=(payDateEl&&payDateEl.value)||'';
   var memo=(memoEl&&memoEl.value)||'';
   var includeSurvey = !surveyEl || surveyEl.value !== '0';
@@ -6785,7 +6909,7 @@ function openContractEditor(){
       '<p class="contract-intro">발주자 <b>'+esc(s.name)+'</b>와 수급자 <b>청인마루</b>는 아래 표시 공사에 관하여 다음과 같이 계약을 체결한다.</p>'+
       '<div class="contract-party-grid"><div class="contract-party"><h3>발주자</h3><div class="line"><span class="k">성명</span><span class="v">'+esc(s.name)+'</span></div><div class="line"><span class="k">연락처</span><span class="v">'+esc(s.phone)+'</span></div><div class="line"><span class="k">현장주소</span><span class="v">'+esc(s.site)+'</span></div></div>'+
       '<div class="contract-party contract-supplier"><h3>수급자</h3><div class="line"><span class="k">상호</span><span class="v company-inline">청인마루 <img class="party-seal-inline'+(sealData?' on':'')+'" '+(sealData?'src="'+sealData+'"':'')+' alt="청인마루 직인"></span></div><div class="line"><span class="k">대표자</span><span class="v">송원덕</span></div><div class="line"><span class="k">사업자번호</span><span class="v">399-23-00326</span></div><div class="line"><span class="k">주소</span><span class="v">인천 연수구 송도미래로 30, E동 1505호</span></div><div class="line"><span class="k">대표전화</span><span class="v">032-210-6268</span></div><div class="line"><span class="k">현장담당</span><span class="v">'+esc(s.manager||'-')+(s.managerPhone?' · '+esc(s.managerPhone):'')+'</span></div></div></div>'+
-      '<div class="contract-section"><h2>제1조 (공사 개요)</h2><div class="contract-overview"><div class="contract-overview-row"><div class="k">공사/제품</div><div class="v">'+esc(s.items.name)+'</div></div><div class="contract-overview-row"><div class="k">규격</div><div class="v">'+esc(s.items.spec)+'</div></div></div></div>'+
+      '<div class="contract-section"><h2>제1조 (공사 개요)</h2><div class="contract-overview"><div class="contract-overview-row"><div class="k">공사/제품</div><div class="v">'+esc(s.items.name)+'</div></div><div class="contract-overview-row"><div class="k">규격</div><div class="v">'+esc(s.items.spec)+'</div></div><div class="contract-overview-row"><div class="k">수량</div><div class="v">'+esc(s.items.qty)+'</div></div></div></div>'+
       '<div class="contract-section" id="contractSurveySection"><h2 id="contractSurveyHeading">제2조 (현장 실측비용)</h2><p>현장 실측비용은 <b>50,000원</b>으로 하되, 실측 이후 본 계약이 체결될 경우 실측비용은 무료로 처리한다. 단, 실측 후 계약이 체결되지 않을 경우 실측비용 50,000원이 발주자에게 청구될 수 있다.</p></div>'+
       '<div class="contract-section"><h2 id="contractTotalHeading">제3조 (계약금액)</h2><p>본 공사의 총 계약금액은 <span class="contract-money" id="contractTotalText">'+contractMoney(contractTotal)+'</span> (부가가치세 포함)으로 한다.</p></div>'+
       '<div class="contract-section"><h2 id="contractPaymentHeading">제4조 (대금 지급방법)</h2><p>발주자는 계약 체결과 동시에 계약금을 지급하고, 잔금은 공사 완료 후 협의된 기한 내에 수급자에게 지급한다. 계약금은 자재비 일부 확보 및 전문 시공기사 우선 배정을 위한 선지급금으로 한다.</p><div class="contract-payment-box"><div class="contract-pay-row deposit-combo"><div class="label">계약금 (총액의 <b id="contractPctLabel">'+pct+'</b>%)</div><div class="amount" id="contractDepositAmount"></div><div class="label paydate-label">계약금 입금일</div><div class="amount paydate-amount"><span id="contractPayDateText">'+esc(payDate?contractDateKR(payDate):'-')+'</span></div></div><div class="contract-pay-row balance-row"><div class="label">잔금 (공사완료 후)</div><div class="amount" id="contractBalanceAmount"></div></div></div><div class="contract-bank">입금계좌: 우리은행 1005-403-096419 (청인마루 송원덕)</div></div>'+
@@ -6807,7 +6931,7 @@ function openContractEditor(){
       if(!depositEdited)return;
       depositEdited=false;
       var n=contractRound1000(Number(this.value.replace(/,/g,''))||0);
-      this.value=n.toLocaleString('ko-KR'); updateContractAmounts('deposit');
+      this.value=Math.min(n,Number(totalInput.value.replace(/,/g,''))||0).toLocaleString('ko-KR'); updateContractAmounts('deposit');
     });
   }
   var payInput=document.getElementById('contractPayDateInput'); if(payInput)payInput.addEventListener('input',syncContractExtras);
@@ -6823,10 +6947,11 @@ function updateContractAmounts(source){
   var pct=Math.max(0,Math.min(100,Number(pctInput.value)||0));
   var deposit=Number(String(depositInput.value).replace(/,/g,''))||0;
   if(source==='pct' || source==='total'){
-    deposit=contractRound1000(total*pct/100);
+    deposit=contractDepositForPercent(total,pct);
     depositInput.value=deposit.toLocaleString('ko-KR');
   }else if(source==='deposit'){
     deposit=Math.min(total,contractRound1000(deposit));
+    if(document.activeElement!==depositInput) depositInput.value=deposit.toLocaleString('ko-KR');
     pct=total>0?Math.round((deposit/total*100)*10)/10:0;
     pctInput.value=(Math.round(pct*10)/10).toString().replace(/\.0$/,'');
   }

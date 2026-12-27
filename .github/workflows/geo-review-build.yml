@@ -8,6 +8,7 @@ on:
     paths:
       - scripts/build-geo.py
       - scripts/test_geo.py
+      - scripts/test_geo_browser.py
       - cases/**
       - .github/workflows/geo-review-build.yml
 permissions:
@@ -28,6 +29,14 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_geo.py
           python3 scripts/build-geo.py
           git diff --exit-code -- cases sitemap.xml
+      - name: 모바일·PC 정적 HTML 검수
+        run: |
+          python3 -m pip install playwright
+          python3 scripts/test_geo_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-preview
+          path: geo-preview/*.png
   build:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest

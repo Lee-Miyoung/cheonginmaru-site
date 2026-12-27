@@ -31,11 +31,16 @@ try:
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
-            assert page.locator('a[href="/cases/"]').count()==1
+            assert page.locator('a[href="/cases/"]').count()==2
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
             page.screenshot(path=out/f"home-{width}.png")
-            page.locator('a[href="/cases/"]').scroll_into_view_if_needed()
+            guide=page.locator("#local-cases")
+            assert guide.locator("nav a").count()==10
+            assert guide.evaluate("(e)=>e.scrollWidth")<=width
+            guide.scroll_into_view_if_needed()
             page.screenshot(path=out/f"home-link-{width}.png")
+            for path in guide.locator("nav a[href^='/cases/']").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))"):
+                assert (ROOT/path.strip("/")/"index.html").exists(),path
             for private in ("price.html","stock.html","reply.html","internal-stats.html","leak-estimate.html","leak-dashboard.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"):
                 page.goto("http://127.0.0.1:8765/"+private,wait_until="domcontentloaded")
                 assert page.locator('meta[name="robots"]').get_attribute("content")=="noindex,nofollow",private

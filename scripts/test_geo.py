@@ -67,6 +67,18 @@ class GeoTests(unittest.TestCase):
         self.assertEqual(len(result["products"]),1)
         self.assertEqual(len(result["__labels__"]),1)
 
+    def test_historic_region_only(self):
+        row={"siteTitle":"인천 연수구 송도","category":"마루 시공","bodyChecked":True,
+             "bodyReviewStatus":"제품명 확인 · 비교 목록 미등록","verifiedMaterial":"구형 마루 제품"}
+        result=geo.collect({"123456789":row,"223456789":dict(row,category="벽장재"),"323456789":dict(row,bodyReviewStatus="검토 필요 · 규격 불일치")},{},{})
+        self.assertEqual(len(result["songdo"]),1)
+        self.assertEqual(len(result["products"]),0)
+        self.assertTrue(result["songdo"][0]["historic"])
+        self.assertEqual(result["songdo"][0]["materials"],[("구형 마루 제품","")])
+        self.assertEqual(geo.area_for("충북 진천 단독주택")[0],"chungbuk")
+        self.assertEqual(geo.area_for("서울 강남구 청담동")[2][0],"seoul-gangnam")
+        self.assertEqual(geo.area_for("동탄 단독주택")[2][0],"hwaseong")
+
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]
         urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter(f"{{{geo.NS}}}loc")]

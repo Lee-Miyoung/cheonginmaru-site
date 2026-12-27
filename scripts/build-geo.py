@@ -28,6 +28,8 @@ REGIONS = (
     ("michuhol", "미추홀구", r"미추홀구"),
     ("namdong", "남동구", r"남동구"),
     ("gyeyang", "계양구", r"계양구"),
+    ("ganghwa", "강화", r"강화(?:도|군)?"),
+    ("ongjin", "옹진군", r"옹진군"),
 )
 METRO = (
     ("gimpo","김포",r"김포"), ("bucheon","부천",r"부천"),
@@ -38,7 +40,28 @@ METRO = (
     ("paju","파주",r"파주"), ("hanam","하남",r"하남"),
     ("osan","오산",r"오산"), ("uijeongbu","의정부",r"의정부"),
     ("namyangju","남양주",r"남양주"), ("gwacheon","과천",r"과천"),
+    ("pyeongtaek","평택",r"평택"), ("gwangju-gg","경기 광주",r"광주"),
+    ("ansan","안산",r"안산"), ("yangpyeong","양평",r"양평"),
+    ("gapyeong","가평",r"가평"), ("yeoju","여주",r"여주"),
+    ("icheon","이천",r"이천"), ("anseong","안성",r"안성"),
+    ("gunpo","군포",r"군포"), ("uiwang","의왕",r"의왕"),
 )
+SEOUL = tuple(("seoul-"+slug,label,label) for slug,label in (
+    ("gangnam","강남구"),("seocho","서초구"),("songpa","송파구"),("mapo","마포구"),
+    ("gangseo","강서구"),("yangcheon","양천구"),("gangdong","강동구"),
+    ("yeongdeungpo","영등포구"),("seongdong","성동구"),("gwangjin","광진구"),
+    ("eunpyeong","은평구"),("dongdaemun","동대문구"),("seongbuk","성북구"),
+    ("guro","구로구"),("dongjak","동작구"),("gwanak","관악구"),("yongsan","용산구"),
+    ("nowon","노원구"),("jungnang","중랑구"),("gangbuk","강북구"),("dobong","도봉구"),
+    ("jongno","종로구"),("seodaemun","서대문구"),("geumcheon","금천구"),("jung","중구")))
+PROVINCES = (
+    ("chungbuk","충청북도",r"충북|충청북도"),("chungnam","충청남도",r"충남|충청남도"),
+    ("gangwon","강원도",r"강원(?:도|특별자치도)?"),("jeonbuk","전북",r"전북(?:특별자치도)?|전라북도"),
+    ("jeonnam","전남",r"전남|전라남도"),("gyeongbuk","경북",r"경북|경상북도"),
+    ("gyeongnam","경남",r"경남|경상남도"),("daejeon","대전",r"대전(?:광역시)?"),
+    ("busan","부산",r"부산(?:광역시)?"),("daegu","대구",r"대구(?:광역시)?"),
+    ("ulsan","울산",r"울산(?:광역시)?"),("gwangju","광주광역시",r"광주광역시"),
+    ("sejong","세종",r"세종(?:특별자치시)?"),("jeju","제주",r"제주(?:특별자치도|도)?"))
 BRANDS = (
     ("dongwha","동화",r"^동화"), ("hansol","한솔",r"^한솔"),
     ("kujung","구정",r"^구정"), ("nova","노바",r"^노바"),
@@ -75,12 +98,18 @@ def published_photos(root):
     return {post:next(iter(paths)) for post,paths in images.items() if len(paths)==1}
 
 def area_for(site):
-    if re.match(r"^인천(?:광역시|시)?(?:\s|$)",site):
+    if re.match(r"^인천(?:광역시|시)?(?:\s|$)|^(?:송도|청라|검단|영종|강화(?:도|군)?)(?:\s|$)",site):
         zone=next(((slug,label) for slug,label,pattern in REGIONS if re.search(pattern,site)),None)
         return "incheon","인천",zone
     if re.match(r"^서울(?:특별시|시)?(?:\s|$)",site):
-        return "seoul","서울",None
+        return "seoul","서울",next(((slug,label) for slug,label,pattern in SEOUL if re.search(pattern,site)),None)
+    prov=next(((slug,label) for slug,label,pattern in PROVINCES if re.match(r"^(?:"+pattern+r")(?:\s|$)",site)),None)
+    if prov:
+        return prov[0],prov[1],None
     stripped=re.sub(r"^경기(?:도)?\s+","",site)
+    alias=next(((slug,label) for slug,label,pattern in (("hwaseong","화성",r"동탄"),("goyang","고양",r"일산"),("seongnam","성남",r"분당|판교"),("anyang","안양",r"평촌")) if re.match(r"^(?:"+pattern+r")(?:\s|동구|서구|구|$)",stripped)),None)
+    if alias:
+        return "gyeonggi","경기",alias
     zone=next(((slug,label) for slug,label,pattern in METRO if re.match(pattern+r"(?:시|구|\s|$)",stripped)),None)
     if re.match(r"^경기(?:도)?(?:\s|$)",site) or zone:
         return "gyeonggi","경기",zone
@@ -110,6 +139,17 @@ def collect(archive, feed, approvals, photos=None):
                 spec=""
             if (name,spec,ident) not in safe:
                 safe.append((name,spec,ident))
+        historic=(area and row.get("category")=="마루 시공" and row.get("bodyChecked") is True
+                  and row.get("bodyReviewStatus") in ("제품명 확인 · 비교 목록 미등록","구형 제품 표현 확인 · 비교 목록 미등록")
+                  and row.get("verifiedMaterial"))
+        if not safe and historic:
+            name=str(row["verifiedMaterial"]).strip()
+            if name and len(name)<=140 and not re.search(r"[\r\n<>]",name):
+                label=zone[1] if zone else area_label
+                historic_case={"post":post,"label":label,"materials":[(name,"")],"photo":photos.get(post,""),"historic":True}
+                groups[area].append(historic_case)
+                if zone:
+                    groups[zone[0]].append(historic_case)
         if not safe:
             continue
         label=zone[1] if zone else (area_label or "지역 미분류")
@@ -149,7 +189,7 @@ def render(slug, label, cases, links):
     title = f"{label} 마루 시공사례 | 청인마루" if slug!="products" else "브랜드·제품별 마루 시공사례 | 청인마루"
     description = f"{label} 관련 실제 마루 시공 기록을 제품명과 확인된 규격, 원본 블로그 링크로 확인하고 송도 전시장 상담을 예약하세요."
     canonical = url(slug)
-    region = ("인천광역시" if slug == "incheon" else "서울특별시" if slug=="seoul" else "경기도" if slug=="gyeonggi" else "인천 "+label if slug in {s for s,_,_ in REGIONS} else "경기 "+label if slug in {s for s,_,_ in METRO} else ["인천광역시","서울특별시","경기도"])
+    region = ("인천광역시" if slug == "incheon" else "서울특별시" if slug=="seoul" else "경기도" if slug=="gyeonggi" else "인천 "+label if slug in {s for s,_,_ in REGIONS} else (label if label.startswith("경기 ") else "경기 "+label) if slug in {s for s,_,_ in METRO} else "서울 "+label if slug in {s for s,_,_ in SEOUL} else label if slug in {s for s,_,_ in PROVINCES} else ["인천광역시","서울특별시","경기도"])
     data = {"@context":"https://schema.org","@graph":[
         {"@type":"CollectionPage","@id":canonical+"#page","url":canonical,"name":title,
          "description":description,"inLanguage":"ko","publisher":{"@id":ORG},
@@ -160,7 +200,7 @@ def render(slug, label, cases, links):
         {"@type":"HomeAndConstructionBusiness","@id":ORG,"name":"청인마루","url":BASE+"/",
          "telephone":"032-210-6268","address":{"@type":"PostalAddress","streetAddress":"송도미래로 30, E동 1505호",
          "addressLocality":"연수구","addressRegion":"인천광역시","addressCountry":"KR"}},
-        {"@type":"Service","name":"마루 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":region}
+        {"@type":"Service","name":"마루 시공 및 견적 상담","provider":{"@id":ORG},"areaServed":["인천광역시","서울특별시","경기도"]}
     ]}
     cards=[]
     for c in cases:
@@ -168,13 +208,21 @@ def render(slug, label, cases, links):
         products="".join(f"<li>{escape(name)}"+(f" <span>{escape(spec)}</span>" if spec else "")+"</li>" for name,spec in c["materials"])
         photo=c.get("photo","")
         image=f'<img src="{escape(photo,quote=True)}" alt="{escape(c["label"])} 시공사례 사진" loading="lazy" decoding="async" width="400" height="250">' if photo else ""
-        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공 기록</h3><ul>{products}</ul><a href="https://blog.naver.com/chonginmaru/{post}">실제 시공사진과 상세 기록 보기</a></article>')
+        historical='<p class="muted">과거 제품 시공 기록 · 현재 취급 및 규격은 별도 확인</p>' if c.get("historic") else ""
+        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공 기록</h3><ul>{products}</ul>{historical}<a href="https://blog.naver.com/chonginmaru/{post}">실제 시공사진과 상세 기록 보기</a></article>')
     regional=[(s,n) for s,n in links if s!="products" and not s.startswith(("brand-","product-"))]
     brand=[(s,n) for s,n in links if s=="products" or s.startswith("brand-")]
     models=[(s,n) for s,n in links if s.startswith("product-")]
     def navlinks(items):
         return " · ".join(f'<a href="{url(s).removeprefix(BASE)}">{escape(n)}</a>' for s,n in items if s!=slug)
-    nav=f"<p><strong>지역별</strong> {navlinks(regional)}</p><p><strong>브랜드별</strong> {navlinks(brand)}</p>"
+    core={"incheon","seoul","gyeonggi","songdo","cheongna","geomdan","bupyeong","yeongjong"}
+    nav=f"<p><strong>주요 지역</strong> {navlinks([(s,n) for s,n in regional if s in core])}</p>"
+    for heading,regions in (("인천 세부 지역",REGIONS),("서울 구별",SEOUL),("경기 시별",METRO),("그 외 지역의 과거 시공사례",PROVINCES)):
+        keys={s for s,_,_ in regions}-core
+        more=navlinks([(s,n) for s,n in regional if s in keys])
+        if more:
+            nav+=f"<details><summary>{heading}</summary><p>{more}</p></details>"
+    nav+=f"<p><strong>브랜드별</strong> {navlinks(brand)}</p>"
     if slug=="products" or slug.startswith(("brand-","product-")):
         nav+=f"<details><summary>제품별 확인 사례 보기</summary><p>{navlinks(models)}</p></details>"
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
@@ -192,7 +240,7 @@ def render(slug, label, cases, links):
 <main><h1>{escape(label)} 마루 시공사례</h1><p>{escape(description)}</p>
 <p><a class="cta" href="/#contact">견적·전시장 방문 상담</a> <a href="/maru-color/">마루 색상 및 규격 비교</a></p>
 <nav class="region" aria-label="지역별 시공사례">{nav}</nav>
-<section><h2>확인된 시공 기록 {len(cases)}건</h2><p class="muted">공개 블로그에서 제품 정보가 확인되거나 관리자 승인된 기록만 선별했습니다. 게시물 기준 건수이며 전체 시공 실적은 아닙니다.</p>
+<section><h2>확인된 시공 기록 {len(cases)}건</h2><p class="muted">공개 블로그에서 제품명이 확인되거나 관리자 승인된 기록을 선별했습니다. 과거 제품은 현재 판매 여부나 규격을 확정하지 않습니다. 게시물 기준 건수이며 전체 시공 실적은 아닙니다.</p>
 <div class="grid">{''.join(cards)}</div></section>
 <section><h2>마루 시공 상담 안내</h2>
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
@@ -210,7 +258,7 @@ def build(root, date):
         raise ValueError("verified Incheon data insufficient; preserve previous pages")
     links = [("incheon","인천 전체")] + [(s,n) for s,n,_ in REGIONS if len(groups[s]) >= MIN_CASES]
     links += [(s,n) for s,n in (("seoul","서울"),("gyeonggi","경기")) if len(groups[s])>=MIN_CASES]
-    links += [(s,n) for s,n,_ in METRO if len(groups[s])>=MIN_CASES]
+    links += [(s,n) for s,n,_ in (*SEOUL,*METRO,*PROVINCES) if len(groups[s])>=MIN_CASES]
     links += [("products","브랜드·제품 전체")] + [("brand-"+s,n) for s,n,_ in BRANDS if len(groups["brand-"+s])>=MIN_CASES]
     links += [(s,n) for s,n in sorted(groups["__labels__"].items()) if len(groups[s])>=MIN_CASES]
     wanted = {root/"cases"/("index.html" if s=="incheon" else s+"/index.html") for s,_ in links}

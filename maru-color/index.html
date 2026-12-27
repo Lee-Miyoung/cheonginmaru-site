@@ -206,7 +206,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
  const carried=params.get('returnFrom')||'',returnPost=active&&valid?from:/^\d{6,16}$/.test(carried)?carried:'';
  const back=document.getElementById('homeReturn');
  if(active){document.documentElement.dataset.caseEntry='true';document.getElementById('caseEntryIntro').hidden=false;}
- if(active||returnPost){back.href=returnPost?'/?caseReturn='+encodeURIComponent(returnPost)+'#portfolio':'/#portfolio';back.setAttribute('aria-label','홈페이지로 돌아가기 · 시공사례');}
+ if(active||returnPost){back.href=returnPost?'/#portfolio?caseReturn='+encodeURIComponent(returnPost):'/#portfolio';back.setAttribute('aria-label','홈페이지로 돌아가기 · 시공사례');}
  if(returnPost){for(const link of document.querySelectorAll('.maru-form-tabs a')){const u=new URL(link.href);u.searchParams.set('returnFrom',returnPost);link.href=u.pathname+u.search;}}
  window.MaruCaseNavigation={active,target,describe(text){if(active)document.getElementById('caseEntryNote').textContent=text;}};
  // 같은 탭에서 홈→색상 비교→형태 변경으로 이동할 때 이전 화면과 최초 홈을 구분합니다.

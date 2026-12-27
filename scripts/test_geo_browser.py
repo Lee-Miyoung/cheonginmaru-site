@@ -30,7 +30,7 @@ try:
                 assert page.locator("article").count()>=3,relative
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol"):
+                if relative in ("cases","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi-hardwood","cases/chungcheong"):
                     for img in page.locator("article img").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
@@ -41,7 +41,7 @@ try:
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
             page.screenshot(path=out/f"home-{width}.png")
             guide=page.locator("#local-cases")
-            assert guide.locator("nav a").count()==10
+            assert guide.locator("nav a").count()==11
             assert guide.evaluate("(e)=>e.scrollWidth")<=width
             guide.scroll_into_view_if_needed()
             page.screenshot(path=out/f"home-link-{width}.png")

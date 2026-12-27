@@ -101,6 +101,39 @@ class GeoTests(unittest.TestCase):
         self.assertEqual([r[0] for r in matched],["123456789"])
         self.assertEqual(geo.forms.catalog_url("tile","sq600"),"/maru-color/?shape=tile&band=sq600")
         self.assertEqual(geo.forms.catalog_url("wood","190"),"/maru-color/?width=190")
+    def test_chungcheong_and_geo_product_intersection(self):
+        self.assertEqual(geo.area_for("청주시 흥덕구 단독주택"),("chungbuk","충청북도",("cheongju","청주")))
+        self.assertEqual(geo.area_for("충남 아산시 둔포면"),("chungnam","충청남도",("asan","아산")))
+        self.assertEqual(geo.area_for("천안 동남구 목천읍"),("chungnam","충청남도",("cheonan","천안")))
+        self.assertEqual(geo.area_for("경기도 세종시 장군면"),(None,None,None))
+        self.assertEqual(geo.area_for("강남구 청담동")[0],"seoul")
+        self.assertIsNone(geo.area_for("일반 마루 시공 - 송도마루전시장")[0])
+        row={"siteTitle":"충남 아산시 단독주택 101동 123호","category":"마루 시공","bodyChecked":True,
+             "bodyReviewStatus":"제품명 확인 · 비교 목록 미등록","verifiedMaterial":"성원 원목마루 오크"}
+        other=dict(row,bodyReviewStatus="검토 필요 · 규격 불일치")
+        r=geo.collect({"123456789":row,"223456789":other},{},{})
+        self.assertEqual(len(r["chungcheong"]),1)
+        self.assertEqual(len(r["chungcheong-hardwood"]),1)
+        self.assertEqual(len(r["asan-hardwood"]),1)
+        self.assertEqual(len(r["chungcheong-engineered"]),0)
+        self.assertEqual(len(r["__supplemental__"]["chungcheong"]),1)
+        html=geo.render("chungcheong","충청권",r["chungcheong"],[("chungcheong","충청권")],r["__supplemental__"]["chungcheong"])
+        self.assertIn("제품·규격 검토 중",html)
+        self.assertNotIn("123호",html)
+        schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
+        self.assertEqual(schema["@graph"][1]["numberOfItems"],1)
+        self.assertEqual(schema["@graph"][3]["areaServed"],["충청북도","충청남도"])
+        self.assertNotIn("223456789",str(schema))
+        self.assertEqual(geo.types_for("원목마루 느낌 강마루","","",{}),set())
+        self.assertNotIn("spc",geo.types_for("돌마루","","",{}))
+    def test_core_region_type_pages(self):
+        for slug in ("seoul-engineered","seoul-hardwood","gyeonggi-engineered","gyeonggi-hardwood","chungcheong-engineered","chungcheong-hardwood"):
+            file=ROOT/"cases"/slug/"index.html"
+            self.assertTrue(file.exists(),slug)
+            content=file.read_text()
+            self.assertGreaterEqual(content.count("<article>"),3,slug)
+            self.assertIn("송도에 있습니다",content)
+            self.assertIn("전체 시공사례",content)
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]
         urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter(f"{{{geo.NS}}}loc")]

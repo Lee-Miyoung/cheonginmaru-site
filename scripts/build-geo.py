@@ -389,31 +389,17 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
             description=f"{label} 실제 시공사진과 사용 제품을 비교하고 출장 시공 견적을 상담하세요. 인천 송도 청인마루 전시장에서 실물 제품을 비교할 수 있습니다."
         else:
             description=f"{region_title} 아파트·주택 마루 시공사례를 살펴보고 강마루·원목마루·타일형 마루를 비교해 보세요. 청인마루는 {region_title} 시공 견적을 상담하며, 전시장은 인천 송도에 있습니다."
-    # Show the count of distinct, location-confirmed public posts, not total jobs.
-    # Keep the established Incheon snippets and catalogue/brand pages unchanged.
+    # Public titles and descriptions are written for customers, not reporting.
+    # The exact item count remains in structured ItemList data.
     regional_page=parent in {"seoul","gyeonggi","chungcheong",*ALIASES,*CHUNG_ZONES,*[s for s,_,_ in (*SEOUL,*METRO,*PROVINCES)]}
-    if regional_page and cases:
-        case_count=len({c["post"] for c in cases})
-        subject=label if is_cross else region_title+" 마루"
-        title=f"{subject} 시공사례 {case_count}건 · 견적 상담 | 청인마루"
-        description=f"{subject} 공개 시공사례 {case_count}건을 확인하세요. 실제 현장과 확인된 제품 정보를 비교하세요. 인천 송도 청인마루 전시장(예약제) 및 출장 시공 견적 상담."
     focused = parent in FOCUS_REGIONS and (not is_cross or cross[1] in FOCUS_TYPES)
-    verified_count = len({c["post"] for c in cases if c.get("materials")})
-    source_count = len({c["post"] for c in cases}) - verified_count
-    subject = label if is_cross else region_title+" 마루"
-    # Preserve the established Incheon title/snippet, while making the other
-    # priority targets explicit service + region pages, not "recommendation" claims.
+    subject=label if is_cross else region_title+" 마루"
+    if regional_page and cases:
+        title=f"{subject} 시공사례 · 견적 상담 | 청인마루"
+        description=f"{subject} 시공사진과 사용 제품을 살펴보고 견적을 상담해 보세요. 인천 송도 전시장에서 제품을 직접 비교할 수 있습니다."
     if focused and cases and parent != "incheon":
-        title = f"{subject} 시공업체 청인마루 | 공개 시공사례 {len(cases)}건"
-        # Specific public homepage examples improve the snippet without presenting
-        # a still-unmatched product as a catalogue match.
-        homepage_example=next((name for post,name in HOMEPAGE_EVIDENCE.get(parent,[])
-                               if not is_cross and post in {c["post"] for c in cases}),"")
-        example_text=(f"대표 사례: {homepage_example}. " if homepage_example else
-                      (f"제품 정보 확인 사례 {verified_count}건. " if verified_count else ""))
-        description = (f"청인마루는 {subject} 출장 시공 및 견적 상담을 제공합니다. "
-                       f"공개 블로그 시공사례 {len(cases)}건. "
-                       +example_text+"인천 송도 전시장은 방문 예약제로 운영합니다.")
+        title=f"{subject} 시공업체 청인마루 | 시공사례·견적 상담"
+        description=f"{subject} 시공을 상담하는 청인마루입니다. 실제 시공사례와 제품을 살펴보세요. 인천 송도 전시장은 방문 예약제로 운영합니다."
     canonical = url(slug)
     region={"incheon":"인천광역시","seoul":"서울특별시","gyeonggi":"경기도","chungcheong":["충청북도","충청남도","대전광역시","세종특별자치시"]}.get(parent,region_title)
     if parent=="products" or parent.startswith(("brand-","product-")):region=["인천광역시","서울특별시","경기도","충청북도","충청남도"]
@@ -451,9 +437,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         if canonical!=crumbs[-1][1]:crumbs.append((subject+" 시공사례",canonical))
         data["@graph"].append({"@type":"BreadcrumbList","@id":canonical+"#breadcrumb",
             "itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate(crumbs,1)]})
-        # A visible summary is derived from the same case cards (no invented reviews).
-        if verified_count:
-            listing["description"]=f"공개 블로그 시공사례 {len(cases)}건 중 제품명이 확인된 기록 {verified_count}건"
+        listing["description"]=f"{subject} 시공사례 및 사용 제품"
     # External public evidence is relevant to the exact area, never a fabricated local office or review.
     references=[]
     if parent in {"seoul","seoul-songpa"} and not is_cross:
@@ -528,16 +512,13 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
     local_chips="".join(f'<a href="{url(s).removeprefix(BASE)}"'+(' aria-current="page"' if s==slug else '')+f'>{escape(n.removeprefix(region_title+" "))}</a>' for s,n in local_types)
     evidence_faq=""
     if focused:
-        source_explanation=(f"그중 제품 정보 확인이 완료된 블로그 글은 {verified_count}건이며, "
-                            f"제품 비교 데이터 연결 검토가 필요한 원문은 {source_count}건입니다. "
-                            "게시글 수는 전체 공사 건수나 서로 다른 현장 수가 아닙니다.")
         examples=[]
         # Exact known public portfolio descriptions, paired with the matching post.
         # Do not promote these into product catalogue matches or verified counts.
         case_ids={c["post"] for c in cases}
         for selected_id, name in HOMEPAGE_EVIDENCE.get(parent,[]):
             if not is_cross and selected_id in case_ids:
-                examples.append((selected_id,name+" (홈페이지 대표 시공사례)"))
+                examples.append((selected_id,name))
         used={post for post,_ in examples}
         used_labels=set()
         for c in cases:
@@ -546,11 +527,8 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
             examples.append((c["post"],c["label"]+" · "+c["materials"][0][0]))
             used.add(c["post"]);used_labels.add(c["label"])
         examples_html=" · ".join(f'<a href="https://blog.naver.com/chonginmaru/{post}">{escape(name)}</a>' for post,name in examples)
-        summary_text=f"청인마루의 {subject} 공개 시공사례는 {len(cases)}건입니다. {source_explanation}"
-        evidence_faq=(f'<details open><summary>{escape(subject)} 시공 경험은 어디에서 확인할 수 있나요?</summary>'
-                      f'<p>{escape(summary_text)}</p>'
-                      +(f'<p>공개 사례 원문: {examples_html}</p>' if examples_html else "")
-                      +'</details>')
+        if examples_html:
+            evidence_faq=f'<details><summary>{escape(subject)} 대표 시공사례</summary><p>{examples_html}</p></details>'
         if is_cross and cross[1]=="hardwood":
             guide="원목마루는 제품별 원목 단판 두께, 전체 두께, 폭·길이, 표면 마감과 바닥 조건을 함께 비교해 주세요. 사진 색상과 실물은 다를 수 있으므로 예약 상담 시 샘플을 확인할 수 있습니다."
         elif is_cross:

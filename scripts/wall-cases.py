@@ -25,7 +25,7 @@ REVIEWED = {
  "223782074339": ("gyeonggi","경기 의왕 인덕원퍼스비엘",("signiwall",),"이모션블랑"),
  "224215459624": ("seoul","서울 강남 청담르엘",("signiwall",),"슬레이트모티프"),
 }
-REGIONS = (("incheon","인천"),("seoul","서울"),("gyeonggi","경기"),("other","그 외 지역"),("unknown","지역 미확인"))
+REGIONS = (("incheon","인천"),("seoul","서울"),("gyeonggi","경기"),("other","그 외 지역"),("unknown","기타 시공사례"))
 MANUFACTURER = "https://www.dongwhanewsroom.com/donghwagieob-daehyeong-byeogjae-sigeuniweol-culsi/"
 PRODUCT = "https://www.greendongwha.com/product/brand/iconic/"
 VIDEOS = (("광명 이모션블랑 시공 영상","https://www.youtube.com/watch?v=nHSi3jM_AIE"),("거주세대 몬테화이트 시공 영상","https://www.youtube.com/watch?v=zgm9gxy_r3k"))
@@ -74,34 +74,35 @@ def collect(archive,feed,html,area_for,evidence_label):
 def render(slug,rows,style):
     sig=slug=="signiwall"
     name="동화 시그니월" if sig else "벽장재"
-    title=f"{name} 시공사례 모음 {len(rows)}건 | 청인마루"
-    photo_count=sum(bool(r["photo"]) for r in rows)
-    desc=f"청인마루 {name} 공개 블로그 관련 글 {len(rows)}건을 제품과 지역별로 살펴보세요. 인천 송도 전시장, 서울·경기·인천 출장 시공 상담."
+    title=f"{name} 시공사례 | 청인마루"
+    desc=f"{name} 시공사진과 제품을 살펴보세요. 청인마루는 인천·서울·경기 출장 시공과 송도 전시장 방문 상담을 제공합니다."
     canonical=BASE+"/cases/"+slug+"/"
     labels=dict((s,n) for s,n,_ in FAMILIES)
     counts=Counter(r["region"] for r in rows)
     family_counts=Counter(f for r in rows for f in r["families"])
-    filters=''.join(f'<a href="#{s}">{n} {counts[s]}건</a>' for s,n in REGIONS if counts[s])
-    families=' · '.join(f"{n} {family_counts[s]}건" for s,n,_ in FAMILIES if family_counts[s])
+    filters=''.join(f'<a href="#{s}">{n}</a>' for s,n in REGIONS if counts[s])
+    families=' · '.join(n for s,n,_ in FAMILIES if family_counts[s])
     if sig:
         pc=Counter(p for r in rows for p in r["patterns"])
-        info=f'<section><h2>동화 시그니월 제품·패턴</h2><p>동화기업의 대형 목질 벽장재로, 제조사 발표 규격은 1,010 × 2,460 × 9 mm입니다. 모델별 실제 색상과 규격은 제조사 자료와 실물 샘플을 확인해 주세요.</p><p>공개 글에서 시그니월과 함께 확인되는 패턴: {escape(" · ".join(f"{p} {n}건" for p,n in pc.items()))}.</p><p><a href="{MANUFACTURER}">동화기업 공식 제품 발표</a> · <a href="{PRODUCT}">동화자연마루 공식 제품 안내</a></p><p>청인마루 시공 영상: '+ ' · '.join(f'<a href="{u}">{n}</a>' for n,u in VIDEOS)+'</p></section>'
+        info=f'<section><h2>동화 시그니월 제품·패턴</h2><p>동화기업의 대형 목질 벽장재로, 제조사 발표 규격은 1,010 × 2,460 × 9 mm입니다. 모델별 실제 색상과 규격은 제조사 자료와 실물 샘플을 확인해 주세요.</p><p>시공 패턴: {escape(" · ".join(p for p in PATTERNS if pc[p]))}.</p><p><a href="{MANUFACTURER}">동화기업 공식 제품 발표</a> · <a href="{PRODUCT}">동화자연마루 공식 제품 안내</a></p><p>청인마루 시공 영상: '+ ' · '.join(f'<a href="{u}">{n}</a>' for n,u in VIDEOS)+'</p></section>'
     else:
-        info=f'<section><h2>벽장재 제품별 모음</h2><p>{escape(families)}. 한 게시글에 여러 제품이 함께 나올 수 있습니다.</p><p><a class="cta" href="/cases/signiwall/">동화 시그니월 전용 시공사례</a></p></section>'
+        info=f'<section><h2>벽장재 제품별 모음</h2><p>{escape(families)}</p><p><a class="cta" href="/cases/signiwall/">동화 시그니월 전용 시공사례</a></p></section>'
     sections=[]
     schema_items=[]
     for region,region_label in REGIONS:
         cards=[]
         for r in rows:
             if r["region"]!=region:continue
-            names=" · ".join(labels[f] for f in r["families"]) or "벽장재 관련 글"
+            names=" · ".join(labels[f] for f in r["families"]) or "벽장재 시공"
             pattern=" · ".join(r["patterns"])
             if pattern:names+=" · "+pattern
-            photo=f'<img src="{escape(r["photo"],quote=True)}" alt="{escape(r["label"])} 벽장재 공개 시공사진" loading="lazy" decoding="async" width="400" height="250">' if r["photo"] else ""
+            heading=r["label"] if r["region"]!="unknown" else names+" 시공사례"
+            photo=f'<img src="{escape(r["photo"],quote=True)}" alt="{escape(heading)} 벽장재 시공사진" loading="lazy" decoding="async" width="400" height="250">' if r["photo"] else ""
             url=BLOG+r["post"]
-            cards.append(f'<article>{photo}<h3>{escape(r["label"])}</h3><p>{escape(names)}</p><p><a href="{url}">공식 블로그 원문에서 시공사진·제품 확인</a></p></article>')
-            schema_items.append({"@type":"ListItem","position":len(schema_items)+1,"name":r["label"]+" · "+names,"url":url})
-        if cards:sections.append(f'<section id="{region}"><h2>{region_label} {name} 관련 글 ({len(cards)}건)</h2><div class="grid">{"".join(cards)}</div></section>')
+            product=f"<p>{escape(names)}</p>" if r["region"]!="unknown" else ""
+            cards.append(f'<article>{photo}<h3>{escape(heading)}</h3>{product}<p><a href="{url}">시공사례 자세히 보기</a></p></article>')
+            schema_items.append({"@type":"ListItem","position":len(schema_items)+1,"name":heading+(" · "+names if r["region"]!="unknown" else ""),"url":url})
+        if cards:sections.append(f'<section id="{region}"><h2>{region_label if region=="unknown" else region_label+" "+name+" 시공사례"}</h2><div class="grid">{"".join(cards)}</div></section>')
     graph=[{"@type":"CollectionPage","@id":canonical+"#page","url":canonical,"name":title,"description":desc,"inLanguage":"ko","publisher":{"@id":BASE+"/#business"},"mainEntity":{"@id":canonical+"#list"}},
            {"@type":"ItemList","@id":canonical+"#list","numberOfItems":len(rows),"itemListElement":schema_items},
            {"@type":"HomeAndConstructionBusiness","@id":BASE+"/#business","name":"청인마루","url":BASE+"/","telephone":"032-210-6268","sameAs":[BLOG.rstrip("/")],"address":{"@type":"PostalAddress","streetAddress":"송도미래로 30, E동 1505호","addressLocality":"연수구","addressRegion":"인천광역시","addressCountry":"KR"}},
@@ -112,7 +113,7 @@ def render(slug,rows,style):
 {MARK}
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><script type="application/ld+json">{schema}</script><style>{style}</style></head>
 <body><header><a href="/">청인마루</a> / <a href="/#portfolio">시공사례</a> / <a href="/cases/walls/">벽장재 모음</a>{' / 시그니월' if sig else ''}</header>
-<main><h1>{name} 시공사례 모음</h1><p>{escape(desc)}</p><p>공개 게시글 기준 {len(rows)}건이며 서로 다른 공사 현장 수가 아닙니다. 기존 홈페이지에서 벽장재 대표사진이 확인된 {photo_count}건은 사진을 함께 표시하고, 나머지는 원문으로 연결합니다. 모델이나 지역이 확인되지 않은 글은 추정하지 않았습니다.</p><p><a class="cta" href="/#contact">견적·송도 전시장 방문 상담</a> <a href="/cases/{'walls' if sig else 'signiwall'}/">{'벽장재 전체 보기' if sig else '시그니월 전용 모음'}</a></p>
+<main><h1>{name} 시공사례 모음</h1><p>{escape(desc)}</p><p><a class="cta" href="/#contact">견적·송도 전시장 방문 상담</a> <a href="/cases/{'walls' if sig else 'signiwall'}/">{'벽장재 전체 보기' if sig else '시그니월 전용 모음'}</a></p>
 <nav class="region" aria-label="지역별 벽장재 사례"><div class="chips">{filters}</div><div class="chips"><a href="/cases/">인천 마루</a><a href="/cases/seoul/">서울 마루</a><a href="/cases/gyeonggi/">경기 마루</a><a href="/cases/bucheon/">부천</a><a href="/cases/siheung/">시흥</a><a href="/cases/suwon/">수원</a></div></nav>
 {info}{''.join(sections)}
 <section><h2>{name} 시공 상담</h2><details open><summary>서울·경기·부천·시흥·수원도 상담할 수 있나요?</summary><p>청인마루는 인천 송도 전시장을 운영하며 서울·경기 지역 출장 시공 견적을 상담합니다. 해당 현장 주소와 벽면 크기, 기존 아트월 철거 여부를 알려주시면 시공 가능 범위를 안내합니다.</p></details><details open><summary>시공 전 무엇을 확인해야 하나요?</summary><p>기존 벽 재질과 평활도, 콘센트·TV·문틀·걸레받이 위치 및 마감 범위를 확인하고 마루를 함께 교체할 경우 시공 순서를 상담해 주세요.</p></details><details><summary>실물 샘플은 어디에서 확인하나요?</summary><p>인천광역시 연수구 송도미래로 30, E동 1505호. 전시장 방문 예약 <a href="tel:0322106268">032-210-6268</a>.</p></details></section></main><footer><a href="/">공식 홈페이지</a> · <a href="https://blog.naver.com/chonginmaru">공식 블로그</a></footer></body></html>

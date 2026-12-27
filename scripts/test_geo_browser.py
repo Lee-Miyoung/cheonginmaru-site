@@ -47,6 +47,14 @@ try:
                     if relative in ("cases/seoul","cases/gyeonggi","cases/seoul-gangnam","cases/dongtan"):
                         page.locator("h2.case-heading").evaluate("(el)=>el.scrollIntoView({block:'start'})")
                         page.screenshot(path=out/f"{relative.replace('/','-')}-gallery-{width}.png")
+                    if relative in ("cases/seoul","cases/gyeonggi"):
+                        faq=page.locator("section").filter(has=page.get_by_role("heading",name="마루 시공 상담 안내"))
+                        assert faq.get_by_text("현장 실측과 시공은 어떻게 진행하나요?",exact=False).count()==1
+                        faq.get_by_text("고객의 실제 시공 후기를 볼 수 있나요?",exact=True).click()
+                        assert faq.get_by_role("link",name="오늘의집 송도 고객 시공 후기").is_visible()
+                        assert faq.get_by_role("link",name="당근 청인마루 업체 정보 및 후기").is_visible()
+                        faq.scroll_into_view_if_needed()
+                        page.screenshot(path=out/f"{relative.replace('/','-')}-consult-{width}.png")
             page.goto("http://127.0.0.1:8765/",wait_until="domcontentloaded")
             assert page.locator('a[href="/cases/"]').count()==2
             assert page.locator("#portfolioGrid .portfolio-card").count()>0

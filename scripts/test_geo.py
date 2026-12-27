@@ -12,6 +12,29 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_competitive_search_evidence(self):
+        identity=geo.public_business(ROOT)
+        self.assertIn(geo.DAANGN_PROFILE,identity["sameAs"])
+        self.assertNotIn(geo.CUSTOMER_REVIEW,identity["sameAs"])
+        self.assertEqual(identity["address"]["addressRegion"],"인천광역시")
+        for slug,label in (("seoul","서울"),("gyeonggi","경기"),("seoul-gangnam","강남구"),("dongtan","동탄")):
+            html=geo.render(slug,label,[],[(slug,label)],business=identity)
+            data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))["@graph"]
+            self.assertEqual(data[2],identity)
+            self.assertEqual(data[0]["about"]["@id"],data[3]["@id"])
+            self.assertEqual(data[3]["provider"]["@id"],identity["@id"])
+            self.assertIn("출장 실측과 시공 견적",html)
+            self.assertIn('href="/#process"',html)
+            self.assertNotIn("aggregateRating",html)
+            self.assertNotIn("서울 전시장",html)
+            if slug in {"seoul","gyeonggi"}:
+                self.assertIn(geo.CUSTOMER_REVIEW,html)
+                self.assertIn("오늘의집 송도 고객 시공 후기",html)
+            else:
+                self.assertNotIn(geo.CUSTOMER_REVIEW,html)
+        self.assertIn("대전광역시",identity["areaServed"])
+        self.assertIn("세종특별자치시",identity["areaServed"])
+
     def test_public_complex_names_without_private_details(self):
         site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
         self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")

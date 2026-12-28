@@ -1,0 +1,101 @@
+name: Read-only weekly catalog validation
+on:
+  push:
+    branches: [catalog-eagon-prep-20261228]
+    paths: ['.github/workflows/catalog-weekly-validation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Audit public pages and PDF integrity
+        run: |
+          python -m pip install --disable-pip-version-check pymupdf==1.26.6 beautifulsoup4 requests
+          python -u - <<'PY'
+          import requests, re, json, hashlib, fitz, concurrent.futures, time, threading, urllib.parse, html
+          from bs4 import BeautifulSoup
+          site='https://cheonginmaru.com/'
+          raw='https://raw.githubusercontent.com/Lee-Miyoung/cheonginmaru-site/main/index.html'
+          ua={'User-Agent':'Mozilla/5.0 (compatible; CheonginmaruCatalogAudit/1.0)'}
+          def emit(tag,obj): print(tag,json.dumps(obj,ensure_ascii=False),flush=True)
+          def get(url,limit=180*1024*1024):
+              for attempt in range(2):
+                  try:
+                      with requests.get(url,headers=ua,timeout=(15,60),stream=True) as r:
+                          data=bytearray()
+                          for chunk in r.iter_content(1024*1024):
+                              data.extend(chunk)
+                              if len(data)>limit: raise ValueError('size limit')
+                          return r.status_code,r.url,r.headers.get('content-type',''),bytes(data)
+                  except Exception as e:
+                      err=e
+              raise err
+          def brands(b):
+              s=b.decode('utf-8')
+              return json.JSONDecoder().raw_decode(s.split('const brands = ',1)[1].lstrip())[0]
+          try:
+              r,u,t,b=get(raw); assert r==200
+              main=brands(b)
+              r,u,t,b=get(site+'?catalog-audit=20261228'); assert r==200
+              live=brands(b)
+              emit('COMPARE',{'equal':main==live,'brands':[x['name'] for x in live]})
+          except Exception as e:
+              emit('COMPARE_ERROR',str(e)); raise
+          links=[]
+          for brand in live:
+              for group,rows in brand.get('catalogsByLabel',{}).items():
+                  for c in rows:
+                      url=c.get('catalogUrl') or ('/catalogs/'+urllib.parse.quote(c['file']) if c.get('file') else '')
+                      if url: links.append((brand['name'],c['productsDesc'],urllib.parse.urljoin(site,url)))
+          emit('COUNT',len(links))
+          sources={
+             'dongwha':'https://www.greendongwha.com/site/catalog',
+             'nova':'https://www.nova-design.co.kr/',
+             'hansol1':'https://www.hansolhomedeco.co.kr/home/customer/cus06_catalog.jsp',
+             'hansol2':'https://www.hansolhomedeco.co.kr/home/customer/cus06_catalog.jsp?bdMode=list&dataId=&retUrl=&pageIndex=2&searchCondition=&searchKeyword=&searchCategory=&tmpColumn1=',
+             'kujung':'https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8',
+             'nest':'https://link.inpock.co.kr/nest',
+             'eagon':'https://www.eagonstore.com/',
+             'nass':'https://swnass.com/'
+          }
+          def source(item):
+              name,url=item
+              try:
+                  status,final,ct,b=get(url,12*1024*1024)
+                  soup=BeautifulSoup(b,'html.parser')
+                  relevant=[]
+                  for e in soup.find_all(['a','button','img','script']):
+                      desc=' '.join([e.get_text(' ',strip=True)[:160],str(e.get('alt','')),str(e.get('href','')),str(e.get('onclick','')),str(e.get('src',''))])
+                      if re.search(r'카탈로그|카다로그|catalog|BDFILE|drive.google.com/file|heyzine',desc,re.I):
+                          relevant.append(desc[:550])
+                  emit('SOURCE',{'name':name,'status':status,'url':final,'matches':relevant[:60]})
+              except Exception as e: emit('SOURCE_ERROR',{'name':name,'error':str(e)})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(source,sources.items()))
+          sems={}
+          lock=threading.Lock()
+          def audit(item):
+              brand,title,url=item
+              host=urllib.parse.urlparse(url).netloc
+              with lock:
+                  sem=sems.setdefault(host,threading.Semaphore(2))
+              with sem:
+                  result={'brand':brand,'title':title,'url':url}
+                  for attempt in range(2):
+                      try:
+                          status,final,ct,b=get(url)
+                          result.update(status=status,final=final,content_type=ct,size=len(b),sha256=hashlib.sha256(b).hexdigest())
+                          if status!=200 or not b.startswith(b'%PDF-') or b'%%EOF' not in b[-4096:]: raise ValueError('not complete PDF')
+                          with fitz.open(stream=b,filetype='pdf') as d:
+                              if not len(d): raise ValueError('zero pages')
+                              result.update(pages=len(d),metadata={k:d.metadata.get(k) for k in ('title','creationDate','modDate')},cover=' '.join(d[0].get_text().split())[:250],valid=True)
+                          break
+                      except Exception as e:
+                          result.update(valid=False,error=str(e))
+                          if attempt==0: time.sleep(1)
+                  emit('PDF',result)
+                  return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: results=list(ex.map(audit,links))
+          emit('SUMMARY',{'count':len(results),'valid':sum(x['valid'] for x in results),'failed':[x['title'] for x in results if not x['valid']]})
+          PY

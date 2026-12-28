@@ -625,7 +625,9 @@ def build(root, date):
             if last is None:last=ET.SubElement(element,f"{{{NS}}}lastmod")
             last.text=date
     # Static source indexes remain visible to search engines without JavaScript.
-    wall_rows=walls.collect(archive,feed,(root/"index.html").read_text(encoding="utf-8"),area_for,evidence_label)
+    covers_path=data/"home-cover-candidates.js"
+    cover_candidates=load_literal(covers_path,"MaruHomeCoverCandidates") if covers_path.exists() else {}
+    wall_rows=walls.collect(archive,feed,(root/"index.html").read_text(encoding="utf-8"),area_for,evidence_label,cover_candidates)
     sig_rows=[r for r in wall_rows if "signiwall" in r["families"]]
     if len(wall_rows)<60 or len(sig_rows)<27:
         raise ValueError("wall source data unexpectedly incomplete")

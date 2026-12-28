@@ -44,11 +44,25 @@ class GeoTests(unittest.TestCase):
         self.assertIn("123456789",html)
         self.assertNotIn("아파트",html)
         json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
+    def test_wall_photo_review_gate(self):
+        url="https://postfiles.pstatic.net/example/wall.jpg?type=w966"
+        row={"title":"시그니월 시공","photo":"https://blogthumb.pstatic.net/example"}
+        c={"status":"selected","sourceTitle":row["title"],"sourcePhoto":row["photo"],
+           "reason":"실제 시공완료 벽면 확인 · 큰 홍보 문구 없음","photos":[url],"selected":url}
+        self.assertEqual(geo.walls.approved_body_photo(c,[row]),url)
+        for bad in (dict(c,status="review"),dict(c,sourceTitle="다른 현장"),dict(c,sourcePhoto="changed"),
+                    dict(c,reason="마루 시공완료 사진 · 큰 홍보 문구 없음"),dict(c,photos=[]),
+                    dict(c,selected="https://example.com/other.jpg",photos=["https://example.com/other.jpg"])):
+            self.assertEqual(geo.walls.approved_body_photo(bad,[row]),"")
+        h='<!-- SSR:PORTFOLIO:START --><a href="https://blog.naver.com/chonginmaru/224329869127"><img src="images/portfolio/portfolio_04.jpg"><span class="pill">우드형 강마루/벽장재</span></a><a href="https://blog.naver.com/chonginmaru/224254587725"><img src="images/portfolio/portfolio_16.jpg"><span class="pill">우드형 강마루</span></a><!-- SSR:PORTFOLIO:END -->'
+        self.assertEqual(geo.walls.wall_photos(h),{"224329869127":"/images/portfolio/portfolio_04.jpg"})
+        self.assertEqual(geo.walls.wall_photos(h.replace("portfolio_04.jpg","portfolio_020.jpg")),{})
+
     def test_current_data_idempotence_and_sitemap(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
             d=root/"maru-color";d.mkdir()
-            for n in ["blog-archive.js","blog-feed.js","case-approvals.js","products.js","narrow.js","tile-catalog.js","duo-catalog.js","hardwood.js","product-names.js","display-name.js","tile-visibility.js"]:
+            for n in ["blog-archive.js","blog-feed.js","case-approvals.js","home-cover-candidates.js","products.js","narrow.js","tile-catalog.js","duo-catalog.js","hardwood.js","product-names.js","display-name.js","tile-visibility.js"]:
                 shutil.copyfile(ROOT/"maru-color"/n,d/n)
             (root/"scripts").mkdir()
             shutil.copyfile(ROOT/"scripts/export-geo-catalog.js",root/"scripts/export-geo-catalog.js")
@@ -66,8 +80,16 @@ class GeoTests(unittest.TestCase):
                 canonical=re.search(r'<link rel="canonical" href="([^"]+)"',html).group(1)
                 self.assertIn(canonical,urls)
                 self.assertNotIn("blogthumb.pstatic",html)
+                # Wall pages may also use a previously wall-reviewed blog body photo.
+                allowed=set(geo.published_photos(root).values())
+                if geo.walls.MARK in html:
+                    archive=geo.load_literal(d/"blog-archive.js","MaruBlogArchive")
+                    feed=geo.load_literal(d/"blog-feed.js","MaruBlogFeed")
+                    covers=geo.load_literal(d/"home-cover-candidates.js","MaruHomeCoverCandidates")
+                    rows=geo.walls.collect(archive,feed,(root/"index.html").read_text(),geo.area_for,geo.evidence_label,covers)
+                    allowed.update(r["photo"] for r in rows if r["photo"])
                 for src in re.findall(r'src="([^"]+)"',html):
-                    self.assertIn(src,geo.published_photos(root).values())
+                    self.assertIn(src,allowed)
                 self.assertNotIn("회의록",html)
                 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
                 if geo.forms.MARK in html:

@@ -29,6 +29,12 @@ REGIONS = (("incheon","인천"),("seoul","서울"),("gyeonggi","경기"),("other
 MANUFACTURER = "https://www.dongwhanewsroom.com/donghwagieob-daehyeong-byeogjae-sigeuniweol-culsi/"
 PRODUCT = "https://www.greendongwha.com/product/brand/iconic/"
 VIDEOS = (("광명 이모션블랑 시공 영상","https://www.youtube.com/watch?v=nHSi3jM_AIE"),("거주세대 몬테화이트 시공 영상","https://www.youtube.com/watch?v=zgm9gxy_r3k"))
+# Explicitly inspected mixed-project homepage images. Match the same post AND image.
+REVIEWED_MIXED_PHOTOS = {
+    "224329869127": "/images/portfolio/portfolio_04.jpg",
+    "224039727224": "/images/portfolio/portfolio_006.jpg",
+}
+
 def wall_photos(html):
     photos=defaultdict(set)
     if "<!-- SSR:PORTFOLIO:START -->" not in html:return {}
@@ -41,12 +47,35 @@ def wall_photos(html):
         post=m.group(1) if m else (q.get("logNo",[""])[0] if p.path=="/PostView.naver" and q.get("blogId")==["chonginmaru"] else "")
         if not re.fullmatch(r"\d{8,15}",post):continue
         # Existing wall-only representative image, not a floor image or raw blog thumbnail.
-        if not re.search(r'<span class="pill">\s*벽장재(?:_(?:시그니월|디자인월그란데)|\s*시공)?\s*</span>',body):continue
         m=re.search(r'<img\b[^>]*src="(images/portfolio/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp))"',body,re.I)
-        if m and ".." not in m.group(1):photos[post].add("/"+m.group(1))
+        if not m or ".." in m.group(1):continue
+        path="/"+m.group(1)
+        wall_only=re.search(r'<span class="pill">\s*벽장재(?:_(?:시그니월|디자인월그란데)|\s*시공)?\s*</span>',body)
+        if wall_only or REVIEWED_MIXED_PHOTOS.get(post)==path:photos[post].add(path)
     return {k:sorted(v)[0] for k,v in photos.items()}
 
-def collect(archive,feed,html,area_for,evidence_label):
+def approved_body_photo(candidate, rows):
+    """Reuse previously selected, explicitly wall-reviewed SmartEditor body photos.
+    Never use the raw blog thumbnail, unselected candidates, or stale source metadata.
+    """
+    if not isinstance(candidate,dict) or candidate.get("status")!="selected":return ""
+    source_title=candidate.get("sourceTitle")
+    source_photo=candidate.get("sourcePhoto")
+    if not source_title or not source_photo or not any(
+        r.get("title")==source_title and r.get("photo")==source_photo for r in rows
+    ):return ""
+    reason=str(candidate.get("reason",""))
+    if not re.search(r"벽장재|시그니월|벽면",reason) or "시공완료" not in reason or not re.search(r"홍보 문구 없음|홍보 문구·인물·공구 없음",reason):return ""
+    selected=candidate.get("selected")
+    if not isinstance(selected,str) or selected not in (candidate.get("photos") or []):return ""
+    try:
+        u=urlsplit(selected)
+        if u.scheme!="https" or u.netloc!="postfiles.pstatic.net" or u.fragment or re.search(r'[\s"<>\\]',selected):return ""
+        if not re.search(r"\.(?:jpg|jpeg|png|webp)$",u.path,re.I):return ""
+    except ValueError:return ""
+    return selected
+
+def collect(archive,feed,html,area_for,evidence_label,cover_candidates=None):
     photos=wall_photos(html)
     result={}
     for post in sorted(archive.keys()|feed.keys()|REVIEWED.keys(),reverse=True):
@@ -68,7 +97,7 @@ def collect(archive,feed,html,area_for,evidence_label):
             region,label,extra,pattern=REVIEWED[post]
             families=list(dict.fromkeys([*families,*extra]))
             if pattern and pattern not in patterns:patterns.append(pattern)
-        result[post]={"post":post,"region":region,"label":label,"families":families,"patterns":patterns,"photo":photos.get(post,"")}
+        result[post]={"post":post,"region":region,"label":label,"families":families,"patterns":patterns,"photo":photos.get(post,"") or approved_body_photo((cover_candidates or {}).get(post),rows)}
     return list(result.values())
 
 def render(slug,rows,style):
@@ -97,7 +126,8 @@ def render(slug,rows,style):
             pattern=" · ".join(r["patterns"])
             if pattern:names+=" · "+pattern
             heading=r["label"] if r["region"]!="unknown" else names+" 시공사례"
-            photo=f'<img src="{escape(r["photo"],quote=True)}" alt="{escape(heading)} 벽장재 시공사진" loading="lazy" decoding="async" width="400" height="250">' if r["photo"] else ""
+            remote_attrs=' referrerpolicy="no-referrer" onerror="this.hidden=true"' if r["photo"].startswith("https://") else ""
+            photo=f'<img src="{escape(r["photo"],quote=True)}" alt="{escape(heading)} 벽장재 시공사진" loading="lazy" decoding="async" width="400" height="250"{remote_attrs}>' if r["photo"] else ""
             url=BLOG+r["post"]
             product=f"<p>{escape(names)}</p>" if r["region"]!="unknown" else ""
             cards.append(f'<article>{photo}<h3>{escape(heading)}</h3>{product}<p><a href="{url}">시공사례 자세히 보기</a></p></article>')

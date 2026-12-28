@@ -3,6 +3,9 @@ on:
   push:
     branches: [catalog-eagon-prep-20261228]
     paths: ['.github/workflows/catalog-hansol-audit.yml']
+concurrency:
+  group: hansol-catalog-link-check
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -30,7 +33,7 @@ jobs:
               print('LIST FAILED',str(e),flush=True)
           def check(item):
               title,idx=item
-              url=host+'/plugin/board/data/user/index.do?bdMode=download&boardId=BOARD000000000010014&fileId=BDFILE'+idx.zfill(11)
+              url=host+'/plugin/board/data/user/index.do?bdMode=download&boardId=BOARD000000000010014&fileId=BDFILE'+idx.zfill(14)
               try:
                   status,typ,disp,b=get(url)
                   if not b.startswith(b'%PDF-') or b'%%EOF' not in b[-2048:]: raise ValueError('response is not a complete PDF')

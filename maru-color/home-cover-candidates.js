@@ -874,5 +874,40 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "노바마루 테라스 아보리샌즈, 네스트 미네랄마루 멜나이트 연수하나2차타운 타일형 강마루 시공",
     "status": "selected",
     "title": "인천 하나공영 아파트"
+  },
+  "223986392240": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTA4MjhfMTYz/MDAxNzU2MzQ5NTc2MzM4.JfSMINREIQImbsGdASFLVyRfuNFzmpHRF5l93eN4PYog.lTByNTG0SG_1B47k3g7N4zrH7MLTzn-jAI2pg8pSVKwg.JPEG/KakaoTalk_20250827_234118878_02.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTA4MjhfMTM3/MDAxNzU2MzQ5NTc0NDEx.uQpO1jw-_VMR3ePyrF1zWtB7evsbiZpQlJH4d9bs2yYg.lk-iblF6rl9P2_25y5dhry96nbeQUEDJ6tDXYsBlFtYg.JPEG/KakaoTalk_20250827_234118878_04.jpg?type=w966"
+    ],
+    "reason": "본문 5·6번의 마루는 깔려 있으나 노출 전기배선·창호 보호필름과 미완료 공사 흔적이 있어 시공완료 공간으로 고신뢰 선정 불가. 기존 사진 유지.",
+    "selected": "",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA4MjhfMTYz/MDAxNzU2MzQ5NTc2MzM4.JfSMINREIQImbsGdASFLVyRfuNFzmpHRF5l93eN4PYog.lTByNTG0SG_1B47k3g7N4zrH7MLTzn-jAI2pg8pSVKwg.JPEG/KakaoTalk_20250827_234118878_02.jpg?type=w2",
+    "sourceTitle": "노바마루 블랙라벨 뮤트브라운 예산 단독주택 시공 후기 합판 강마루 추천 바닥 인테리어",
+    "status": "review",
+    "title": "충청남도 예산군 봉산면 단독주택"
+  },
+  "223967865201": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTA4MTJfMTEw/MDAxNzU0OTczNDU0Njc2.avAuJ32Df1LSD2uti0YKEZqoANKtc9zdeXU9y73UO5wg.lM0o1lwSUkDdlDiTr8HW5lqLcmMqmva5ZWtkiisCxKEg.JPEG/KakaoTalk_20250812_132902665_03.jpg?type=w966"
+    ],
+    "reason": "본문 4번 · 마루 시공완료된 빈 방, 바닥 색·결·이음선과 걸레받이 마감 확인 · 인물·공구·큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTA4MTJfMTEw/MDAxNzU0OTczNDU0Njc2.avAuJ32Df1LSD2uti0YKEZqoANKtc9zdeXU9y73UO5wg.lM0o1lwSUkDdlDiTr8HW5lqLcmMqmva5ZWtkiisCxKEg.JPEG/KakaoTalk_20250812_132902665_03.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA4MTJfMTcz/MDAxNzU0OTc0MDM1NzY1.Vc2bBqtyLHeFVPYKg8e5jsQfkWrhk27t68uPEe01SWUg.cLSjcL9UkvhFswgxUVCtoAccFCCCQN-SpERCVXXbBZAg.JPEG/1720656093101-1699344464071-e-e-__e-__142_i-_-i-_-e-__i-_-i-__i-_-i-_-.jpg?type=w2",
+    "sourceTitle": "광폭 강마루 시공 구정마루 그랜드텍스쳐165 스웨디쉬 용인 수지 동천동 센트럴자이 40평 아파트",
+    "status": "selected",
+    "title": "경기도 용인시 수지구 동천동 센트럴자이"
+  },
+  "223961453887": {
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNTA4MDZfMjAw/MDAxNzU0NDczODg0NjQy.TdMJIQ5boALgzhq-bEuekCohPrBETesF45wzxqx0pNgg.3tc3l3NSJjWI0LQmmTMuFDxEroKiVSrnPOnD2oN3fXQg.JPEG/KakaoTalk_20250806_185042791_06.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNTA4MDZfNjcg/MDAxNzU0NDczODg0ODQ0.8HWpXGktG5DreQ9x861byrf5v_rijiXCSVNo3oGl_ewg.nqIdYGhu7ruvhIO6vBGFc9ZE7GYHxlyu8NwRXdU09mEg.JPEG/KakaoTalk_20250806_185042791_07.jpg?type=w966"
+    ],
+    "reason": "본문 10번 · 시공완료된 빈 방, 월넛 바닥 색·결·이음선과 걸레받이 마감 확인 · 인물·공구·큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNTA4MDZfNjcg/MDAxNzU0NDczODg0ODQ0.8HWpXGktG5DreQ9x861byrf5v_rijiXCSVNo3oGl_ewg.nqIdYGhu7ruvhIO6vBGFc9ZE7GYHxlyu8NwRXdU09mEg.JPEG/KakaoTalk_20250806_185042791_07.jpg?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA4MDZfMjA5/MDAxNzU0NDczODg0MTc2.owq-0A0QJwoNcVuIXSb51axA-7ARxs7byI3TUv9fc9Ug.5nrhCrwg_hEdBVYKeKO3lROOMhKLYCBZjFXMaUd51yIg.JPEG/KakaoTalk_20250806_185042791.jpg?type=w2",
+    "sourceTitle": "노바마루 블랙라벨 클래시월넛 강마루 청양 단독주택 브라운 인테리어 바닥 마감재",
+    "status": "selected",
+    "title": "충남 청양군 목면 본의리 단독주택"
   }
 };

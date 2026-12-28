@@ -538,6 +538,6 @@ window.MaruBlogFeed={
   "size": "240 × 2200 × 12 mm",
   "sourceCategory": "초광폭 200mm 이상",
   "sourceSpec": "240(W) x 2200(L) x 12(T)mm",
-  "title": "송도 홀리데이인 호텔｜성원 Nass 나스 강마루 오르보 샌드오크 시공"
+  "title": "호텔 홀리데이인 송도｜성원 Nass 나스 강마루 오르보 샌드오크 시공"
  }
 };

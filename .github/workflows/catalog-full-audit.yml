@@ -1,0 +1,81 @@
+name: Read-only catalog download audit
+on:
+  push:
+    branches: [catalog-eagon-prep-20261228]
+    paths: ['.github/workflows/catalog-full-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Download and validate production catalogs
+        run: |
+          python -m pip install --disable-pip-version-check pymupdf requests beautifulsoup4
+          python -u - <<'PY'
+          import concurrent.futures as cf, json, re, hashlib, requests, fitz, time
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, quote, urlparse
+          BASE='https://cheonginmaru.com/'
+          HEADERS={'User-Agent':'Mozilla/5.0','Accept':'*/*'}
+          def get(u):
+              return requests.get(u,headers=HEADERS,timeout=(12,55))
+          def parse(s):
+              return json.JSONDecoder().raw_decode(s.split('const brands = [',1)[1].join(['[','']) if False else '['+s.split('const brands = [',1)[1].lstrip())[0]
+          live=get(BASE)
+          live.raise_for_status()
+          main=get('https://raw.githubusercontent.com/Lee-Miyoung/cheonginmaru-site/main/index.html')
+          main.raise_for_status()
+          def items(b):
+              return [(x['name'],r['productsDesc'],r.get('catalogUrl') or urljoin(BASE,'catalogs/'+quote(r['file']))) for x in b for rows in x.get('catalogsByLabel',{}).values() for r in rows if r.get('catalogUrl') or r.get('file')]
+          entries=items(parse(live.text))
+          repo=items(parse(main.text))
+          print('COUNTS',len(entries),len(repo),'EQUAL',entries==repo,flush=True)
+          def check(item):
+              brand,title,u=item
+              out=dict(brand=brand,title=title,url=u)
+              for i in range(2):
+                  try:
+                      s=requests.Session()
+                      r=s.get(u,headers=HEADERS,timeout=(12,65))
+                      if 'drive.google.com' in u and not r.content.startswith(b'%PDF-'):
+                          soup=BeautifulSoup(r.text,'html.parser')
+                          form=soup.find('form',id='download-form')
+                          if form:
+                              action=urljoin(r.url,form.get('action',''))
+                              if urlparse(action).hostname in ('drive.google.com','drive.usercontent.google.com'):
+                                  r=s.get(action,params={x['name']:x.get('value','') for x in form.select('input[name]')},headers=HEADERS,timeout=(12,65))
+                      r.raise_for_status()
+                      b=r.content
+                      if not b.startswith(b'%PDF-') or b'%%EOF' not in b[-2048:]: raise ValueError('not complete PDF: '+r.headers.get('Content-Type',''))
+                      with fitz.open(stream=b,filetype='pdf') as d:
+                          assert len(d)>0
+                          out.update(ok=True,pages=len(d),bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),modified=d.metadata.get('modDate'),title_pdf=d.metadata.get('title'),first=d[0].get_text()[:120])
+                      return out
+                  except Exception as e:
+                      out.update(ok=False,error=str(e))
+              return out
+          official=[
+           ('동화','https://www.greendongwha.com/site/catalog'),
+           ('노바','http://www.nova-design.co.kr/'),
+           ('한솔1','https://www.hansolhomedeco.co.kr/home/customer/cus06_catalog.jsp'),
+           ('한솔2','https://www.hansolhomedeco.co.kr/home/customer/cus06_catalog.jsp?bdMode=list&dataId=&retUrl=&pageIndex=2&searchCondition=&searchKeyword=&searchCategory=&tmpColumn1='),
+           ('구정','https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8'),
+           ('네스트','https://link.inpock.co.kr/nest'),
+           ('이건','https://www.eagonstore.com/'),
+           ('성원','https://www.swnass.com/')
+          ]
+          def source(x):
+              name,u=x
+              try:
+                  r=get(u); r.raise_for_status()
+                  soup=BeautifulSoup(r.text,'html.parser')
+                  links=[(a.get_text(' ',strip=True)[:100],urljoin(r.url,a.get('href',''))) for a in soup.select('a[href]') if re.search(r'카탈로그|카다로그|catalog|\.pdf|drive.google|heyzine',a.get_text(' ',strip=True)+' '+a.get('href',''),re.I)]
+                  return dict(name=name,status=r.status_code,url=r.url,links=links[:80])
+              except Exception as e: return dict(name=name,error=str(e))
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              for x in pool.map(source,official): print('SOURCE',json.dumps(x,ensure_ascii=False),flush=True)
+          with cf.ThreadPoolExecutor(max_workers=6) as pool:
+              for x in pool.map(check,entries): print('PDF',json.dumps(x,ensure_ascii=False),flush=True)
+          PY

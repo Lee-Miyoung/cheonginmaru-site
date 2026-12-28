@@ -471,6 +471,13 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         post=c["post"]
         products="".join(f"<li>{escape(name)}"+(f" <span>{escape(spec)}</span>" if spec else "")+"</li>" for name,spec in c["materials"])
         photo=c.get("photo","")
+        if slug in {"siheung", "suwon"}:
+            regional_photo = f"images/regional-cases/{post}.webp"
+            if (Path(__file__).resolve().parents[1] / regional_photo).is_file():
+                photo = "/" + regional_photo
+            local_materials = {'223548154037': '네스트 미네랄마루 아크로', '223441433163': '네스트 미네랄마루 아크로', '223353468080': '네스트 미네랄마루 세일트', '223929509588': '네스트 미네랄마루 아크로'}
+            if not products and post in local_materials:
+                products = f"<li>{escape(local_materials[post])}</li>"
         image=f'<img src="{escape(photo,quote=True)}" alt="{escape(c["label"])} 시공사례 사진" loading="lazy" decoding="async" width="400" height="250">' if photo else ""
         details=f"<ul>{products}</ul>" if products else ""
         cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3>{details}<a href="https://blog.naver.com/chonginmaru/{post}">{"블로그 시공사례 보기" if c.get("source_only") else "시공사례 자세히 보기"}</a></article>')

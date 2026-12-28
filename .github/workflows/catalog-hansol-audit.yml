@@ -1,0 +1,45 @@
+name: Verify public Hansol catalog downloads
+on:
+  push:
+    branches: [catalog-eagon-prep-20261228]
+    paths: ['.github/workflows/catalog-hansol-audit.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check manufacturer list and full downloads
+        run: |
+          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6'
+          python - <<'PY'
+          import concurrent.futures, urllib.request, urllib.parse, ssl, hashlib, json, fitz
+          host='https://www.hansolhomedeco.co.kr'
+          list_url=host+'/home/customer/cus06_catalog.jsp?bdMode=list&dataId=&retUrl=&pageIndex=2&searchCondition=&searchKeyword=&searchCategory=&tmpColumn1='
+          hdr={'User-Agent':'Mozilla/5.0 (compatible; CatalogLinkAudit/1.0)','Referer':list_url}
+          files={'종합 카탈로그(국문)':'12112','울트라강':'12363','스토리월 VOL.5':'12366','울트라':'12485','강화마루':'11128','스토리월800':'11839','스톤월EX':'12079','커버베이직 VOL.3':'12509','콜렉트월':'12179'}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers=hdr),timeout=50) as f:
+                  b=f.read(104857601)
+                  return f.status, f.headers.get('Content-Type'),f.headers.get('Content-Disposition'),b
+          try:
+              status,typ,disp,b=get(list_url)
+              print('LIST',status,typ,len(b),flush=True)
+          except Exception as e:
+              print('LIST FAILED',str(e),flush=True)
+          def check(item):
+              title,idx=item
+              url=host+'/plugin/board/data/user/index.do?bdMode=download&boardId=BOARD000000000010014&fileId=BDFILE'+idx.zfill(11)
+              try:
+                  status,typ,disp,b=get(url)
+                  if not b.startswith(b'%PDF-') or b'%%EOF' not in b[-2048:]: raise ValueError('response is not a complete PDF')
+                  with fitz.open(stream=b,filetype='pdf') as d:
+                      assert len(d)>0
+                      return dict(title=title,status=status,bytes=len(b),pages=len(d),sha256=hashlib.sha256(b).hexdigest(),disposition=disp,url=url,valid=True)
+              except Exception as e:
+                  return dict(title=title,url=url,valid=False,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for rec in pool.map(check, files.items()):
+                  print('CATALOG',json.dumps(rec,ensure_ascii=False),flush=True)
+          PY

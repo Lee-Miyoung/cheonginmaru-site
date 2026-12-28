@@ -364,6 +364,54 @@ def full_region_label(slug,label):
     if slug in {s for s,_,_ in REGIONS}:return "인천 "+label
     return "인천" if slug=="incheon" else label
 
+def locality_index(page, slug):
+    """Link place names to existing case cards, using their public post IDs."""
+    districts = {
+        "223912148381": "팔달구", "224230023226": "영통구 망포동",
+        "223548154037": "권선구 권선동", "223441433163": "권선구 권선동",
+        "223353468080": "장안구 정자동", "223138223775": "장안구 이목동",
+        "223509048362": "장안구 영화동", "223929509588": "영통구 매탄동",
+        "223886189197": "권선구 입북동",
+    }
+    links = {}
+    def mark(match):
+        card = match.group()
+        post_match = re.search(r'chonginmaru/(\d+)', card)
+        title_match = re.search(r'<h3>([^<]+) 마루 시공사례</h3>', card)
+        if not post_match or not title_match:
+            return card
+        post, title = post_match[1], title_match[1]
+        if slug == "suwon" and post in districts:
+            location = districts[post]
+            original = title
+            parts = title.removeprefix("수원 ").split()
+            if parts and parts[0] == location.split()[-1]:
+                parts.pop(0)
+            title = " ".join(["수원", location, *parts])
+            card = card.replace(original+" 마루 시공사례", title+" 마루 시공사례")
+        elif "판교" in title:
+            location = "판교"
+        else:
+            places = re.findall(r'(?:^|\s)([가-힣0-9]+(?:구|동|읍|면|리))(?=\s|$)', title)
+            location = " ".join(places[:2]) if places else title
+        anchor = "site-"+post
+        if location == "판교" and slug in {"bundang", "seongnam"} and location not in links:
+            anchor = "pangyo"
+        links.setdefault(location, anchor)
+        return card.replace("<article>", f'<article id="{anchor}">', 1)
+    page = re.sub(r'<article>.*?</article>', mark, page, flags=re.S)
+    if not links:
+        return page
+    directory = " · ".join(f'<a href="#{anchor}">{name}</a>' for name,anchor in links.items())
+    if slug == "gyeonggi":
+        directory = '<a href="/cases/bundang/#pangyo">판교</a> · ' + directory
+    heading = '<h2 class="case-heading">시공사례</h2>'
+    expanded = " open" if slug == "suwon" else ""
+    if slug == "gyeonggi":
+        cities = "가평 고양 과천 광명 광주 구리 군포 김포 남양주 동두천 부천 성남 수원 시흥 안산 안성 안양 양주 양평 여주 연천 오산 용인 의왕 의정부 이천 파주 평택 포천 하남 화성".split()
+        directory += '</p><p>경기도 시·군별 현장 상담 · '+ " · ".join(cities) + '</p><p>시공 가능 일정과 실측은 <a href="/#contact">현장 주소로 문의</a>해 주세요.'
+    return page.replace(heading, heading+f'<details{expanded}><summary>구·동·단지별 시공사례 찾기</summary><p>{directory}</p></details>',1)
+
 def render(slug, label, cases, links, supplemental=(), source_only=()):
     cross=next(((slug.removesuffix("-"+kind),kind) for kind in TYPE_LABELS if slug.endswith("-"+kind)),None)
     is_cross=bool(cross)
@@ -546,7 +594,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
     if focused and not is_cross:
         nav += '<p><strong>벽장재 시공사례</strong> <a href="/cases/walls/">벽장재 모음</a> · <a href="/cases/signiwall/">동화 시그니월</a></p>'
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-    return f'''<!doctype html>
+    page = f'''<!doctype html>
 {MARK}
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
@@ -568,6 +616,10 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
 <details open><summary>전시장 주소와 상담 시간은?</summary><p>인천광역시 연수구 송도미래로 30, E동 1505호. 평일 10:00~17:00, 방문 예약 필수, 주말 예약제. <a href="tel:0322106268">032-210-6268</a></p></details></section>
 </main><footer><a href="/">공식 홈페이지</a> · <a href="https://blog.naver.com/chonginmaru">공식 블로그</a> · <a href="https://naver.me/FSvJyU48">전시장 지도</a>{external_links}</footer></body></html>
 '''
+
+    if not is_cross and (slug in SEO_METRO_KEYS or slug in {s for s, _, _ in REGIONS} or slug == "incheon"):
+        return locality_index(page, slug)
+    return page
 
 def build(root, date):
     data = root / "maru-color"

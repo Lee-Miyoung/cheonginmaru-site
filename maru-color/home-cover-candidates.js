@@ -880,11 +880,11 @@ window.MaruHomeCoverCandidates = {
       "https://postfiles.pstatic.net/MjAyNTA4MjhfMTYz/MDAxNzU2MzQ5NTc2MzM4.JfSMINREIQImbsGdASFLVyRfuNFzmpHRF5l93eN4PYog.lTByNTG0SG_1B47k3g7N4zrH7MLTzn-jAI2pg8pSVKwg.JPEG/KakaoTalk_20250827_234118878_02.jpg?type=w966",
       "https://postfiles.pstatic.net/MjAyNTA4MjhfMTM3/MDAxNzU2MzQ5NTc0NDEx.uQpO1jw-_VMR3ePyrF1zWtB7evsbiZpQlJH4d9bs2yYg.lk-iblF6rl9P2_25y5dhry96nbeQUEDJ6tDXYsBlFtYg.JPEG/KakaoTalk_20250827_234118878_04.jpg?type=w966"
     ],
-    "reason": "본문 5·6번의 마루는 깔려 있으나 노출 전기배선·창호 보호필름과 미완료 공사 흔적이 있어 시공완료 공간으로 고신뢰 선정 불가. 기존 사진 유지.",
-    "selected": "",
+    "reason": "본문 6번 · 시공된 마루의 색·결·이음선이 넓게 보이는 가로 원본. 다른 공정의 창호 보호필름은 남아 있으나 바닥 시공 상태 명확, 큰 홍보 문구·인물·공구 없음.",
+    "selected": "https://postfiles.pstatic.net/MjAyNTA4MjhfMTM3/MDAxNzU2MzQ5NTc0NDEx.uQpO1jw-_VMR3ePyrF1zWtB7evsbiZpQlJH4d9bs2yYg.lk-iblF6rl9P2_25y5dhry96nbeQUEDJ6tDXYsBlFtYg.JPEG/KakaoTalk_20250827_234118878_04.jpg?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNTA4MjhfMTYz/MDAxNzU2MzQ5NTc2MzM4.JfSMINREIQImbsGdASFLVyRfuNFzmpHRF5l93eN4PYog.lTByNTG0SG_1B47k3g7N4zrH7MLTzn-jAI2pg8pSVKwg.JPEG/KakaoTalk_20250827_234118878_02.jpg?type=w2",
     "sourceTitle": "노바마루 블랙라벨 뮤트브라운 예산 단독주택 시공 후기 합판 강마루 추천 바닥 인테리어",
-    "status": "review",
+    "status": "selected",
     "title": "충청남도 예산군 봉산면 단독주택"
   },
   "223967865201": {

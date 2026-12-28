@@ -7927,14 +7927,414 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
   // 공식 제조사 카탈로그와 확인된 자사 링크를 우선 적용합니다.
   // 기존 구글시트는 공지만 업데이트하며 오래된 파일 경로로 최신 목록을 덮어쓰지 않습니다.
   const brands = [
-    {"name":"동화자연마루","color":"#2F7A4B","catalogsByLabel":{"제품소개":[{"productsDesc":"진 테라 / 테라 맥스","label":"강마루 · 우드형","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf","introLink":"https://blog.naver.com/chonginmaru/224353220100"},{"productsDesc":"진 그란데 / 진 그란데 스퀘어","label":"강마루 · 타일형","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/abcac979-963f-44af-9dee-a65868bb6976-Jin%20Grande.pdf","introLink":"https://blog.naver.com/chonginmaru/223667267226"},{"productsDesc":"진 텍스쳐","label":"강마루 · 우드형","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf"},{"productsDesc":"진 오리진","label":"강마루 · 우드형","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/6bb913bb-80ae-440f-8141-633477fd10eb-Jin%20Origin%20Catalog.pdf"},{"productsDesc":"듀오강 텍스쳐","label":"강마루 · 복합","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf","introLink":"https://blog.naver.com/chonginmaru/224261226014"},{"productsDesc":"듀오강 오리진","label":"강마루 · 복합","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/39fd30c5-c033-4072-b5ad-1d0642797d1b-Duo%20Kang%20Origin%20Catalog.pdf","introLink":"https://blog.naver.com/chonginmaru/223684576590"},{"productsDesc":"강마루 강 시리즈","label":"강마루","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/318d29d2-dd34-45ee-978e-9d4baccb767f-2024%20%EA%B0%95%20%EC%B9%B4%EB%8B%A4%EB%A1%9C%EA%B7%B8_%EA%B3%A0%ED%95%B4%EC%83%81%EB%8F%84_compressed.pdf","introLink":"https://blog.naver.com/chonginmaru/223657156764"},{"productsDesc":"아이코닉","label":"바닥·벽·가구","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/f7cd242a-6e3a-4b7b-a1c2-b06eae4557a8-%EC%95%84%EC%9D%B4%EC%BD%94%EB%8B%89%20%EC%B9%B4%EB%8B%A4%EB%A1%9C%EA%B7%B8%20%EB%B3%B4%EA%B8%B0%EC%9A%A9--.pdf"},{"productsDesc":"클릭 / 크로젠","label":"강화마루","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/57a4c138-4fcb-49ce-bcec-2ecb53428ab4-Click%20Crozen%20Catalog.pdf"},{"productsDesc":"바움","label":"원목마루","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/d0d02b41-428f-4f43-9424-1b934f0f896f-Baum%20Catalog.pdf"}],"벽장재":[{"productsDesc":"시그니월","label":"벽장재","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/db62698a-faaa-4e6d-a3c0-3ee2ca3b3cdd-Signiwall%20Catalog.pdf","introLink":"https://blog.naver.com/chonginmaru/224309414825"},{"productsDesc":"디자인월","label":"벽장재","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/049bbb4d-6a97-4b6c-8bf0-1945131f9c33-250319_%EB%8F%99%ED%99%94%20%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%94%20%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8%20%EB%82%B4%EC%A7%80%20%EC%B5%9C%EC%A2%85_%EB%B3%B4%EA%B8%B0%EC%9A%A9%20%EC%A0%80%EC%9A%A9%EB%9F%89.pdf"},{"productsDesc":"세이프월","label":"벽장재","catalogUrl":"https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/14c0afbe-2495-4af9-b996-03a9f7d39623-2021%20%EC%84%B8%EC%9D%B4%ED%94%84%EC%9B%94_compressed.pdf"}]},"links":[{"label":"제품소개","url":"https://www.greendongwha.com/site/catalog"},{"label":"시공사례","url":"/cases/brand-dongwha/"},{"label":"벽장재","url":"/cases/signiwall/"}]},
-    {"name":"노바마루","color":"#1A1A1A","catalogsByLabel":{"제품소개":[{"productsDesc":"노바 전체 제품","label":"공식 제품 라인업","introLink":"https://novamaru.kr/products","file":"nova all.pdf","catalogType":"보유 PDF"},{"productsDesc":"ST-K","label":"원목마루","introLink":"https://novamaru.kr/products#wood","file":"stk catalog.pdf","catalogType":"보유 PDF"},{"productsDesc":"아크로K","label":"원목마루","introLink":"https://novamaru.kr/products#wood","file":"acrok catalog.pdf","catalogType":"보유 PDF"},{"productsDesc":"블랙라벨","label":"강마루","introLink":"https://blog.naver.com/chonginmaru/224239558119"},{"productsDesc":"플로","label":"강마루","introLink":"https://blog.naver.com/chonginmaru/223569361211"},{"productsDesc":"트라베","label":"강마루","introLink":"https://blog.naver.com/chonginmaru/224354555672"},{"productsDesc":"테라스 / 테라스 스퀘어","label":"타일형 강마루","introLink":"https://blog.naver.com/chonginmaru/223582959140"},{"productsDesc":"뉴트로","label":"강마루","introLink":"https://blog.naver.com/chonginmaru/223828529537"}]},"links":[{"label":"제품소개","url":"https://novamaru.kr/products"},{"label":"시공사례","url":"/cases/brand-nova/"}]},
-    {"name":"한솔홈데코","color":"#2E5C9A","catalogsByLabel":{"제품소개":[{"productsDesc":"스토리플로어 165 / 190","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp","introLink":"https://www.hansolhomedeco.com/extension/deco/product/index.do?depth2MenuId=MENU0000000000010286&depth3MenuId=&proMode=productList","catalogType":"공식 카탈로그 보기"},{"productsDesc":"울트라강","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp","catalogType":"공식 카탈로그 보기"},{"productsDesc":"SB마루 스톤 컬렉션 VOL.4 / 스퀘어","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp","introLink":"https://blog.naver.com/chonginmaru/224017397461","catalogType":"공식 카탈로그 보기"},{"productsDesc":"SB마루 강","label":"공식 PDF","catalogUrl":"https://www.hansolhomedeco.com/download/catalogue_sb_kang.pdf","introLink":"https://blog.naver.com/chonginmaru/223695127654"},{"productsDesc":"울트라","label":"공식 PDF","catalogUrl":"https://www.hansolhomedeco.com/download/catalogue_Ultra.pdf","introLink":"https://blog.naver.com/chonginmaru/223746240970"},{"productsDesc":"강화마루","label":"2022 카탈로그 · 공식 목록","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp?pageIndex=2","catalogType":"공식 카탈로그 보기"}],"벽장재":[{"productsDesc":"스토리월 VOL.5","label":"공식 PDF","catalogUrl":"https://www.hansolhomedeco.com/download/catalogue_StoryWall.pdf"},{"productsDesc":"스토리월 800","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp?pageIndex=2","catalogType":"공식 카탈로그 보기"},{"productsDesc":"스톤월 EX","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp?pageIndex=2","catalogType":"공식 카탈로그 보기"},{"productsDesc":"커버베이직 VOL.3","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp?pageIndex=2","catalogType":"공식 카탈로그 보기"},{"productsDesc":"콜렉트월","label":"공식 카탈로그 목록에서 다운로드","catalogUrl":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp?pageIndex=2","catalogType":"공식 카탈로그 보기"}]},"links":[{"label":"제품소개","url":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp"},{"label":"시공사례","url":"/cases/brand-hansol/"},{"label":"벽장재","url":"https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp"}]},
-    {"name":"구정마루","color":"#E07B1E","catalogsByLabel":{"제품소개":[{"productsDesc":"2026 종합 카탈로그","label":"공식 E 카탈로그 · 보기 / 다운로드","catalogUrl":"https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8","introLink":"https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8","catalogType":"공식 카탈로그 보기"}]},"links":[{"label":"제품소개","url":"https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8"},{"label":"시공사례","url":"/cases/brand-kujung/"}]},
-    {"name":"네스트","color":"#2F8F7A","catalogsByLabel":{"제품소개":[{"productsDesc":"미네랄마루 타일","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1bQyhpx9hjrvBscNdnNBlRkPMG6_D0-Er/view"},{"productsDesc":"미네랄마루 우드","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1thpA6s6m5IG8HWMQfG6wJh2KO57bt-1x/view"},{"productsDesc":"SPC 돌마루","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1FhfQfja634glAq5vtkS7dEjZKwv44ANE/view"}],"벽장재":[{"productsDesc":"미네랄월","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1nYuwmGbF9Ety8DvbBLTo5UtqDtExSdrw/view"},{"productsDesc":"루바월","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1o_7CGpeV4XzxdPoezZT590-B_51447Fi/view"},{"productsDesc":"N보드","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1i3xpn7l4B_Wo3nJmxK0pZaL1NNxqJvfe/view"},{"productsDesc":"쿼츠보드 모자이크","label":"공식 PDF","catalogUrl":"https://drive.google.com/file/d/1J52vr1dSN-Ro8jD3WHHcjN55CrLrMwlB/view"},{"productsDesc":"쿼츠보드 빅슬랩","label":"공식 온라인 카탈로그","catalogUrl":"https://heyzine.com/flip-book/21ad1dd64e.html","catalogType":"공식 카탈로그 보기"}]},"links":[{"label":"제품소개","url":"https://link.inpock.co.kr/nest"},{"label":"시공사례","url":"/cases/brand-nest/"},{"label":"벽장재","url":"https://link.inpock.co.kr/nest"}]},
-    {"name":"이건","color":"#A6493D","links":[{"label":"제품소개","url":"https://www.eagonwd.com/floor/eagonbrand_floor"},{"label":"시공사례","url":"/?caseSearch=%EC%9D%B4%EA%B1%B4#portfolio"}]},
-    {"name":"수입원목마루(성원외)","color":"#8A6D3B","catalogsByLabel":{"제품소개":[{"productsDesc":"성원 NASS 종합 카탈로그","label":"공식 카탈로그","catalogUrl":"https://drive.google.com/uc?export=download&id=1dyjWZXpMtog95b0huoExNaDuZ-YyDgsK","introLink":"https://swnass.com/"},{"productsDesc":"CSN","label":"원목마루","introLink":"https://blog.naver.com/chonginmaru/224057809789"},{"productsDesc":"오르보 (ORVO)","label":"원목마루","introLink":"https://swnass.com/orvo"}]},"links":[{"label":"제품소개","url":"https://swnass.com/"},{"label":"시공사례","url":"/cases/brand-sungwon/"}]},
-    {"name":"데코타일·장판 외 기타","color":"#6B5B95","links":[{"label":"시공사례","url":"/?caseSearch=%EB%8D%B0%EC%BD%94%ED%83%80%EC%9D%BC#portfolio"}]}
+    {
+      "name": "동화자연마루",
+      "color": "#2F7A4B",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "진 테라 / 테라 맥스",
+            "label": "강마루 · 우드형",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/5d4b6d40-edf5-442b-bb67-233cb87ba0e2-Jin%20Tera%20Catalog.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/224353220100"
+          },
+          {
+            "productsDesc": "진 그란데 / 진 그란데 스퀘어",
+            "label": "강마루 · 타일형",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/abcac979-963f-44af-9dee-a65868bb6976-Jin%20Grande.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/223667267226"
+          },
+          {
+            "productsDesc": "진 텍스쳐",
+            "label": "강마루 · 우드형",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/99e23f95-0b6e-4051-b298-9ad6345bd26f-Jin%20Texture%20Catalog.pdf"
+          },
+          {
+            "productsDesc": "진 오리진",
+            "label": "강마루 · 우드형",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/6bb913bb-80ae-440f-8141-633477fd10eb-Jin%20Origin%20Catalog.pdf"
+          },
+          {
+            "productsDesc": "듀오강 텍스쳐",
+            "label": "강마루 · 복합",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/3a8f0c5c-52be-4bbd-a623-1f01b7a71b52-Duo%20Kang%20Texture%20Catalog.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/224261226014"
+          },
+          {
+            "productsDesc": "듀오강 오리진",
+            "label": "강마루 · 복합",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/39fd30c5-c033-4072-b5ad-1d0642797d1b-Duo%20Kang%20Origin%20Catalog.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/223684576590"
+          },
+          {
+            "productsDesc": "강마루 강 시리즈",
+            "label": "강마루",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/318d29d2-dd34-45ee-978e-9d4baccb767f-2024%20%EA%B0%95%20%EC%B9%B4%EB%8B%A4%EB%A1%9C%EA%B7%B8_%EA%B3%A0%ED%95%B4%EC%83%81%EB%8F%84_compressed.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/223657156764"
+          },
+          {
+            "productsDesc": "아이코닉",
+            "label": "바닥·벽·가구",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/f7cd242a-6e3a-4b7b-a1c2-b06eae4557a8-%EC%95%84%EC%9D%B4%EC%BD%94%EB%8B%89%20%EC%B9%B4%EB%8B%A4%EB%A1%9C%EA%B7%B8%20%EB%B3%B4%EA%B8%B0%EC%9A%A9--.pdf"
+          },
+          {
+            "productsDesc": "클릭 / 크로젠",
+            "label": "강화마루",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/57a4c138-4fcb-49ce-bcec-2ecb53428ab4-Click%20Crozen%20Catalog.pdf"
+          },
+          {
+            "productsDesc": "바움",
+            "label": "원목마루",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/d0d02b41-428f-4f43-9424-1b934f0f896f-Baum%20Catalog.pdf"
+          }
+        ],
+        "벽장재": [
+          {
+            "productsDesc": "시그니월",
+            "label": "벽장재",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/db62698a-faaa-4e6d-a3c0-3ee2ca3b3cdd-Signiwall%20Catalog.pdf",
+            "introLink": "https://blog.naver.com/chonginmaru/224309414825"
+          },
+          {
+            "productsDesc": "디자인월",
+            "label": "벽장재",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/049bbb4d-6a97-4b6c-8bf0-1945131f9c33-250319_%EB%8F%99%ED%99%94%20%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%94%20%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8%20%EB%82%B4%EC%A7%80%20%EC%B5%9C%EC%A2%85_%EB%B3%B4%EA%B8%B0%EC%9A%A9%20%EC%A0%80%EC%9A%A9%EB%9F%89.pdf"
+          },
+          {
+            "productsDesc": "세이프월",
+            "label": "벽장재",
+            "catalogUrl": "https://dwe-on-greendongwha.s3.ap-northeast-2.amazonaws.com/greendongwha/resources/catalog/14c0afbe-2495-4af9-b996-03a9f7d39623-2021%20%EC%84%B8%EC%9D%B4%ED%94%84%EC%9B%94_compressed.pdf"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://www.greendongwha.com/site/catalog"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-dongwha/"
+        },
+        {
+          "label": "벽장재",
+          "url": "/cases/signiwall/"
+        }
+      ]
+    },
+    {
+      "name": "노바마루",
+      "color": "#1A1A1A",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "2026 종합 카탈로그",
+            "label": "공식 제품 라인업",
+            "introLink": "https://novamaru.kr/products",
+            "file": "nova all.pdf",
+            "catalogType": "PDF 다운로드"
+          },
+          {
+            "productsDesc": "ST-K",
+            "label": "원목마루",
+            "introLink": "https://novamaru.kr/products#wood",
+            "file": "stk catalog.pdf",
+            "catalogType": "PDF 다운로드"
+          },
+          {
+            "productsDesc": "아크로K",
+            "label": "원목마루",
+            "introLink": "https://novamaru.kr/products#wood",
+            "file": "nova-acrok-2026.pdf",
+            "catalogType": "PDF 다운로드"
+          },
+          {
+            "productsDesc": "블랙라벨",
+            "label": "강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/224239558119"
+          },
+          {
+            "productsDesc": "플로",
+            "label": "강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/223569361211"
+          },
+          {
+            "productsDesc": "트라베",
+            "label": "강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/224354555672"
+          },
+          {
+            "productsDesc": "테라스 / 테라스 스퀘어",
+            "label": "타일형 강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/223582959140",
+            "file": "nova-terrace.pdf"
+          },
+          {
+            "productsDesc": "뉴트로",
+            "label": "강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/223828529537",
+            "file": "nova-newtro.pdf"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://novamaru.kr/products"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-nova/"
+        }
+      ]
+    },
+    {
+      "name": "한솔홈데코",
+      "color": "#2E5C9A",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "스토리플로어 165 / 190",
+            "label": "강마루 · 165 / 190",
+            "introLink": "/catalogs/hansol-storyfloor-2026.pdf",
+            "file": "hansol-storyfloor-2026.pdf"
+          },
+          {
+            "productsDesc": "울트라강",
+            "label": "강마루"
+          },
+          {
+            "productsDesc": "SB마루 스톤 컬렉션 VOL.4 / 스퀘어",
+            "label": "타일형 강마루 · VOL.4",
+            "introLink": "https://blog.naver.com/chonginmaru/224017397461",
+            "file": "sb stone square.pdf"
+          },
+          {
+            "productsDesc": "SB마루 강",
+            "label": "강마루 · VOL.2",
+            "introLink": "https://blog.naver.com/chonginmaru/223695127654",
+            "file": "sb kang catalog.pdf"
+          },
+          {
+            "productsDesc": "울트라",
+            "label": "강마루",
+            "introLink": "https://blog.naver.com/chonginmaru/223746240970"
+          },
+          {
+            "productsDesc": "강화마루",
+            "label": "강화마루"
+          }
+        ],
+        "벽장재": [
+          {
+            "productsDesc": "스토리월 VOL.5",
+            "label": "벽장재"
+          },
+          {
+            "productsDesc": "스토리월 800",
+            "label": "벽장재"
+          },
+          {
+            "productsDesc": "스톤월 EX",
+            "label": "벽장재"
+          },
+          {
+            "productsDesc": "커버베이직 VOL.3",
+            "label": "벽장재"
+          },
+          {
+            "productsDesc": "콜렉트월",
+            "label": "벽장재"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-hansol/"
+        },
+        {
+          "label": "벽장재",
+          "url": "https://www.hansolhomedeco.com/home/customer/cus06_catalog.jsp"
+        }
+      ]
+    },
+    {
+      "name": "구정마루",
+      "color": "#E07B1E",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "2026 종합 카탈로그",
+            "label": "공식 종합 PDF",
+            "catalogUrl": "https://r2-kujung.kujungmaru.com/catalog/1789429437354/%EA%B5%AC%EC%A0%95%EB%A7%88%EB%A3%A8_2026%EC%A2%85%ED%95%A9%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8.pdf",
+            "introLink": "https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8",
+            "catalogType": "공식 PDF 열기 / 다운로드"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://www.kujungmaru.com/product/catalogue/catalogue?type=%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-kujung/"
+        }
+      ]
+    },
+    {
+      "name": "네스트",
+      "color": "#2F8F7A",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "미네랄마루 타일",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1bQyhpx9hjrvBscNdnNBlRkPMG6_D0-Er",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "미네랄마루 우드",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1thpA6s6m5IG8HWMQfG6wJh2KO57bt-1x",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "SPC 돌마루",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1FhfQfja634glAq5vtkS7dEjZKwv44ANE",
+            "catalogType": "공식 PDF 다운로드"
+          }
+        ],
+        "벽장재": [
+          {
+            "productsDesc": "미네랄월",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1nYuwmGbF9Ety8DvbBLTo5UtqDtExSdrw",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "루바월",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1o_7CGpeV4XzxdPoezZT590-B_51447Fi",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "N보드",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1i3xpn7l4B_Wo3nJmxK0pZaL1NNxqJvfe",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "쿼츠보드 모자이크",
+            "label": "공식 PDF",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1J52vr1dSN-Ro8jD3WHHcjN55CrLrMwlB",
+            "catalogType": "공식 PDF 다운로드"
+          },
+          {
+            "productsDesc": "쿼츠보드 빅슬랩",
+            "label": "온라인 카탈로그 보기",
+            "introLink": "https://heyzine.com/flip-book/21ad1dd64e.html"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://link.inpock.co.kr/nest"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-nest/"
+        },
+        {
+          "label": "벽장재",
+          "url": "https://link.inpock.co.kr/nest"
+        }
+      ]
+    },
+    {
+      "name": "이건",
+      "color": "#A6493D",
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://www.eagonwd.com/floor/eagonbrand_floor"
+        },
+        {
+          "label": "시공사례",
+          "url": "/?caseSearch=%EC%9D%B4%EA%B1%B4#portfolio"
+        }
+      ],
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "2026 종합 카탈로그",
+            "label": "EAGON FLOORING GUIDE ver.26",
+            "file": "eagon-flooring-v26-web.pdf",
+            "catalogType": "PDF 다운로드",
+            "introLink": "/catalogs/eagon-flooring-v26-web.pdf"
+          },
+          {
+            "productsDesc": "라르고 2026 카탈로그",
+            "label": "원목마루",
+            "file": "eagon-largo-v26.pdf",
+            "catalogType": "PDF 다운로드",
+            "introLink": "/catalogs/eagon-largo-v26.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "수입원목마루(성원외)",
+      "color": "#8A6D3B",
+      "catalogsByLabel": {
+        "제품소개": [
+          {
+            "productsDesc": "성원 NASS 종합 카탈로그",
+            "label": "공식 카탈로그",
+            "catalogUrl": "https://drive.google.com/uc?export=download&id=1dyjWZXpMtog95b0huoExNaDuZ-YyDgsK",
+            "introLink": "https://swnass.com/"
+          },
+          {
+            "productsDesc": "CSN",
+            "label": "원목마루",
+            "introLink": "https://blog.naver.com/chonginmaru/224057809789"
+          },
+          {
+            "productsDesc": "오르보 (ORVO)",
+            "label": "원목마루",
+            "introLink": "https://swnass.com/orvo"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "제품소개",
+          "url": "https://swnass.com/"
+        },
+        {
+          "label": "시공사례",
+          "url": "/cases/brand-sungwon/"
+        }
+      ]
+    },
+    {
+      "name": "데코타일·장판 외 기타",
+      "color": "#6B5B95",
+      "links": [
+        {
+          "label": "시공사례",
+          "url": "/?caseSearch=%EB%8D%B0%EC%BD%94%ED%83%80%EC%9D%BC#portfolio"
+        }
+      ]
+    }
   ];
 
   const BRAND_POSTS_SHEET_CSV_URL = ""; 

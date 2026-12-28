@@ -4,7 +4,7 @@ name: SEO 정적 빌드 (시공사례 자동 반영)
 # index.html에 실제 내용을 정적으로 구워 넣고 자동 커밋합니다.
 on:
   schedule:
-    - cron: '*/30 * * * *'   # 30분마다 자동 실행 (필요시 주기 조정 가능)
+    - cron: '25 0 * * *'   # 하루 한 번 09:25 KST
   workflow_dispatch: {}       # Actions 탭에서 수동으로도 실행 가능
 
 permissions:

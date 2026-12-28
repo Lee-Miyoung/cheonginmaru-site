@@ -2,7 +2,7 @@ name: 청인마루 블로그 RSS 자동 동기화
 
 on:
   schedule:
-    - cron: '43 * * * *'
+    - cron: '43 23 * * *' # daily 08:43 KST
   workflow_dispatch: {}
   push:
     branches: [main]

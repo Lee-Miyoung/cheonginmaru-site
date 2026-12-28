@@ -1,0 +1,37 @@
+name: 청인마루 일일 사진 무결성 검사
+on:
+  schedule:
+    - cron: '50 23 * * *' # 08:50 KST daily
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: cheonginmaru-photo-audit
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Homepage cover regression
+        run: node scripts/test_home_covers.js
+      - name: Product photo source regression
+        if: always()
+        run: node scripts/test_color_photos.js
+      - name: Local product pictures and bounded rotating remote sample
+        if: always()
+        run: node scripts/audit_public_photos.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: photo-audit
+          path: photo-audit.json
+          if-no-files-found: warn
+          retention-days: 14

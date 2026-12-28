@@ -1,0 +1,33 @@
+name: 청인마루 주간 카탈로그 다운로드 검사
+on:
+  schedule:
+    - cron: '20 2 * * 1' # Monday 11:20 KST
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: cheonginmaru-catalog-audit
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /scripts/audit_catalog_downloads.py
+      - name: Install PDF validator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Verify current production catalog downloads
+        run: python3 scripts/audit_catalog_downloads.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-audit
+          path: catalog-audit.json
+          if-no-files-found: warn
+          retention-days: 21

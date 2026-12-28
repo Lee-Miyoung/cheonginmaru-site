@@ -3,7 +3,7 @@ on:
   repository_dispatch:
     types: [hansol-product-links-changed]
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 23 * * *' # daily 08:23 KST
   workflow_dispatch: {}
   push:
     branches: [main]

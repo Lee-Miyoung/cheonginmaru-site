@@ -1,0 +1,55 @@
+name: Prepare verified Eagon PDF catalog assets
+on:
+  push:
+    branches: [catalog-eagon-prep-20261228]
+    paths: ['.github/workflows/catalog-eagon-prep.yml']
+permissions:
+  contents: write
+jobs:
+  verify-and-store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/catalog-eagon-prep.yml
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Fetch manufacturer originals and confirm audited hashes
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 240 'http://www.eagonstore.com/report/ecatalog/eagonCatalogAll/files/EAGONFLOORING_CATALOG_V26.pdf' -o /tmp/eagon-original.pdf
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 180 'http://www.eagonstore.com/report/ecatalog/maruLargoCatalog/files/EAGON%20FLOORLING_LARGO_V26.pdf' -o /tmp/eagon-largo.pdf
+          printf '%s  %s\n' '7a1f03e4e8ffb578ecccfbbf0d3a0e21b6e8258a86855b9face144c5918f3024' '/tmp/eagon-original.pdf' '9c9e7b60e456a848bde4f004016c9aea2ecd9deb5d305f14551bfacb4439b139' '/tmp/eagon-largo.pdf' | sha256sum -c -
+      - name: Optimize the full guide, preserve all 148 pages
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'pymupdf==1.26.6'
+          mkdir -p catalogs
+          cp /tmp/eagon-largo.pdf catalogs/eagon-largo-v26.pdf
+          python - <<'PY'
+          import fitz
+          from pathlib import Path
+          src='/tmp/eagon-original.pdf'
+          dst='catalogs/eagon-flooring-v26-web.pdf'
+          with fitz.open(src) as doc:
+              assert len(doc)==148
+              doc.rewrite_images(dpi_threshold=285,dpi_target=260,quality=95,lossy=True,lossless=False,bitonal=False)
+              doc.save(dst,garbage=4,deflate=True,use_objstms=1)
+          with fitz.open(src) as a, fitz.open(dst) as b:
+              assert len(b)==148
+              for i in [0,1,6,10,16,25,36,50,73,100,125,147]:
+                  assert a[i].get_pixmap(matrix=fitz.Matrix(.75,.75)).samples == b[i].get_pixmap(matrix=fitz.Matrix(.75,.75)).samples
+          assert Path(dst).stat().st_size < 100*1024*1024
+          with fitz.open('catalogs/eagon-largo-v26.pdf') as doc: assert len(doc)==30
+          PY
+          sha256sum catalogs/eagon-flooring-v26-web.pdf catalogs/eagon-largo-v26.pdf
+      - name: Store validated files on preparation branch only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse catalogs/eagon-flooring-v26-web.pdf catalogs/eagon-largo-v26.pdf
+          git commit -m 'Prepare verified Eagon 2026 guides'
+          git push origin HEAD:catalog-eagon-prep-20261228

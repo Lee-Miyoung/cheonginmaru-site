@@ -621,6 +621,63 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         return locality_index(page, slug)
     return page
 
+
+# Verified public third-party sources. Do not copy ratings or invent local offices.
+REVIEW_SONGDO = "https://contents.ohou.se/contents/card_collections/21863705"
+DAANGN_PUBLIC = "https://www.daangn.com/kr/local-profile/%EC%B2%AD%EC%9D%B8%EB%A7%88%EB%A3%A8-%EC%86%A1%EB%8F%84%EB%A7%88%EB%A3%A8%EC%A0%84%EC%8B%9C%EC%9E%A5-jswtfbd91yr9/"
+SOOMGO_PUBLIC = "https://soomgo.com/profile/users/7104625?from=portfolio_detail"
+SOOMGO_GUNPO = "https://soomgo.com/portfolio/detail/690869d5d16fbb3fbe96aa73?from=portfolio_detail"
+IDENTITY_FIELDS = ["@type","@id","name","url","image","telephone","address","hasMap","areaServed","sameAs","openingHoursSpecification","description"]
+
+def public_business_identity(root):
+    html=(root/"index.html").read_text(encoding="utf-8")
+    for raw in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>',html):
+        node=json.loads(raw)
+        if node.get("@id")==ORG and node.get("@type")=="HomeAndConstructionBusiness":
+            return {field:node[field] for field in IDENTITY_FIELDS if field in node}
+    raise ValueError("Public homepage business identity missing")
+
+def enrich_public_evidence(html, slug, identity):
+    # Modify only structured metadata and existing consultation accordion; leave cards/styles untouched.
+    match=re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>',html)
+    if not match:
+        raise ValueError("Missing regional schema: "+slug)
+    graph=json.loads(match.group(1))
+    nodes=graph["@graph"]
+    company=next(x for x in nodes if x.get("@id")==ORG)
+    company.update(identity)
+    service=next(x for x in nodes if x.get("@type")=="Service")
+    page=next(x for x in nodes if x.get("@type")=="CollectionPage")
+    service.setdefault("@id",page["url"]+"#service")
+    service.setdefault("url",page["url"])
+    page.setdefault("about",{"@id":service["@id"]})
+    refs=[]
+    if slug in {"incheon","seoul","gyeonggi"}:
+        refs=[("오늘의집 송도 고객 시공 후기",REVIEW_SONGDO),
+              ("당근 청인마루 업체 정보 및 방문 후기",DAANGN_PUBLIC),
+              ("숨고 청인마루 업체 프로필",SOOMGO_PUBLIC)]
+    if slug in {"gyeonggi","gunpo"}:
+        refs.append(("숨고 경기 군포시 강마루 시공사례",SOOMGO_GUNPO))
+    if refs:
+        # A testimonial is not a local case count or an aggregate rating.
+        sources=company.setdefault("subjectOf",[])
+        existing={x.get("url") for x in sources}
+        sources.extend({"@type":"WebPage","name":name,"url":url} for name,url in refs if url not in existing)
+    encoded=json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+    html=html[:match.start(1)]+encoded+html[match.end(1):]
+    extra=""
+    if slug in SEO_METRO_KEYS or slug in {"chungcheong","incheon",*CHUNG_ZONES}:
+        extra='<details><summary>출장 실측과 시공은 어떻게 진행하나요?</summary><p>지역, 실제 시공 면적, 원하는 제품, 기존 바닥 사진을 알려주시면 예상 견적을 상담합니다. 예약한 현장 실측 후 자재와 시공 범위, 일정을 확인합니다. <a href="/#process">시공 절차 보기</a> · <a href="/#contact">상담 문의</a></p></details>'
+    if refs:
+        extra+='<details><summary>실제 시공 후기와 외부 업체 정보</summary><p>'+" · ".join(f'<a href="{escape(url,quote=True)}">{escape(name)}</a>' for name,url in refs)+'</p></details>'
+    marker='<section><h2>마루 시공 상담 안내</h2>'
+    if extra and '출장 실측과 시공은 어떻게 진행하나요?' not in html and '실제 시공 후기와 외부 업체 정보' not in html:
+        if html.count(marker)!=1:
+            raise ValueError("Consultation section missing: "+slug)
+        html=html.replace(marker,marker+extra,1)
+    return html
+
+
 def build(root, date):
     data = root / "maru-color"
     archive=load_literal(data/"blog-archive.js","MaruBlogArchive")
@@ -654,9 +711,11 @@ def build(root, date):
     tree = ET.parse(sitemap)
     rootxml = tree.getroot()
     entries = {e.findtext(f"{{{NS}}}loc"):e for e in rootxml.findall(f"{{{NS}}}url")}
+    identity=public_business_identity(root)
     for slug,label in links:
         dest = root/"cases"/("index.html" if slug=="incheon" else slug+"/index.html")
-        changed = write_changed(dest,render(slug,"인천" if slug=="incheon" else label,groups[slug],links,groups["__supplemental__"].get(slug,[]),groups["__source_only__"].get(slug,[])))
+        html=render(slug,"인천" if slug=="incheon" else label,groups[slug],links,groups["__supplemental__"].get(slug,[]),groups["__source_only__"].get(slug,[]))
+        changed = write_changed(dest,enrich_public_evidence(html,slug,identity))
         canonical=url(slug)
         element=entries.get(canonical)
         if element is None:

@@ -12,6 +12,25 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_verified_external_evidence_preserves_cards_and_schema(self):
+        identity=geo.public_business_identity(ROOT)
+        self.assertIn(geo.SOOMGO_PUBLIC,identity['sameAs'])
+        for slug in ('seoul','gyeonggi','suwon','siheung','bucheon','chungcheong'):
+            path=ROOT/'cases'/slug/'index.html'
+            original=path.read_text(encoding='utf-8')
+            html=geo.enrich_public_evidence(original,slug,identity)
+            self.assertEqual(re.findall(r'<article\b[^>]*>[\s\S]*?</article>',original),re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html))
+            self.assertEqual(re.findall(r'<style>[\s\S]*?</style>',original),re.findall(r'<style>[\s\S]*?</style>',html))
+            self.assertEqual(html,geo.enrich_public_evidence(html,slug,identity))
+            data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
+            company=next(x for x in data['@graph'] if x.get('@id')==geo.ORG)
+            self.assertEqual(company['sameAs'],identity['sameAs'])
+            self.assertNotIn('aggregateRating',company)
+            if slug in ('seoul','gyeonggi'):
+                self.assertIn('오늘의집 송도 고객 시공 후기',html)
+            if slug=='gyeonggi':
+                self.assertIn(geo.SOOMGO_GUNPO,html)
+
     def test_public_complex_names_without_private_details(self):
         site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
         self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")
@@ -66,8 +85,19 @@ class GeoTests(unittest.TestCase):
                 canonical=re.search(r'<link rel="canonical" href="([^"]+)"',html).group(1)
                 self.assertIn(canonical,urls)
                 self.assertNotIn("blogthumb.pstatic",html)
-                for src in re.findall(r'src="([^"]+)"',html):
-                    self.assertIn(src,geo.published_photos(root).values())
+                approved_photos=geo.walls.wall_photos((root/"index.html").read_text(encoding="utf-8")) if geo.walls.MARK in html else geo.published_photos(root)
+                for article in re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html):
+                    img=re.search(r'<img\b[^>]*src="([^"]+)"',article)
+                    if not img:
+                        continue
+                    src=img.group(1)
+                    post=re.search(r'https://blog\.naver\.com/chonginmaru/(\d+)',article)
+                    self.assertIsNotNone(post,article[:200])
+                    if re.fullmatch(r"/images/regional-cases/\d+\.webp",src):
+                        self.assertEqual(src,f"/images/regional-cases/{post.group(1)}.webp")
+                        self.assertTrue((ROOT/src.lstrip("/")).is_file(),src)
+                    else:
+                        self.assertEqual(src,approved_photos.get(post.group(1)),src)
                 self.assertNotIn("회의록",html)
                 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
                 if geo.forms.MARK in html:
@@ -76,7 +106,7 @@ class GeoTests(unittest.TestCase):
                     continue
                 entries=data["@graph"][1]["itemListElement"]
                 self.assertEqual(len(entries),len(set(x["url"] for x in entries)))
-                self.assertEqual(len(entries),html.count("<article>"))
+                self.assertEqual(len(entries),len(re.findall(r"<article\b[^>]*>",html)))
             self.assertIn("https://cheonginmaru.com/",urls)
             self.assertIn("https://cheonginmaru.com/maru-color/",urls)
     def test_product_groups_and_approval_variants(self):
@@ -166,8 +196,9 @@ class GeoTests(unittest.TestCase):
             file=ROOT/"cases"/slug/"index.html"
             self.assertTrue(file.exists(),slug)
             content=file.read_text()
-            self.assertGreaterEqual(content.count("<article>"),3,slug)
-            self.assertIn("인천 송도 청인마루",content)
+            self.assertGreaterEqual(len(re.findall(r"<article\b[^>]*>",content)),3,slug)
+            self.assertIn("인천 송도 전시장",content)
+            self.assertIn("청인마루",content)
             self.assertIn("전체 시공사례",content)
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]

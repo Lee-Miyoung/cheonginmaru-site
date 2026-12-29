@@ -498,8 +498,19 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         else:
             description=f"{region_title} 아파트·주택 마루 시공사례를 살펴보고 강마루·원목마루·타일형 마루를 비교해 보세요. 청인마루는 {region_title} 시공 견적을 상담하며, 전시장은 인천 송도에 있습니다."
     # Public titles and descriptions are written for customers, not reporting.
-    # The exact item count remains in structured ItemList data.
     regional_page=parent in {"seoul","gyeonggi","chungcheong",*ALIASES,*CHUNG_ZONES,*[s for s,_,_ in (*SEOUL,*METRO,*PROVINCES)]}
+    # Group identical public complex labels, preserving distinct posts and materials.
+    # Never assume generic residences or a shared building name are the same household.
+    case_groups=[]
+    known={}
+    for c in cases:
+        key=c["label"] if regional_page and not is_cross and any(name.replace(" ","") in c["label"].replace(" ","") for name in PUBLIC_COMPLEXES) else None
+        if key and key in known:known[key].append(c)
+        else:
+            group=[c];case_groups.append(group)
+            if key:known[key]=group
+    cases=[c for group in case_groups for c in group]
+    # The exact item count remains in structured ItemList data.
     focused = parent in FOCUS_REGIONS and (not is_cross or cross[1] in FOCUS_TYPES)
     subject=label if is_cross else region_title+" 마루"
     if regional_page and cases:
@@ -598,6 +609,13 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         if slug in {"suwon","gyeonggi"} and not products and post in suwon_source_topics:
             details=f"<p>블로그 글 주제: {escape(suwon_source_topics[post])} (세부 제품은 원문 확인)</p>"
         cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3>{details}<a href="https://blog.naver.com/chonginmaru/{post}">{"블로그 시공사례 보기" if c.get("source_only") else "시공사례 자세히 보기"}</a>{case_video_link(slug,post)}</article>')
+    offset=0
+    grouped_cards=[]
+    for group in case_groups:
+        current=cards[offset:offset+len(group)]
+        offset+=len(group)
+        if len(current)==1:grouped_cards.append(current[0])
+        else:grouped_cards.append('<div class="case-group">'+current[0]+f'<details class="case-more"><summary>같은 단지의 다른 게시글 {len(current)-1}건</summary>'+''.join(current[1:])+'</details></div>')
     regional=[(s,n) for s,n in links if s!="products" and not s.startswith(("brand-","product-")) and not any(s.endswith("-"+k) for k in TYPE_LABELS)]
     brand=[(s,n) for s,n in links if s=="products" or s.startswith("brand-")]
     models=[(s,n) for s,n in links if s.startswith("product-")]
@@ -662,6 +680,9 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         evidence_faq+=f'<details><summary>{escape(subject)} 견적 비교 시 확인할 항목은?</summary><p>{escape(guide)} <a href="/maru-color/">제품 색상·규격 비교</a></p></details>'
     if focused and not is_cross:
         nav += '<p><strong>벽장재 시공사례</strong> <a href="/cases/walls/">벽장재 모음</a> · <a href="/cases/signiwall/">동화 시그니월</a></p>'
+    if regional_page and not is_cross and priority_chips:
+        nav=priority_chips+nav
+        priority_chips=""
     schema=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     page = f'''<!doctype html>
 {MARK}
@@ -671,14 +692,14 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
 <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">{'<meta property="og:site_name" content="청인마루"><meta property="og:locale" content="ko_KR">' if focused else ''}
 <script type="application/ld+json">{schema}</script>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#faf7f2;color:#12100e;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;word-break:keep-all}}main,header,footer{{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,48px)}}header,footer{{border-bottom:1px solid #ddd2c1}}a{{color:#1a3026;text-underline-offset:4px}}h1,h2,h3{{line-height:1.35}}h1{{font-size:clamp(30px,5vw,44px);margin:18px 0}}h3{{margin:0 0 12px;font-size:17px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}}article{{background:#fff;border:1px solid #e6d8be;padding:20px;border-radius:12px;overflow-wrap:anywhere}}article img{{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;margin-bottom:12px}}article ul{{padding-left:20px}}article span{{display:block;color:#54483c;font-size:14px}}.cta{{display:inline-block;background:#1a3026;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}}.region{{padding:14px 0;border-bottom:1px solid #ddd2c1}}details{{border-bottom:1px solid #ddd2c1;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}.muted{{color:#54483c}}.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}.chips a{{text-decoration:none;border:1px solid #ddd2c1;border-radius:7px;background:white;padding:5px 11px;font-size:14px;white-space:nowrap}}.chips a[aria-current]{{background:#1a3026;color:white;border-color:#1a3026}}.region{{padding:8px 0 12px}}.region details{{padding:8px 0;border:0}}.region details details{{border-bottom:1px solid #ddd2c1}}.region p{{margin:8px 0}}.case-heading{{margin:20px 0 10px}}
+*{{box-sizing:border-box}}body{{margin:0;background:#faf7f2;color:#12100e;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;word-break:keep-all}}main,header,footer{{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,48px)}}header,footer{{border-bottom:1px solid #ddd2c1}}a{{color:#1a3026;text-underline-offset:4px}}h1,h2,h3{{line-height:1.35}}h1{{font-size:clamp(30px,5vw,44px);margin:18px 0}}h3{{margin:0 0 12px;font-size:17px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}}article{{background:#fff;border:1px solid #e6d8be;padding:20px;border-radius:12px;overflow-wrap:anywhere}}article img{{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;margin-bottom:12px}}article ul{{padding-left:20px}}article span{{display:block;color:#54483c;font-size:14px}}.cta{{display:inline-block;background:#1a3026;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}}.region{{padding:14px 0;border-bottom:1px solid #ddd2c1}}details{{border-bottom:1px solid #ddd2c1;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}.muted{{color:#54483c}}.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}}.chips a{{text-decoration:none;border:1px solid #ddd2c1;border-radius:7px;background:white;padding:5px 11px;font-size:14px;white-space:nowrap}}.chips a[aria-current]{{background:#1a3026;color:white;border-color:#1a3026}}.region{{padding:8px 0 12px}}.region details{{padding:8px 0;border:0}}.region details details{{border-bottom:1px solid #ddd2c1}}.region p{{margin:8px 0}}.case-heading{{margin:20px 0 10px}}{".case-group{min-width:0;display:flex;flex-direction:column;gap:8px}.case-more{padding:8px 10px;border:1px solid #ddd2c1;border-radius:8px}.case-more summary{font-size:14px}.case-more article{margin-top:10px}" if any(len(g)>1 for g in case_groups) else ""}
 </style></head><body>
 <header><a href="/">청인마루</a> / <a href="/#portfolio">전체 시공사례</a> / {escape(label)}</header>
 <main><h1>{escape(label)}{" 시공사례" if is_cross else " 마루 시공사례"}</h1><p>{escape(description)}</p>
 <p><a class="cta" href="/#contact">견적·전시장 방문 상담</a> <a href="/maru-color/">마루 색상 및 규격 비교</a></p>
 <nav class="region" aria-label="지역별 시공사례"><div class="chips">{primary_chips}</div>{priority_chips}{f'<div class="chips">{local_chips}</div>' if local_chips else ''}<details><summary>지역·브랜드·제품별 시공사례</summary>{nav}</details></nav>
 <section><h2 class="case-heading">시공사례</h2>
-<div class="grid">{''.join(cards)}</div></section>{extra}
+<div class="grid">{''.join(grouped_cards)}</div></section>{extra}
 <section><h2>마루 시공 상담 안내</h2>{evidence_faq}
 <details open><summary>마루를 직접 비교할 수 있나요?</summary><p>인천 송도 전시장에서 실물 샘플을 확인할 수 있습니다. 방문 전 예약이 필요합니다.</p></details>
 <details open><summary>시공 비용은 어떻게 확인하나요?</summary><p>제품, 실제 시공 면적, 철거 여부와 바닥 상태에 따라 달라집니다. 현장 정보와 원하는 제품을 알려주시면 상담할 수 있습니다.</p></details>

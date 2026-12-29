@@ -38,7 +38,7 @@ try:
                     assert page.locator("nav.region").count()==1,relative
                     assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                     assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
-                    for img in page.locator("article img").all()[:3]:
+                    for img in page.locator("article img:visible").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
@@ -46,6 +46,12 @@ try:
                 assert page.locator("article").count()>=(1 if relative.split("/")[-1] in (geo.PRIORITY_KEYS|geo.CASE_LANDING_KEYS) else 3),relative
                 assert page.locator("h2.case-heading").inner_text()=="시공사례"
                 assert page.locator("nav.region > details").count()==1
+                grouped=page.locator(".case-more").first
+                if grouped.count():
+                    assert not grouped.locator("article").first.is_visible()
+                    grouped.locator("summary").click()
+                    assert grouped.locator("article").first.is_visible()
+                    grouped.locator("summary").click()
                 if relative in ("cases","cases/seoul","cases/gyeonggi"):
                     areas=page.locator("#service-areas")
                     areas.locator("summary").click()
@@ -59,7 +65,7 @@ try:
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
                 assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
                 if relative in ("cases","cases/seoul","cases/products","cases/songdo","cases/brand-hansol","cases/seoul-engineered","cases/gyeonggi","cases/gyeonggi-hardwood","cases/chungcheong","cases/gwangmyeong","cases/dongtan","cases/sejong","cases/seoul-gangnam","cases/cheonan","cases/cheongju"):
-                    for img in page.locator("article img").all()[:3]:
+                    for img in page.locator("article img:visible").all()[:3]:
                         img.scroll_into_view_if_needed()
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.evaluate("window.scrollTo(0,0)")
@@ -78,6 +84,11 @@ try:
             assert required_links.issubset(actual_links),(required_links-set(actual_links))
             assert len(actual_links)==len(set(actual_links)),actual_links
             assert guide.evaluate("(e)=>e.scrollWidth")<=width
+            details=guide.locator(".local-case-more")
+            assert not details.locator("a").first.is_visible()
+            details.locator("summary").click()
+            assert details.locator("a").first.is_visible()
+            details.locator("summary").click()
             guide.scroll_into_view_if_needed()
             page.screenshot(path=out/f"home-link-{width}.png")
             for path in guide.locator("nav a[href^='/cases/']").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))"):

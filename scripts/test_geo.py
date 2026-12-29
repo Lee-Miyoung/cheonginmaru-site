@@ -12,6 +12,27 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_legacy_metro_archive_locations(self):
+        archive=geo.load_literal(ROOT/"maru-color/blog-archive.js","MaruBlogArchive")
+        feed=geo.load_literal(ROOT/"maru-color/blog-feed.js","MaruBlogFeed")
+        approvals=geo.load_literal(ROOT/"maru-color/case-approvals.js","MaruCaseApprovals")
+        rows={**archive,**feed}
+        result=geo.collect(archive,feed,approvals)
+        for post,site in geo.LEGACY_METRO_LOCATIONS.items():
+            self.assertIn(post,rows)
+            self.assertIs(rows[post].get("bodyChecked"),True)
+            slug=geo.area_for(site)[2][0]
+            self.assertIn(post,{r["post"] for r in result[slug]+result["__source_only__"].get(slug,[])})
+            self.assertIn(post,{r["post"] for r in result["gyeonggi"]+result["__source_only__"].get("gyeonggi",[])})
+        self.assertEqual(geo.archive_site("222798228271",{"siteTitle":"인천 송도","bodyChecked":True,"category":"마루 시공"}),"인천 송도")
+        self.assertNotIn("221054885282",geo.LEGACY_METRO_LOCATIONS) # 양평동 is not 양평군.
+        self.assertNotIn("221766396624",geo.LEGACY_METRO_LOCATIONS) # no city evidence.
+        html=(ROOT/"cases/suwon/index.html").read_text()
+        self.assertIn("망포동·매탄동·권선동·입북동·정자동·이목동·영화동",html)
+        self.assertIn("블로그 글 주제: 네스트 미네랄마루 문스톤 관련 시공",html)
+        for slug in ("guri","yeoncheon"):
+            self.assertFalse(result[slug]+result["__source_only__"].get(slug,[]))
+
     def test_expanded_metro_case_pages_and_islands(self):
         for slug in ("gapyeong","anseong","gunpo","uiwang","yangju","dongducheon","gyeyang","ongjin","ganghwa","yeongjong"):
             html=(ROOT/"cases"/slug/"index.html").read_text(encoding="utf-8")

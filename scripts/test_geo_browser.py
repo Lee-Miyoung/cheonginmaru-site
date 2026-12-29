@@ -43,7 +43,7 @@ try:
                         assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
                     page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
                     continue
-                assert page.locator("article").count()>=(1 if relative.split("/")[-1] in geo.PRIORITY_KEYS else 3),relative
+                assert page.locator("article").count()>=(1 if relative.split("/")[-1] in (geo.PRIORITY_KEYS|geo.CASE_LANDING_KEYS) else 3),relative
                 assert page.locator("h2.case-heading").inner_text()=="시공사례"
                 assert page.locator("nav.region > details").count()==1
                 if relative in ("cases","cases/seoul","cases/gyeonggi"):

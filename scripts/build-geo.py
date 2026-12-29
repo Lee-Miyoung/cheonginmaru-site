@@ -116,6 +116,9 @@ PRIORITY = (
     ("대전·세종", ("daejeon","sejong")),
 )
 PRIORITY_KEYS = {s for _, members in PRIORITY for s in members}
+# Every metropolitan city with a public case can have its own useful destination.
+# Empty cities remain consultation-only entries in the parent directory.
+CASE_LANDING_KEYS = {s for s,_,_ in METRO} | {"gyeyang","ongjin","ganghwa"}
 ALIASES = {"dongtan":("동탄","hwaseong"),"ilsan":("일산","goyang"),"bundang":("분당","seongnam")}
 MIN_CASES = 3
 
@@ -252,6 +255,27 @@ def types_for(name,spec,ident,catalog):
     if "hardwood" in types and "engineered" in types:return set()
     return types
 
+ISLAND_LABELS = {
+    "ganghwa": {
+        "224097994988":"강화도 길상면 단독주택", "223908697933":"강화도 단독주택",
+        "223837625184":"강화도 화도면 한옥", "223652155558":"강화도 길상면 단독주택",
+        "223562964251":"강화도 화도면 펜션", "223395183071":"강화도 길상면 단독주택",
+        "223137074095":"강화도 선원면 단독주택", "222995438270":"강화도 길상면 한옥",
+        "222970076683":"강화도 길상면", "222598598824":"강화도 선원면",
+        "222200144546":"강화도 길상면", "221921339444":"강화도 길상면 단독주택",
+        "221031219947":"강화도 화도면 펜션", "220935061033":"강화도 화도면 펜션",
+        "220934890112":"강화도 화도면 펜션", "220934816118":"강화도 화도면 펜션",
+        "220934187002":"강화도 화도면 펜션",
+    },
+    "yeongjong":{
+        "224387797426":"영종도 운남동 단독주택","224357339481":"영종도 운남동 단독주택",
+        "224099466598":"영종도 동보노빌리티","223277139685":"영종도 하늘도시 우미린 아파트",
+        "223220879039":"영종도 하늘도시 우미린 1단지 아파트",
+        "222806646996":"영종도 마시안해변 단독주택","222668239275":"영종도 운남동",
+        "220934135296":"영종도 운서동 단독주택","220934111477":"영종도 운서동 단독주택",
+    },
+}
+
 def region_groups(groups,case,area,zone,materials,catalog,site=""):
     if not area:return
     regions=region_keys(area,zone,site)
@@ -261,6 +285,8 @@ def region_groups(groups,case,area,zone,materials,catalog,site=""):
     for region in regions:
         item={**case,"label":local_label(site,ALIASES[region][0])} if region in ALIASES else case
         if region in SEO_METRO_KEYS:item={**item,"label":evidence_label(site,ALIASES[region][0] if region in ALIASES else case["label"]),"named":bool(public_place(site))}
+        if region in ISLAND_LABELS and case["post"] in ISLAND_LABELS[region]:
+            item={**item,"label":ISLAND_LABELS[region][case["post"]]}
         groups[region].append(item)
         for kind,items in matches.items():
             filtered=list(dict.fromkeys(items))
@@ -322,6 +348,8 @@ def collect(archive, feed, approvals, photos=None, catalogue=None):
                 for region in region_keys(area,zone,site):
                     item={**record,"label":local_label(site,ALIASES[region][0])} if region in ALIASES else record
                     if region in SEO_METRO_KEYS:item={**item,"label":evidence_label(site,ALIASES[region][0] if region in ALIASES else label),"named":bool(public_place(site))}
+                    if region in ISLAND_LABELS and post in ISLAND_LABELS[region]:
+                        item={**item,"label":ISLAND_LABELS[region][post]}
                     source_only[region].append(item)
             continue
         label=zone[1] if zone else (area_label or "지역 미분류")
@@ -727,6 +755,9 @@ CASE_PLACES = {
     "paju":"동패동 탄현면 목동동", "pyeongtaek":"칠원동 비전동", "ansan":"고잔동 초지동",
     "namyangju":"호평동 다산동 수동면 화도읍", "seoul-gangnam":"청담동 삼성동 신사동 개포동",
     "seoul-seocho":"우면동 서초동 반포동", "seoul-mapo":"서교동 공덕동",
+    "ganghwa":"길상면 화도면 선원면", "yeongjong":"운남동 운서동 하늘도시 마시안해변",
+    "gapyeong":"청평면", "anseong":"일죽면", "gunpo":"당정동", "uiwang":"내손동",
+    "dongducheon":"송내동 지행동",
     "seoul-gangseo":"마곡동 내발산동 가양동 화곡동",
 }
 
@@ -780,6 +811,7 @@ REGIONAL_DISCOVERY = {"seoul","gyeonggi","suwon","siheung","yongin","gimpo","yan
 REGIONAL_DISCOVERY.update(s for s,_,_ in (*SEOUL,*METRO,*REGIONS) if s!="seo")
 REGIONAL_DISCOVERY.add("incheon")
 REGIONAL_VIDEOS = {
+    "ganghwa":[("강화도 길상면 한옥 노바 블랙라벨 블랑오크 시공 영상","https://www.youtube.com/watch?v=0tda2xplt9k")],
     "paju": [("파주 교하 산내마을3단지 동화 나투스진 그란데 헤이즈그레이 시공 영상","https://www.youtube.com/watch?v=m8qCwmYoPBA")],
     "hwaseong": [("화성 단독주택 네스트 미네랄마루 아크로 시공 영상","https://www.youtube.com/watch?v=22Pl3sMoiDU")],
     "cheongna": [("청라풍경채 동화 돌체내추럴 시공 영상","https://www.youtube.com/watch?v=unCeZ1BN4n4"),
@@ -808,7 +840,7 @@ def enrich_regional_discovery(html, slug):
     subject_match = re.search(r"<h1>([^<]+) 마루 시공사례</h1>", html)
     if not subject_match:
         raise ValueError("Regional heading missing: "+slug)
-    subject = subject_match.group(1)
+    subject = {"ganghwa":"인천 강화도(강화군)","yeongjong":"인천 영종도(영종구)"}.get(slug,subject_match.group(1))
     title = f"{subject} 마루 시공업체 청인마루 | 시공사례·견적 상담"
     # Never claim a photo exists just because a blog post exists.
     desc = f"{subject} 마루 시공과 견적을 상담하는 청인마루입니다. 지역별 공개 시공사례, 사용 제품과 블로그 원문을 확인하세요. 전시장은 인천 송도에 있으며 방문 예약제로 운영합니다."
@@ -830,7 +862,7 @@ def enrich_regional_discovery(html, slug):
     for prop in ('name="description"', 'property="og:title"', 'property="og:description"'):
         value = title if prop == 'property="og:title"' else desc
         html = re.sub(r'<meta '+re.escape(prop)+r' content="[^"]*">', lambda _: '<meta '+prop+' content="'+escape(value,quote=True)+'">', html, count=1)
-    if places or not any(row.get("image") for row in rows):
+    if places or slug in ISLAND_LABELS or not any(row.get("image") for row in rows):
         html = re.sub(r"(<main><h1>[^<]+</h1>)<p>[^<]*</p>",lambda m: m[1]+"<p>"+escape(desc)+"</p>",html,count=1)
     # Reference actual list entries only; use post URL exactly as publicly listed.
     if "현장별 시공 내용과 제품은 어디서 확인하나요?" not in html:
@@ -871,7 +903,7 @@ def build(root, date):
     def eligible(s):
         # Priority pages with only a single post still connect to its genuine source;
         # no empty pages or manufactured project evidence.
-        return len(groups[s])>=MIN_CASES or (s in PRIORITY_KEYS and bool(groups[s] or groups["__source_only__"].get(s))) or (s in SEO_METRO_KEYS and len(groups[s])+len(groups["__source_only__"].get(s,[]))>=MIN_CASES)
+        return len(groups[s])>=MIN_CASES or (s in PRIORITY_KEYS|CASE_LANDING_KEYS and bool(groups[s] or groups["__source_only__"].get(s))) or (s in SEO_METRO_KEYS and len(groups[s])+len(groups["__source_only__"].get(s,[]))>=MIN_CASES)
     links = [("incheon","인천 전체")] + [(s,n) for s,n,_ in REGIONS if eligible(s)]
     links += [(s,n) for s,n in (("seoul","서울"),("gyeonggi","경기"),("chungcheong","충청권")) if len(groups[s])>=MIN_CASES]
     links += [(s,n) for s,n,_ in (*SEOUL,*METRO,*PROVINCES) if eligible(s)]

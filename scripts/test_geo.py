@@ -31,6 +31,24 @@ class GeoTests(unittest.TestCase):
             if slug=='gyeonggi':
                 self.assertIn(geo.SOOMGO_GUNPO,html)
 
+    def test_regional_discovery_preserves_existing_cases(self):
+        for slug in geo.REGIONAL_DISCOVERY:
+            path=ROOT/'cases'/slug/'index.html'
+            if not path.exists():
+                continue
+            html=path.read_text(encoding='utf-8')
+            self.assertEqual(html,geo.enrich_regional_discovery(html,slug))
+            self.assertIn('마루 시공업체 청인마루',html)
+            self.assertIn('현장별 시공 내용과 제품은 어디서 확인하나요?',html)
+            graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))['@graph']
+            company=next(n for n in graph if n.get('@type')=='HomeAndConstructionBusiness')
+            self.assertEqual(company['address']['addressRegion'],'인천광역시')
+            listing=next(n for n in graph if n.get('@type')=='ItemList')
+            self.assertTrue(listing['itemListElement'])
+            for name,href in geo.REGIONAL_VIDEOS.get(slug,[]):
+                self.assertIn(href,html)
+                self.assertIn(name,html)
+
     def test_public_complex_names_without_private_details(self):
         site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
         self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")

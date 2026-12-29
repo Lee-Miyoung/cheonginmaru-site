@@ -12,6 +12,21 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_verified_video_links_and_source_cards(self):
+        for post,(name,ident) in geo.CASE_VIDEO_LINKS.items():
+            self.assertRegex(ident,r"^[A-Za-z0-9_-]{11}$")
+            link="https://www.youtube.com/watch?v="+ident
+            self.assertIn(link,geo.case_video_link("gyeonggi",post))
+            self.assertEqual(geo.case_video_link("products",post),"")
+        for slug in ("suwon","gunpo","gyeonggi"):
+            html=(ROOT/"cases"/slug/"index.html").read_text()
+            for name,url in geo.REGIONAL_VIDEOS[slug]:
+                self.assertIn(url,html)
+            self.assertIn("https://www.youtube.com/watch?v="+("FXMTxkJL2mI" if slug=="gunpo" else "CZTJX-Mvpz0"),html)
+        html=(ROOT/"cases/suwon/index.html").read_text()
+        self.assertRegex(html,r'(?s)<article id="site-223912148381">[^<]*.*?CZTJX-Mvpz0.*?</article>')
+        self.assertIn("블로그 글 주제: 화이트 인테리어 마루 시공",html)
+
     def test_legacy_metro_archive_locations(self):
         archive=geo.load_literal(ROOT/"maru-color/blog-archive.js","MaruBlogArchive")
         feed=geo.load_literal(ROOT/"maru-color/blog-feed.js","MaruBlogFeed")

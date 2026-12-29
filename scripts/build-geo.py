@@ -597,7 +597,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         }
         if slug in {"suwon","gyeonggi"} and not products and post in suwon_source_topics:
             details=f"<p>블로그 글 주제: {escape(suwon_source_topics[post])} (세부 제품은 원문 확인)</p>"
-        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3>{details}<a href="https://blog.naver.com/chonginmaru/{post}">{"블로그 시공사례 보기" if c.get("source_only") else "시공사례 자세히 보기"}</a></article>')
+        cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3>{details}<a href="https://blog.naver.com/chonginmaru/{post}">{"블로그 시공사례 보기" if c.get("source_only") else "시공사례 자세히 보기"}</a>{case_video_link(slug,post)}</article>')
     regional=[(s,n) for s,n in links if s!="products" and not s.startswith(("brand-","product-")) and not any(s.endswith("-"+k) for k in TYPE_LABELS)]
     brand=[(s,n) for s,n in links if s=="products" or s.startswith("brand-")]
     models=[(s,n) for s,n in links if s.startswith("product-")]
@@ -868,6 +868,64 @@ REGIONAL_VIDEOS = {
     "anyang": [("안양 동안구 은하수신성 노바 테라스 스퀘어 시공 영상","https://www.youtube.com/watch?v=2eFjSPU5ErI"),("안양 관양동 평촌 아크로타워 노바 테라스 시공 영상","https://www.youtube.com/watch?v=cXJ5546Ygv4")],
     "gwangmyeong": [("광명 동화 진 그란데·시그니월 이모션블랑 시공 영상","https://www.youtube.com/watch?v=nHSi3jM_AIE")],
 }
+
+# Public source evidence manually checked against the official @wonmigood
+# channel title/description or pinned creator comment, not search keywords alone.
+# Do not count videos as additional completed jobs or infer catalogue dimensions.
+ADDITIONAL_REGIONAL_VIDEOS = {
+    "suwon": [("수원 팔달구 풍림아파트 마루 시공 영상 (고정댓글 현장 확인)", "CZTJX-Mvpz0")],
+    "siheung": [("시흥 장현동 청구아파트 노바 강마루 시공 영상", "x2i9fVyZXGM")],
+    "gunpo": [("군포 동아아파트 동화 나투스진 테라 캐러멜 시공 영상", "FXMTxkJL2mI")],
+    "yongin": [("용인 종합운동장 개선사업 노바 강마루 시공 영상", "udn7QBoZGfs")],
+    "hwaseong": [("화성 송산그린시티 단독주택 모델하우스 마루 영상", "MLRY1b9NU8s")],
+    "bucheon": [
+        ("부천 상동 진달래써미트빌 마루 시공 영상", "5POSoAnAlcI"),
+        ("부천 범박동 현대힐스테이트 구정마루 시공 영상", "PVfLnFCzDuA"),
+        ("부천 단독주택 네스트 돌마루 흰여울 시공 영상", "gQ2dQ4_M93Y"),
+    ],
+    "goyang": [("고양 덕양구 원흥동 스터디카페 마루 시공 영상", "6Qd7WZeUTEg")],
+    "paju": [("파주 동패동 운정아이파크 광폭 마루 시공 영상", "SN-HWf-N1x4")],
+    "yeoju": [("여주 현암동 여주아이파크 헤링본 시공 영상", "iv3dwXfNzyo")],
+    "gimpo": [("김포 운양동 단독주택 동화 헤링본 화이트오크 시공 영상", "hmIRwdt0_Qk")],
+    "anyang": [
+        ("안양 동안구 두산위브 한솔 SB스톤 시공 사례 인터뷰", "nkfeIfUUfhI"),
+        ("안양 평촌아크로타워 구정 마뷸러스젠 시공 영상", "OMcA-PBhTAg"),
+    ],
+    "gwangmyeong": [
+        ("광명 KBS우성 네스트 미네랄마루 아크로 시공 영상", "PpNdsG8VOmg"),
+        ("광명 푸르지오 노바 플로 시그니처오크 시공 영상", "kfjmq-NUDYY"),
+    ],
+    "ansan": [("안산 사동 푸르지오 6차 동화마루 시공 영상", "4CWXbsY_emY")],
+}
+for _region, _videos in ADDITIONAL_REGIONAL_VIDEOS.items():
+    REGIONAL_VIDEOS.setdefault(_region, []).extend(
+        (name,"https://www.youtube.com/watch?v="+ident) for name,ident in _videos)
+# The province overview provides regional video evidence without claiming a new
+# case or mislabeling a city; each city keeps its own actual links.
+REGIONAL_VIDEOS["gyeonggi"] = list(dict.fromkeys(
+    item for region,_,_ in METRO for item in REGIONAL_VIDEOS.get(region,[])))
+
+# Exact matching of public post location AND video context. Where model/size
+# differs, direct readers to the video rather than overriding catalogue fields.
+CASE_VIDEO_LINKS = {
+    "223912148381": ("공식 시공 영상·고정댓글 보기", "CZTJX-Mvpz0"),
+    "222993723183": ("공식 시공 영상 보기", "FXMTxkJL2mI"),
+    "221982311698": ("공식 시공 영상 보기", "x2i9fVyZXGM"),
+    "223477137154": ("공식 시공 영상 보기", "udn7QBoZGfs"),
+    "222283335076": ("공식 시공 영상 보기", "FsHxw7De4lo"),
+    "221803167191": ("공식 시공 영상 보기", "MLRY1b9NU8s"),
+    "221975236053": ("공식 시공 영상 보기", "5POSoAnAlcI"),
+    "221805248904": ("공식 시공 영상 보기", "PVfLnFCzDuA"),
+    "222196392124": ("공식 시공 영상 보기", "6Qd7WZeUTEg"),
+    "222184891330": ("공식 시공 영상 보기", "iv3dwXfNzyo"),
+    "222305041392": ("공식 시공 영상 보기", "7Q98rujw3t0"),
+    "223580260479": ("공식 시공 영상·인터뷰 보기", "nkfeIfUUfhI"),
+}
+def case_video_link(slug, post):
+    if slug not in {"gyeonggi", *[s for s,_,_ in METRO], *ALIASES} or post not in CASE_VIDEO_LINKS:
+        return ""
+    label,ident=CASE_VIDEO_LINKS[post]
+    return f' · <a href="https://www.youtube.com/watch?v={ident}">{escape(label)}</a>'
 
 def enrich_regional_discovery(html, slug):
     """Connect existing public projects, not new claims or local storefronts."""

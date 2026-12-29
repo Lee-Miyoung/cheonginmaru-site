@@ -407,9 +407,6 @@ def locality_index(page, slug):
         directory = '<a href="/cases/bundang/#pangyo">판교</a> · ' + directory
     heading = '<h2 class="case-heading">시공사례</h2>'
     expanded = " open" if slug == "suwon" else ""
-    if slug == "gyeonggi":
-        cities = "가평 고양 과천 광명 광주 구리 군포 김포 남양주 동두천 부천 성남 수원 시흥 안산 안성 안양 양주 양평 여주 연천 오산 용인 의왕 의정부 이천 파주 평택 포천 하남 화성".split()
-        directory += '</p><p>경기도 시·군별 현장 상담 · '+ " · ".join(cities) + '</p><p>시공 가능 일정과 실측은 <a href="/#contact">현장 주소로 문의</a>해 주세요.'
     return page.replace(heading, heading+f'<details{expanded}><summary>구·동·단지별 시공사례 찾기</summary><p>{directory}</p></details>',1)
 
 def render(slug, label, cases, links, supplemental=(), source_only=()):
@@ -637,8 +634,105 @@ def public_business_identity(root):
             return {field:node[field] for field in IDENTITY_FIELDS if field in node}
     raise ValueError("Public homepage business identity missing")
 
+# A service area is not an office or proof of a completed project.
+INCHEON_AREAS = (
+    ("ganghwa","강화군","강화"), ("ongjin","옹진군","옹진군"),
+    ("geomdan","검단구","검단"), ("gyeyang","계양구","계양구"),
+    ("namdong","남동구","남동구"), ("michuhol","미추홀구","미추홀구"),
+    ("bupyeong","부평구","부평"), ("cheongna","서해구","청라"),
+    ("yeonsu","연수구","연수구"), ("yeongjong","영종구","영종"),
+    ("jemulpo","제물포구","제물포구"),
+)
+CAPITAL_AREAS = {
+    "incheon": INCHEON_AREAS,
+    "seoul": tuple((s, name, name) for s,name,_ in SEOUL),
+    "gyeonggi": tuple((s, name.removeprefix("경기 ")+("군" if s in {"gapyeong","yangpyeong","yeoncheon"} else "시"), name)
+                       for s,name,_ in METRO),
+}
+
+def service_directory(html, slug):
+    """Link a published city page or an exact local card. Otherwise offer consultation only."""
+    if slug not in CAPITAL_AREAS or 'id="service-areas"' in html:
+        return html
+    pages=set(re.findall(r'href="/cases/([a-z0-9-]+)/"',html))
+    anchors={}
+    for anchor, title in re.findall(r'<article id="(site-\d+)">(?:<img [^>]+>)?<h3>([^<]+) 마루 시공사례</h3>',html):
+        anchors.setdefault(title.split()[0],anchor)
+        # The public Songrim-dong post predates Incheon's July 2026 district change.
+        if slug=="incheon" and anchor=="site-223137662911" and "송림동" in title.split():
+            anchors["제물포구"]=anchor
+    linked, other = [], []
+    for key, name, label in sorted(CAPITAL_AREAS[slug],key=lambda row:row[1]):
+        href = "/cases/"+key+"/" if key in pages else "#"+anchors[label] if label in anchors else ""
+        if not href:
+            other.append(name)
+            continue
+        if key=="cheongna":
+            name+="(청라)"
+        if key=="jemulpo" and href.startswith("#"):
+            name+="(송림동)"
+        linked.append(f'<a href="{href}">{name}</a>')
+    heading={"incheon":"전국 시공 안내와 인천 군·구별 사례","seoul":"서울 구별 시공사례와 출장 상담","gyeonggi":"경기도 시·군별 시공사례와 출장 상담"}[slug]
+    info=f'<details id="service-areas"><summary>{heading}</summary>'
+    if slug=="incheon":
+        regions=[("seoul","서울"),("gyeonggi","경기"),("gangwon","강원"),("chungcheong","충청권"),
+                 ("daejeon","대전"),("sejong","세종"),("jeonbuk","전북"),("jeonnam","전남"),
+                 ("gyeongbuk","경북"),("gyeongnam","경남")]
+        refs=" · ".join(f'<a href="/cases/{key}/">{name}</a>' for key,name in regions if key in pages)
+        info+='<p>청인마루는 서울·경기·인천 전 지역을 비롯해 전국에서 마루와 벽장재를 시공합니다. 부산·대구·울산·광주·제주 등 다른 지역도 현장 주소로 출장 일정과 비용을 문의해 주세요.</p>'
+        info+=f'<p>인천 외 지역의 시공사례 · {refs}</p>'
+    if linked:
+        info+='<p>지역별 시공사례 · '+" · ".join(linked)+'</p>'
+    if other:
+        info+='<p>'+" · ".join(other)+' 지역도 출장 시공을 상담하실 수 있습니다.</p>'
+    info+='<p>현장 위치와 시공 면적, 기존 바닥 사진, 희망 일정을 알려주시면 철거 여부와 실측 일정을 함께 확인합니다. <a href="/#contact">출장 견적 문의</a></p></details>'
+    marker='<h2 class="case-heading">시공사례</h2>'
+    if html.count(marker)!=1:
+        raise ValueError("Missing case directory: "+slug)
+    return html.replace(marker,marker+info,1)
+
+
+def case_images(html, nodes, page):
+    """Use only a photograph already on the same article as the cited Naver post."""
+    photos={}
+    for card in re.findall(r'<article\b[^>]*>.*?</article>',html,re.S):
+        photo=re.search(r'<img src="(/images/(?:regional-cases|portfolio)/[A-Za-z0-9_.-]+)"',card)
+        post=re.search(r'href="(https://blog\.naver\.com/chonginmaru/\d+)"',card)
+        if photo and post:
+            photos[post[1]]=BASE+photo[1]
+    listing=next(n for n in nodes if n.get("@type")=="ItemList")
+    images=[]
+    for row in listing.get("itemListElement",[]):
+        src=photos.get(row.get("url"))
+        if src:
+            row["image"]=src
+            images.append(src)
+    if images:
+        page["primaryImageOfPage"]={"@type":"ImageObject","url":images[0]}
+        return images[0]
+    return None
+
+
+# Reviewed public area names only. A place drops out of the lead if its card is removed.
+CASE_PLACES = {
+    "seoul":"강남구 서초구 송파구 강서구 마포구", "gyeonggi":"수원 시흥 용인 김포 안양 광명 양평",
+    "incheon":"송도 청라 검단 부평 영종", "suwon":"영통구 권선구 팔달구 장안구",
+    "siheung":"조남동 정왕동 장곡동 은행동", "yongin":"삼가동 모현읍 상현동 고기동",
+    "gimpo":"고촌읍 월곶면 운양동 풍무동", "yangpyeong":"개군면 강하면 단월면 옥천면",
+    "anyang":"평촌동 안양동 비산동 관양동", "gwangmyeong":"소하동 철산동",
+    "cheonan":"목천읍 용곡동", "cheongju":"방서동 송절동 미원면 내수읍",
+    "dongtan":"반송동 장지동 청계동", "bundang":"판교원마을5단지 운중동 정자동 수내동",
+    "seongnam":"운중동 정자동 수내동", "hwaseong":"장지동 새솔동 반송동 우정읍",
+    "bucheon":"춘의동 약대동 범박동 소사본동", "goyang":"행신동 고양동 향동동 원흥동",
+    "paju":"동패동 탄현면 목동동", "pyeongtaek":"칠원동 비전동", "ansan":"고잔동 초지동",
+    "namyangju":"호평동 다산동 수동면 화도읍", "seoul-gangnam":"청담동 삼성동 신사동 개포동",
+    "seoul-seocho":"우면동 서초동 반포동", "seoul-mapo":"서교동 공덕동",
+    "seoul-gangseo":"마곡동 내발산동 가양동 화곡동",
+}
+
+
 def enrich_public_evidence(html, slug, identity):
-    # Modify only structured metadata and existing consultation accordion; leave cards/styles untouched.
+    # Keep original cards, navigation and styles untouched.
     match=re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>',html)
     if not match:
         raise ValueError("Missing regional schema: "+slug)
@@ -651,6 +745,7 @@ def enrich_public_evidence(html, slug, identity):
     service.setdefault("@id",page["url"]+"#service")
     service.setdefault("url",page["url"])
     page.setdefault("about",{"@id":service["@id"]})
+    image=case_images(html,nodes,page)
     refs=[]
     if slug in {"incheon","seoul","gyeonggi"}:
         refs=[("오늘의집 송도 고객 시공 후기",REVIEW_SONGDO),
@@ -665,6 +760,9 @@ def enrich_public_evidence(html, slug, identity):
         sources.extend({"@type":"WebPage","name":name,"url":url} for name,url in refs if url not in existing)
     encoded=json.dumps(graph,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     html=html[:match.start(1)]+encoded+html[match.end(1):]
+    if image and 'property="og:image"' not in html:
+        marker='<meta property="og:type" content="website">'
+        html=html.replace(marker,marker+f'<meta property="og:image" content="{image}">',1)
     extra=""
     if slug in SEO_METRO_KEYS or slug in {"chungcheong","incheon",*CHUNG_ZONES}:
         extra='<details><summary>출장 실측과 시공은 어떻게 진행하나요?</summary><p>지역, 실제 시공 면적, 원하는 제품, 기존 바닥 사진을 알려주시면 예상 견적을 상담합니다. 예약한 현장 실측 후 자재와 시공 범위, 일정을 확인합니다. <a href="/#process">시공 절차 보기</a> · <a href="/#contact">상담 문의</a></p></details>'
@@ -675,11 +773,19 @@ def enrich_public_evidence(html, slug, identity):
         if html.count(marker)!=1:
             raise ValueError("Consultation section missing: "+slug)
         html=html.replace(marker,marker+extra,1)
-    return enrich_regional_discovery(html, slug)
+    return enrich_regional_discovery(service_directory(html,slug), slug)
 
 
 REGIONAL_DISCOVERY = {"seoul","gyeonggi","suwon","siheung","yongin","gimpo","yangpyeong","anyang","gwangmyeong","cheonan","cheongju","bucheon","dongtan","bundang","seongnam","hwaseong","pyeongtaek","goyang","paju","namyangju","hanam","asan","chungbuk","chungnam","chungcheong","jincheon","chungju","jecheon","daejeon","sejong","ilsan"}
+REGIONAL_DISCOVERY.update(s for s,_,_ in (*SEOUL,*METRO,*REGIONS) if s!="seo")
+REGIONAL_DISCOVERY.add("incheon")
 REGIONAL_VIDEOS = {
+    "paju": [("파주 교하 산내마을3단지 동화 나투스진 그란데 헤이즈그레이 시공 영상","https://www.youtube.com/watch?v=m8qCwmYoPBA")],
+    "hwaseong": [("화성 단독주택 네스트 미네랄마루 아크로 시공 영상","https://www.youtube.com/watch?v=22Pl3sMoiDU")],
+    "cheongna": [("청라풍경채 동화 돌체내추럴 시공 영상","https://www.youtube.com/watch?v=unCeZ1BN4n4"),
+                 ("청라동 단독주택 동화 나투스진 그란데와 헤링본 시공 영상","https://www.youtube.com/watch?v=Cc4NhCKMK-M")],
+    "ansan": [("안산 초지동 행복한마을 서해그랑블 구정 브러쉬 헤링본 시공 영상","https://www.youtube.com/watch?v=ttgf-6tclx4")],
+    "pyeongtaek": [("평택 단독주택 구정 마뷸러스 뮤즈 모로칸크림과 노바 플로 애프터눈오크 시공 영상","https://www.youtube.com/watch?v=JmqWLhqkMBE")],
     "gimpo": [("김포 양촌읍 단독주택 원목마루 시공 영상","https://www.youtube.com/watch?v=OiSBjcWE410"),("김포 운양동 단독주택 헤링본 시공 영상","https://www.youtube.com/watch?v=7Q98rujw3t0")],
     "yongin": [("용인 수지 성복역롯데캐슬클라시엘 원목마루 시공 영상","https://www.youtube.com/watch?v=FsHxw7De4lo")],
     "anyang": [("안양 동안구 은하수신성 노바 테라스 스퀘어 시공 영상","https://www.youtube.com/watch?v=2eFjSPU5ErI"),("안양 관양동 평촌 아크로타워 노바 테라스 시공 영상","https://www.youtube.com/watch?v=cXJ5546Ygv4")],
@@ -706,6 +812,11 @@ def enrich_regional_discovery(html, slug):
     title = f"{subject} 마루 시공업체 청인마루 | 시공사례·견적 상담"
     # Never claim a photo exists just because a blog post exists.
     desc = f"{subject} 마루 시공과 견적을 상담하는 청인마루입니다. 지역별 공개 시공사례, 사용 제품과 블로그 원문을 확인하세요. 전시장은 인천 송도에 있으며 방문 예약제로 운영합니다."
+    present = {part for label in re.findall(r'<h3>([^<]+) 마루 시공사례</h3>',html) for part in label.split()}
+    places = [name for name in CASE_PLACES.get(slug,"").split() if name in present]
+    if places:
+        desc = (f"{subject} 마루 시공업체 청인마루의 {'·'.join(places)} 현장을 소개합니다. "
+                "사례별 블로그 원문을 살펴보고 마루 선택과 출장 견적을 상담하세요. 인천 송도 전시장은 예약제로 운영합니다.")
     page["name"], page["description"] = title, desc
     listing["description"] = subject+" 마루 공개 시공사례 및 확인된 사용 제품"
     service["name"] = subject+" 마루 시공 및 견적 상담"
@@ -719,6 +830,8 @@ def enrich_regional_discovery(html, slug):
     for prop in ('name="description"', 'property="og:title"', 'property="og:description"'):
         value = title if prop == 'property="og:title"' else desc
         html = re.sub(r'<meta '+re.escape(prop)+r' content="[^"]*">', lambda _: '<meta '+prop+' content="'+escape(value,quote=True)+'">', html, count=1)
+    if places or not any(row.get("image") for row in rows):
+        html = re.sub(r"(<main><h1>[^<]+</h1>)<p>[^<]*</p>",lambda m: m[1]+"<p>"+escape(desc)+"</p>",html,count=1)
     # Reference actual list entries only; use post URL exactly as publicly listed.
     if "현장별 시공 내용과 제품은 어디서 확인하나요?" not in html:
         seen, examples = set(), []

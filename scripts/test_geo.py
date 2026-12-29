@@ -85,8 +85,19 @@ class GeoTests(unittest.TestCase):
                 canonical=re.search(r'<link rel="canonical" href="([^"]+)"',html).group(1)
                 self.assertIn(canonical,urls)
                 self.assertNotIn("blogthumb.pstatic",html)
-                for src in re.findall(r'src="([^"]+)"',html):
-                    self.assertIn(src,geo.published_photos(root).values())
+                approved_photos=geo.walls.wall_photos((root/"index.html").read_text(encoding="utf-8")) if geo.walls.MARK in html else geo.published_photos(root)
+                for article in re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html):
+                    img=re.search(r'<img\b[^>]*src="([^"]+)"',article)
+                    if not img:
+                        continue
+                    src=img.group(1)
+                    post=re.search(r'https://blog\.naver\.com/chonginmaru/(\d+)',article)
+                    self.assertIsNotNone(post,article[:200])
+                    if re.fullmatch(r"/images/regional-cases/\d+\.webp",src):
+                        self.assertEqual(src,f"/images/regional-cases/{post.group(1)}.webp")
+                        self.assertTrue((ROOT/src.lstrip("/")).is_file(),src)
+                    else:
+                        self.assertEqual(src,approved_photos.get(post.group(1)),src)
                 self.assertNotIn("회의록",html)
                 data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
                 if geo.forms.MARK in html:

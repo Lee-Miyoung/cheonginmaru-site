@@ -113,6 +113,22 @@ class GeoTests(unittest.TestCase):
                 self.assertIn(href,html)
                 self.assertIn(name,html)
 
+    def test_priority_exposure_matches_public_post_and_photo_counts(self):
+        for slug in geo.PRIORITY_EXPOSURE:
+            html=(ROOT/"cases"/slug/"index.html").read_text(encoding="utf-8")
+            graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))["@graph"]
+            listing=next(n for n in graph if n["@type"]=="ItemList")
+            service=next(n for n in graph if n["@type"]=="Service")
+            rows={r["url"]:r for r in listing["itemListElement"]}
+            self.assertEqual(listing["numberOfItems"],len(rows),slug)
+            self.assertIn(f"공개 시공사례 게시글 {len(rows)}건",service["description"])
+            photos=sum(bool(r.get("image")) for r in rows.values())
+            if photos:
+                self.assertIn(f"현장사진 확인 가능한 게시글 {photos}건",service["description"])
+            self.assertIn("출장하여 마루를 시공합니다",service["description"])
+            self.assertIn(service["description"],html)
+            self.assertEqual(html,geo.enrich_regional_discovery(html,slug))
+
     def test_public_complex_names_without_private_details(self):
         site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
         self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")

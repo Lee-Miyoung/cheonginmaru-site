@@ -1052,7 +1052,52 @@ def enrich_regional_discovery(html, slug):
     return html
 
 
+
+def group_homepage_cases(root):
+    """A single visible card per public blog post, with all product variants retained.
+    Keep links and photos in ordinary HTML so crawler and no-JS views agree with
+    the existing interactive homepage grouping. Do not merge unrelated records.
+    """
+    path=root/"index.html"
+    html=path.read_text(encoding="utf-8")
+    pattern=r"(<!-- SSR:PORTFOLIO:START -->)(.*?)(<!-- SSR:PORTFOLIO:END -->)"
+    match=re.search(pattern,html,re.S)
+    if not match:
+        return False
+    block=match[2]
+    card_pattern=r'<a class="portfolio-card"[^>]*>.*?</a>'
+    cards=re.findall(card_pattern,block,re.S)
+    # Only accept the existing flat markup and the exact generated group wrapper.
+    remainder=re.sub(card_pattern,"",block,flags=re.S)
+    remainder=re.sub(r'<div class="portfolio-post-group">\s*<details><summary>같은 게시글의 다른 시공 정보 \d+건</summary>\s*</details></div>',"",remainder)
+    if not cards or remainder.strip():
+        return False
+    groups=[]
+    seen={}
+    for card in cards:
+        post=re.search(r'href="https://(?:m\.)?blog\.naver\.com/chonginmaru/(\d{8,15})/?"',card)
+        key=post[1] if post else None
+        if key and key in seen:
+            seen[key].append(card)
+        else:
+            group=[card]
+            groups.append(group)
+            if key:
+                seen[key]=group
+    rendered=[]
+    for group in groups:
+        if len(group)==1:
+            rendered.append(group[0])
+        else:
+            rendered.append('<div class="portfolio-post-group">'+group[0]+'<details><summary>같은 게시글의 다른 시공 정보 '+str(len(group)-1)+'건</summary>'+"\n".join(group[1:])+'</details></div>')
+    new_block="\n\n      "+"\n\n      ".join(rendered)+"\n      "
+    if Counter(re.findall(card_pattern,new_block,re.S)) != Counter(cards):
+        raise ValueError("Homepage case grouping changed original cards")
+    return write_changed(path,html[:match.start(2)]+new_block+html[match.end(2):])
+
+
 def build(root, date):
+    group_homepage_cases(root)
     data = root / "maru-color"
     archive=load_literal(data/"blog-archive.js","MaruBlogArchive")
     feed=load_literal(data/"blog-feed.js","MaruBlogFeed")

@@ -366,6 +366,22 @@ def collect(archive, feed, approvals, photos=None, catalogue=None):
                 historic_case={"post":post,"label":label,"materials":[(name,"")],"photo":photos.get(post,""),"historic":True}
                 region_groups(groups,historic_case,area,zone,[(name,"","")],by_identity,site)
         if not safe:
+            # Other genuine installation articles have a public regional source,
+            # even when the flooring comparison catalogue does not cover them.
+            # Keep these in a compact original-blog directory, not in flooring
+            # model counts, product filters or duplicate photo cards.
+            extra_type = None
+            if row.get("category") == "벽장재" or row.get("bodyReviewStatus") == "비교 대상 외 · 벽장재":
+                extra_type = "벽장재"
+            elif row.get("bodyReviewStatus") == "비교 대상 외 · 데코타일":
+                extra_type = "데코타일"
+            elif row.get("bodyReviewStatus") == "비교 대상 외 · 장판":
+                extra_type = "장판"
+            if area and extra_type and (row.get("bodyChecked") is True or row.get("category") == "벽장재"):
+                label = zone[1] if zone else area_label
+                for region in region_keys(area,zone,site):
+                    supplemental[region].append({"post":post,"label":local_label(site, label),"status":"원문 시공사례","kind":extra_type})
+                continue
             # Body-reviewed source records with unresolved dimensions/product variants
             # can help customers discover the original post, but never count as a
             # verified model or a search landing-page eligibility signal.
@@ -607,7 +623,7 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         data["@graph"][2]["subjectOf"]=[{"@type":"WebPage","name":name,"url":href} for name,href in references]
     extra=""
     if supplemental:
-        extra='<section><details><summary>블로그 시공사례 더 보기</summary><ul>'+''.join(f'<li><a href="https://blog.naver.com/chonginmaru/{c["post"]}">{escape(c["label"])} 시공사례</a></li>' for c in supplemental)+'</ul></details></section>'
+        extra='<section><details><summary>블로그 시공사례 더 보기</summary><ul>'+''.join(f'<li><a href="https://blog.naver.com/chonginmaru/{c["post"]}">{escape(c["label"] + (" " + c["kind"] if c.get("kind") else ""))} 시공사례</a></li>' for c in supplemental)+'</ul></details></section>'
     cards=[]
     for c in cases:
         post=c["post"]

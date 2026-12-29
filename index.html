@@ -6727,6 +6727,44 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       link:/^https?:\/\//i.test(href)?href.replace(/"/g,'&quot;'):''
     };
   });
+  // Blog "category" is the publication bucket, not the product classification.
+  // Keep the existing portfolio taxonomy and never infer a board/plywood base from dimensions.
+  function blogCaseCategory(row, products){
+    const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/텍스처/g,'텍스쳐').replace(/[^가-힣a-z0-9]/g,'');
+    const material=norm(row.verifiedMaterial||row.material);
+    const title=norm(row.title);
+    const p=products.get(String(row.product||''));
+    const family=norm(p?.brand)+norm(p?.series);
+    const s=family||material;
+    const wall=/(시그니월|디자인월|미네랄월|벽장재)/.test(material);
+    if(row.category==='벽장재'){
+      if(/시그니월/.test(material||title))return '벽장재_시그니월';
+      if(/디자인월그란데/.test(material||title))return '벽장재_디자인월그란데';
+      return '벽장재';
+    }
+    let label='';
+    if(p?.base==='원목'||/원목마루|원목stk|원목stb|구정(?:마루)?노블레스|성원오르보|성원나스/.test(s))label='원목마루';
+    else if(p?.base==='강화'||/강화마루/.test(s))label='강화마루';
+    else if(p?.base==='SPC'||/spc|돌마루/.test(s))label='돌마루(SPC마루)';
+    else if(/에디톤/.test(s))label='타일(스톤)형 마루 /에디톤';
+    else if(p?.base==='미네랄'||/미네랄마루/.test(s))label=/우드형|퍼미스/.test(s+material)?'미네랄마루(우드형)':'미네랄마루(타일형)';
+    else if(p?.base==='보드'||/진그란데|sb스톤|sb스퀘어/.test(s))label='타일형 강마루(보드)';
+    else if(p?.base==='합판'||/강스퀘어|마[뷸불]러[스]|마뷸런스|루나스톤|테라스|디앤스톤|디앤스퀘어|그린스퀘어|grin스퀘어/.test(s))label='타일형 강마루(합판)';
+    else if(/듀오텍스쳐맥스|진테라맥스|노바트라베|구정(?:마루)?(?:누보215|아크|블론테)/.test(s))label='초광폭강마루';
+    else if(/노바(?:마루)?플로/.test(s))label='우드형 강마루(합판)/광폭';
+    else if(/노바(?:마루)?블랙라벨|구정(?:마루)?(?:그랜드[텍택]스쳐|모던강|프리미엄강|구정강)|동화(?:마루|자연마루)?(?:나투스)?강(?:마루|텍스쳐)?|이건(?:마루)?(?:그린|grin)165/.test(s))label='우드형 강마루(합판)';
+    else if(/한솔(?:홈데코|마루)?(?:sb강|sb마루|스토리플로어|스킨플로어)|동화(?:마루|자연마루)?(?:나투스)?진(?:테라|텍스쳐|퓨어|오리진|어반|화이트)/.test(s))label='우드형 강마루(보드)';
+    else if(/동화(?:마루)?(?:나투스)?듀오텍스쳐/.test(s))label='우드형 강마루(합판+보드)';
+    else if(/데코타일/.test(material))label='데코타일';
+    else if(/우드형강마루/.test(material))label='우드형 강마루';
+    if(wall&&label){
+      if(label.startsWith('타일형 강마루'))return '타일형 강마루/벽장재';
+      if(label.startsWith('우드형 강마루'))return '우드형 강마루/벽장재';
+      if(label.startsWith('미네랄마루'))return '미네랄마루/벽장재';
+    }
+    // Unresolved categories are left unlabelled, not fabricated or added as new filters.
+    return label;
+  }
   function withBlogCases(existing){
     const postOf=href=>{try{
       const u=new URL(href,location.href);
@@ -6737,6 +6775,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     const seen=new Set(existing.map(row=>postOf(row.link)));
     const escape=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const extras=[];
+    const products=new Map((window.MaruPortfolio?.catalogProducts?.()||[]).map(p=>[String(p.id),p]));
     const blocked=window.MaruCaseOverrides||{};
     for(const [post,row] of Object.entries(window.MaruPortfolio?.blogRecords||{}).reverse()){
       if(!/^\d+$/.test(post)||seen.has(post)||blocked[post]?.exclude||Object.entries(blocked).some(([k,v])=>k.startsWith(post+'/')&&v.exclude))continue;
@@ -6748,7 +6787,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       // Historic archive images and explicit administrator photo priority are preserved.
       const allowOriginal=cover.allowOriginal===true||Object.prototype.hasOwnProperty.call(window.MaruBlogArchive||{},post);
       const displayPhoto=cover.photo||(allowOriginal?photo:'');
-      extras.push({category:escape(row.category||'마루 시공'),title:escape(row.siteTitle||row.title),
+      extras.push({category:escape(blogCaseCategory(row,products)),title:escape(row.siteTitle||row.title),
         desc:escape((row.material||row.title)+(row.size?' (규격: '+row.size+')':'')),
         blogPhoto:escape(displayPhoto),originalBlogPhoto:escape(photo),hasHomeCover:!!cover.photo,needsHomeCover:!displayPhoto&&!allowOriginal,link:'https://blog.naver.com/chonginmaru/'+post});
     }
@@ -7011,7 +7050,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     // (카드 목록 자체는 항상 전체 시공사례가 다 나와요 — 이건 필터 "버튼" 개수만 줄이는 거예요)
     const availableCats = portfolioFeaturedCategories.size
       ? [...new Set(portfolioItems.map(i=>i.category))].filter(c => portfolioFeaturedCategories.has(c))
-      : [...new Set(portfolioItems.map(i=>i.category))];
+      : [...new Set(portfolioItems.map(i=>i.category).filter(Boolean))];
     const cats = ['전체', ...availableCats];
     portfolioFilters.innerHTML = cats.map(c=>{
       const isActive = c === '전체' ? activeCategories.size === 0 : activeCategories.has(c);
@@ -7136,7 +7175,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
         <div class="portfolio-thumb" ${imageSrc ? '' : `style="background-color:${color}"`}>
           ${imageSrc ? `<img src="${imageSrc}" ${i.hasHomeCover?'class="homepage-clean-cover"':""} referrerpolicy="no-referrer" alt="${i.title}" loading="lazy" onerror="onPortfolioThumbError(this,'${color}')">` : ''}
           ${i.needsHomeCover||i.hasHomeCover?`<span class="portfolio-photo-pending"${i.hasHomeCover?' hidden':''}>시공사진 확인 중</span>`:''}
-          <span class="pill">${i.category}</span>
+          ${i.category?`<span class="pill">${i.category}</span>`:''}
           ${i.link ? `<span class="portfolio-view">전체 사진 보기 →</span>` : ''}
         </div>
         <div class="portfolio-info">

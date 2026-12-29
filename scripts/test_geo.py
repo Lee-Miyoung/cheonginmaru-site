@@ -12,6 +12,55 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_capital_service_areas_and_navigation(self):
+        identity=geo.public_business_identity(ROOT)
+        self.assertIn({"@type":"Country","name":"대한민국"},identity["areaServed"])
+        self.assertIn('/cases/#service-areas',(ROOT/'index.html').read_text(encoding='utf-8'))
+        for slug,count in (("incheon",11),("seoul",25),("gyeonggi",31)):
+            base=ROOT/"cases"
+            path=(base if slug=="incheon" else base/slug)/"index.html"
+            html=path.read_text(encoding="utf-8")
+            self.assertEqual(html.count('id="service-areas"'),1)
+            directory=re.search(r'<details id="service-areas">(.*?)</details>',html)[1]
+            names={name for _,name,_ in geo.CAPITAL_AREAS[slug]}
+            self.assertEqual(len(names),count)
+            for name in names:
+                self.assertIn(name,directory)
+            for href in re.findall(r'href="([^"]+)"',directory):
+                if href.startswith("#"):
+                    self.assertEqual(html.count('<article id="'+href[1:]+'">'),1,href)
+                elif href.startswith("/cases/"):
+                    self.assertTrue((ROOT/href.strip("/")/"index.html").exists(),href)
+                else:
+                    self.assertEqual(href,"/#contact")
+            self.assertEqual(html,geo.enrich_public_evidence(html,slug,identity))
+
+    def test_case_images_require_matching_public_article(self):
+        for path in (ROOT/"cases").rglob("index.html"):
+            html=path.read_text(encoding="utf-8")
+            if geo.MARK not in html:
+                continue
+            nodes=json.loads(re.search(r'application/ld\+json">(.*?)</script>',html)[1])["@graph"]
+            page=next(n for n in nodes if n.get("@type")=="CollectionPage")
+            listing=next(n for n in nodes if n.get("@type")=="ItemList")
+            cards=re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html)
+            self.assertEqual(len(cards),len(listing["itemListElement"]))
+            photos=[]
+            for card,item in zip(cards,listing["itemListElement"]):
+                self.assertIn('href="'+item["url"]+'"',card)
+                photo=re.search(r'<img src="([^"]+)"',card)
+                if photo:
+                    photos.append(geo.BASE+photo[1])
+                    self.assertEqual(item["image"],photos[-1])
+                else:
+                    self.assertNotIn("image",item)
+            if photos:
+                self.assertEqual(page["primaryImageOfPage"]["url"],photos[0])
+                self.assertIn('<meta property="og:image" content="'+photos[0]+'">',html)
+            else:
+                self.assertNotIn("primaryImageOfPage",page)
+                self.assertNotIn('property="og:image"',html)
+
     def test_verified_external_evidence_preserves_cards_and_schema(self):
         identity=geo.public_business_identity(ROOT)
         self.assertIn(geo.SOOMGO_PUBLIC,identity['sameAs'])

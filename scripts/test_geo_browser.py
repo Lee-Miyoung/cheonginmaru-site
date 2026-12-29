@@ -46,6 +46,14 @@ try:
                 assert page.locator("article").count()>=(1 if relative.split("/")[-1] in geo.PRIORITY_KEYS else 3),relative
                 assert page.locator("h2.case-heading").inner_text()=="시공사례"
                 assert page.locator("nav.region > details").count()==1
+                if relative in ("cases","cases/seoul","cases/gyeonggi"):
+                    areas=page.locator("#service-areas")
+                    areas.locator("summary").click()
+                    assert areas.locator("p").first.is_visible()
+                    assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
+                    areas.screenshot(path=out/f"{relative.replace('/','-')}-areas-{width}.png")
+                    areas.locator("summary").click()
+                    page.evaluate("window.scrollTo(0,0)")
                 assert not page.locator("body").inner_text().count("확인된 시공 기록")
                 assert not page.locator("body").inner_text().count("관리자 승인")
                 assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
@@ -66,13 +74,14 @@ try:
             guide=page.locator("#local-cases")
             required_links={"/cases/","/cases/songdo/","/cases/cheongna/","/cases/geomdan/","/cases/bupyeong/","/cases/yeongjong/","/cases/seoul/","/cases/gyeonggi/","/cases/bucheon/","/cases/siheung/","/cases/suwon/","/cases/walls/","/cases/signiwall/","/cases/chungcheong/","/cases/products/","#contact"}
             actual_links=guide.locator("nav a").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")
+            assert "/cases/#service-areas" in actual_links
             assert required_links.issubset(actual_links),(required_links-set(actual_links))
             assert len(actual_links)==len(set(actual_links)),actual_links
             assert guide.evaluate("(e)=>e.scrollWidth")<=width
             guide.scroll_into_view_if_needed()
             page.screenshot(path=out/f"home-link-{width}.png")
             for path in guide.locator("nav a[href^='/cases/']").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))"):
-                assert (ROOT/path.strip("/")/"index.html").exists(),path
+                assert (ROOT/path.split("#",1)[0].strip("/")/"index.html").exists(),path
             for private in ("price.html","stock.html","reply.html","internal-stats.html","leak-estimate.html","leak-dashboard.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"):
                 page.goto("http://127.0.0.1:8765/"+private,wait_until="domcontentloaded")
                 assert page.locator('meta[name="robots"]').get_attribute("content")=="noindex,nofollow",private

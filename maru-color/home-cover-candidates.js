@@ -325,11 +325,11 @@ window.MaruHomeCoverCandidates = {
         "https://postfiles.pstatic.net/MjAyNjEyMTdfMjIw/MDAxNzk3NDk1NDM4NzA2.fEJoigegHYK9qvqdCdZHXTsOY36D-WkstJvkOgx3PkEg.Igc3975THECzrhcbREvTaoKE0EJg-LDaAJJaw7-3_1sg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
         "https://postfiles.pstatic.net/MjAyNjEyMTdfMTU4/MDAxNzk3NDk1NDM4NjA3.otiVEql3YhweNckD5MA1yP-98EmKoV02m62-eKV8QN8g.wQPWRuedIwG2pcVFBbgwsCnBd6v68ezMMkh3Ww-c1g8g.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
       ],
-      "reason": "본문 후보에 벽면 보수·노출 전기함·주방 보호필름 등 마감 전 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
-      "selected": "",
+      "reason": "본문 실제 마루 시공사진 7번 · 가로 구도에서 넓은 시공 면적·색·결·이음선 확인 · 전기·주방·벽면 미완료 공정은 허용 · 작은 원본 워터마크 유지 · 큰 홍보 문구 없음",
+      "selected": "https://postfiles.pstatic.net/MjAyNjAyMjVfMjMz/MDAxNzcyMDA4MTE0MTY0.FC8mu5FZ2WfWKqsdJOaaXBavFCPfDtsE7KkGEfXL-gMg.ONBN3-zTAauOIEbukEB9Gst8rAkz6ThQqz6uqxvnvZ4g.JPEG/SE-CF758996-3E55-4BE5-848D-DD5BEE2D2BD7.jpg?type=w966",
       "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAyMjVfMjc3/MDAxNzcxOTk3OTk1ODgx.cmzE9uDOknWd6958mVgmOfQ-eUllRlOAglFY-SdlAGIg.Po0lsuydYjbX2dlUFPyckBzzH6yEenjw5vZ-qr2FpQ0g.JPEG/IMG%A3%DF8686.JPG?type=w2",
       "sourceTitle": "송도 더샵그린워크 1차 32평 아파트 타일형 대리석 강마루 한솔마루 SB스톤 베일그레이 시공 인테리어",
-      "status": "review",
+      "status": "selected",
       "title": "인천 연수구 송도 더샵그린워크 1차"
     },
   "224210514708": {
@@ -507,11 +507,11 @@ window.MaruHomeCoverCandidates = {
       "https://postfiles.pstatic.net/MjAyNjExMTJfMTIy/MDAxNzk0NDM4MjM4MTA3.3xHkuEXMlrmP8VDd8XgIQQuPpYGnhOi_p1ZR5hg1iksg.zFU44St2cbV4ec_ar6-zADLs28Kp7YIeAI_YLD2IVecg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
       "https://postfiles.pstatic.net/MjAyNjExMTJfMTIz/MDAxNzk0NDM4MjM4NTA2.DOZB5CWgSB4TM162FY_1CbsITcHKYvKVUrFK3ecnPF8g.P1Wz0VeAxwpvZ1OsgQwOhp7uOQ1fJgPmwvipi2PTpm8g.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
     ],
-    "reason": "본문 후보 전반에 걸레받이 보호테이프와 미완성 주방 보호필름이 보여 시공완료 대표사진 고신뢰 선정 불가",
-    "selected": "",
+    "reason": "본문 실제 마루 시공사진 4번 · 시공된 타일형 마루의 색·무늬·이음선이 넓고 선명함 · 벽 가장자리 보양은 다른 공정으로 허용 · 큰 홍보 문구 없음",
+    "selected": "https://postfiles.pstatic.net/MjAyNjExMTJfNTQg/MDAxNzk0NDM4MzM2ODA2.tr_uz9kwNBeOoOwzjuijc6bE2-sgs4VcZLZpR9PW2Xgg.3zDwsvhaD-ozix6J_BzUL-_Zu1Nhk1fUbIxzglD2Dcwg.JPEG/output%EF%BC%BF1508179666.jpg?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjExMTJfMTcw/MDAxNzk0NDM4Mjc4Mjc0.G9zlkIirQhgFdzx8dAdghdD5z4bdj8LEGcX0XMrE5EAg.ZH1LHPsux9fhycaghXznnS2ohv9PiSCtRXirdCpSEVQg.JPEG/output%A3%DF2109493717.jpg?type=w2",
     "sourceTitle": "구정마루 마뷸러스젠 젠틀판타지 타일 대리석 강마루 송도 더샵퍼스트파크 아파트 인테리어",
-    "status": "review",
+    "status": "selected",
     "title": "인천 연수구 송도 더샵퍼스트파크"
   },
   "224480072877": {
@@ -790,7 +790,7 @@ window.MaruHomeCoverCandidates = {
     "reason": "본문 실제 시공 완료 사진 7번 확인 · 가로 4:3 전경, 마루 색·결·이음선 확인 · 홍보 문구·시공 중 사진 제외 · 작은 원본 워터마크 유지",
     "selected": "https://postfiles.pstatic.net/MjAyNjEyMjNfMTIw/MDAxNzk4MDA5MzcxNDMw.iUues8fvN3TSGHOQH_vLU6eKJbuzQOAQ6gZ31M_FoB8g.5wI09ePFcI2e9rGLla9c_5eNn5QVmdfFM2uUz9ATmWAg.PNG/SE-2c371604-f0d3-48bc-aa21-78ed632c5eae.png?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMjNfMjM5/MDAxNzk4MDA5MDEzNzEw.dxKPyHQpkJb1QkfXpD0MjzMhJ8DH1u4xz991OVR9aUcg.7ri8P2grPDXDLZvPa_nqTScQg44Q7YaWaWl9hsEz4yEg.PNG/제목_없는_디자인_(3).png?type=s3",
-    "sourceTitle": "송도 홀리데이인 호텔｜성원 Nass 나스 강마루 오르보 샌드오크 시공",
+    "sourceTitle": "호텔 홀리데이인 송도｜성원 Nass 나스 강마루 오르보 샌드오크 시공",
     "status": "selected",
     "title": "인천 연수구 송도홀리데이인 호텔"
   },

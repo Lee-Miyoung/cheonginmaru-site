@@ -31,6 +31,18 @@ try:
                     if relative in ("cases/forms","cases/form-wood-190","cases/form-tile-sq600"):
                         page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
                     continue
+                if relative in ("cases/walls","cases/signiwall"):
+                    name="벽장재" if relative=="cases/walls" else "동화 시그니월"
+                    assert name in page.locator("h1").inner_text(),relative
+                    assert page.locator("article").count()>=(60 if relative=="cases/walls" else 27),relative
+                    assert page.locator("nav.region").count()==1,relative
+                    assert page.locator("article a").first.get_attribute("href").startswith("https://blog.naver.com/chonginmaru/")
+                    assert page.locator("body").evaluate("(e)=>e.scrollWidth")<=width,(relative,width)
+                    for img in page.locator("article img").all()[:3]:
+                        img.scroll_into_view_if_needed()
+                        assert img.evaluate("(el)=>el.decode().then(()=>el.naturalWidth>0).catch(()=>false)")
+                    page.screenshot(path=out/f"{relative.replace('/','-')}-{width}.png")
+                    continue
                 assert page.locator("article").count()>=(1 if relative.split("/")[-1] in geo.PRIORITY_KEYS else 3),relative
                 assert page.locator("h2.case-heading").inner_text()=="시공사례"
                 assert page.locator("nav.region > details").count()==1
@@ -52,7 +64,10 @@ try:
             assert page.locator("#portfolioGrid .portfolio-card").count()>0
             page.screenshot(path=out/f"home-{width}.png")
             guide=page.locator("#local-cases")
-            assert guide.locator("nav a").count()==11
+            required_links={"/cases/","/cases/songdo/","/cases/cheongna/","/cases/geomdan/","/cases/bupyeong/","/cases/yeongjong/","/cases/seoul/","/cases/gyeonggi/","/cases/bucheon/","/cases/siheung/","/cases/suwon/","/cases/walls/","/cases/signiwall/","/cases/chungcheong/","/cases/products/","#contact"}
+            actual_links=guide.locator("nav a").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")
+            assert required_links.issubset(actual_links),(required_links-set(actual_links))
+            assert len(actual_links)==len(set(actual_links)),actual_links
             assert guide.evaluate("(e)=>e.scrollWidth")<=width
             guide.scroll_into_view_if_needed()
             page.screenshot(path=out/f"home-link-{width}.png")

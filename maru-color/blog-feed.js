@@ -337,7 +337,7 @@ window.MaruBlogFeed={
   "product": "c-네스트-미네랄마루-아크로-400-800-82",
   "siteTitle": "서울 서초구 디에이치방배 아파트",
   "size": "405 × 810 × 8.2 mm",
-  "sourceCategory": "직사각 타일형",
+  "sourceCategory": "미네랄마루",
   "sourceSpec": "405(W) x 810(L) x 8.2(T)mm",
   "title": "디에이치방배 신축 입주 아파트 마루시공 네스트미네랄마루 아크로"
  },
@@ -348,7 +348,7 @@ window.MaruBlogFeed={
   "product": "c-네스트-미네랄마루-아크로-400-800-82",
   "siteTitle": "강원도 양양 서면 내현리",
   "size": "405 × 810 × 8.2 mm",
-  "sourceCategory": "직사각 타일형",
+  "sourceCategory": "미네랄마루",
   "sourceSpec": "405(W) x 810(L) x 8.2(T)mm",
   "title": "양양 모듈형 주택 바닥 시공 네스트 미네랄마루 아크로 대리석마루 타일마루 인테리어"
  },

@@ -12,6 +12,21 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_expanded_metro_case_pages_and_islands(self):
+        for slug in ("gapyeong","anseong","gunpo","uiwang","yangju","dongducheon","gyeyang","ongjin","ganghwa","yeongjong"):
+            html=(ROOT/"cases"/slug/"index.html").read_text(encoding="utf-8")
+            rows=re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html)
+            self.assertTrue(rows,slug)
+            self.assertTrue(all("https://blog.naver.com/chonginmaru/" in card for card in rows),slug)
+        for slug,name in (("ganghwa","강화도"),("yeongjong","영종도")):
+            html=(ROOT/"cases"/slug/"index.html").read_text(encoding="utf-8")
+            self.assertIn(name+"(",html)
+            self.assertIn(name+' ',html)
+        for slug in ("guri","yeoncheon"):
+            page=ROOT/"cases"/slug/"index.html"
+            if page.exists():
+                self.assertIn("<article",page.read_text(encoding="utf-8"))
+
     def test_capital_service_areas_and_navigation(self):
         identity=geo.public_business_identity(ROOT)
         self.assertIn({"@type":"Country","name":"대한민국"},identity["areaServed"])

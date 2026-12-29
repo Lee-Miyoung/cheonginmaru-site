@@ -12,6 +12,25 @@ spec=importlib.util.spec_from_file_location("geo",ROOT/"scripts/build-geo.py")
 geo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(geo)
 class GeoTests(unittest.TestCase):
+    def test_verified_external_evidence_preserves_cards_and_schema(self):
+        identity=geo.public_business_identity(ROOT)
+        self.assertIn(geo.SOOMGO_PUBLIC,identity['sameAs'])
+        for slug in ('seoul','gyeonggi','suwon','siheung','bucheon','chungcheong'):
+            path=ROOT/'cases'/slug/'index.html'
+            original=path.read_text(encoding='utf-8')
+            html=geo.enrich_public_evidence(original,slug,identity)
+            self.assertEqual(re.findall(r'<article\b[^>]*>[\s\S]*?</article>',original),re.findall(r'<article\b[^>]*>[\s\S]*?</article>',html))
+            self.assertEqual(re.findall(r'<style>[\s\S]*?</style>',original),re.findall(r'<style>[\s\S]*?</style>',html))
+            self.assertEqual(html,geo.enrich_public_evidence(html,slug,identity))
+            data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))
+            company=next(x for x in data['@graph'] if x.get('@id')==geo.ORG)
+            self.assertEqual(company['sameAs'],identity['sameAs'])
+            self.assertNotIn('aggregateRating',company)
+            if slug in ('seoul','gyeonggi'):
+                self.assertIn('오늘의집 송도 고객 시공 후기',html)
+            if slug=='gyeonggi':
+                self.assertIn(geo.SOOMGO_GUNPO,html)
+
     def test_public_complex_names_without_private_details(self):
         site="경기도 화성시 청계동 동탄역센트럴푸르지오 101동 1203호"
         self.assertEqual(geo.public_place(site),"동탄역센트럴푸르지오")

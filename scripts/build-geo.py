@@ -292,6 +292,41 @@ def region_groups(groups,case,area,zone,materials,catalog,site=""):
             filtered=list(dict.fromkeys(items))
             groups[region+"-"+kind].append({**item,"materials":filtered,"photo":case["photo"] if len(case["materials"])==1 else ""})
 
+# Reviewed first-party archive titles that predate the structured siteTitle field.
+# Only body-reviewed flooring articles with a clear city in the original title.
+# Fixed safe locality labels avoid guessing from product/contractor names and do
+# not copy the raw title (which can contain private addresses).
+LEGACY_METRO_LOCATIONS = {
+    "222798228271": "경기 김포시 풍무동",
+    "222498569754": "경기 남양주시 진접읍",
+    "222209990900": "경기 파주시 교하 산내마을3단지",
+    "221991363279": "경기 부천시 중동 팰리스카운티",
+    "221690798382": "경기 화성시 새솔동 화성송산그린시티대방노블랜드",
+    "221638308953": "경기 화성시 새솔동 화성송산그린시티대방노블랜드",
+    "221620946531": "경기 가평군 가평읍 단독주택",
+    "221572019259": "경기 양평군 단독주택",
+    "221566617607": "경기 부천시 위브더스테이트",
+    "221556576053": "경기 용인시 기흥구",
+    "221487924084": "경기 부천시 빌라",
+    "221361209821": "경기 부천시",
+    "221183382042": "경기 부천시 내동",
+    "221162153714": "경기 용인시 수지구 성복동",
+    "221062287848": "경기 군포시 사무실",
+    "221056438032": "경기 의왕시",
+    "221055848467": "경기 부천시",
+    "221053225701": "경기 의왕시",
+    "221028972094": "경기 파주시 단독주택",
+    "220907197579": "경기 의왕시",
+    "220902249181": "경기 군포시",
+}
+
+def archive_site(post,row):
+    site=str(row.get("siteTitle") or "").strip()
+    # Structured location always wins; do not override a conflicting city.
+    if not area_for(site)[0] and row.get("category")=="마루 시공" and row.get("bodyChecked") is True:
+        return LEGACY_METRO_LOCATIONS.get(post,site)
+    return site
+
 def collect(archive, feed, approvals, photos=None, catalogue=None):
     groups=defaultdict(list)
     photos=photos or {}
@@ -303,7 +338,7 @@ def collect(archive, feed, approvals, photos=None, catalogue=None):
     for post,row in sorted({**archive,**feed}.items(),reverse=True):
         if not re.fullmatch(r"\d{8,15}",post) or not isinstance(row,dict):
             continue
-        site=str(row.get("siteTitle") or "").strip()
+        site=archive_site(post,row)
         area,area_label,zone=area_for(site)
         materials=[]
         approved=[p for k,v in approvals.items() if k==post or k.startswith(post+"/") for p in v.get("products",[])]
@@ -341,7 +376,7 @@ def collect(archive, feed, approvals, photos=None, catalogue=None):
                     supplemental[region].append(record)
             # Existing public blog location metadata is independent of product identity.
             # Show original article only, not inferred product or confirmed project counts.
-            allowed_status={None,"검토 필요 · 제품 식별 불충분","검토 필요 · 규격 불일치","검토 필요 · 규격 미확인","검토 필요 · 모델 미확인","검토 필요 · 복합 시공","검토 필요 · 제목·본문 제품 불일치"}
+            allowed_status={None,"검토 필요 · 제품 식별 불충분","검토 필요 · 규격 불일치","검토 필요 · 규격 미확인","검토 필요 · 모델 미확인","검토 필요 · 복합 시공","검토 필요 · 제목·본문 제품 불일치","검토 필요 · 규격·시공 제품 구분"}
             if not historic and area and row.get("category")=="마루 시공" and status in allowed_status:
                 label=zone[1] if zone else area_label
                 record={"post":post,"label":local_label(site,label),"materials":[],"photo":photos.get(post,""),"source_only":True}
@@ -544,15 +579,24 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
         post=c["post"]
         products="".join(f"<li>{escape(name)}"+(f" <span>{escape(spec)}</span>" if spec else "")+"</li>" for name,spec in c["materials"])
         photo=c.get("photo","")
-        if slug in {"siheung", "suwon"}:
+        if slug in {"gyeonggi", *[s for s,_,_ in METRO], *ALIASES}:
             regional_photo = f"images/regional-cases/{post}.webp"
             if (Path(__file__).resolve().parents[1] / regional_photo).is_file():
                 photo = "/" + regional_photo
             local_materials = {'223548154037': '네스트 미네랄마루 아크로', '223441433163': '네스트 미네랄마루 아크로', '223353468080': '네스트 미네랄마루 세일트', '223929509588': '네스트 미네랄마루 아크로'}
-            if not products and post in local_materials:
+            if slug in {"gyeonggi", "suwon", "siheung"} and not products and post in local_materials:
                 products = f"<li>{escape(local_materials[post])}</li>"
         image=f'<img src="{escape(photo,quote=True)}" alt="{escape(c["label"])} 시공사례 사진" loading="lazy" decoding="async" width="400" height="250">' if photo else ""
         details=f"<ul>{products}</ul>" if products else ""
+        # Explicitly distinguish editorial title from a confirmed material.
+        # These three public Suwon posts lack a verified catalogue mapping.
+        suwon_source_topics = {
+            "223912148381": "화이트 인테리어 마루 시공",
+            "223138223775": "구정 모던강 관련 밝은 마루 시공",
+            "223886189197": "네스트 미네랄마루 문스톤 관련 시공",
+        }
+        if slug in {"suwon","gyeonggi"} and not products and post in suwon_source_topics:
+            details=f"<p>블로그 글 주제: {escape(suwon_source_topics[post])} (세부 제품은 원문 확인)</p>"
         cards.append(f'<article>{image}<h3>{escape(c["label"])} 마루 시공사례</h3>{details}<a href="https://blog.naver.com/chonginmaru/{post}">{"블로그 시공사례 보기" if c.get("source_only") else "시공사례 자세히 보기"}</a></article>')
     regional=[(s,n) for s,n in links if s!="products" and not s.startswith(("brand-","product-")) and not any(s.endswith("-"+k) for k in TYPE_LABELS)]
     brand=[(s,n) for s,n in links if s=="products" or s.startswith("brand-")]
@@ -810,7 +854,7 @@ def enrich_public_evidence(html, slug, identity):
 REGIONAL_DISCOVERY = {"seoul","gyeonggi","suwon","siheung","yongin","gimpo","yangpyeong","anyang","gwangmyeong","cheonan","cheongju","bucheon","dongtan","bundang","seongnam","hwaseong","pyeongtaek","goyang","paju","namyangju","hanam","asan","chungbuk","chungnam","chungcheong","jincheon","chungju","jecheon","daejeon","sejong","ilsan"}
 REGIONAL_DISCOVERY.update(s for s,_,_ in (*SEOUL,*METRO,*REGIONS) if s!="seo")
 REGIONAL_DISCOVERY.add("incheon")
-PRIORITY_EXPOSURE = {"seoul", "gyeonggi", "suwon", "siheung", "ganghwa", "yeongjong"}
+PRIORITY_EXPOSURE = {"seoul", "gyeonggi", "ganghwa", "yeongjong", *[s for s,_,_ in METRO if s not in {"guri","yeoncheon"}]}
 REGIONAL_VIDEOS = {
     "ganghwa":[("강화도 길상면 한옥 노바 블랙라벨 블랑오크 시공 영상","https://www.youtube.com/watch?v=0tda2xplt9k")],
     "paju": [("파주 교하 산내마을3단지 동화 나투스진 그란데 헤이즈그레이 시공 영상","https://www.youtube.com/watch?v=m8qCwmYoPBA")],
@@ -860,6 +904,8 @@ def enrich_regional_discovery(html, slug):
         desc = f"청인마루는 {subject} 지역에 출장하여 마루를 시공합니다. {shown}을 연결했습니다."
         if places:
             desc += f" {'·'.join(places)} 등에서 진행한 현장을 확인할 수 있습니다."
+        if slug == "suwon":
+            desc += " 망포동·매탄동·권선동·입북동·정자동·이목동·영화동 사례를 구별로 찾아볼 수 있습니다."
         desc += " 실제 사진과 블로그 원문을 참고해 견적을 상담하세요. 인천 송도 전시장은 방문 예약제입니다."
         listing["numberOfItems"] = count
         service["description"] = desc

@@ -95,7 +95,7 @@ class GeoTests(unittest.TestCase):
                     continue
                 entries=data["@graph"][1]["itemListElement"]
                 self.assertEqual(len(entries),len(set(x["url"] for x in entries)))
-                self.assertEqual(len(entries),html.count("<article>"))
+                self.assertEqual(len(entries),len(re.findall(r"<article\b[^>]*>",html)))
             self.assertIn("https://cheonginmaru.com/",urls)
             self.assertIn("https://cheonginmaru.com/maru-color/",urls)
     def test_product_groups_and_approval_variants(self):
@@ -185,8 +185,9 @@ class GeoTests(unittest.TestCase):
             file=ROOT/"cases"/slug/"index.html"
             self.assertTrue(file.exists(),slug)
             content=file.read_text()
-            self.assertGreaterEqual(content.count("<article>"),3,slug)
-            self.assertIn("인천 송도 청인마루",content)
+            self.assertGreaterEqual(len(re.findall(r"<article\b[^>]*>",content)),3,slug)
+            self.assertIn("인천 송도 전시장",content)
+            self.assertIn("청인마루",content)
             self.assertIn("전체 시공사례",content)
     def test_noindex_private_not_in_sitemap(self):
         names=["price.html","leak-estimate.html","leak-dashboard.html","stock.html","reply.html","internal-stats.html","maru-color/case-admin.html","maru-color/case-approval-publish.html","maru-color/home-cover-admin.html"]

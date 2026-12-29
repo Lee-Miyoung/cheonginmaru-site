@@ -810,6 +810,7 @@ def enrich_public_evidence(html, slug, identity):
 REGIONAL_DISCOVERY = {"seoul","gyeonggi","suwon","siheung","yongin","gimpo","yangpyeong","anyang","gwangmyeong","cheonan","cheongju","bucheon","dongtan","bundang","seongnam","hwaseong","pyeongtaek","goyang","paju","namyangju","hanam","asan","chungbuk","chungnam","chungcheong","jincheon","chungju","jecheon","daejeon","sejong","ilsan"}
 REGIONAL_DISCOVERY.update(s for s,_,_ in (*SEOUL,*METRO,*REGIONS) if s!="seo")
 REGIONAL_DISCOVERY.add("incheon")
+PRIORITY_EXPOSURE = {"seoul", "gyeonggi", "suwon", "siheung", "ganghwa", "yeongjong"}
 REGIONAL_VIDEOS = {
     "ganghwa":[("강화도 길상면 한옥 노바 블랙라벨 블랑오크 시공 영상","https://www.youtube.com/watch?v=0tda2xplt9k")],
     "paju": [("파주 교하 산내마을3단지 동화 나투스진 그란데 헤이즈그레이 시공 영상","https://www.youtube.com/watch?v=m8qCwmYoPBA")],
@@ -849,6 +850,19 @@ def enrich_regional_discovery(html, slug):
     if places:
         desc = (f"{subject} 마루 시공업체 청인마루의 {'·'.join(places)} 현장을 소개합니다. "
                 "사례별 블로그 원문을 살펴보고 마루 선택과 출장 견적을 상담하세요. 인천 송도 전시장은 예약제로 운영합니다.")
+    if slug in PRIORITY_EXPOSURE:
+        public_rows = {r["url"]: r for r in rows if re.fullmatch(r"https://blog\.naver\.com/chonginmaru/\d{8,15}", r.get("url", ""))}
+        count = len(public_rows)
+        photographed = sum(bool(r.get("image")) for r in public_rows.values())
+        shown = f"공개 시공사례 게시글 {count}건"
+        if photographed:
+            shown += f"(이 페이지에서 현장사진 확인 가능한 게시글 {photographed}건 포함)"
+        desc = f"청인마루는 {subject} 지역에 출장하여 마루를 시공합니다. {shown}을 연결했습니다."
+        if places:
+            desc += f" {'·'.join(places)} 등에서 진행한 현장을 확인할 수 있습니다."
+        desc += " 실제 사진과 블로그 원문을 참고해 견적을 상담하세요. 인천 송도 전시장은 방문 예약제입니다."
+        listing["numberOfItems"] = count
+        service["description"] = desc
     page["name"], page["description"] = title, desc
     listing["description"] = subject+" 마루 공개 시공사례 및 확인된 사용 제품"
     service["name"] = subject+" 마루 시공 및 견적 상담"
@@ -862,7 +876,7 @@ def enrich_regional_discovery(html, slug):
     for prop in ('name="description"', 'property="og:title"', 'property="og:description"'):
         value = title if prop == 'property="og:title"' else desc
         html = re.sub(r'<meta '+re.escape(prop)+r' content="[^"]*">', lambda _: '<meta '+prop+' content="'+escape(value,quote=True)+'">', html, count=1)
-    if places or slug in ISLAND_LABELS or not any(row.get("image") for row in rows):
+    if slug in PRIORITY_EXPOSURE or places or slug in ISLAND_LABELS or not any(row.get("image") for row in rows):
         html = re.sub(r"(<main><h1>[^<]+</h1>)<p>[^<]*</p>",lambda m: m[1]+"<p>"+escape(desc)+"</p>",html,count=1)
     # Reference actual list entries only; use post URL exactly as publicly listed.
     if "현장별 시공 내용과 제품은 어디서 확인하나요?" not in html:

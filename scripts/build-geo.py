@@ -675,6 +675,73 @@ def enrich_public_evidence(html, slug, identity):
         if html.count(marker)!=1:
             raise ValueError("Consultation section missing: "+slug)
         html=html.replace(marker,marker+extra,1)
+    return enrich_regional_discovery(html, slug)
+
+
+REGIONAL_DISCOVERY = {"seoul","gyeonggi","suwon","siheung","yongin","gimpo","yangpyeong","anyang","gwangmyeong","cheonan","cheongju","bucheon","dongtan","bundang","seongnam","hwaseong","pyeongtaek","goyang","paju","namyangju","hanam","asan","chungbuk","chungnam","chungcheong","jincheon","chungju","jecheon","daejeon","sejong","ilsan"}
+REGIONAL_VIDEOS = {
+    "gimpo": [("김포 양촌읍 단독주택 원목마루 시공 영상","https://www.youtube.com/watch?v=OiSBjcWE410"),("김포 운양동 단독주택 헤링본 시공 영상","https://www.youtube.com/watch?v=7Q98rujw3t0")],
+    "yongin": [("용인 수지 성복역롯데캐슬클라시엘 원목마루 시공 영상","https://www.youtube.com/watch?v=FsHxw7De4lo")],
+    "anyang": [("안양 동안구 은하수신성 노바 테라스 스퀘어 시공 영상","https://www.youtube.com/watch?v=2eFjSPU5ErI"),("안양 관양동 평촌 아크로타워 노바 테라스 시공 영상","https://www.youtube.com/watch?v=cXJ5546Ygv4")],
+    "gwangmyeong": [("광명 동화 진 그란데·시그니월 이모션블랑 시공 영상","https://www.youtube.com/watch?v=nHSi3jM_AIE")],
+}
+
+def enrich_regional_discovery(html, slug):
+    """Connect existing public projects, not new claims or local storefronts."""
+    if slug not in REGIONAL_DISCOVERY:
+        return html
+    m = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
+    graph = json.loads(m.group(1))
+    nodes = graph["@graph"]
+    page = next(n for n in nodes if n.get("@type") == "CollectionPage")
+    service = next(n for n in nodes if n.get("@type") == "Service")
+    listing = next(n for n in nodes if n.get("@type") == "ItemList")
+    rows = listing.get("itemListElement", [])
+    if not rows:
+        return html
+    subject_match = re.search(r"<h1>([^<]+) 마루 시공사례</h1>", html)
+    if not subject_match:
+        raise ValueError("Regional heading missing: "+slug)
+    subject = subject_match.group(1)
+    title = f"{subject} 마루 시공업체 청인마루 | 시공사례·견적 상담"
+    # Never claim a photo exists just because a blog post exists.
+    desc = f"{subject} 마루 시공과 견적을 상담하는 청인마루입니다. 지역별 공개 시공사례, 사용 제품과 블로그 원문을 확인하세요. 전시장은 인천 송도에 있으며 방문 예약제로 운영합니다."
+    page["name"], page["description"] = title, desc
+    listing["description"] = subject+" 마루 공개 시공사례 및 확인된 사용 제품"
+    service["name"] = subject+" 마루 시공 및 견적 상담"
+    service["serviceType"] = "마루 시공"
+    videos = REGIONAL_VIDEOS.get(slug, [])
+    if videos:
+        service["subjectOf"] = [{"@type":"WebPage","name":name,"url":href} for name,href in videos]
+    encoded = json.dumps(graph, ensure_ascii=False, separators=(",",":")).replace("<","\\u003c")
+    html = html[:m.start(1)] + encoded + html[m.end(1):]
+    html = re.sub(r"<title>[^<]*</title>", lambda _: "<title>"+escape(title)+"</title>", html, count=1)
+    for prop in ('name="description"', 'property="og:title"', 'property="og:description"'):
+        value = title if prop == 'property="og:title"' else desc
+        html = re.sub(r'<meta '+re.escape(prop)+r' content="[^"]*">', lambda _: '<meta '+prop+' content="'+escape(value,quote=True)+'">', html, count=1)
+    # Reference actual list entries only; use post URL exactly as publicly listed.
+    if "현장별 시공 내용과 제품은 어디서 확인하나요?" not in html:
+        seen, examples = set(), []
+        for row in sorted(rows, key=lambda r: " · " not in r.get("name","")):
+            name = row.get("name","")
+            href = row.get("url","")
+            locality = name.split(" 마루 시공사례",1)[0]
+            if not name or locality in seen or not re.fullmatch(r"https://blog\.naver\.com/chonginmaru/\d{8,15}",href):
+                continue
+            seen.add(locality)
+            examples.append((name,href))
+            if len(examples) == 3:
+                break
+        links = " · ".join(f'<a href="{escape(href,quote=True)}">{escape(name)}</a>' for name,href in examples)
+        video_links = " · ".join(f'<a href="{escape(href,quote=True)}">{escape(name)}</a>' for name,href in videos)
+        extra = '<details><summary>현장별 시공 내용과 제품은 어디서 확인하나요?</summary><p>'+links+'</p>'
+        if video_links:
+            extra += '<p>청인마루 공식 채널의 실제 시공 영상: '+video_links+'</p>'
+        extra += '</details>'
+        marker = '<section><h2>마루 시공 상담 안내</h2>'
+        if html.count(marker) != 1:
+            raise ValueError("Consultation marker missing: "+slug)
+        html = html.replace(marker,marker+extra,1)
     return html
 
 

@@ -27,6 +27,24 @@ class GeoTests(unittest.TestCase):
         self.assertRegex(html,r'(?s)<article id="site-223912148381">[^<]*.*?CZTJX-Mvpz0.*?</article>')
         self.assertIn("블로그 글 주제: 화이트 인테리어 마루 시공",html)
 
+    def test_siheung_reviewed_details_no_duplicate_posts(self):
+        for slug in ("siheung", "gyeonggi"):
+            html=(ROOT/"cases"/slug/"index.html").read_text()
+            graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])["@graph"]
+            listing=next(n for n in graph if n["@type"]=="ItemList")
+            urls=[r["url"] for r in listing["itemListElement"]]
+            self.assertEqual(len(urls),len(set(urls)))
+            for post, materials in geo.SIHEUNG_VERIFIED_DETAILS.items():
+                cards=re.findall(r'<article id="site-'+post+r'">.*?</article>',html,re.S)
+                self.assertEqual(len(cards),1)
+                for name,size in materials:
+                    self.assertIn(geo.escape(name), cards[0])
+                    if size:self.assertIn(size,cards[0])
+                self.assertEqual(urls.count("https://blog.naver.com/chonginmaru/"+post),1)
+            self.assertIn("공식 시공 영상·고정댓글 보기",html)
+            self.assertIn("같은 단지의 다른 게시글 2건",html)
+            if slug=="siheung":
+                self.assertGreaterEqual(len(urls),15)
     def test_legacy_metro_archive_locations(self):
         archive=geo.load_literal(ROOT/"maru-color/blog-archive.js","MaruBlogArchive")
         feed=geo.load_literal(ROOT/"maru-color/blog-feed.js","MaruBlogFeed")

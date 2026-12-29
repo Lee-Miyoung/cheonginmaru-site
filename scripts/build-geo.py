@@ -297,6 +297,7 @@ def region_groups(groups,case,area,zone,materials,catalog,site=""):
 # Fixed safe locality labels avoid guessing from product/contractor names and do
 # not copy the raw title (which can contain private addresses).
 LEGACY_METRO_LOCATIONS = {
+    "222112109814": "경기 시흥시 은행동 대우푸르지오4차", # 원문 32평형, 별도 게시글
     "222798228271": "경기 김포시 풍무동",
     "222498569754": "경기 남양주시 진접읍",
     "222209990900": "경기 파주시 교하 산내마을3단지",
@@ -472,6 +473,24 @@ def locality_index(page, slug):
     expanded = " open" if slug == "suwon" else ""
     return page.replace(heading, heading+f'<details{expanded}><summary>구·동·단지별 시공사례 찾기</summary><p>{directory}</p></details>',1)
 
+# Original public blog body and official creator's pinned comment reviewed 2026-12-29.
+# Regional editorial records only: never change live catalogue, approvals or prices.
+SIHEUNG_VERIFIED_DETAILS = {
+    "223628767101": [("네스트 미네랄마루 아크로", "405 × 810 × 8.2 mm")],
+    "223145378471": [("구정마루 파켓 더 헤리티지 다크월넛", "190 × 1900 × 10.5 mm")],
+    "222963622668": [("구정 강마루 부분 보수 (배관 누수, 세부 모델 미확인)", "")],
+    "221736144922": [("구정 쉐브론 브러쉬 티크러스틱", ""), ("구정 프라하 비잔틴브라운", "")],
+    "221008453579": [("노바디자인플로링 강마루 내추럴티크", "")],
+    "222112109814": [("동화 나투스진 그란데 헤이즈그레이 JG2003 (32평형)", "325 × 810 × 7 mm")],
+    "222032022955": [("동화 나투스진 그란데 헤이즈그레이 (44평형)", "")],
+    "221982311698": [("노바 강마루 그레이워시오크", ""), ("아트월: 동화 디자인월 트라버틴2 325", "")],
+}
+SIHEUNG_VERIFIED_LABELS = {
+    "222914131682": "시흥 포동 태산 아파트",
+    "221736144922": "시흥 정왕동 배곧신도시 단독주택",
+    "221008453579": "시흥 장현동 유호N플러스빌",
+}
+
 def render(slug, label, cases, links, supplemental=(), source_only=()):
     cross=next(((slug.removesuffix("-"+kind),kind) for kind in TYPE_LABELS if slug.endswith("-"+kind)),None)
     is_cross=bool(cross)
@@ -489,6 +508,10 @@ def render(slug, label, cases, links, supplemental=(), source_only=()):
     existing={c["post"] for c in cases}
     sources=[c for c in source_only if c["post"] not in existing]
     cases=[*cases,*sources]
+    if slug in {"siheung", "gyeonggi"}:
+        cases=[{**c, "materials": SIHEUNG_VERIFIED_DETAILS.get(c["post"], c["materials"]),
+                "label": SIHEUNG_VERIFIED_LABELS.get(c["post"], c["label"])}
+               for c in cases]
     supplemental=[c for c in supplemental if c["post"] not in {x["post"] for x in cases}]
     # Lead with real published photographs, retaining every source link and schema entry.
     cases=sorted(cases,key=lambda c:(not bool(c.get("photo")),not bool(c.get("named"))) if parent in SEO_METRO_KEYS else (not bool(c.get("photo")),))
@@ -810,7 +833,7 @@ def case_images(html, nodes, page):
 CASE_PLACES = {
     "seoul":"강남구 서초구 송파구 강서구 마포구", "gyeonggi":"수원 시흥 용인 김포 안양 광명 양평",
     "incheon":"송도 청라 검단 부평 영종", "suwon":"영통구 권선구 팔달구 장안구",
-    "siheung":"조남동 정왕동 장곡동 은행동", "yongin":"삼가동 모현읍 상현동 고기동",
+    "siheung":"조남동 정왕동 배곧신도시 장곡동 은행동 장현동 죽율동 포동 신천동", "yongin":"삼가동 모현읍 상현동 고기동",
     "gimpo":"고촌읍 월곶면 운양동 풍무동", "yangpyeong":"개군면 강하면 단월면 옥천면",
     "anyang":"평촌동 안양동 비산동 관양동", "gwangmyeong":"소하동 철산동",
     "cheonan":"목천읍 용곡동", "cheongju":"방서동 송절동 미원면 내수읍",
@@ -895,7 +918,7 @@ REGIONAL_VIDEOS = {
 # Do not count videos as additional completed jobs or infer catalogue dimensions.
 ADDITIONAL_REGIONAL_VIDEOS = {
     "suwon": [("수원 팔달구 풍림아파트 마루 시공 영상 (고정댓글 현장 확인)", "CZTJX-Mvpz0")],
-    "siheung": [("시흥 장현동 청구아파트 노바 강마루 시공 영상", "x2i9fVyZXGM")],
+    "siheung": [("시흥 장현동 청구아파트 노바 그레이워시오크·동화 디자인월 트라버틴2 시공 영상", "x2i9fVyZXGM")],
     "gunpo": [("군포 동아아파트 동화 나투스진 테라 캐러멜 시공 영상", "FXMTxkJL2mI")],
     "yongin": [("용인 종합운동장 개선사업 노바 강마루 시공 영상", "udn7QBoZGfs")],
     "hwaseong": [("화성 송산그린시티 단독주택 모델하우스 마루 영상", "MLRY1b9NU8s")],
@@ -931,7 +954,7 @@ REGIONAL_VIDEOS["gyeonggi"] = list(dict.fromkeys(
 CASE_VIDEO_LINKS = {
     "223912148381": ("공식 시공 영상·고정댓글 보기", "CZTJX-Mvpz0"),
     "222993723183": ("공식 시공 영상 보기", "FXMTxkJL2mI"),
-    "221982311698": ("공식 시공 영상 보기", "x2i9fVyZXGM"),
+    "221982311698": ("공식 시공 영상·고정댓글 보기", "x2i9fVyZXGM"),
     "223477137154": ("공식 시공 영상 보기", "udn7QBoZGfs"),
     "222283335076": ("공식 시공 영상 보기", "FsHxw7De4lo"),
     "221803167191": ("공식 시공 영상 보기", "MLRY1b9NU8s"),

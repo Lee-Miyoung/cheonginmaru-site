@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=jangji-20261230"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-return-photos2"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=room-20261224b"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=case-focus-20261230"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=room-20261224b"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=case-focus2-20261230"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=case-focus-20261230"></script>
+  <script defer src="tile.js?v=case-focus2-20261230"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .cm-similar-copy{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
 .cm-similar-copy small{font-size:11px;color:#69695c;line-height:1.35}
 .cm-similar-copy strong{font-size:14px;line-height:1.25;color:#263d32}
-.cm-similar-copy .cm-similar-brand{font-weight:750;color:#52615c;font-size:12px}
+.cm-similar-copy .cm-similar-brand{font-weight:750;color:#52615c;font-size:12px}.cm-similar-copy .cm-similar-match{color:#776247;font-size:11px;font-weight:650}
 .cm-similar-empty{padding:10px 0;color:#716d61}
 .catalog-view-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 12px;font-size:12px;color:#675f53}
 .catalog-view-summary strong{color:#263d32;font-weight:750;margin-right:2px}
@@ -266,7 +266,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
  const pick=(origin,items,limit=3)=>{const seen=new Set([origin.brand]),unique=[],rest=[];for(const p of items){if(String(p.id)===String(origin.id))continue;if(!seen.has(p.brand)){seen.add(p.brand);unique.push(p);}else rest.push(p);}return [...unique,...rest].slice(0,limit);};
  const product=(data,alternatives,options={})=>{
   if(!active||!data)return;actions=options;
-  const key=JSON.stringify([data.id,data.brand,data.series,data.name,data.type,data.group,data.spec,data.color,data.base,data.sources,alternatives.map(p=>[p.id,p.name,p.brand,p.series,p.spec,p.sources]),options.caption]);
+  const key=JSON.stringify([data.id,data.brand,data.series,data.name,data.type,data.group,data.spec,data.color,data.base,data.sources,alternatives.map(p=>[p.id,p.name,p.brand,p.series,p.spec,p.group,p.matchLabel,p.sources]),options.caption]);
   if(key===signature)return;signature=key;
   note.hidden=true;spot.hidden=false;
   const origin=element('div','cm-origin'),body=element('div','cm-origin-body');
@@ -279,9 +279,9 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
   body.append(brand,name,props,details);origin.append(photo(data,'cm-origin-media'),body);
   const heading=element('div','cm-similar-heading'),head=element('div');
   head.append(element('h2','',options.caption||'같은 규격군 · 색상 계열'),element('p','',alternatives.length?'다른 제품도 함께 살펴보세요.':'조건에 맞는 다른 제품을 찾지 못했습니다.'));
-  const more=element('button','cm-more','전체 비교 보기');more.type='button';more.onclick=()=>actions.more?.();heading.append(head,more);
+  const more=element('button','cm-more','같은 규격군 전체');more.type='button';more.onclick=()=>actions.more?.();heading.append(head,more);
   const grid=element('div','cm-similar-grid');
-  for(const p of alternatives){const b=element('button','cm-similar-card');b.type='button';b.setAttribute('aria-label',p.brand+' '+p.series+' '+p.name+' 상세 보기');b.onclick=()=>actions.open?.(p.id);const copy=element('span','cm-similar-copy');copy.append(element('small','cm-similar-brand',p.brand+' · '+p.series),element('strong','',p.name),element('small','',p.spec));b.append(photo(p,'cm-similar-media'),copy);grid.append(b);}
+  for(const p of alternatives){const b=element('button','cm-similar-card');b.type='button';b.setAttribute('aria-label',p.brand+' '+p.series+' '+p.name+' 상세 보기');b.onclick=()=>actions.open?.(p.id);const copy=element('span','cm-similar-copy');copy.append(element('small','cm-similar-brand',p.brand+' · '+p.series),element('strong','',p.name),element('small','',p.spec),element('small','cm-similar-match',p.matchLabel||p.group));b.append(photo(p,'cm-similar-media'),copy);grid.append(b);}
   spot.replaceChildren(origin,heading,grid);
  };
  const view=(id,type,filters)=>{const el=document.getElementById(id);if(!el)return;const labels=[type,...filters].filter(Boolean);const key=labels.join('|');if(el.dataset.view===key)return;el.dataset.view=key;el.replaceChildren(element('strong','','현재 보기'),...labels.map(x=>element('span','',x)));el.hidden=false;};

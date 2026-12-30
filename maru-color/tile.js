@@ -115,9 +115,12 @@ function tileProductFocus(){
  same.sort((p,q)=>Number(dimensions(q)===dimensions(origin))-Number(dimensions(p)===dimensions(origin))||Number(q.base===origin.base)-Number(p.base===origin.base));
  const kind=p=>isHard?'원목마루':isDry?(p.base==='SPC'?'SPC 돌마루':p.size[0]>=300?'스톤형 강화마루':'우드형 강화마루'):p.base==='미네랄'||p.base==='NSC'?'타일형 미네랄마루':['합판','보드','복합'].includes(p.base)?'타일형 강마루':'타일형 마루';
  const data=p=>({id:p.id,brand:p.brand,series:p.series,name:p.name,type:kind(p),group:groups.find(g=>g[0]===group(p))?.[1]||dimensions(p)+' mm',spec:p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':''),base:baseLabel(p),color:tone(p)==='other'?'색상 미확인':colorLabel(p),swatch:colors.find(c=>c[0]===tone(p))?.[2]||'',sources:p.historical?photos.imageSources(p.cases[photos.caseIndex(p)]?.src,'card'):photos.product(p,'card').sources});
- const list=[origin,...same];
- caseNav.product(data(origin),caseNav.pick(origin,same).map(data),{
-   caption:known?'같은 규격군 · 색상 계열':'같은 규격군의 마루',
+ const distance=p=>Math.abs(p.size[0]-origin.size[0])+Math.abs(p.size[1]-origin.size[1]);
+ const broad=known?current.filter(p=>p.id!==origin.id&&group(p)!==originGroup&&tone(p)===actual&&(isHard||isDry&&kind(p)===kind(origin)||!isHard&&!isDry&&(p.size[0]===p.size[1])===(origin.size[0]===origin.size[1]))).sort((p,q)=>distance(p)-distance(q)):[];
+ const list=[origin,...same,...broad],chosen=caseNav.pick(origin,[...same,...broad]);
+ if(same.length&&chosen.length&&!chosen.some(p=>group(p)===originGroup))chosen[chosen.length-1]=same[0];
+ caseNav.product(data(origin),chosen.map(p=>({...data(p),matchLabel:group(p)===originGroup?'같은 규격군':'다른 규격 · 같은 색상'})),{
+   caption:known?'같은 색상 계열의 마루':'같은 규격군의 마루',
    open:id=>{const p=list.find(x=>String(x.id)===String(id));if(p)show([p],p.historical?'case':'product');},
    more:()=>{mode=origin.historical?'case':'product';band=originGroup;exact='';color=known?actual:'all';['tileVeneer','tileBase','tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render();$('tileViewSummary').scrollIntoView({block:'start',behavior:'smooth'});}
  });

@@ -214,9 +214,11 @@ function woodProductFocus(){
   const similar=new Set(origin.similar||[]);
   same.sort((p,q)=>Number(q.width===origin.width)-Number(p.width===origin.width)||Number(similar.has(q.id))-Number(similar.has(p.id)));
   const toData=p=>({id:p.id,brand:p.brand,series:p.series,name:p.short,type:p.base==='mineral'?'우드형 미네랄마루':'우드형 강마루',group:bands[bandOf(p.line)].title,spec:p.spec,base:baseTitle(p.base),color:p.group?groups[p.group]+' 계열':'색상 미확인',swatch:['','#eee8db','#a6a49f','#d6bfa1','#c7a77d','#8a6041','#44413e'][p.group]||'',sources:[p.pattern?p.mini('pattern'):'',p.pattern,p.room].filter(Boolean)});
-  const list=[origin,...same];
-  caseNav.product(toData(origin),caseNav.pick(origin,same).map(toData),{
-    caption:origin.group?'같은 폭 · 색상 계열':'같은 폭의 마루',
+  const broad=origin.group?allProducts.filter(p=>p.id!==origin.id&&bandOf(p.line)!==groupId&&p.group===origin.group).sort((p,q)=>Math.abs(p.width-origin.width)-Math.abs(q.width-origin.width)):[];
+  const list=[origin,...same,...broad],chosen=caseNav.pick(origin,[...same,...broad]);
+  if(same.length&&chosen.length&&!chosen.some(p=>bandOf(p.line)===groupId))chosen[chosen.length-1]=same[0];
+  caseNav.product(toData(origin),chosen.map(p=>({...toData(p),matchLabel:bandOf(p.line)===groupId?'같은 폭 구간':'다른 폭 · 같은 색상'})),{
+    caption:origin.group?'같은 색상 계열의 마루':'같은 폭 구간의 마루',
     open:id=>{const p=list.find(item=>String(item.id)===String(id));if(p)openPhoto(p,p[mode]||p.pattern,list);},
     more:()=>{if(band!==groupId)chooseBand(groupId);$('woodBase').value='';casesOnly=false;base='all';activeLines=[];$('query').value='';setLineTitle();followCaseColor=true;color=origin.group||0;requestedColor=color;updateAddress();makeFilters();renderGallery();$('woodViewSummary').scrollIntoView({block:'start',behavior:'smooth'});}
   });

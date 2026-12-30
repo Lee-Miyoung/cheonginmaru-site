@@ -53,6 +53,9 @@ jobs:
                       other=cards.filter(has=p.locator('.pickButton')).all()
                       other=next((card.locator('.pickButton') for card in other if card.get_attribute('data-base') in ['ply','board'] and card.get_attribute('data-base')!=first_base),cards.locator('.pickButton').nth(1))
                   else:
+                    if p.locator('#tileList [data-pick]').count()<2:
+                      p.locator('#tileBands [data-band="all"]').tap()
+                      print('EXPAND',shape,width,p.locator('#tileList [data-pick]').count(),flush=True)
                     a=p.locator('#tileList [data-pick]').first
                     other=p.locator('#tileList [data-pick]').nth(1)
                   a.tap()

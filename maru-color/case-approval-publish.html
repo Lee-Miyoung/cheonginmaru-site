@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-cm-admin-page data-cm-admin-locked>
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'self'; connect-src https://api.github.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>청인마루 · 승인한 연결 배포</title>
 <link rel="stylesheet" href="case-approval-publish.css"><script defer src="case-approval-publish.js"></script>
-</head>
-<body><main>
+<link rel="stylesheet" href="admin-access.css?v=20261230"><script defer src="admin-access.js?v=20261230"></script></head>
+<body><section id="cmAdminGate" aria-labelledby="cmAdminHeading"><h1 id="cmAdminHeading">청인마루 홈페이지 관리자</h1><p id="cmAdminStatus" role="status" aria-live="polite">관리자 로그인 확인 중…</p><a href="/leak-dashboard.html" target="_blank" rel="noopener">기존 관리자 계정으로 로그인</a><a class="cm-back" href="">로그인 다시 확인</a><a class="cm-back" href="/maru-color/">색상 비교로 돌아가기</a></section><main>
 <a href="case-admin.html#case-approval">← 시공사례 관리자</a>
 <h1>승인한 연결 배포</h1>
 <p id="publishSummary" role="status"></p><div id="publishList"></div>

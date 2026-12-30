@@ -57,9 +57,9 @@ const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b
  ['other','기타 규격',()=>true]
 ];
 const group=p=>groups.find(g=>g[2](p))[0];
-const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],['beige','베이지·크림','#d5bfa2'],['gray','그레이·그레이지','#aaa49f'],...(isDry||isHard?[['natural','내추럴·오크','#c7a77d'],['brown','브라운','#8a6041']]:[]),['dark','차콜·블랙','#4a4644'],['other','기타·색상 미확인','']];
-function tone(p){if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차콜|다크|black|charcoal|dark/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑|스노우|흰여울|카라라/.test(n)?'white':/그레이|그레이지|gray|grey|실버|스틸|steel|애쉬|스모크|쉐도우|그리지오/.test(n)?'gray':/베이지|크림|beige|cream|샌드|크레마|브륄레|듄/.test(n)?'beige':'other';}
-const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'기타·색상 미확인';
+const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],['beige','베이지·크림','#d5bfa2'],['gray','그레이·그레이지','#aaa49f'],...(isDry||isHard?[['natural','내추럴·오크','#c7a77d'],['brown','브라운','#8a6041']]:[]),['dark','차콜·블랙','#4a4644'],['other','색상 미확인','']];
+function tone(p){const reviewed=window.MaruColorReview?.[norm(p.brand)+'|'+norm(p.colorOriginalName||p.name)];if(reviewed)return reviewed[0];if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차콜|다크|black|charcoal|dark/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑|스노우|흰여울|카라라/.test(n)?'white':/그레이|그레이지|gray|grey|실버|스틸|steel|애쉬|스모크|쉐도우|그리지오/.test(n)?'gray':/베이지|크림|beige|cream|샌드|크레마|브륄레|듄/.test(n)?'beige':'other';}
+const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'색상 미확인';
 const toneOrder=p=>colors.findIndex(c=>c[0]===tone(p));
 if(isTile&&params.get('band')==='sq900')params.set('band','sq800');
 if(isHard&&/^hw\d+$/.test(params.get('band')||''))params.set('band','hw'+widthBand(Number(params.get('band').slice(2))));
@@ -92,7 +92,7 @@ function sync(){
   else {const bases=[...new Set(current.filter(p=>bn(p.brand)===bn(old.brand)&&sn(p.series)===sn(old.series)).map(p=>p.base).filter(Boolean))];historical.push({...old,historical:true,oldIds:[old.id],image:'',url:'',base:bases.length===1?bases[0]:'',baseInferred:bases.length===1});}
  }
  for(const p of [...current,...historical])p.cases=source.newestCases([...p.cases,...source.blogCases(p.id,p.cases)]);
- for(const p of [...current,...historical])p.name=window.maruDisplayName(p.id,p.name);
+ for(const p of [...current,...historical]){p.colorOriginalName=p.name;p.name=window.maruDisplayName(p.id,p.name);}
  quote.addTiles(historical);
  sorted(current);sorted(historical);
  if(target){
@@ -113,13 +113,13 @@ function tileProductFocus(){
  const originGroup=group(origin),actual=tone(origin),known=colors.some(c=>c[0]===actual&&c[0]!=='other'&&c[0]!=='all');
  const same=current.filter(p=>p.id!==origin.id&&group(p)===originGroup&&(!known||tone(p)===actual));
  same.sort((p,q)=>Number(dimensions(q)===dimensions(origin))-Number(dimensions(p)===dimensions(origin))||Number(q.base===origin.base)-Number(p.base===origin.base));
- const kind=p=>isHard?'원목마루':isDry?(p.base==='SPC'?'SPC 돌마루':p.size[0]>=300?'스톤형 강화마루':'우드형 강화마루'):p.base==='미네랄'||p.base==='NSC'?'타일형 미네랄마루':['합판','보드','복합'].includes(p.base)?'타일형 강마루':'타일형 마루';
+ const kind=p=>isHard?'원목마루':p.base==='SPC'?'SPC 돌마루':p.base==='강화'?(p.size[0]>=300?'스톤형 강화마루':'우드형 강화마루'):p.base==='미네랄'||p.base==='NSC'?'타일형 미네랄마루':['합판','보드','복합'].includes(p.base)?'타일형 강마루':'타일형 마루';
  const data=p=>({id:p.id,brand:p.brand,series:p.series,name:p.name,type:kind(p),group:groups.find(g=>g[0]===group(p))?.[1]||dimensions(p)+' mm',spec:p.size.join(' × ')+' mm'+(p.veneer?' · 단판 '+p.veneer+' mm':''),base:baseLabel(p),color:tone(p)==='other'?'색상 미확인':colorLabel(p),swatch:colors.find(c=>c[0]===tone(p))?.[2]||'',sources:p.historical?photos.imageSources(p.cases[photos.caseIndex(p)]?.src,'card'):photos.product(p,'card').sources});
  const distance=p=>Math.abs(p.size[0]-origin.size[0])+Math.abs(p.size[1]-origin.size[1]);
  const broad=known?current.filter(p=>p.id!==origin.id&&group(p)!==originGroup&&tone(p)===actual&&(isHard||isDry&&kind(p)===kind(origin)||!isHard&&!isDry&&(p.size[0]===p.size[1])===(origin.size[0]===origin.size[1]))).sort((p,q)=>distance(p)-distance(q)):[];
  const list=[origin,...same,...broad],chosen=caseNav.pick(origin,[...same,...broad]);
  if(same.length&&chosen.length&&!chosen.some(p=>group(p)===originGroup))chosen[chosen.length-1]=same[0];
- caseNav.product(data(origin),chosen.map(p=>({...data(p),matchLabel:group(p)===originGroup?'같은 규격군':'다른 규격 · 같은 색상'})),{
+ caseNav.product(data(origin),chosen.map(p=>({...data(p),matchLabel:(group(p)===originGroup?'같은 규격군':'다른 규격 · 같은 색상')+(p.base!==origin.base?' · 다른 소재':'')})),{
    caption:known?'같은 색상 계열의 마루':'같은 규격군의 마루',
    open:id=>{const p=list.find(x=>String(x.id)===String(id));if(p)show([p],p.historical?'case':'product');},
    more:()=>{mode=origin.historical?'case':'product';band=originGroup;exact='';color=known?actual:'all';['tileVeneer','tileBase','tileBrand','tileSeries','tileQuery'].forEach(id=>$(id).value='');render();$('tileViewSummary').scrollIntoView({block:'start',behavior:'smooth'});}

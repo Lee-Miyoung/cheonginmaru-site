@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head>
+<head><link rel="stylesheet" href="admin-access.css?v=20261230"><script defer src="admin-access.js?v=20261230"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
@@ -33,7 +33,7 @@
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
   <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=room-20261224b"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=case-focus2-20261230"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=case-focus2-20261230"></script>
+  <script defer src="color-review.js?v=20261230"></script><script defer src="tile.js?v=color-review-20261230"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -281,7 +281,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
   head.append(element('h2','',options.caption||'같은 규격군 · 색상 계열'),element('p','',alternatives.length?'다른 제품도 함께 살펴보세요.':'조건에 맞는 다른 제품을 찾지 못했습니다.'));
   const more=element('button','cm-more','같은 규격군 전체');more.type='button';more.onclick=()=>actions.more?.();heading.append(head,more);
   const grid=element('div','cm-similar-grid');
-  for(const p of alternatives){const b=element('button','cm-similar-card');b.type='button';b.setAttribute('aria-label',p.brand+' '+p.series+' '+p.name+' 상세 보기');b.onclick=()=>actions.open?.(p.id);const copy=element('span','cm-similar-copy');copy.append(element('small','cm-similar-brand',p.brand+' · '+p.series),element('strong','',p.name),element('small','',p.spec),element('small','cm-similar-match',p.matchLabel||p.group));b.append(photo(p,'cm-similar-media'),copy);grid.append(b);}
+  for(const p of alternatives){const b=element('button','cm-similar-card');b.type='button';b.setAttribute('aria-label',p.brand+' '+p.series+' '+p.name+' 상세 보기');b.onclick=()=>actions.open?.(p.id);const copy=element('span','cm-similar-copy');copy.append(element('small','cm-similar-brand',p.brand+' · '+p.series),element('strong','',p.name),element('small','',p.spec),element('small','cm-similar-match',p.matchLabel||p.group),element('small','',p.type+' · '+p.color));b.append(photo(p,'cm-similar-media'),copy);grid.append(b);}
   spot.replaceChildren(origin,heading,grid);
  };
  const view=(id,type,filters)=>{const el=document.getElementById(id);if(!el)return;const labels=[type,...filters].filter(Boolean);const key=labels.join('|');if(el.dataset.view===key)return;el.dataset.view=key;el.replaceChildren(element('strong','','현재 보기'),...labels.map(x=>element('span','',x)));el.hidden=false;};
@@ -390,7 +390,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
   <div class="wrap credits">
     <div><strong>청인마루</strong><span>공간의 위로가 되다</span></div>
     <p>시공사례 사진 &nbsp; 청인마루<br>제품 사진 및 정보 &nbsp; 노바마루 · 한솔홈데코 · 구정마루 · 동화자연마루 · 성원</p>
-    <a id="manageColors" href="https://cheongin-color-manager.dappercider3.chatgpt.site/" target="_blank" rel="noopener noreferrer">색상 관리자 로그인</a><a href="case-admin.html#case-approval">시공사례 연결 관리</a><a href="case-admin.html#tileVisibility">제품 공개·숨김 관리</a>
+    <a hidden data-cm-admin-link id="manageColors" href="https://cheongin-color-manager.dappercider3.chatgpt.site/" target="_blank" rel="noopener noreferrer">색상 관리자 로그인</a><a hidden data-cm-admin-link href="case-admin.html#case-approval">시공사례 연결 관리</a><a hidden data-cm-admin-link href="case-admin.html#tileVisibility">제품 공개·숨김 관리</a>
   </div>
 </footer>
 <aside id="tray" aria-label="비교할 패턴" hidden>

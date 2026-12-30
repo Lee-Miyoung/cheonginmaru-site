@@ -1,0 +1,5 @@
+[data-cm-admin-link][hidden]{display:none!important}
+#cmAdminGate{display:none}
+html[data-cm-admin-locked] body > :not(#cmAdminGate){display:none!important}
+html[data-cm-admin-locked] #cmAdminGate{display:block;max-width:460px;margin:12vh auto 32px;padding:24px;border:1px solid #ddd8cf;border-radius:16px;background:#faf8f4;color:#293a31;font:16px/1.6 system-ui,sans-serif;text-align:left}
+#cmAdminGate h1{font-size:24px;margin:0 0 14px}#cmAdminGate p{margin:0 0 16px}#cmAdminGate a{display:inline-block;color:#fff;background:#263d32;padding:10px 15px;border-radius:7px;text-decoration:none;margin:4px 4px 4px 0}#cmAdminGate .cm-back{color:#263d32;background:#e9e7e0}

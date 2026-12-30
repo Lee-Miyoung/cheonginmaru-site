@@ -31,9 +31,9 @@
   <script defer src="blog-archive.js?v=jangji-20261230"></script><script defer src="blog-feed.js"></script><script defer src="hardwood.js?v=bands2"></script><script defer src="blog-case-overrides.js?v=20261217b"></script><script defer src="case-approvals.js"></script><script defer src="portfolio-sync.js?v=case-return-photos2"></script>
   <script defer src="tile-photo-cache.js?v=17819f4"></script>
   <script defer src="product-photo-sources.js?v=hansol-laminate-room-20261222"></script><script defer src="photo-display.js?v=20261221"></script>
-  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=room-20261224b"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=sb-space4"></script>
+  <script defer src="product-names.js"></script><script defer src="display-name.js"></script><script defer src="film-patterns.js?v=1"></script><script defer src="catalog-interiors.js?v=1"></script><script defer src="floor-scale.js?v=studio1"></script><link rel="stylesheet" href="room-wipe.css?v=1"><script defer src="diamant.js?v=kitchen2"></script><script defer src="room-wipe.js?v=kitchen2"></script><script defer src="quote.js?v=room-20261224b"></script><script defer src="catalog-guide.js?v=2"></script><script defer src="app.js?v=case-focus-20261230"></script>
   <script defer src="tile-visibility.js?v=20261215"></script>
-  <script defer src="tile.js?v=square800plus-20261230"></script>
+  <script defer src="tile.js?v=case-focus-20261230"></script>
 <style>
 body>header{position:sticky;top:0;z-index:15;background:#fff}
 header .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;height:auto;min-height:58px}
@@ -134,9 +134,58 @@ document.addEventListener('DOMContentLoaded',()=>{
 .catalog-return #catalogPrevView[hidden]{display:none!important}
 .catalog-return a{min-height:44px;touch-action:manipulation}
 .catalog-return a:focus-visible,.catalog-return button:focus-visible{outline:2px solid #a35c31;outline-offset:3px}
-.case-entry-intro{padding-block:20px 10px!important}
+
+.case-entry-intro{padding-block:18px 8px!important}
+.case-entry-intro h1{margin:0 0 12px;font:750 clamp(22px,3vw,32px)/1.3 system-ui,sans-serif;letter-spacing:-.035em;color:#26343b}
+.case-entry-intro p{margin:0;color:#56544c;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.case-entry-intro [hidden],.catalog-view-summary[hidden]{display:none!important}
+.cm-origin{display:grid;grid-template-columns:minmax(145px,230px) minmax(0,1fr);gap:20px;align-items:center;padding:16px;border:1px solid #dcd8ce;border-radius:16px;background:#f8f6f1}
+.cm-origin-media,.cm-similar-media{position:relative;overflow:hidden;display:block;background:#e9e6df;border-radius:10px;min-width:0}
+.cm-origin-media{aspect-ratio:4/3}
+.cm-origin-media img,.cm-similar-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-origin-body{min-width:0}
+.cm-origin-brand{color:#52615c;font-size:15px;font-weight:750;letter-spacing:.01em;line-height:1.35;overflow-wrap:anywhere}
+.cm-origin-name{color:#27352f;font-size:clamp(23px,3.5vw,36px);font-weight:800;line-height:1.2;letter-spacing:-.04em;margin:4px 0 12px;overflow-wrap:anywhere}
+.cm-origin-properties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cm-origin-property{min-width:0;border:1px solid #e5dfd2;border-radius:9px;background:#fff;padding:8px 9px;display:flex;flex-direction:column;gap:3px}
+.cm-origin-property small{color:#766f63;font-size:11px;font-weight:650}
+.cm-origin-property strong{display:flex;align-items:center;gap:6px;line-height:1.35;font-size:13px;color:#2e392f;overflow-wrap:anywhere}
+.cm-origin-property.cm-spec{grid-column:span 2}
+.cm-color-dot{display:inline-block;flex:0 0 11px;width:11px;height:11px;border-radius:50%;border:1px solid #0002}
+.cm-origin-action,.cm-more{font:700 13px/1.25 system-ui,sans-serif;border:1px solid #263d32;border-radius:8px;padding:9px 13px;min-height:40px;cursor:pointer;color:#fff;background:#263d32;text-align:center}
+.cm-origin-action{margin-top:10px}
+.cm-similar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 9px}
+.cm-similar-heading h2{color:#27352f;font-size:clamp(16px,2vw,20px);letter-spacing:-.025em;margin:0}
+.cm-similar-heading p{font-size:12px;color:#776f63;margin:3px 0 0}
+.cm-more{background:#fff;color:#263d32;white-space:nowrap}
+.cm-similar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cm-similar-card{min-width:0;text-align:left;background:#fff;border:1px solid #dfdcd4;border-radius:12px;overflow:hidden;cursor:pointer;padding:8px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:9px;align-items:center;color:#2c352f;min-height:92px;font:inherit}
+.cm-similar-card:focus-visible,.cm-more:focus-visible,.cm-origin-action:focus-visible{outline:2px solid #af6d43;outline-offset:2px}
+.cm-similar-media{aspect-ratio:1}
+.cm-similar-copy{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.cm-similar-copy small{font-size:11px;color:#69695c;line-height:1.35}
+.cm-similar-copy strong{font-size:14px;line-height:1.25;color:#263d32}
+.cm-similar-copy .cm-similar-brand{font-weight:750;color:#52615c;font-size:12px}
+.cm-similar-empty{padding:10px 0;color:#716d61}
+.catalog-view-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 12px;font-size:12px;color:#675f53}
+.catalog-view-summary strong{color:#263d32;font-weight:750;margin-right:2px}
+.catalog-view-summary span{border:1px solid #d8ded6;background:#f2f5f0;color:#2e4737;border-radius:20px;padding:5px 9px;font-weight:650}
+html[data-case-entry] .tile-body{padding-top:8px!important}
+html[data-case-entry] .tile-heading{display:none}
+html[data-case-entry] #tileBands .tile-band-grid{display:flex;flex-wrap:wrap;overflow:visible;gap:7px}
+html[data-case-entry] #tileBands .tile-band-grid button{display:inline-flex;flex:0 0 auto;gap:6px;align-items:center;min-height:41px;min-width:0;max-width:100%;width:auto;padding:8px 11px;border-radius:9px;white-space:normal;line-height:1.3;font-size:13px}
+html[data-case-entry] #tileBands .tile-band-preview{display:none}
+html[data-case-entry] #tileBands .tile-band-grid button small{margin:0;color:inherit;font-size:11px}
+html[data-case-entry] :is(#tileBands,#widths,#tileColors,#filters) button[aria-pressed="true"]{background:#263d32!important;color:#fff!important;border-color:#263d32!important;box-shadow:0 2px 6px #263d3220}
+html[data-case-entry] #widths{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+html[data-case-entry] #widths button{min-height:43px;flex:0 0 auto;width:auto;border-radius:9px;padding:8px 12px;white-space:normal;font-size:13px}
+html[data-case-entry] #widths button i{display:none}
+html[data-case-entry] .hw-colors{margin:12px 0 14px}
+@media(max-width:780px){.cm-similar-card{grid-template-columns:1fr;align-content:start}.cm-similar-media{aspect-ratio:3/2}}
+@media(max-width:520px){.cm-origin{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px;align-items:start;border-radius:12px}.cm-origin-media{aspect-ratio:3/4}.cm-origin-name{font-size:23px;margin:3px 0 7px}.cm-origin-brand{font-size:12px}.cm-origin-properties{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cm-origin-property{padding:6px}.cm-origin-property strong{font-size:12px}.cm-origin-property.cm-spec{grid-column:span 2}.cm-origin-action{margin-top:7px;min-height:40px}.cm-similar-grid{gap:6px}.cm-similar-card{padding:5px;gap:5px;border-radius:9px}.cm-similar-copy strong{font-size:12px}.cm-similar-copy small{font-size:10px}.cm-similar-copy .cm-similar-brand{font-size:11px}.cm-similar-heading{margin-top:15px}.cm-more{padding:7px 9px;font-size:12px;min-height:42px}}
+
 .case-entry-intro[hidden]{display:none!important}
-.case-entry-intro h1{margin:0 0 5px;font:700 clamp(21px,3vw,30px)/1.4 system-ui,sans-serif;color:#302d26}
+
 .case-entry-intro p{margin:0;color:#56544c;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 html[data-case-entry] :is(#main,#tilePanel)>.hero{display:none!important}
 :is(#gallery,#tileList)>article.case-origin-product{outline:2px solid #92603b;outline-offset:-2px}
@@ -198,6 +247,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
 <div class="wrap case-entry-intro" id="caseEntryIntro" hidden>
   <h1>시공 제품과 비슷한 마루</h1>
   <p id="caseEntryNote" role="status">시공에 사용된 제품의 규격과 색상을 찾고 있습니다.</p>
+  <div id="caseProductSpotlight" hidden></div>
 </div>
 <script>
 (()=>{
@@ -208,7 +258,34 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
  if(active){document.documentElement.dataset.caseEntry='true';document.getElementById('caseEntryIntro').hidden=false;}
  if(active||returnPost){back.href=returnPost?'/#portfolio?caseReturn='+encodeURIComponent(returnPost):'/#portfolio';back.setAttribute('aria-label','홈페이지로 돌아가기 · 시공사례');}
  if(returnPost){for(const link of document.querySelectorAll('.maru-form-tabs a')){const u=new URL(link.href);u.searchParams.set('returnFrom',returnPost);link.href=u.pathname+u.search;}}
- window.MaruCaseNavigation={active,target,describe(text){if(active)document.getElementById('caseEntryNote').textContent=text;}};
+ const note=document.getElementById('caseEntryNote'),spot=document.getElementById('caseProductSpotlight');
+ let signature='',actions={};
+ const element=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+ const photo=(data,cls)=>{const box=element('div',cls),img=element('img');img.alt=data.name+' 제품 사진';img.decoding='async';img.referrerPolicy='no-referrer';box.append(img);window.MaruPhotoDisplay?.load(img,data.sources||[],'사진 확인 중');return box;};
+ // 같은 규격군·색상 분류 내에서 제조사가 다양한 실제 등록 제품을 우선 제시한다.
+ const pick=(origin,items,limit=3)=>{const seen=new Set([origin.brand]),unique=[],rest=[];for(const p of items){if(String(p.id)===String(origin.id))continue;if(!seen.has(p.brand)){seen.add(p.brand);unique.push(p);}else rest.push(p);}return [...unique,...rest].slice(0,limit);};
+ const product=(data,alternatives,options={})=>{
+  if(!active||!data)return;actions=options;
+  const key=JSON.stringify([data.id,data.brand,data.series,data.name,data.type,data.group,data.spec,data.color,data.base,data.sources,alternatives.map(p=>[p.id,p.name,p.brand,p.series,p.spec,p.sources]),options.caption]);
+  if(key===signature)return;signature=key;
+  note.hidden=true;spot.hidden=false;
+  const origin=element('div','cm-origin'),body=element('div','cm-origin-body');
+  const brand=element('div','cm-origin-brand','시공 제품  ·  '+data.brand+' · '+data.series);
+  const name=element('h2','cm-origin-name',data.name);
+  const props=element('div','cm-origin-properties');
+  const prop=(label,value,cls='',swatch='')=>{const b=element('div','cm-origin-property '+cls),v=element('strong','',value);if(swatch){const dot=element('i','cm-color-dot');dot.style.backgroundColor=swatch;dot.setAttribute('aria-hidden','true');v.prepend(dot);}b.append(element('small','',label),v);return b;};
+  props.append(prop('마루 종류',data.type),prop('규격 분류',data.group),prop('색상 계열',data.color,'',data.swatch),prop('실제 제품 규격',data.spec,'cm-spec'),prop('소재',data.base));
+  const details=element('button','cm-origin-action','제품 상세 보기');details.type='button';details.onclick=()=>actions.open?.(data.id);
+  body.append(brand,name,props,details);origin.append(photo(data,'cm-origin-media'),body);
+  const heading=element('div','cm-similar-heading'),head=element('div');
+  head.append(element('h2','',options.caption||'같은 규격군 · 색상 계열'),element('p','',alternatives.length?'다른 제품도 함께 살펴보세요.':'조건에 맞는 다른 제품을 찾지 못했습니다.'));
+  const more=element('button','cm-more','전체 비교 보기');more.type='button';more.onclick=()=>actions.more?.();heading.append(head,more);
+  const grid=element('div','cm-similar-grid');
+  for(const p of alternatives){const b=element('button','cm-similar-card');b.type='button';b.setAttribute('aria-label',p.brand+' '+p.series+' '+p.name+' 상세 보기');b.onclick=()=>actions.open?.(p.id);const copy=element('span','cm-similar-copy');copy.append(element('small','cm-similar-brand',p.brand+' · '+p.series),element('strong','',p.name),element('small','',p.spec));b.append(photo(p,'cm-similar-media'),copy);grid.append(b);}
+  spot.replaceChildren(origin,heading,grid);
+ };
+ const view=(id,type,filters)=>{const el=document.getElementById(id);if(!el)return;const labels=[type,...filters].filter(Boolean);const key=labels.join('|');if(el.dataset.view===key)return;el.dataset.view=key;el.replaceChildren(element('strong','','현재 보기'),...labels.map(x=>element('span','',x)));el.hidden=false;};
+ window.MaruCaseNavigation={active,target,pick,product,view,describe(text){if(active&&!signature){note.textContent=text;note.hidden=false;}}};
  // 같은 탭에서 홈→색상 비교→형태 변경으로 이동할 때 이전 화면과 최초 홈을 구분합니다.
  const prev=document.getElementById('catalogPrevView'), pendingKey='cm-catalog-nav-v2';
  const current=location.pathname+location.search;
@@ -287,6 +364,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
       <button id="clearFilters" hidden>필터 초기화</button>
     </div>
     <div id="empty" hidden>선택한 조건에 맞는 패턴이 없습니다. <button class="quiet">전체 보기</button></div>
+    <div id="woodViewSummary" class="catalog-view-summary" hidden></div>
     <div class="grid" id="gallery"></div>
     <p class="note"><span id="photoNote" hidden></span>실제 색상은 실물 샘플로 확인해 주세요.</p>
   </section>
@@ -300,6 +378,7 @@ dialog button.dialog-return{width:auto!important;min-width:fit-content;height:au
  <div class="toolbar tile-toolbar"><div id="tileColors" class="filters" role="group" aria-label="색상 계열"></div><select class="caseOrder" id="tileOrder" aria-label="제품 정렬"><option value="default">기본순</option><option value="cases">공개 시공사례 많은순</option></select><div class="modes" id="tileModes" role="group" aria-label="사진 종류"><button data-mode="product" aria-pressed="true">제품 사진</button><button data-mode="case" aria-pressed="false">시공사례</button></div></div>
  <div class="tile-filters"><label id="tileBaseLabel">베이스<select id="tileBase"><option value="">전체</option><option value="합판">합판 베이스</option><option value="보드">보드 베이스</option><option value="복합">복합(합판+보드)</option><option value="강화">강화마루</option><option value="미네랄">미네랄 코어</option><option value="NSC">내추럴 스톤 코어(NSC)</option><option value="SPC">SPC</option></select></label><label>제조사<select id="tileBrand"></select></label><label>제품군<select id="tileSeries"></select></label><label id="veneerFilter" hidden>단판 두께<select id="tileVeneer"></select></label><label>제품 검색<input id="tileQuery" type="search" placeholder="제조사, 제품군, 모델"></label></div>
  <div class="tile-tools"><span id="tileCount" role="status"></span><button id="clearTile">초기화</button><button class="kakaoQuote" type="button" data-quote-consult>카카오채널 견적</button><button class="solid" id="compareTile" disabled>비교하기 (0/3)</button></div>
+ <div id="tileViewSummary" class="catalog-view-summary" hidden></div>
  <div id="tileList" class="tile-list"></div>
  <p class="note">실제 색상은 실물 샘플로 확인해 주세요.</p>
  <p id="tileStatus" role="status"></p>

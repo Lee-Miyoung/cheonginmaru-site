@@ -206,6 +206,21 @@ function appendCaseButton(parent,p,openProduct){
     link.after(button);
   }
 }
+function woodProductFocus(){
+  const origin=caseOriginId&&allProducts.find(p=>p.id===caseOriginId);
+  if(!origin||!caseNav?.active)return;
+  const groupId=bandOf(origin.line), same=allProducts.filter(p=>bandOf(p.line)===groupId&&(origin.group?p.group===origin.group:true)&&p.id!==origin.id);
+  // Existing product color classification is the source of truth. Prefer exact width and the existing similar list.
+  const similar=new Set(origin.similar||[]);
+  same.sort((p,q)=>Number(q.width===origin.width)-Number(p.width===origin.width)||Number(similar.has(q.id))-Number(similar.has(p.id)));
+  const toData=p=>({id:p.id,brand:p.brand,series:p.series,name:p.short,type:p.base==='mineral'?'우드형 미네랄마루':'우드형 강마루',group:bands[bandOf(p.line)].title,spec:p.spec,base:baseTitle(p.base),color:p.group?groups[p.group]+' 계열':'색상 미확인',swatch:['','#eee8db','#a6a49f','#d6bfa1','#c7a77d','#8a6041','#44413e'][p.group]||'',sources:[p.pattern?p.mini('pattern'):'',p.pattern,p.room].filter(Boolean)});
+  const list=[origin,...same];
+  caseNav.product(toData(origin),caseNav.pick(origin,same).map(toData),{
+    caption:origin.group?'같은 폭 · 색상 계열':'같은 폭의 마루',
+    open:id=>{const p=list.find(item=>String(item.id)===String(id));if(p)openPhoto(p,p[mode]||p.pattern,list);},
+    more:()=>{if(band!==groupId)chooseBand(groupId);$('woodBase').value='';casesOnly=false;base='all';activeLines=[];$('query').value='';setLineTitle();followCaseColor=true;color=origin.group||0;requestedColor=color;updateAddress();makeFilters();renderGallery();$('woodViewSummary').scrollIntoView({block:'start',behavior:'smooth'});}
+  });
+}
 function renderGallery(){
   const matching=products.filter(p=>(!activeLines.length||activeLines.includes(p.line)) && match(p,$('query').value));
   const installed=matching.filter(p=>window.MaruPortfolio.caseCount(p.cases,p.id)>0);
@@ -225,6 +240,8 @@ function renderGallery(){
   $('result').textContent='총 '+list.length+'종';
   $('clearFilters').hidden=!($('woodBase').value||casesOnly||base!=='all'||color||activeLines.length||$('query').value);
   $('empty').hidden=!!list.length;
+  caseNav?.view('woodViewSummary','우드형 마루',[bands[band].title,color?groups[color]+' 계열':'전체 색상',base!=='all'?base:'',$('woodBase').value?baseTitle($('woodBase').value):'']);
+  woodProductFocus();
   $('gallery').replaceChildren(...list.map((p,i)=>{
     const item=document.createElement('article');
     item.dataset.id=p.id;item.dataset.base=p.base;

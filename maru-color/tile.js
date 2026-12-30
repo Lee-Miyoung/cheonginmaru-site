@@ -49,8 +49,7 @@ const groups=isHard?[...new Set(catalog.map(p=>widthBand(p.size[0])))].sort((a,b
 ]:[
  ['sq600','600각',p=>p.size[0]===p.size[1]&&p.size[0]>=590&&p.size[0]<=610],
  ['sq650','650~675각',p=>p.size[0]===p.size[1]&&p.size[0]>=650&&p.size[0]<=675],
- ['sq800','800각',p=>p.size[0]===p.size[1]&&p.size[0]>=800&&p.size[0]<=805],
- ['sq900','900각 이상',p=>p.size[0]===p.size[1]&&p.size[0]>=900],
+ ['sq800','정사각 800 이상',p=>p.size[0]===p.size[1]&&p.size[0]>=800],
  ['rect300400','300~405mm 직사각',p=>p.size[0]<=420&&p.size[1]<1000&&p.size[0]!==p.size[1]],
  ['wide','450mm급 직사각',p=>p.size[0]>420&&p.size[0]<500&&p.size[1]<1000&&p.size[0]!==p.size[1]],
  ['rectlong','390×1200 장형 직사각',p=>p.size[0]!==p.size[1]&&p.size[0]<500&&p.size[1]>=1000],
@@ -62,6 +61,7 @@ const colors=[['all','전체',''],['white','화이트·아이보리','#f5f0e7'],
 function tone(p){if(p.tone)return p.tone;const n=norm(p.name);return /블랙|차콜|다크|black|charcoal|dark/.test(n)?'dark':/화이트|아이보리|white|ivory|밀크|블랑|스노우|흰여울|카라라/.test(n)?'white':/그레이|그레이지|gray|grey|실버|스틸|steel|애쉬|스모크|쉐도우|그리지오/.test(n)?'gray':/베이지|크림|beige|cream|샌드|크레마|브륄레|듄/.test(n)?'beige':'other';}
 const colorLabel=p=>colors.find(c=>c[0]===tone(p))?.[1]||'기타·색상 미확인';
 const toneOrder=p=>colors.findIndex(c=>c[0]===tone(p));
+if(isTile&&params.get('band')==='sq900')params.set('band','sq800');
 if(isHard&&/^hw\d+$/.test(params.get('band')||''))params.set('band','hw'+widthBand(Number(params.get('band').slice(2))));
 const caseNav=window.MaruCaseNavigation;
 let caseOriginId=null;

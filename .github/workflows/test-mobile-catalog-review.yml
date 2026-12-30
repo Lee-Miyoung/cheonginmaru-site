@@ -1,0 +1,98 @@
+name: Mobile catalog acceptance test
+on:
+  push:
+    branches: [review/maru-mobile-20261230]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: python -m pip install playwright
+      - shell: bash
+        run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlencode
+          import json, traceback
+          BASE='https://cheonginmaru.com/maru-color/'
+          CASES=[
+            ('tile', 'c-동화-진그란데스퀘어-이모션블랑-675-1210-75','이모션 블랑'),
+            ('wood','711','멜란지 화이트'),
+            ('hardwood','hw-성원-NASS-오크브러쉬','오크브러쉬'),
+            ('dry','dry-한솔-우드100-파우더화이트-100-800-8','파우더화이트'),
+          ]
+          failed=[]
+          with sync_playwright() as pw:
+            b=pw.chromium.launch(channel='chrome')
+            for width,height in [(390,844),(360,800)]:
+              for shape,product,label in CASES:
+                p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=2,is_mobile=True,has_touch=True)
+                p.set_default_timeout(15000)
+                errors=[]
+                p.on('pageerror',lambda err:errors.append(str(err)))
+                try:
+                  q={'entry':'case','product':product}
+                  if shape!='wood': q['shape']=shape
+                  response=p.goto(BASE+'?'+urlencode(q),wait_until='domcontentloaded',timeout=45000)
+                  assert response.status==200, response.status
+                  p.locator('#caseEntryIntro .cm-origin-name').wait_for(state='visible')
+                  assert label in p.locator('#caseEntryIntro').inner_text()
+                  assert p.locator('.cm-similar-card:visible').count()>0
+                  dims=p.evaluate('''() => ({window:innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,screen:screen.width})''')
+                  print('LAYOUT',shape,width,json.dumps(dims),flush=True)
+                  assert dims['client']==width and dims['scroll']<=width+1, ('horizontal overflow',dims)
+                  assert p.locator('[data-cm-admin-link]:visible').count()==0
+                  if shape=='wood':
+                    cards=p.locator('#gallery article')
+                    a=cards.locator('.pickButton').first
+                    first_base=cards.first.get_attribute('data-base')
+                    other=cards.locator('.pickButton').nth(1)
+                    if first_base in ['ply','board']:
+                      other=cards.filter(has=p.locator('.pickButton')).all()
+                      other=next((card.locator('.pickButton') for card in other if card.get_attribute('data-base') in ['ply','board'] and card.get_attribute('data-base')!=first_base),cards.locator('.pickButton').nth(1))
+                  else:
+                    a=p.locator('#tileList [data-pick]').first
+                    other=p.locator('#tileList [data-pick]').nth(1)
+                  a.tap()
+                  other.tap()
+                  assert p.locator('#count').inner_text()=='2'
+                  if p.locator('#compareNow').is_visible(): p.locator('#compareNow').tap()
+                  elif p.locator('#compareTile').is_visible(): p.locator('#compareTile').tap()
+                  else: raise AssertionError('comparison button hidden')
+                  dialog=p.locator('dialog[open]').first
+                  dialog.wait_for(state='visible')
+                  print('COMPARE',shape,width,dialog.get_attribute('id'),dialog.inner_text()[:250],flush=True)
+                  qbutton=dialog.get_by_role('button',name='카카오채널 견적',exact=True)
+                  if qbutton.count(): qbutton.first.tap()
+                  elif p.locator('#quoteDialog').is_visible(): pass
+                  else: raise AssertionError('quote button missing')
+                  p.locator('#quoteDialog').wait_for(state='visible')
+                  p.locator('#estimateArea').fill('34')
+                  p.locator('.estimateCopy').tap()
+                  text=p.locator('#quoteMessage').input_value()
+                  status=p.locator('#quoteStatus').inner_text()
+                  assert '34평' in text and '2종' in text and 'mm' in text and 'https://cheonginmaru.com/maru-color/?q=' in text, text
+                  assert p.locator('#quoteActions a').get_attribute('href').startswith('https://pf.kakao.com/')
+                  print('PASS',shape,width,status,'errors',errors,flush=True)
+                except Exception as ex:
+                  failed.append((shape,width,str(ex)))
+                  print('FAIL',shape,width,str(ex),'errors',errors,flush=True)
+                  p.screenshot(path=f'/tmp/maru-{shape}-{width}.png',full_page=False)
+                finally: p.close()
+              p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=2,is_mobile=True,has_touch=True)
+              try:
+                p.goto(BASE+'case-admin.html',wait_until='domcontentloaded',timeout=45000)
+                p.locator('#cmAdminGate').wait_for(state='visible')
+                assert p.locator('#cmAdminGate a').first.get_attribute('href')=='/leak-dashboard.html'
+                assert p.locator('html').get_attribute('data-cm-admin-locked') is not None
+                print('PASS admin public gate',width,flush=True)
+              except Exception as ex:
+                failed.append(('admin',width,str(ex)))
+                print('FAIL admin',width,str(ex),flush=True)
+              finally: p.close()
+            b.close()
+          print('RESULT',json.dumps(failed,ensure_ascii=False),flush=True)
+          assert not failed, failed
+          PY

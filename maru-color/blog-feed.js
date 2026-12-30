@@ -539,5 +539,20 @@ window.MaruBlogFeed={
   "sourceCategory": "초광폭 200mm 이상",
   "sourceSpec": "240(W) x 2200(L) x 12(T)mm",
   "title": "호텔 홀리데이인 송도｜성원 Nass 나스 강마루 오르보 샌드오크 시공"
+ },
+ "224535342270": {
+  "bodyChecked": true,
+  "bodyReviewStatus": "본문 확인 · 제품 연결",
+  "bodyReviewedAt": "2026-12-30",
+  "category": "마루 시공",
+  "material": "동화마루_진 그란데 스퀘어 '이모션블랑'",
+  "method": "본문 현장·제품·규격 및 완성사진 직접 확인",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMjlfNTMg/MDAxNzk4NTE4Mjc5NzIw.jUDYYZkQRcONqUffTzLA_65-0r3GhW6lEQS04bcZbO8g.vCdAng9h9QuNcoUyzJK8S5GYLejz5P82I1pID8uyfAUg.PNG/SE-ba3aca24-06a3-4d68-9594-8804697d0b14.png?type=w2",
+  "product": "c-동화-진그란데스퀘어-이모션블랑-675-1210-75",
+  "siteTitle": "경기도 화성시 동탄구 장지동 단독주택",
+  "size": "675 × 1210 × 7.5 mm",
+  "sourceCategory": "직사각 타일형",
+  "sourceSpec": "675(W) x 1210(L) x 7.5(T)mm",
+  "title": "경기도 화성 동탄 장지동 단독주택｜동화마루 진 그란데 스퀘어 이모션블랑 직각 675×1210"
  }
 };

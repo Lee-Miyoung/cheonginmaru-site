@@ -3073,7 +3073,6 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
         <button type="button" class="portfolio-search-chip">원목마루</button>
         <button type="button" class="portfolio-search-chip">벽장재</button>
       </div>
-      <nav class="local-case-links" aria-label="벽장재 시공사례 모음"><a href="/cases/walls/">벽장재 모음</a><a href="/cases/signiwall/">동화 시그니월</a></nav>
       <div class="portfolio-toolbar" id="portfolioFilters"></div>
       <p class="portfolio-search-empty" id="portfolioSearchEmpty" style="display:none;">"<span id="portfolioSearchEmptyTerm"></span>"에 대한 검색 결과가 없어요.</p>
       <div class="portfolio-grid" id="portfolioGrid"><!-- SSR:PORTFOLIO:START -->
@@ -6751,8 +6750,8 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       return '벽장재';
     }
     let label='';
-    // 성원 오르보(ORVO)는 하이브리드마루: 원목·광폭 판정 전에 정확한 제품군을 분류한다.
-    if(isOrvoCase(family)||(!family&&isOrvoCase(material||title)))label='하이브리드마루';
+    // 성원 오르보(ORVO)는 시공사례에서 기존 초광폭강마루 분류로 통합한다.
+    if(isOrvoCase(family)||(!family&&isOrvoCase(material||title)))label='초광폭강마루';
     else if(isHansolUltraCase(family)||(!family&&(isHansolUltraCase(material)||(/한솔(?:홈데코|마루)?강마루/.test(material)&&isHansolUltraCase(title))||(!material&&isHansolUltraCase(title)))))label='우드형 강마루(합판)';
     else if(p?.base==='원목'||/원목마루|원목stk|원목stb|구정(?:마루)?노블레스|성원나스/.test(s))label='원목마루';
     else if(p?.base==='강화'||/강화마루/.test(s))label='강화마루';
@@ -6804,7 +6803,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     }
     // 신규 블로그 시공사례와 시트 사례를 글 번호 최신순으로 함께 표시한다.
     // 대표사례는 카테고리 필터 및 동일 글 안에서의 우선순위에만 사용한다.
-    return [...existing.map(row=>isOrvoCase(row.desc)?{...row,category:'하이브리드마루'}:isHansolUltraCase(row.desc)&&!/(벽장재|시그니월|디자인월|미네랄월)/.test(row.desc)?{...row,category:'우드형 강마루(합판)'}:row),...extras].sort((a,b)=>Number(postOf(b.link))-Number(postOf(a.link))||Number(!!b.featured)-Number(!!a.featured));
+    return [...existing.map(row=>isOrvoCase(row.desc)?{...row,category:'초광폭강마루'}:isHansolUltraCase(row.desc)&&!/(벽장재|시그니월|디자인월|미네랄월)/.test(row.desc)?{...row,category:'우드형 강마루(합판)'}:row),...extras].sort((a,b)=>Number(postOf(b.link))-Number(postOf(a.link))||Number(!!b.featured)-Number(!!a.featured));
   }
   let portfolioItems = withBlogCases(publishedPortfolio.length ? publishedPortfolio : FALLBACK_PORTFOLIO_ITEMS);
   const portfolioFilters = document.getElementById('portfolioFilters');
@@ -7060,7 +7059,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     // "대표사례"로 고정해둔 카테고리가 있으면, 필터 버튼은 그 카테고리들만 깔끔하게 보여줍니다.
     // (카드 목록 자체는 항상 전체 시공사례가 다 나와요 — 이건 필터 "버튼" 개수만 줄이는 거예요)
     const availableCats = portfolioFeaturedCategories.size
-      ? [...new Set(portfolioItems.map(i=>i.category))].filter(c => portfolioFeaturedCategories.has(c)||c==='하이브리드마루')
+      ? [...new Set(portfolioItems.map(i=>i.category))].filter(c => portfolioFeaturedCategories.has(c)||c==='초광폭강마루')
       : [...new Set(portfolioItems.map(i=>i.category).filter(Boolean))];
     const cats = ['전체', ...availableCats];
     portfolioFilters.innerHTML = cats.map(c=>{
@@ -8421,7 +8420,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
           },
           {
             "productsDesc": "오르보 (ORVO)",
-            "label": "원목마루",
+            "label": "초광폭 하이브리드마루",
             "introLink": "https://swnass.com/orvo"
           }
         ]

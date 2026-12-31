@@ -3,7 +3,16 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=req
 const root=path.resolve(__dirname,'..'), read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const window={},context=vm.createContext({window,URL,location:{href:'https://cheonginmaru.com/'},console});
 for(const f of ['products','cases','case-overrides','tile-catalog','blog-archive','blog-feed','hardwood','blog-case-overrides','case-approvals','portfolio-sync','home-cover-candidates','home-cover-overrides','home-cover'])vm.runInContext(read('maru-color/'+f+'.js'),context);
-const index=read('index.html'),fn=index.slice(index.indexOf('  function withBlogCases('),index.indexOf('  let portfolioItems = withBlogCases'));
+const index=read('index.html');
+// Load the complete homepage case helper block, not only withBlogCases.
+// Category helpers are part of the real renderer and must be tested unchanged.
+const blockStart=index.indexOf('  function isOrvoCase(');
+const blockEnd=index.indexOf('  let portfolioItems = withBlogCases');
+assert.ok(blockStart>=0&&blockEnd>blockStart,'homepage case helper block not found');
+const fn=index.slice(blockStart,blockEnd);
+for(const name of ['isOrvoCase','isHansolUltraCase','blogCaseCategory','withBlogCases']){
+ assert.ok(fn.includes('function '+name+'('),'missing homepage case helper: '+name);
+}
 vm.runInContext(fn,context);
 const serial=x=>JSON.parse(JSON.stringify(x));
 const rows=window.MaruPortfolio.blogRecords, candidates=window.MaruHomeCoverCandidates, overrides=window.MaruHomeCoverOverrides;

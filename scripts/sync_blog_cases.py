@@ -105,6 +105,9 @@ def product_names(product):
         series_names.update(("돌마루", "spc돌마루"))
     model = product["name"]
     models = {norm(model), norm(re.sub(r"1900$|^그랜드 | 165$", "", model))}
+    # 한솔 SB강 밸리내추럴의 실제 블로그 표기 오타만 허용한다.
+    if brand == "한솔" and series == "sb강165" and norm(model) == "밸리내추럴":
+        models.add("벨리내추럴")
     if series == "블랙라벨" and norm(model) in {"오드페일", "프릴리아", "글라이드", "유세이지", "나잇포그"}:
         series_names.add("블랙라벨포근")
     if series == "돌마루spc":
@@ -156,6 +159,8 @@ def structured_match(title, desc, products):
         return {"reason": "제목과 시공 제품 항목 불일치",
                 "reviewReason": "제목과 시공 제품 항목 불일치",
                 "candidateProduct": str(product["id"])}
+    if product["brand"] == "한솔" and norm(product["series"]) == "sb강165" and norm(product["name"]) == "밸리내추럴":
+        material = material.replace("벨리내추럴", product["name"])
     return {"product": str(product["id"]), "siteTitle": site, "material": material,
             "size": " × ".join(format(v, "g") for v in dimensions) + " mm",
             "sourceSpec": spec}

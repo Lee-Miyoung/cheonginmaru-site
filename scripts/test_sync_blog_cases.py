@@ -100,6 +100,19 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(result["product"], "100")
         self.assertNotIn("reviewReason", result)
 
+    def test_hansol_valley_natural_spelling_alias(self):
+        product = {"id": 10533, "brand": "한솔", "series": "SB강 165",
+                   "name": "밸리내추럴", "size": [165, 1205, 7.5]}
+        title = "천안 천흥리 신축 단독주택｜한솔홈데코 SB강 165 밸리내추럴 강마루 시공"
+        desc = "현장｜천안 서북구 천흥리 단독주택 건축｜더원하우징 마루｜한솔마루_SB강 '벨리내추럴' 규격｜165(W) x 1205(L) x 7.5(T)mm 시공｜청인마루(032-210-6268)"
+        result = sync.structured_match(title, desc, [product])
+        self.assertEqual(result["product"], "10533")
+        self.assertEqual(result["size"], "165 × 1205 × 7.5 mm")
+        self.assertIn("밸리내추럴", result["material"])
+        self.assertNotIn("product", sync.structured_match(title, desc.replace("1205", "1200"), [product]))
+        self.assertNotIn("product", sync.structured_match(title, desc.replace("벨리내추럴", "벨리오크"), [product]))
+        self.assertNotIn("product", sync.structured_match(title, desc, [product, dict(product, id=999)]))
+
     def test_invalid_rss_does_not_write(self):
         old = self.output.read_bytes()
         with self.assertRaises(ValueError):

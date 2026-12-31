@@ -554,5 +554,14 @@ window.MaruBlogFeed={
   "sourceCategory": "직사각 타일형",
   "sourceSpec": "675(W) x 1210(L) x 7.5(T)mm",
   "title": "경기도 화성 동탄 장지동 단독주택｜동화마루 진 그란데 스퀘어 이모션블랑 직각 675×1210"
+ },
+ "224536625458": {
+  "category": "마루 시공",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMzBfMjkg/MDAxNzk4NjA2Mzc2MTkw.dC0iMMaqwle8yqL5du_Ba_Jw4BvAz-hjXyCvxuo_Gk8g.V3MkdjpvcJnkkEXkNUmZZxwckTU3BPJ9Axwl0rw4ul8g.JPEG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%286%29.jpg?type=s3",
+  "reason": "제품·규격 확인 필요",
+  "siteTitle": "천안 서북구 천흥리 단독주택",
+  "sourceCategory": "중·광폭 140-165mm",
+  "sourceSpec": "165(W) x 1205(L) x 7.5(T)mm",
+  "title": "천안 천흥리 신축 단독주택｜한솔홈데코 SB강 165 밸리내추럴 강마루 시공"
  }
 };

@@ -124,6 +124,36 @@ def exact_size(product, dimensions):
             and size == (dimensions[1], dimensions[0], dimensions[2]))
 
 
+def minor_model_typo(material, product):
+    """정확한 브랜드·제품군 뒤의 모델명에서 한글 모음 한 글자 오타만 인정."""
+    brand = product["brand"]
+    brands = {norm(brand), norm(brand + "마루")}
+    if brand == "한솔":
+        brands.add("한솔홈데코")
+    series = norm(product["series"])
+    series_names = {series, re.sub(r"(?:165|161|215)$", "", series)}
+    model = norm(product["name"])
+    if len(model) < 4:
+        return False
+    for prefix in {b+s for b in brands for s in series_names if b and s}:
+        if not material.startswith(prefix):
+            continue
+        entered = material[len(prefix):]
+        if len(entered) != len(model):
+            continue
+        differences = [(a, b) for a, b in zip(entered, model) if a != b]
+        if len(differences) != 1:
+            continue
+        a, b = map(ord, differences[0])
+        if not (0xAC00 <= a <= 0xD7A3 and 0xAC00 <= b <= 0xD7A3):
+            continue
+        a, b = a - 0xAC00, b - 0xAC00
+        # 초성·종성은 유지하고 중성(모음)만 다를 때로 제한.
+        if a // 588 == b // 588 and a % 28 == b % 28:
+            return True
+    return False
+
+
 def structured_match(title, desc, products):
     """현장·제품·규격·시공업체가 명시된 RSS의 유일한 정확한 제품만 연결한다."""
     if re.search(r"\d+\s*종|패턴\s*특징|제품\s*소개", unicodedata.normalize("NFKC", title)):
@@ -144,6 +174,15 @@ def structured_match(title, desc, products):
     dimensions = next(iter(sizes))
     identified = [p for p in products if norm(material) in product_names(p)]
     candidates = [p for p in identified if exact_size(p, dimensions)]
+    # 정확 일치가 없을 때만 사용. 제목의 정식 모델명과 규격까지 일치해야 한다.
+    typo_corrected = False
+    if not identified:
+        title_text = norm(title)
+        near = [p for p in products if exact_size(p, dimensions)
+                and minor_model_typo(norm(material), p)]
+        if len(near) == 1 and any(name in title_text for name in product_names(near[0])):
+            candidates = near
+            typo_corrected = True
     if len(candidates) != 1:
         reason = "제품·규격 확인 필요" if not candidates else "동일한 제품·규격 후보가 여러 개"
         result = {"reason": reason}
@@ -161,6 +200,8 @@ def structured_match(title, desc, products):
                 "candidateProduct": str(product["id"])}
     if product["brand"] == "한솔" and norm(product["series"]) == "sb강165" and norm(product["name"]) == "밸리내추럴":
         material = material.replace("벨리내추럴", product["name"])
+    if typo_corrected:
+        material = f'{product["brand"]} {product["series"]} {product["name"]}'
     return {"product": str(product["id"]), "siteTitle": site, "material": material,
             "size": " × ".join(format(v, "g") for v in dimensions) + " mm",
             "sourceSpec": spec}

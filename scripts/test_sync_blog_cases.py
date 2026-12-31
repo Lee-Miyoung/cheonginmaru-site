@@ -113,6 +113,19 @@ class SyncTest(unittest.TestCase):
         self.assertNotIn("product", sync.structured_match(title, desc.replace("벨리내추럴", "벨리오크"), [product]))
         self.assertNotIn("product", sync.structured_match(title, desc, [product, dict(product, id=999)]))
 
+    def test_minor_model_vowel_typo_requires_unique_title_and_size(self):
+        product = {"id": 200, "brand": "노바", "series": "블랙라벨",
+                   "name": "멜로우오크", "size": [165, 1200, 7.5]}
+        title = "인천 아파트 노바 블랙라벨 멜로우오크 시공"
+        desc = "현장｜인천 아파트 마루｜노바마루 블랙라벨 멜로우오크 규격｜165 x 1200 x 7.5 시공｜청인마루"
+        typo = desc.replace("멜로우오크", "맬로우오크")
+        self.assertEqual(sync.structured_match(title, typo, [product])["product"], "200")
+        self.assertNotIn("product", sync.structured_match("인천 아파트 시공", typo, [product]))
+        self.assertNotIn("product", sync.structured_match(title, typo.replace("1200", "1205"), [product]))
+        self.assertNotIn("product", sync.structured_match(title, typo, [product, dict(product, id=201, name="밀로우오크")]))
+        self.assertNotIn("product", sync.structured_match(title, typo.replace("노바마루", "한솔마루"), [product]))
+        self.assertNotIn("product", sync.structured_match(title, typo.replace("맬로우오크", "탤로우오크"), [product]))
+
     def test_invalid_rss_does_not_write(self):
         old = self.output.read_bytes()
         with self.assertRaises(ValueError):

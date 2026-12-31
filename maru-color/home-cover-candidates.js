@@ -909,5 +909,61 @@ window.MaruHomeCoverCandidates = {
     "sourceTitle": "노바마루 블랙라벨 클래시월넛 강마루 청양 단독주택 브라운 인테리어 바닥 마감재",
     "status": "selected",
     "title": "충남 청양군 목면 본의리 단독주택"
+  },
+  "224535342270": {
+    "title": "경기도 화성 동탄 장지동 단독주택｜동화마루 진 그란데 스퀘어 이모션블랑 직각 675×1210",
+    "sourceTitle": "경기도 화성 동탄 장지동 단독주택｜동화마루 진 그란데 스퀘어 이모션블랑 직각 675×1210",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMjlfNTMg/MDAxNzk4NTE4Mjc5NzIw.jUDYYZkQRcONqUffTzLA_65-0r3GhW6lEQS04bcZbO8g.vCdAng9h9QuNcoUyzJK8S5GYLejz5P82I1pID8uyfAUg.PNG/SE-ba3aca24-06a3-4d68-9594-8804697d0b14.png?type=w2",
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTA5/MDAxNzk4NTE4MDIyMDcz.1nJwgEfe2j9adKZjcQUXUFaxd-PtXjm4NW6K1v5t-2cg.Vg0K4xF7l36zYLAYbxND4egUcD2N1XO0nWQ2dfI_-R4g.JPEG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(1).jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfNTUg/MDAxNzk4NTE4Mjc3NTcz.wxdHdYXwG2qMPcoizDwIeCyRjP9C3TPcdiRlg6nZuFsg.wxJj9BTv2Dbemk9Zs1IJ6bbtrzgSSKtS8gloNWCokYUg.PNG/SE-b080a6e9-2d49-4c9c-a6b5-7424f148386c.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTY5/MDAxNzk4NTE4Mjg0Njc0.8zuNQyKrRyYZz5LzosFYXzk9bx-MM5s_4-6ZXQlfoBEg.UKN02rLsrHDp-T97RA3BWynhi6PLA3mSLTCrIhRYaPgg.PNG/SE-b7e60e90-e154-4990-b481-96650505cd44.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfNTMg/MDAxNzk4NTE4Mjc5NzIw.jUDYYZkQRcONqUffTzLA_65-0r3GhW6lEQS04bcZbO8g.vCdAng9h9QuNcoUyzJK8S5GYLejz5P82I1pID8uyfAUg.PNG/SE-ba3aca24-06a3-4d68-9594-8804697d0b14.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfNTAg/MDAxNzk4NTE4NzYzMTcy.BzBp7_zXRmRnT0k-q_8pXTiDwlxnesMAAbzCLVVYJHsg._CjaEvL3k9on6QxGDnGoItBf7jaSWHZiEUuO9Dx-LRwg.JPEG/SE-BF355FF7-94B7-433D-8903-624EDEA4901F.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTUy/MDAxNzk4NTE4MjYzMDA5.d65MR7piNkBv10a7IXpq40TU364cSqHSRcUYwy0PHj8g.0RXuMTaPSz8E5nWUxc2--wUEw-d3iUnYtWovTvV1IK4g.PNG/SE-b49dd3fc-0256-4875-9ecc-8b7171edc0cc.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfODcg/MDAxNzk4NTE4MjgxMTk5.nptsANn6NA63Wprleq5HZJ72Y-IqLf25cZ5UKyYpYpMg.C0gBKc7HbUiFYs2Ap7XPPp_thETZ8GEArdV3U08GkL4g.PNG/SE-1ae46e1c-0eee-4331-b81a-82386198d03a.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMzAw/MDAxNzk4NTE4Mjg4MTQ5.HimIU8QJPHrx2tCV8vxA0w8ufxxiBy4MghDZTN9Emicg.WkjHxmZhNunVXxv8G_mhR7L4P6h90qfbt_ZDQKOxyZwg.PNG/SE-f95e1327-53f4-499b-a51f-7b1d07453e93.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTE0/MDAxNzk4NTE4NzYyMjQz.Ry6OFl269C2Fs6z_ROVkIg-_vQuv41KXvOLqyAQJOxkg.oFeJHFVxNqo8-nx0DYsTeUgdk38EBHjupgRtTX3q3fUg.JPEG/SE-B74B5B94-EF6E-410C-84AD-6AD66D1719D4.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTYz/MDAxNzk4NTE4NzY0MTAx.cKX9LhjAqEJxyLBrm0mn6i8RO3nKnx1y9-iwVz0vVGIg.q3phNm95jMS61G97n0ZXdCAJCrE5lEme8cHHqtZfAKcg.JPEG/SE-AC95ECED-BF13-4A98-8B0B-0765B4FEEAC8.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTg5/MDAxNzk4NTE4MjgyODgy.m83TEZRC1_W_oTxAqqBbOeay01NiBqcYQ6q_PXFjJPEg.6Kk5Al7vVXCfwoTR1BbeS_KyfW_oY3NqHKvQW2KJG44g.PNG/SE-d9b48622-f616-41cc-8e0c-5a787c759e97.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTc0/MDAxNzk4NTE4Mjg2NjY0.73GLU2IGw_B-yvPW9fcyz6GkKMfaMbaSTBu3i2j0bCkg.F60gKXEzvXpVpfDDvnm0GAqECBOnIwmkl2FGCwpXK2Mg.PNG/SE-82465040-29ed-4a4c-8942-42ace5c90459.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjYx/MDAxNzk4NTE4MjY2NjMx.b4a8GdO-1f0Zn6FWP5b7mLGP1z3t1PpRHbtXYAAVtfMg.R-DjUFjTrB3YRKM40MS5w1TJFQ-NgY7st0H_vARp5cQg.PNG/SE-2f5802b1-6048-4968-b8b5-bcd63d5eca5b.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjAg/MDAxNzk4NTE4MjcyMjI4.ktF7chZyH74DwLqIA9Ljy1nOv0M01i9VoaAhFZuRjzUg.cXLb39WCClbqisWEjkrULfUVGlRadari3raVdhX_1SUg.PNG/SE-3d46ee6f-9e98-4d9c-9aa9-49ac5691e8e2.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTcw/MDAxNzk4NTE4NzU1Nzcy.bxuac8hrr2p34N4HB3vxDm88q0IKz6th6dTZnTA3vzUg.BMYSrd1qvrSM7rUeMMaE2i7IV1N1pjwucq8xwYpuRDgg.JPEG/SE-363A722E-5BF2-4246-AB0F-0B9C5D2DB208.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjkw/MDAxNzk4NTE4NzYwMzM4.n36etqd8hdb9Ll3s7RDPZlOgYexWB2yytfI0f6WuPpsg.ii2Bye1apXhWKfME2goUs-lms9guA-gTJ5yTzy3GC-Eg.JPEG/SE-4F53B623-F1C9-4F20-9F8C-EF79E86BF4AB.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjg0/MDAxNzk4NTE4Mjc0NDU4.3AKZMja9gGfg4LetcKMS0Q2ZF4vhp_3qqh8JuJxi8twg.yNMze9Uro9-UslbANKOqL7ecWZtVdio5Bc9WcLw0rZog.PNG/SE-43d27302-7515-4a43-9f47-fdebc9bdedb2.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjgx/MDAxNzk4NTE4MjY5NDk4.7I1PI4zKjN6IBUVRiGbWHiS4KTgUYaxEn0PI2Z931q8g.GbmIawZ8VAJOOipDX9LGWX72VMhXCrljdSnCwI2cxeYg.PNG/SE-10236a0b-01be-42e4-8264-293cab3010d6.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMjc2/MDAxNzk4NTE4NzY1MTIw.OvnWEL5O09EMrd8XXA7Y3h7a09MoUvnvWfd7Eet1xm4g.-sHqO94zz941m1iJBdZXL0XG599Pc3eEBBx9tmX0vdAg.JPEG/SE-51DF44D0-C87D-4342-95E4-2B3292060A45.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTM0/MDAxNzk4NTE4NzY2Mzg2.8bK384g5lJQoZpx7FDe_4892ECpP9qryjlB7YmLF3L8g.pNc92MWdHewx57n6rW9stn2nXrdrM3cYW804Mw3jhG0g.JPEG/SE-9142B8A1-BF00-4753-AABE-06E2BE7BDB08.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTUz/MDAxNzk4NTE4NzU0NjMy.UpSgCLqudgciBE2E91UQtr3c5C2ZUp7J6WuiuglxCwkg.r97ShYw_YVpNk_9JwbEOoMLGCIfi5SBePs0sHXl2OXMg.JPEG/SE-E7BDF7D8-C91A-4124-8E5E-C07D2DA6FFC0.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfOTcg/MDAxNzk4NTE3OTMwNzM2.PIucwvvlyGLDfETSm8l-8NA8X0C12ioQ7O5rvTgy8M8g.giWky54BgYDI4EkSbK3hOQUtidyb71v5HwPxIBf_pqEg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMjlfMTQ3/MDAxNzk4NTE3OTMxMTM1.q5hC3OyZhvU0P72rJHGT_QtobfW-Ao0gIGg3t8IPOOAg.iW4VFpvrHUDmFgW_4-tj2QRm2IrQ1brBx2-izOdbF84g.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "selected": "https://postfiles.pstatic.net/MjAyNjEyMjlfMTUy/MDAxNzk4NTE4MjYzMDA5.d65MR7piNkBv10a7IXpq40TU364cSqHSRcUYwy0PHj8g.0RXuMTaPSz8E5nWUxc2--wUEw-d3iUnYtWovTvV1IK4g.PNG/SE-b49dd3fc-0256-4875-9ecc-8b7171edc0cc.png?type=w966",
+    "reason": "본문 6번 가로 시공사진. 넓고 밝은 바닥과 스톤 결·이음선이 명확하며 작은 실제 워터마크 외 홍보 문구 없음.",
+    "status": "selected"
+  },
+  "224536625458": {
+    "title": "천안 천흥리 신축 단독주택｜한솔홈데코 SB강 165 밸리내추럴 강마루 시공",
+    "sourceTitle": "천안 천흥리 신축 단독주택｜한솔홈데코 SB강 165 밸리내추럴 강마루 시공",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMzBfMjkg/MDAxNzk4NjA2Mzc2MTkw.dC0iMMaqwle8yqL5du_Ba_Jw4BvAz-hjXyCvxuo_Gk8g.V3MkdjpvcJnkkEXkNUmZZxwckTU3BPJ9Axwl0rw4ul8g.JPEG/%C1%A6%B8%F1_%BE%F8%B4%C2_%B5%F0%C0%DA%C0%CE_%286%29.jpg?type=s3",
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMjkg/MDAxNzk4NjA2Mzc2MTkw.dC0iMMaqwle8yqL5du_Ba_Jw4BvAz-hjXyCvxuo_Gk8g.V3MkdjpvcJnkkEXkNUmZZxwckTU3BPJ9Axwl0rw4ul8g.JPEG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(6).jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfNjcg/MDAxNzk4NjA0MzYzMzI5.YU6HvghfcwWqYYbJFkSKWoHqWlKJH1We3JgkM9NB43kg._MPPzpITD5pWflZ52n__cllU6B9Hdh80svJr0mSqgM8g.PNG/SE-1e955e3c-791a-45ae-bd2c-b2922da8dae7.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTc2/MDAxNzk4NjA0MzU1NTIx.EIE29j2gcXek_1ckwwq-LGfImW2rpinjMydRALGeuWMg.gcCmp6nYdUnWfb04-NZFR3pIWe0MywPNz0lVXs1z2kcg.PNG/SE-1c62d16b-99b6-4000-814a-93c88291d0ce.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTA1/MDAxNzk4NjA0MzYxMTUx.2w7OulwISNR9ncOKIowGh7cMHuL34L9vLqS-I81CuyIg.PBHzzUSyvqq1s9WAshc8-j3Zl_fD_JAlOw0qPlXDtpog.PNG/SE-57646d50-ad4e-4a0c-9f19-0b36efe9640b.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTI2/MDAxNzk4NjA0MzYyMTcw.ONocxbzbltaR8e7c6yGbbMEy_5Ssw_8kwf6-dzIIx0Ig.9y6fgy6BEAxuw8sjGGSzzSCjLRkvAJTkl8yoSoJpwUEg.PNG/SE-0d4d5dda-51ed-4687-a5c0-54a3fa0e7824.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfNDEg/MDAxNzk4NjA0MzYwMDUz.gqMVMhgxb6uua9za_I-HoI1vDw85fNnUGabq4KAJoaEg.FJcdQ4yR9kAXzXGUFX3-BLty4OA9ocRCRi74Fc66AOAg.PNG/SE-7c84d69b-69f6-48cb-91c8-8a9d3c8c08e4.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMzcg/MDAxNzk4NjA0MzU5MDE4.WFMVSqUoHexyBRjpTvMa4y-eofncCt-D5cFmZr-rEbwg.PAqONwMPqOw-R_el6t_OHaHl66F3HaW84srPkH5pfggg.PNG/SE-cb6b502e-1671-4218-9121-5c56f21a6397.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTk4/MDAxNzk4NjA0MzUzMjk2.zhBUI1XtUiH66QE3IaMD6vgMHglCtp0_CGh9bdVHCPog.QSyzOhduQVZY-z0BCsXdinMIhHnuw-L4dceWWUJZinsg.PNG/SE-3257145f-5e1d-4185-874b-6a01ca695952.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMjMz/MDAxNzk4NjA0MzU3OTI1.PBqjbona6QCVzjlTMW6SJIp8ZPGLA3egUjW9xX8yGK0g.OFzqJwkB7PvY6Rh9GkYBSMKh4xIwigEZUOl2whiFzqsg.PNG/SE-645a0c0e-a57c-41bc-b718-9e699a0708ae.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTYw/MDAxNzk4NjA0MzU0MzYw.ULtmn21K3o1e8AhZWwj4qqRdnN1xDHgnfuFkw---iYAg.aDWG6HpLv1R8oSxOGcDOqacZU9oSNASDauiTj4gNCbAg.PNG/SE-7a15ff78-1c24-4c36-8592-fbe3aadc3e0f.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTAw/MDAxNzk4NjA0MzU2NTc2.jvVC3XGBL2O3PcUDtWQUUJbl71l0QQjXY7iyy8EWzVAg.mQ8GScGCjRgaoLMWrzxiIh4rLXRwrBtsxfUMAe4dSaMg.PNG/SE-a6ffcfd3-71f1-41e4-a256-ac05cc6d82e7.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTY2/MDAxNzk4NjA0MjYzNzc4.jL_dcv__QyRqgDfdlc0ggrwceArvDfM_mE1tOuFs7zIg.qe7-XJWgXg2Hr3k7wN8jlTWA5y_7ZYaEPvhqC2FRCEog.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzBfMTcw/MDAxNzk4NjA0MjY0MDk2.kBpvzHzwHPtURtuFk3cDa7Q0Vc4F1JPhWZbakWT35IQg.VrqFIitb82OtaGkpoCqgR7Vf9SrW0_e36gd-PLcv_rIg.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+    ],
+    "selected": "https://postfiles.pstatic.net/MjAyNjEyMzBfMTI2/MDAxNzk4NjA0MzYyMTcw.ONocxbzbltaR8e7c6yGbbMEy_5Ssw_8kwf6-dzIIx0Ig.9y6fgy6BEAxuw8sjGGSzzSCjLRkvAJTkl8yoSoJpwUEg.PNG/SE-0d4d5dda-51ed-4687-a5c0-54a3fa0e7824.png?type=w966",
+    "reason": "5번 사진 넓은 공간의 마루 색상, 나뭇결과 이음선 뚜렷함. 홍보 문구 없음. 작은 실제 워터마크 유지. 원본 SHA256 및 실제 이미지 확인.",
+    "status": "selected"
   }
 };

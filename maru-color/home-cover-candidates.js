@@ -251,33 +251,34 @@ window.MaruHomeCoverCandidates = {
     "title": "경북 포항시 죽장면 단독주택"
   },
   "224174095329": {
-      "photos": [
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMSAg/MDAxNzY5NzM4Mjc5Mjkx.P7RdxJ833jgslrwMGx8VLo792fdl9YbXhLa0GenoBigg.peytz-4SvjmkScu7eKm8tUJ2AeCEG-gWEIGtgpDBK9Ug.PNG/KakaoTalk_20260122_124224544_09.png?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAyMDNfOSAg/MDAxNzcwMDk4NzMwNDE4.7P6VZRAqV8M2V9QjV6RBfQvmP0aSuJDnt0hIGE3N2rUg.RWyy80omPWB6HY-RriIFqh0mTn56faGndCTwRdsIqrcg.JPEG/1764295345230--.jpg?type=w466",
-        "https://postfiles.pstatic.net/MjAyNjAyMDNfMjY0/MDAxNzcwMDk4NzMwNDU5.ekpov1HDdCtCGvP-2uvB9pjrQI_qvuC-C2UV87UbmNYg.XdNp68svLEoMn7IrX9si-teyoi5qgJPWtfdmfdiFreMg.JPEG/1764295346123--.jpg?type=w466",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfNzEg/MDAxNzY5NzM4Mjk4Mjcx.jiykzEXAj3XXVJBrAjwCV8Y8m5VHkxFtgDIwH1-NLCMg.veKq983_X9MR67lM6v89IgzV95vFfQJAzMuiswSY0CIg.JPEG/IMG%EF%BC%BF7854.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjM2/MDAxNzY5NzM4Mjk4MTUw.JGK8Ry-QmYbpnh5HdrxL11Ei0lwzX3Umg1YDi-vRhY4g.pRg65I9YTBJbp_Y1srZkwZNUDfqqu3y-bC5Ooa4iv6cg.JPEG/IMG%EF%BC%BF7855.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTM5/MDAxNzY5NzM4Mjk4NjE5.7PevV01JJRU1pWE2nOHl_RVDsplarppR-JxhYCU4oB4g.ae0yOrJXkLSsYwz6FBZL6zpv3jKJI9piWxpa72IfWaQg.JPEG/IMG%EF%BC%BF7859.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTgx/MDAxNzY5NzM4Mjk4NjE3.skt3dgGKnrJFu7EcMo_Eoe-VEIahh-UpMP4bzu35zLMg.TUZfhsDJtw6Hw7v4V3WalmvBAWQgFNhKD_2NsnqyeSsg.JPEG/IMG%EF%BC%BF7860.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTUz/MDAxNzY5NzM4Mjk3OTU3.ol7VRfFq9VQhwE_GYEE5cGadFYrAR6LfcyyrN_wToQEg.lIj7mS3xVuuGAZADPUG78LcsT1HGFec7SR4ZXuSyE0kg.JPEG/IMG%EF%BC%BF7863.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%EF%BC%BF7864.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjEy/MDAxNzY5NzM4Mjk3OTU2.avcZdM6Or-jFqWEk5RJDbNBXMXfSPMyDM4wyb0GYab4g.VoS9DmA1zCDrL5e3Bl-8MshoFfCs-hFLXtiKcehdQFkg.JPEG/IMG%EF%BC%BF7861.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMiAg/MDAxNzY5NzM4Mjk3OTY4.o4kcC8FdcB1Gt1norxvDNWSnaJPhM-06Qk-wHVEyG3gg.rQNWtmT5HhWdiNItKTZlG8eJoFtDmPc5_jUrko1nsY4g.JPEG/IMG%EF%BC%BF7862.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMTMz/MDAxNzY5NzM4Mjk4ODc3.42kibGidw_M4dE33e_s1ll_DfT1TspQCM6p2y6dlzR8g.vWX6XlZ8j_8ROWbYt7_4DO_txkWLHe2tDwFIEqEzmYUg.JPEG/IMG%EF%BC%BF7856.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMjg2/MDAxNzY5NzM4Mjk4NTg0.hTwOv6_8693EuUXy9WozDUlhgFcb1mNkS6cXpIxAdbwg.LYT6iiEPcf_cPirWCtDseJ6md6ketzDZoP0QpARFaLIg.JPEG/IMG%EF%BC%BF7857.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfNTAg/MDAxNzY5NzM4Mjk4NzYw.VyD_7c01uQE60JLFlB52FA6yEh-D_BKodF_gdBozNt8g.k9pTGZ2rkIEPJhFPl1HaZcG-eUsGUd4lsGLJN1FRge0g.JPEG/IMG%EF%BC%BF7858.JPG?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfMzMg/MDAxNzY5NzM4MjgwMDg2.Ic988BorCjBfx8W3hwH7Q-6BrxtThzAmC6-qKcfioR0g._XNDE2T1gJQTE09ROq0ah0Q0OSvZajnkRpDs9l5fejEg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
-        "https://postfiles.pstatic.net/MjAyNjAxMzBfNCAg/MDAxNzY5NzM4MjgwNTYw.d7DyJ1bZjBWjRjfqDtGVrn-zO5LXvJmaFfjR1gbeGoog.SSaAREzKDrbJRRfEt92i55qfxmXY6AgTSXDHOa3k5eQg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
-      ],
-      "reason": "본문 후보에 노출 배선·미마감 개구부·바닥 마감 전 흔적이 남아 있어 시공완료 대표사진 고신뢰 선정 불가",
-      "selected": "",
-      "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%A3%DF7864.JPG?type=w2",
-      "sourceTitle": "구정마루 쇼룸 모던강 115 모던오크 합판강마루 화성 장지동 단독주택 다락방 바닥 시공",
-      "status": "review",
-      "title": "경기도 화성시 장지동 단독주택"
-    },
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMjRfMjIz/MDAxNzk4MDkzNDAxNzM0.jO67LQU5I583B8qxpU0Q2HOk2YyavgeOdMYeu4bMTFkg.MVDr7AdRu1sd2pA58OOn79u_afSQscbwtHaHx71X2SQg.PNG/19.png?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAyMDNfOSAg/MDAxNzcwMDk4NzMwNDE4.7P6VZRAqV8M2V9QjV6RBfQvmP0aSuJDnt0hIGE3N2rUg.RWyy80omPWB6HY-RriIFqh0mTn56faGndCTwRdsIqrcg.JPEG/1764295345230--.jpg?type=w466",
+      "https://postfiles.pstatic.net/MjAyNjAyMDNfMjY0/MDAxNzcwMDk4NzMwNDU5.ekpov1HDdCtCGvP-2uvB9pjrQI_qvuC-C2UV87UbmNYg.XdNp68svLEoMn7IrX9si-teyoi5qgJPWtfdmfdiFreMg.JPEG/1764295346123--.jpg?type=w466",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfNzEg/MDAxNzY5NzM4Mjk4Mjcx.jiykzEXAj3XXVJBrAjwCV8Y8m5VHkxFtgDIwH1-NLCMg.veKq983_X9MR67lM6v89IgzV95vFfQJAzMuiswSY0CIg.JPEG/IMG%EF%BC%BF7854.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMjM2/MDAxNzY5NzM4Mjk4MTUw.JGK8Ry-QmYbpnh5HdrxL11Ei0lwzX3Umg1YDi-vRhY4g.pRg65I9YTBJbp_Y1srZkwZNUDfqqu3y-bC5Ooa4iv6cg.JPEG/IMG%EF%BC%BF7855.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMTM5/MDAxNzY5NzM4Mjk4NjE5.7PevV01JJRU1pWE2nOHl_RVDsplarppR-JxhYCU4oB4g.ae0yOrJXkLSsYwz6FBZL6zpv3jKJI9piWxpa72IfWaQg.JPEG/IMG%EF%BC%BF7859.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMTgx/MDAxNzY5NzM4Mjk4NjE3.skt3dgGKnrJFu7EcMo_Eoe-VEIahh-UpMP4bzu35zLMg.TUZfhsDJtw6Hw7v4V3WalmvBAWQgFNhKD_2NsnqyeSsg.JPEG/IMG%EF%BC%BF7860.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMTUz/MDAxNzY5NzM4Mjk3OTU3.ol7VRfFq9VQhwE_GYEE5cGadFYrAR6LfcyyrN_wToQEg.lIj7mS3xVuuGAZADPUG78LcsT1HGFec7SR4ZXuSyE0kg.JPEG/IMG%EF%BC%BF7863.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%EF%BC%BF7864.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMjEy/MDAxNzY5NzM4Mjk3OTU2.avcZdM6Or-jFqWEk5RJDbNBXMXfSPMyDM4wyb0GYab4g.VoS9DmA1zCDrL5e3Bl-8MshoFfCs-hFLXtiKcehdQFkg.JPEG/IMG%EF%BC%BF7861.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMiAg/MDAxNzY5NzM4Mjk3OTY4.o4kcC8FdcB1Gt1norxvDNWSnaJPhM-06Qk-wHVEyG3gg.rQNWtmT5HhWdiNItKTZlG8eJoFtDmPc5_jUrko1nsY4g.JPEG/IMG%EF%BC%BF7862.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMTMz/MDAxNzY5NzM4Mjk4ODc3.42kibGidw_M4dE33e_s1ll_DfT1TspQCM6p2y6dlzR8g.vWX6XlZ8j_8ROWbYt7_4DO_txkWLHe2tDwFIEqEzmYUg.JPEG/IMG%EF%BC%BF7856.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMjg2/MDAxNzY5NzM4Mjk4NTg0.hTwOv6_8693EuUXy9WozDUlhgFcb1mNkS6cXpIxAdbwg.LYT6iiEPcf_cPirWCtDseJ6md6ketzDZoP0QpARFaLIg.JPEG/IMG%EF%BC%BF7857.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfNTAg/MDAxNzY5NzM4Mjk4NzYw.VyD_7c01uQE60JLFlB52FA6yEh-D_BKodF_gdBozNt8g.k9pTGZ2rkIEPJhFPl1HaZcG-eUsGUd4lsGLJN1FRge0g.JPEG/IMG%EF%BC%BF7858.JPG?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfMzMg/MDAxNzY5NzM4MjgwMDg2.Ic988BorCjBfx8W3hwH7Q-6BrxtThzAmC6-qKcfioR0g._XNDE2T1gJQTE09ROq0ah0Q0OSvZajnkRpDs9l5fejEg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjAxMzBfNCAg/MDAxNzY5NzM4MjgwNTYw.d7DyJ1bZjBWjRjfqDtGVrn-zO5LXvJmaFfjR1gbeGoog.SSaAREzKDrbJRRfEt92i55qfxmXY6AgTSXDHOa3k5eQg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+    ],
+    "reason": "본문 8번 가로 실제 다락방 전경. 모던오크 마루가 넓게 깔려 색·나뭇결·이음선 확인 가능, 큰 홍보 문구 없음. 일부 벽면 설비 미완료는 마루 확인에 영향 없음. 원본 URL·SHA256 확인.",
+    "selected": "https://postfiles.pstatic.net/MjAyNjAxMzBfMTUz/MDAxNzY5NzM4Mjk3OTU3.ol7VRfFq9VQhwE_GYEE5cGadFYrAR6LfcyyrN_wToQEg.lIj7mS3xVuuGAZADPUG78LcsT1HGFec7SR4ZXuSyE0kg.JPEG/IMG%EF%BC%BF7863.JPG?type=w966",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAxMzBfNTgg/MDAxNzY5NzM4Mjk3OTU2.NoIBYJyIG5WOYxK1xiRkLZeD-oNdKhwtpWLVsofvlv4g.p8AsvRD7mzeu-JzrSC5VoobK-DlmaohR-yurz7sfjIwg.JPEG/IMG%A3%DF7864.JPG?type=w2",
+    "sourceTitle": "구정마루 쇼룸 모던강 115 모던오크 합판강마루 화성 장지동 단독주택 다락방 바닥 시공",
+    "status": "selected",
+    "title": "경기도 화성시 장지동 단독주택"
+  },
     "224178557119": {
       "photos": [
+        "https://postfiles.pstatic.net/MjAyNjEyMjRfMjAg/MDAxNzk4MDkzMDIyNjI1.8lFZ8HUUpO0-SW183C3VgXsXCyhLhZfNkZw1r9R4XaQg.RWTwEg6wviSL0aNAGO0AhL3oy-3PqA30zPkcD20WWjAg.PNG/21.png?type=w966",
         "https://postfiles.pstatic.net/MjAyNDA4MDJfMjg2/MDAxNzIyNTY5MDE1Njk0.gQu9cAEv6JK2lOZxC2tVo0k68i_-4Ds2Uwx4XXV6QPMg.ZZWkpo531Is5zlOGKk0nZw_kVNbRdxi7dmkg_jJzieQg.PNG/%EB%85%B8%EB%B0%94%EB%B8%94%EB%9E%99%EB%9D%BC%EB%B2%A8%EB%AA%A8%EB%8D%B8.png?type=w966",
         "https://postfiles.pstatic.net/MjAyNjAyMTBfMTkw/MDAxNzcwNjkxOTkxNDQ3.8kTrtluZvwU216lyOZxRF3ZqLxkC2rNQLJS74tT8IRAg.hVhHLudTJ2956fqUdsxutjLmFLlBUDYaeXDK1vsLYVwg.JPEG/IMG%EF%BC%BF8198.JPG?type=w966",
         "https://postfiles.pstatic.net/MjAyNjAyMTBfMjc5/MDAxNzcwNjkxOTkwODYx.4p23Vk0lOKJH9956hndY98OwrtaCH2c0vYFDLxFjYkcg.CRYkIVMg6xSEleqUF46_1jZzrukFFTHiYTBreUO40nsg.JPEG/IMG%EF%BC%BF8189.JPG?type=w966",
@@ -290,11 +291,11 @@ window.MaruHomeCoverCandidates = {
         "https://postfiles.pstatic.net/MjAyNjAyMTBfMTQ2/MDAxNzcwNjkxOTYwNjI1.-9k99xLNn7W84oyOY6JdlNwfzHY3BEnrWAJUv2YIqnUg.WpYxP78hEVweWu2ZbEUzBe-K5SZsDjPb9Ifg3MSZ-IMg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
         "https://postfiles.pstatic.net/MjAyNjAyMTBfMTk3/MDAxNzcwNjkxOTYxMjY4.LnS4siAnO-a2FGyA0rER-rURryUjjwqY0elJwoi8X1Ig.y1MwICBvelQ6wdRvtAaHYP2CkB32CwhiRPXsU-g6qfYg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
       ],
-      "reason": "본문 후보에 사다리·작업용 의자·미설치 전기부품 등 시공 중 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
-      "selected": "",
+      "reason": "본문 3번 실제 현장 사진. 방 전체에 깔린 벨라오크 마루의 색·나뭇결·판재 이음선이 선명하고 큰 홍보 문구 없음. 벽면 전기 공정 미완료는 마루 확인에 영향 없음. 원본 URL·SHA256 확인.",
+      "selected": "https://postfiles.pstatic.net/MjAyNjAyMTBfMTkw/MDAxNzcwNjkxOTkxNDQ3.8kTrtluZvwU216lyOZxRF3ZqLxkC2rNQLJS74tT8IRAg.hVhHLudTJ2956fqUdsxutjLmFLlBUDYaeXDK1vsLYVwg.JPEG/IMG%EF%BC%BF8198.JPG?type=w966",
       "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAyMTBfMTkw/MDAxNzcwNjkxOTkxNDQ3.8kTrtluZvwU216lyOZxRF3ZqLxkC2rNQLJS74tT8IRAg.hVhHLudTJ2956fqUdsxutjLmFLlBUDYaeXDK1vsLYVwg.JPEG/IMG%A3%DF8198.JPG?type=w2",
       "sourceTitle": "노바마루 블랙라벨 벨라오크 오크강마루 인천 숭의동 마루시공 바닥 인테리어",
-      "status": "review",
+      "status": "selected",
       "title": "인천 미추홀구 숭의4동"
     },
     "224192520506": {
@@ -364,7 +365,7 @@ window.MaruHomeCoverCandidates = {
       "https://postfiles.pstatic.net/MjAyNjAzMTJfOTAg/MDAxNzczMjg0OTc0Mzg3.e058K8XiP0fvwabI6SsII3nd9mK4y5H_Ftivk7i-4mgg.GV8-Zkq7X45jsqZaGBbgc228HdbAUD-RdCRbQ_oSxOcg.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAzMTJfMTM0/MDAxNzczMjg0OTc0NjQ2.-xBkm3lEx1h8D2Hh4S0OJxddNPaqjRS2LOq_JY8EKIIg.QJIG86g4gVtoQd_VYR4-3-Z5rLC_0YfWCNp_I8Zm4rog.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
     ],
-    "reason": "본문 후보에 노출 배선·미설치 수전·보호테이프·공사 자재가 남아 있어 시공완료 대표사진 고신뢰 선정 불가",
+    "reason": "욕실 벽 쿼츠보드 시공 중심의 본문 사진으로 해당 마루·바닥재의 색·결·이음선을 넓게 확인할 수 없어 대표사진 선정 보류.",
     "selected": "",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAzMTJfNjMg/MDAxNzczMjg3NDY1NTE1.DMXIC_OJ8DLQCEmT6x4TorY3fh3gzJwEe43OQXIBEIsg.UR_zTDCDgsCBx6S_zL-dk6jnpUb19mZFXzazcKjhj5gg.JPEG/IMG%A3%DF9259.JPG?type=w2",
     "sourceTitle": "인천 송도 마스터뷰 21단지 욕실 화장실 벽 타일 인테리어 네스트 쿼츠보드 포레스트그린, 세이지그린",

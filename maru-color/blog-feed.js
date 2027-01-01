@@ -565,5 +565,21 @@ window.MaruBlogFeed={
   "sourceCategory": "중·광폭 140-165mm",
   "sourceSpec": "165(W) x 1205(L) x 7.5(T)mm",
   "title": "천안 천흥리 신축 단독주택｜한솔홈데코 SB강 165 밸리내추럴 강마루 시공"
+ },
+ "224538025501": {
+  "category": "마루 시공",
+  "material": "구정마루_마뷸러스젠 '모로칸크림'",
+  "photo": "https://blogthumb.pstatic.net/MjAyNjEyMzFfMTk4/MDAxNzk4NjkxMzIwNTU3.YrLCQ5qnQ-5OkdmptEf8cVhDHC3DXdj0ALaXJjslk8Ag.i-3Ufw8z2dQEe3Wku2EaZ50epJGY5k_wozZ6YqfjbZEg.JPEG/1.jpg?type=s3",
+  "product": "c-구정-마뷸러스젠-모로칸크림-597-597-87",
+  "siteTitle": "경기도 김포시 장기동 단독주택",
+  "size": "597 × 597 × 8.7 mm",
+  "sourceCategory": "정사각 600각 안팎",
+  "sourceSpec": "597(W) x 597(L) x 8.7(T)mm",
+  "title": "김포 장기동 단독주택｜구정마루 마뷸러스젠 모로칸크림 정사각형 타일 강마루 시공"
+ },
+ "224538228567": {
+  "reason": "현장·제품·규격 확인 필요",
+  "sourceCategory": "지난달 BEST",
+  "title": "2026 인기 마루 순위 TOP 10｜올해 가장 사랑받은 마루·벽장재 총결산 ｜청인마루 마루시공업체 강마루 추천"
  }
 };

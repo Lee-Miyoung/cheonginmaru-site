@@ -100,7 +100,7 @@ function sync(){
   if(p){
    target=null;mode=p.historical?'case':'product';band=group(p);$('tileBrand').value='';$('tileSeries').value='';$('tileQuery').value='';
    if(caseNav?.active){caseOriginId=p.id;exact='';const actual=tone(p);color=colors.some(c=>c[0]===actual)&&actual!=='other'?actual:'all';caseNav.describe(p.brand+' '+p.series+' · '+p.name+' · '+(groups.find(g=>g[0]===band)?.[1]||dimensions(p)+' mm')+' · '+(color==='all'?'색상 미확인 · 전체 색상':colorLabel(p)));render();return;}
-   exact=dimensions(p);color='all';render();show([p],p.cases.length?'case':'product');return;
+   exact=dimensions(p);color='all';render();show([p],params.get('view')==='product'?'product':p.cases.length?'case':'product');return;
   }
   if(caseNav?.active)caseNav.describe('시공 제품을 찾지 못해 해당 마루 유형의 전체 목록을 표시합니다.');
  }

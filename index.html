@@ -2580,6 +2580,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     </div>
     <a href="#process">시공과정</a>
     <a href="#portfolio" class="nav-hot-link">시공사례<span class="nav-hot-badge">HOT</span></a>
+    <a href="/popular-2026/" data-popular-jan hidden style="display:none">2026 인기 제품</a>
     <a href="#reviews">고객후기</a>
     <a href="#faq">자주묻는질문</a>
     <div class="mobile-menu-row">
@@ -2649,6 +2650,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
         <a href="/cases/gyeonggi/">경기</a>
         <a href="/cases/chungcheong/">충청권</a>
         <a href="/cases/products/">브랜드·제품별 사례</a>
+        <a href="/popular-2026/" data-popular-jan hidden style="display:none">2026 인기 마루·벽장재</a>
         <details class="local-case-more"><summary>세부 지역·벽장재 사례</summary>
           <div class="local-case-links">
             <a href="/cases/songdo/">송도</a><a href="/cases/cheongna/">청라</a>
@@ -8865,6 +8867,9 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
   });
   update();
 })();
+</script>
+<script id="popular-january-2027-guard">
+(function(){var end=Date.parse('2027-02-01T00:00:00+09:00');function sync(){var active=Date.now()<end;document.querySelectorAll('[data-popular-jan]').forEach(function(link){link.hidden=!active;link.style.display=active?'':'none';});}sync();document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);setInterval(sync,60000);})();
 </script>
 </body>
 </html>

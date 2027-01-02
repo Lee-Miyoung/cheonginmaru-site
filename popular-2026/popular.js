@@ -1,0 +1,19 @@
+'use strict';
+(()=>{const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.cards .product-card')],byKey=new Map(cards.map(c=>[c.dataset.key,c]));
+const selections={floor:new Set(),wall:new Set()};let active=location.hash==='#wall'||location.hash.startsWith('#wall-')?'wall':'floor';
+const bar=$('compare-bar'),compare=$('compare-dialog'),photo=$('photo-dialog');const focusByDialog=new WeakMap();
+function render(){for(const kind of ['floor','wall']){$(kind).hidden=kind!==active;$('tab-'+kind).setAttribute('aria-pressed',String(kind===active))}const current=selections[active];for(const card of cards){let b=card.querySelector('[data-select]'),checked=selections[card.dataset.key.split('-')[0]].has(card.dataset.key);b.setAttribute('aria-pressed',String(checked));b.textContent=checked?'✓ 선택됨':'＋ 비교 선택';b.disabled=!checked&&selections[card.dataset.key.split('-')[0]].size===3}bar.hidden=!current.size;$('selection-count').textContent=current.size+'개 선택 (최대 3개)';$('open-compare').disabled=current.size<2}
+function switchTab(kind,hash=true){active=kind;if(hash)history.replaceState(null,'','#'+kind);render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+window.addEventListener('hashchange',()=>switchTab(location.hash.startsWith('#wall')?'wall':'floor',false));
+for(const b of document.querySelectorAll('[data-select]'))b.onclick=()=>{const current=selections[active],key=b.dataset.select;if(current.has(key))current.delete(key);else if(current.size===3){$('live').textContent='최대 3개까지 비교할 수 있습니다.';return;}else current.add(key);$('live').textContent=current.size+'개 선택';render()};
+$('clear-selection').onclick=()=>{selections[active].clear();render()};
+function showDialog(d){focusByDialog.set(d,document.activeElement);d.showModal();document.body.classList.add('dialog-open')}
+for(const d of [compare,photo])d.addEventListener('close',()=>{if(!compare.open&&!photo.open)document.body.classList.remove('dialog-open');const previous=focusByDialog.get(d);if(previous?.isConnected)previous.focus({preventScroll:true})});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+function wireImages(root){for(const img of root.querySelectorAll('.photo-open img')){const handle=()=>{const fig=img.closest('figure'),caption=fig.querySelector('figcaption');if(img.dataset.fallback){let next=img.dataset.fallback, label=img.dataset.fallbackLabel;delete img.dataset.fallback;img.src=next;img.alt=label;caption.textContent=label+' · 원문 사진 불러오기 실패';return}const p=document.createElement('div');p.className='photo-error';p.textContent='사진을 불러올 수 없습니다. 원문이나 제품 자료에서 확인해 주세요.';img.closest('button').replaceWith(p);caption.textContent='사진 연결 확인 필요'};img.addEventListener('error',handle);if(img.complete&&!img.naturalWidth)handle()}}
+wireImages(document);
+$('open-compare').onclick=()=>{const current=selections[active];if(current.size<2)return;const grid=$('compare-grid');grid.style.setProperty('--compare-count',current.size);grid.replaceChildren(...[...current].map(key=>{const el=byKey.get(key).cloneNode(true);el.removeAttribute('id');el.querySelector('.select-product')?.remove();return el}));wireImages(grid);showDialog(compare)};
+document.addEventListener('click',e=>{const b=e.target.closest('.photo-open');if(!b)return;const img=b.querySelector('img');if(!img||!img.naturalWidth)return;const fig=b.closest('figure'),cap=fig.querySelector('figcaption')?.textContent||'';$('photo-title').textContent=img.alt;$('photo-full').src=img.currentSrc||img.src;$('photo-full').alt=img.alt;$('photo-caption').textContent=cap;showDialog(photo)});
+render();if(location.hash.startsWith('#floor-')||location.hash.startsWith('#wall-'))requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView());
+})();

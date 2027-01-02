@@ -1963,6 +1963,36 @@
     .lightbox-img-wrap img{max-height:46vh;}
   }
 
+  /* The public blog remains on Naver; this full-screen reader preserves the page below. */
+  .portfolio-blog-viewer:not([open]){display:none}
+  .portfolio-blog-viewer[open]{
+    position:fixed;inset:0;margin:0;padding:0;border:0;
+    width:100%;max-width:none;height:100%;height:100dvh;max-height:none;
+    display:flex;flex-direction:column;overflow:hidden;background:#f6f4ef;color:var(--ink);
+  }
+  .portfolio-blog-viewer::backdrop{background:rgba(13,22,18,.85)}
+  .portfolio-blog-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;
+    padding:9px 16px;padding:calc(9px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 9px max(12px,env(safe-area-inset-left,0px));
+    background:#fff;border-bottom:1px solid rgba(18,16,14,.12);
+  }
+  .portfolio-blog-bar button,.portfolio-blog-bar a{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+    padding:8px 14px;border-radius:10px;font:700 14px/1.35 'Pretendard',sans-serif;
+    text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;
+    white-space:nowrap;
+  }
+  .portfolio-blog-bar button{border:1px solid var(--forest);background:var(--forest);color:#fff}
+  .portfolio-blog-bar a{border:1px solid #bfb7a8;background:#fff;color:var(--forest)}
+  .portfolio-blog-bar button:focus-visible,.portfolio-blog-bar a:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+  .portfolio-blog-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+  .portfolio-blog-content{flex:1;min-height:0;width:100%;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .portfolio-blog-content iframe{display:block;width:100%;max-width:1040px;height:100%;border:0;background:#fff}
+  @media(max-width:650px){
+    .portfolio-blog-title{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .portfolio-blog-bar button,.portfolio-blog-bar a{padding:8px 10px;font-size:13px}
+  }
+
   /* ---------- FOOTER ---------- */
   footer{padding:80px 0 48px;background:var(--forest-deep);border-top:1px solid rgba(255,255,255,0.06);}
   .footer-brand{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:48px;position:relative;}
@@ -6500,6 +6530,18 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
   </div>
 </div>
 
+<!-- Public Naver blog reader: the underlying portfolio and lightbox stay in place. -->
+<dialog id="portfolioBlogViewer" class="portfolio-blog-viewer" aria-labelledby="portfolioBlogTitle">
+  <div class="portfolio-blog-bar">
+    <button type="button" id="portfolioBlogBack" autofocus><span aria-hidden="true">←</span> 보던 화면으로</button>
+    <span class="portfolio-blog-title" id="portfolioBlogTitle">네이버 블로그 시공사례</span>
+    <a id="portfolioBlogExternal" href="#" target="_blank" rel="noopener noreferrer">네이버에서 열기 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="portfolio-blog-content">
+    <iframe id="portfolioBlogFrame" title="청인마루 네이버 블로그 원문" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</dialog>
+
 <script src="/maru-color/products.js?v=nest-wood-20261215"></script>
 <script src="/maru-color/cases.js?v=case-auto-20261215"></script>
 <script src="/maru-color/case-overrides.js?v=20261215c"></script>
@@ -7357,6 +7399,33 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
     const linkEl = document.getElementById('lightboxLink');
     const closeBtn = document.getElementById('lightboxClose');
     const grid = document.getElementById('portfolioGrid');
+    const blogViewer = document.getElementById('portfolioBlogViewer');
+    const blogFrame = document.getElementById('portfolioBlogFrame');
+    const blogBack = document.getElementById('portfolioBlogBack');
+    const blogExternal = document.getElementById('portfolioBlogExternal');
+    // Only open our verified public Naver posts in the reader. Preserve the real
+    // link and its native new-tab action for unsupported browsers or modifiers.
+    function openPortfolioBlog(event){
+      if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const post=casePostId(linkEl.href);
+      if(!post || !blogViewer || typeof blogViewer.showModal!=='function' || blogViewer.open) return;
+      try{blogViewer.showModal();}catch{return;}
+      event.preventDefault();
+      blogExternal.href=linkEl.href;
+      // The mobile public post is a responsive, single-document blog view.
+      blogFrame.src='https://m.blog.naver.com/chonginmaru/'+post;
+      blogBack.focus({preventScroll:true});
+    }
+    if(blogViewer && blogFrame && blogBack && blogExternal){
+      linkEl.addEventListener('click',openPortfolioBlog);
+      blogBack.addEventListener('click',()=>blogViewer.close());
+      blogViewer.addEventListener('close',()=>{
+        blogFrame.removeAttribute('src');
+        blogExternal.removeAttribute('href');
+        // Do not re-render or scroll the portfolio; restore its exact previous state.
+        if(overlay.classList.contains('open'))linkEl.focus({preventScroll:true});
+      });
+    }
 
     function openLightbox(card){
       const img = card.querySelector('.portfolio-thumb img');
@@ -7403,7 +7472,7 @@ body:has(#noticePopupOverlay.show) .site-view-back,body:has(#mobileMenu.open) .s
       if(e.target === overlay) closeLightbox();
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape') closeLightbox();
+      if(e.key === 'Escape' && !blogViewer?.open) closeLightbox();
     });
   })();
 

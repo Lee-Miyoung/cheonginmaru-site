@@ -200,35 +200,24 @@ window.MaruHomeCoverCandidates = {
   },
   "224153291247": {
     "photos": [
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMjAw/MDAxNzY4ODg3MTA2MDg1.nl-DvR1DDlwGevNUWDMnuuDGr2umSeoXe2N2_3ds3a4g.kyjJPig9e6GNwGYpoIXdcLofqRlCuJqQ3IQ5-WstnNAg.JPEG/1700995534241-%C3%AD__%C3%AB__%C3%AD_%C2%B0%C3%AD_%C2%AC_94x800_%C3%AC_%C2%AC%C3%AC__%C3%AC__.jpg?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMTI1/MDAxNzY4ODg2NDMwMjAz.pEWAbHkPTKX3KnhURRUYdWJOGP7vodXayrft8GceNjUg.4oxsSsAey1f9ZxLi5VOdkMAd2Afcwp_Oksh3Q-JYWTEg.JPEG/IMG%EF%BC%BF7501.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMTE4/MDAxNzY4ODg2NDMxMTEw.2lJJFKMLk7bEouSvsrc1OfxLkwdiznAMG_6YHO-ineog.gcXol66-GF7DnOYclu_Nbl1ODQkAdrp5GtfYjWZnhBIg.JPEG/IMG%EF%BC%BF7503.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMjUx/MDAxNzY4ODg2NDMwNzM5.OIbYJDh0E1G7p7qZBY41LxC1-hIKYbCqSt6ETw9v63Eg.hS0VQm8_zNhJZCwt5xk39w-WBRiz6pZURseKJbmJK78g.JPEG/IMG%EF%BC%BF7502.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfMjMx/MDAxNzY4ODg2NDMwMDY5.ovMrsmqkY09GLZHVDrF1a4tBA1SZyTOuUREnnTVxbt8g.ozBDh1IpvrUY5zZ-y8P2g0tjESXnNy18UYuZbiTtASEg.JPEG/IMG%EF%BC%BF7500.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfNTcg/MDAxNzY4ODg2NDMwOTc2.lARZshBVIprzI242tgYLgQPKz5iLpHK5eNKj4xBAX80g.iftIiJTaykXX4hj7GFf9z2_lpjpZpzsZaHiDQz0IjpYg.JPEG/IMG%EF%BC%BF7499.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfNTUg/MDAxNzY4ODg2NDMwODcx.I_HS7QDo7gLjSOLnEZRR3nHSEr9hfzqEbZfibZVluiwg.sr-UKJ3AwfcXVNsR9dWHnTme1GEGxrfqR60di_HPdoog.JPEG/IMG%EF%BC%BF7498.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfMTky/MDAxNzY4ODg2NDMwMTM0.OIKEGMJkFFdYLwLRTIr1tTnOcDe-U0vdLM5qwlOUsasg.OqWsiY2kN97uRrDukXfQ3JxNeNJQxfPK2SBcSSyVyHUg.JPEG/IMG%EF%BC%BF7497.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfODYg/MDAxNzY4ODg2NDMwMTUx.vUfasWJaWNqG0TeQHLwuXDXhOmx9wrs757v4AA8-ek0g.L9JrKwZeGLciVNZaLCdb97NavZ-rxMcCKHmHhfMUVwsg.JPEG/IMG%EF%BC%BF7496.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjBfMjAz/MDAxNzY4ODg2NDMwMTc1.tiN77rMgVxLt55SksM-twF8U4k4WLcm11Lw7Zte8oegg.ihb71Rk5YbQ9jNCoHBaoYAuBL9v7IhrbZa2ItlPWHc0g.JPEG/IMG%EF%BC%BF7495.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMzUg/MDAxNzY4ODg2NDMwMTky.KOE2VbuklMpxcs8p9xr14sI3m9UolEqwjcVemQ1tZUMg.w3i_mquSjLJWJao86vAAti5p9vCg0HKkv-eSWdBrEk0g.JPEG/IMG%EF%BC%BF7494.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMTc1/MDAxNzY4ODg2NDExMjU1.GWsa-ZiXAFE5CqDvFlbJewQJt_jjvRhpDRRaXkjgaLcg.CHNIBcRV6pObKrtJyE32zVyPR4c-bNOdfO3K5AChpz0g.JPEG/KakaoTalk_20221227_155337747_01.jpg?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjBfMTcw/MDAxNzY4ODg2NDExNjEy.FITT2EqQjuf8kZ2kX56LujnGMOnvCQmdt0Pbdlb9ZE4g.D0QgRDZyoECh752-D97n1O_4SiWPxa0y7hv33D_ORDAg.PNG/%EC%9B%90%EB%8D%95%EB%AA%85%ED%95%A8_%EB%92%B7%EB%A9%B4_%281044_x_592_px%29.png?type=w966"
+      "https://postfiles.pstatic.net/MjAyNjAxMjBfMzUg/MDAxNzY4ODg2NDMwMTky.KOE2VbuklMpxcs8p9xr14sI3m9UolEqwjcVemQ1tZUMg.w3i_mquSjLJWJao86vAAti5p9vCg0HKkv-eSWdBrEk0g.JPEG/IMG%EF%BC%BF7494.JPG?type=w966"
     ],
-    "reason": "본문 후보에 노출 배선·미설치 설비·청소도구 등 공사 중 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
-    "selected": "",
+    "reason": "본문 12번 가로 사진 · 방과 복도에 넓게 시공된 허니티크 색·나뭇결·판재 이음선 확인 · 다른 공정의 미완료 흔적은 보류 사유가 아님 · 홍보 문구·인물·공구 없음 · 원본 SHA256 94226fc572c6071a1fa44a15d90c8ff098dd5eb819b5b7c89cf29e24b7430b49",
+    "selected": "https://postfiles.pstatic.net/MjAyNjAxMjBfMzUg/MDAxNzY4ODg2NDMwMTky.KOE2VbuklMpxcs8p9xr14sI3m9UolEqwjcVemQ1tZUMg.w3i_mquSjLJWJao86vAAti5p9vCg0HKkv-eSWdBrEk0g.JPEG/IMG%EF%BC%BF7494.JPG?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAxMjBfNTUg/MDAxNzY4ODg2NDMwODcx.I_HS7QDo7gLjSOLnEZRR3nHSEr9hfzqEbZfibZVluiwg.sr-UKJ3AwfcXVNsR9dWHnTme1GEGxrfqR60di_HPdoog.JPEG/IMG%A3%DF7498.JPG?type=w2",
     "sourceTitle": "청양군 비봉면 단독주택 전원주택 마루시공 구정마루 구정강 허니티크 인테리어",
-    "status": "review",
+    "status": "selected",
     "title": "청양군 비봉면 단독주택"
   },
   "224161155744": {
     "photos": [
-      "https://postfiles.pstatic.net/MjAyNjEyMTdfOCAg/MDAxNzk3NDk1NTk2MDgy.dIQrU8mNH9o4zGk__pt5aJZXpYXi057KhPiu1gqRR1Yg.hxo2nPrzgznTFLWIHMvDiQJX7c4iaU2s4frPDfw15SIg.PNG/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%9E%90%EC%9D%B8_(12).png?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfMTcw/MDAxNzY5NDc0NjYxMjQ4.ioTtdkHFjTEiAfP7tS0--QojAeGq11fKHrftvGuuDfsg.w1SmkK-icCrlLOsq8C8EyZyjjQBep72PoIrL6JAhhaYg.PNG/KakaoTalk_20260122_124224544_09.png?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMjEg/MDAxNzY5NDc0NzA1MzM4.hzbGwomkNy7msJjadUZRov8HfbmjHcyNHK1NS4Ma7zEg.Y92dr0ZCC7OwnxousZQiafmBiOubtlkGCtKTtPcHSPMg.JPEG/IMG%EF%BC%BF7691.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfMTcw/MDAxNzY5NDc0NzA1MDQ1.-7gOfgdKhcQc1PL060qGb-MXMXRH4c9M2AsjmZBJl5Eg._pdngc-3yusG4DVeQA3QgyhG4DbhlScRk2SLraGoHeAg.JPEG/IMG%EF%BC%BF7685.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfNTYg/MDAxNzY5NDc0NzA0NTkw.GUGnunDOEjBPXg1JLl1g01U6-hZHfmEkRg9iz7ZmH4Qg.du_HuF2G95_9189eMU0BKb-jaEcJYXGJbHuArWnr6A0g.JPEG/IMG%EF%BC%BF7687.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfMTUy/MDAxNzY5NDc0NzA0NTIw.uuBaAkH8rqNwOqHynSlxGjOIgb86WURKSz_Ul9N6W1gg.80yJ96MI9PYVwJ_W2pVFD01BRZ7exikUTQaWszZqJ9Mg.JPEG/IMG%EF%BC%BF7686.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMjQ5/MDAxNzY5NDc0NzA1NDk2.f51nCkFL0GB71kRcLJVxk4WgGTeJxNzMD-pbs0VhbAsg.XFTbXpydWZRLJGbWOckbQa7v5bxO345FwJnfN5V4dc0g.JPEG/IMG%EF%BC%BF7677.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMTY5/MDAxNzY5NDc0NzA1Mzcz.0rdWbHABtSTxYPKsBk3BxSr_kYpmlXbhOyF3FdJfybEg._qeCnRioZe5L7hgZxAq7wuXJVfsWNrqvmWVzgiRubxgg.JPEG/IMG%EF%BC%BF7676.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMTU4/MDAxNzY5NDc0NzA0Nzk2.WHV_AoANghWIJnUorvh4Xx0dPsWHMC0R_2PDXSwUxu0g.1VjRI2Z6lzmFq39oGDjWOjnbcXwCMx57YNqKNRYQujkg.JPEG/IMG%EF%BC%BF7673.JPG?type=w966",
@@ -238,16 +227,13 @@ window.MaruHomeCoverCandidates = {
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMjU4/MDAxNzY5NDc0NzA1NTgw.uIh-nAu3ujNzogHTRhN2cl_ZwvxKPRBmsE1LShk-d08g.sdcVVlRYAQ1OssBwmMZYqsernisHtTKGfH5RWhD1pOcg.JPEG/IMG%EF%BC%BF7681.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMTYz/MDAxNzY5NDc0NzA0OTY2.AxJw5EgMz0PldK1EcAOupBcStN3QS7HqcjFfuaMMxTEg.y0O3syt99CA6Yu8C5C0PGj7QwA8JXAWc4hPfQwYO2oQg.JPEG/IMG%EF%BC%BF7682.JPG?type=w966",
       "https://postfiles.pstatic.net/MjAyNjAxMjdfMjQ3/MDAxNzY5NDc0NzA0NDk1.-Qklm-fNegY4Q5AE4aNeudm99fMTH6YDbzMfqqGxW7sg.2dmJpG83S4Wg6Lq_pZz4kepB2GtPM-posfmlDfxTkCYg.JPEG/IMG%EF%BC%BF7683.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfNTYg/MDAxNzY5NDc0NzA1Nzg4.N0V4FTJesO4L4TSTGCdDvQkAeYgUKsRGX1r1O72X6Gwg.DXf1RF6EOzrzo_y5w4bvPRCQmhYClbGqk3dyLa9W_iYg.JPEG/IMG%EF%BC%BF7684.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjAxMjdfMzUg/MDAxNzY5NDc0NzA1NTA2.5BuKyFk3ung4kmdudWQWm9lOGPRy_n9yoF0DHQLsIokg.SD3bNc03m6AA8krptDW-YAoY6mfeoVQ5-SZ2-jN9JsEg.JPEG/IMG%EF%BC%BF7680.JPG?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjEyMTdfMTE1/MDAxNzk3NDk1NjExODY4.N5pwAcJafY7nrpDAYf3FyJRXuYcwUIbI8FGDXwAb1A0g.HAiltrZFEuCgoowRkp0EVR1SLTbdzv1TfvE2zbMhl8gg.JPEG/KakaoTalk_20260324_151856725.jpg?type=w966",
-      "https://postfiles.pstatic.net/MjAyNjEyMTdfMTQz/MDAxNzk3NDk1NjExODM3.uRgPkqKo2Ul10ef5s_NY_T_sXm1k5H_1MbtzFjTqQBAg.RGhNUGluiMnDB0tcb4URYCmbtDML17diybAbE3cE5JYg.JPEG/KakaoTalk_20260324_151856999.jpg?type=w966"
+      "https://postfiles.pstatic.net/MjAyNjAxMjdfNTYg/MDAxNzY5NDc0NzA1Nzg4.N0V4FTJesO4L4TSTGCdDvQkAeYgUKsRGX1r1O72X6Gwg.DXf1RF6EOzrzo_y5w4bvPRCQmhYClbGqk3dyLa9W_iYg.JPEG/IMG%EF%BC%BF7684.JPG?type=w966"
     ],
-    "reason": "본문 후보에 창호·주방 보호필름과 노출 배선 등 마감 전 흔적이 있어 시공완료 대표사진 고신뢰 선정 불가",
-    "selected": "",
+    "reason": "본문 13번 가로 사진 · 시공된 트라버틴밀크의 색·결 및 직사각 이음선 명확 · 창호 보호필름과 입주청소 전 흔적만 있어 허용 · 홍보 문구·인물·공구 중심 사진 아님 · 원본 SHA256 6acb9f9bcd8cef1aedb43001d6ea189b120e94f8bc5a6057ca9d0fe7180a23c3",
+    "selected": "https://postfiles.pstatic.net/MjAyNjAxMjdfMTYz/MDAxNzY5NDc0NzA0OTY2.AxJw5EgMz0PldK1EcAOupBcStN3QS7HqcjFfuaMMxTEg.y0O3syt99CA6Yu8C5C0PGj7QwA8JXAWc4hPfQwYO2oQg.JPEG/IMG%EF%BC%BF7682.JPG?type=w966",
     "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjAxMjdfMjEg/MDAxNzY5NDc0NzA1MzM4.hzbGwomkNy7msJjadUZRov8HfbmjHcyNHK1NS4Ma7zEg.Y92dr0ZCC7OwnxousZQiafmBiOubtlkGCtKTtPcHSPMg.JPEG/IMG%A3%DF7691.JPG?type=w2",
     "sourceTitle": "한솔마루 SB스톤 트라버틴밀크 사각마루 포항 죽장면 단독주택 인테리어 대리석마루시공",
-    "status": "review",
+    "status": "selected",
     "title": "경북 포항시 죽장면 단독주택"
   },
   "224174095329": {
@@ -965,6 +951,25 @@ window.MaruHomeCoverCandidates = {
     ],
     "selected": "https://postfiles.pstatic.net/MjAyNjEyMzBfMTI2/MDAxNzk4NjA0MzYyMTcw.ONocxbzbltaR8e7c6yGbbMEy_5Ssw_8kwf6-dzIIx0Ig.9y6fgy6BEAxuw8sjGGSzzSCjLRkvAJTkl8yoSoJpwUEg.PNG/SE-0d4d5dda-51ed-4687-a5c0-54a3fa0e7824.png?type=w966",
     "reason": "5번 사진 넓은 공간의 마루 색상, 나뭇결과 이음선 뚜렷함. 홍보 문구 없음. 작은 실제 워터마크 유지. 원본 SHA256 및 실제 이미지 확인.",
+    "status": "selected"
+  },
+  "224538025501": {
+    "title": "김포 장기동 단독주택｜구정마루 마뷸러스젠 모로칸크림 정사각형 타일 강마루 시공",
+    "sourceTitle": "김포 장기동 단독주택｜구정마루 마뷸러스젠 모로칸크림 정사각형 타일 강마루 시공",
+    "sourcePhoto": "https://blogthumb.pstatic.net/MjAyNjEyMzFfMTk4/MDAxNzk4NjkxMzIwNTU3.YrLCQ5qnQ-5OkdmptEf8cVhDHC3DXdj0ALaXJjslk8Ag.i-3Ufw8z2dQEe3Wku2EaZ50epJGY5k_wozZ6YqfjbZEg.JPEG/1.jpg?type=s3",
+    "photos": [
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfNDkg/MDAxNzk4NjkxMzkwNjIx.NLKas8K23AFJ3GIaMzcpfh68cJOO19IRt4tqQXCUUFgg.GrvTDxoMG2lNIWTsBpIVKMUZX29KTAJEcqNtIZ7wtUgg.JPEG/SE-d348bae7-a45f-41d9-abde-92d19462a98d.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMjQ0/MDAxNzk4NjkxMzkxNTYw.B3su5xeOv6wUdJu64LKAGTIUYLqFnhV_1ZgPQLG2n1Eg.RzKcVtp9swlJcvACiMpUESa20VsBMQC1qeeK08Yh0scg.JPEG/SE-7aa798ba-514b-4262-afb5-7e852272864d.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMTMg/MDAxNzk4NjkxMzkyNDk1.SYtBFYJ-f0DULVBQe9xpyOtyQSMUmcS4RS-EMv0jSjkg.Ncd0zipSrtA7P8mtfPw14xKbDkSYUwXIoPvZOa6YVpcg.JPEG/SE-e153cba1-2e2c-4de3-89dd-7f77ecbfb4f4.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMTcg/MDAxNzk4NjkxMzg3NzIy.uKUznGYuHrAw9Pr5bSCdwng2zYmb09cxcHlYs4tlB6cg.bEp3_67s-0UcTqziufIhVe7ncUmUvvbuE3WGtGEkDjkg.JPEG/SE-a52a028d-29cf-444a-87a8-debda0490cd2.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMjk3/MDAxNzk4NjkxMzg1OTEw.RaZAkLqYN06do7QpmvXtU5Fgqaah86RtFR6ES8gy1dIg.0EfFC-wjCUiZudYQQJHhhJ7Mm6cVpCoQuU5pnLSXF7Eg.JPEG/SE-1f5c914a-df46-4864-84d8-a4d21504f862.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMjg2/MDAxNzk4NjkxMzg0OTU2.D6ZmEydExq5GO4ZTKnKF0nvrm68JIqunkwbUIumfE-sg.tsSJtUa6S0WNojMABYfrT1rdHxEIqZZYhESRojpws_Ag.JPEG/SE-819fa07f-6a1f-4f0a-aafa-93a81fc48dbd.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMjgg/MDAxNzk4NjkxMzg4NzE3.9eULOD5FU4assXU01QcgeEAj4VE4gn_fHsnZezV_zCIg.qMOII3pJ05_jv3cR3qfEkBSlqiQHbjCgHKmweqoReS8g.JPEG/SE-7a75b235-798e-40a4-a6ca-3e42053f7a4a.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfOCAg/MDAxNzk4NjkxMzg2NzEz.8XOO81CPe-O6P_ZccVn4FPuHpt6jgy5eDW-P7VmY7kkg.yDg0BzkpH0bPdrPu1rsLIBd8Vn0E0R-vjKj9_TFCTn4g.JPEG/SE-ceadd772-0604-4da0-95a7-fb8fae5fa24d.jpg?type=w966",
+      "https://postfiles.pstatic.net/MjAyNjEyMzFfMjkx/MDAxNzk4NjkxMzg5NTA1.X1jAxJhNCqyi3foh2wDp9m9_j-Z17NoPrjz9daH4GpYg.FKlPkqeUBCTZxkfyivyLIT45yyDkCqMo2QO_Z3Vk7BEg.JPEG/SE-110ec0ae-894d-4fa8-9a61-b640e35e3225.jpg?type=w966"
+    ],
+    "selected": "https://postfiles.pstatic.net/MjAyNjEyMzFfMTMg/MDAxNzk4NjkxMzkyNDk1.SYtBFYJ-f0DULVBQe9xpyOtyQSMUmcS4RS-EMv0jSjkg.Ncd0zipSrtA7P8mtfPw14xKbDkSYUwXIoPvZOa6YVpcg.JPEG/SE-e153cba1-2e2c-4de3-89dd-7f77ecbfb4f4.jpg?type=w966",
+    "reason": "본문 5번 가로 사진 · 넓게 시공된 모로칸크림 정사각 마루의 색·스톤결·이음선 확인 · 창호 보호필름은 실제 현장 상태로 허용 · 큰 홍보 문구 없음, 작은 실제 워터마크 유지 · 원본 SHA256 bee72e4d0f35ba43937b2562ca2ace1a3fe92509ca72dcd7e914d19c27703f24",
     "status": "selected"
   }
 };
